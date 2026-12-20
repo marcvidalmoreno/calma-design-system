@@ -10,7 +10,8 @@
 .ds-card > * { margin: 0; }
 .ds-card-header { display: flex; flex-direction: column; gap: var(--ds-space-1); }
 .ds-card-title { margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
-.ds-card-meta { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-card-meta { margin: 0; overflow-wrap: anywhere; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-card-body { overflow-wrap: anywhere; }
 .ds-card-body > :last-child { margin-bottom: 0; }
 .ds-card-footer { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: auto; }
 /* Whole-card link: one real link in the title, stretched over the card by ::before,

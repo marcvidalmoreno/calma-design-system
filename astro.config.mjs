@@ -7,7 +7,7 @@ export default defineConfig({
 		starlight({
 			title: 'Calma',
 			description: 'Calma – Marc Vidal Moreno’s design system: warm tokens, calm components, one linkable CSS file.',
-			customCss: ['./src/styles/generated/design-system.css', './src/styles/site.css'],
+			customCss: ['./src/styles/layer-order.css', './src/styles/generated/design-system.css', './src/styles/site.css'],
 			tableOfContents: false,
 			sidebar: [
 				{ label: 'Overview', link: '/' },

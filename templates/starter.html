@@ -165,11 +165,20 @@
 
 	<script>
 		// Calma behaviour: the only script the components need.
-		// Menu button: flips aria-expanded; the CSS shows the folded nav when it is "true".
+		// Menu button: flips aria-expanded; the CSS shows the folded nav when it is "true". Esc closes it.
 		document.querySelectorAll('.ds-header-menu').forEach(function (btn) {
 			btn.addEventListener('click', function () {
 				btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
 			});
+			(btn.closest('.ds-header') || btn.parentElement).addEventListener('keydown', function (e) {
+				if (e.key !== 'Escape' || btn.getAttribute('aria-expanded') !== 'true') return;
+				btn.setAttribute('aria-expanded', 'false');
+				btn.focus();
+			});
+		});
+		// A tab panel that holds something focusable leaves the Tab order itself (no extra empty stop).
+		document.querySelectorAll('.ds-tabpanel').forEach(function (panel) {
+			if (panel.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')) panel.removeAttribute('tabindex');
 		});
 		// Tabs (ARIA tabs pattern): click, arrow keys, Home and End select; only the selected tab is in the Tab order.
 		document.querySelectorAll('.ds-tablist').forEach(function (list) {

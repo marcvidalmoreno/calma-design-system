@@ -1,9 +1,9 @@
 /* Button – layout shared by every variant */
 .ds-btn {
 	display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
-	block-size: var(--ds-control-height); padding: 0 var(--ds-control-pad-x);
-	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); line-height: 1;
-	white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+	min-block-size: var(--ds-control-height); padding: var(--ds-space-1) var(--ds-control-pad-x); max-inline-size: 100%;
+	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); line-height: 1.2;
+	text-align: center; text-wrap: balance; overflow-wrap: break-word; text-decoration: none; cursor: pointer; user-select: none;
 	border: 1px solid transparent; border-radius: var(--ds-radius-md);
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard),
 		border-color var(--ds-duration-fast) var(--ds-ease-standard),
@@ -11,9 +11,9 @@
 		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
 }
 .ds-btn svg { inline-size: 1em; block-size: 1em; flex: none; }
-.ds-btn--lg { block-size: var(--ds-control-height-lg); padding: 0 var(--ds-control-pad-x-lg); font-size: var(--ds-text-base); }
-.ds-btn--icon { padding: 0; inline-size: var(--ds-control-height); }
-.ds-btn--icon.ds-btn--lg { inline-size: var(--ds-control-height-lg); }
+.ds-btn--lg { min-block-size: var(--ds-control-height-lg); padding: var(--ds-space-2) var(--ds-control-pad-x-lg); font-size: var(--ds-text-base); }
+.ds-btn--icon { padding: 0; inline-size: var(--ds-control-height); block-size: var(--ds-control-height); }
+.ds-btn--icon.ds-btn--lg { inline-size: var(--ds-control-height-lg); block-size: var(--ds-control-height-lg); }
 .ds-btn:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 /* Loading: keep the label (the width must not jump), add a spinner, block repeat clicks. */
 .ds-btn[aria-busy="true"] { pointer-events: none; }

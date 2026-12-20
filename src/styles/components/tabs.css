@@ -28,3 +28,13 @@
 @media (forced-colors: active) {
 	.ds-tab[aria-selected="true"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
 }
+/* A row that scrolls sideways fades at the edge that has more tabs, so hidden tabs are not missed.
+   Scroll-driven; browsers without it show the plain row (the scrollbar still says there is more). */
+@supports (animation-timeline: scroll()) {
+	.ds-tablist {
+		mask-image: linear-gradient(to right, transparent, var(--ds-color-text) var(--_ds-fade-start),
+			var(--ds-color-text) calc(100% - var(--_ds-fade-end)), transparent);
+		/* Longhands on purpose: the minifier would fold a shorthand + timeline into one invalid shorthand. */
+		animation-name: ds-tablist-fade; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(self inline);
+	}
+}

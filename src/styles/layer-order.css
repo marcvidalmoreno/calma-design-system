@@ -1,0 +1,3 @@
+/* Docs site only: Calma's layers must beat Starlight's reset (button { font: inherit }), so demos match real use.
+   Layer order is set by first appearance, so this file is loaded first. */
+@layer starlight, ds;

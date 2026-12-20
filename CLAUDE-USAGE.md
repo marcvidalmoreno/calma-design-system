@@ -48,16 +48,16 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Link | plain `<a>` inside `.ds`, or `ds-link`, `ds-link--standalone` | A button does something. A link goes somewhere. |
 | Field | `ds-field` > `ds-label` (+ `ds-label-note`), `ds-input` (`--lg`), `ds-hint`, `ds-field-error` | Source order: label, input, hint, error. Link hint and error with `aria-describedby`. Error: `aria-invalid="true"`. |
 | Select | `<span class="ds-select">` around `<select>` (`ds-select--lg`) | Label it like an input. |
-| Checkbox, radio | `<label class="ds-check"><input type="checkbox"> Text</label>`; group in `<fieldset class="ds-fieldset">` with `<legend>` | Radios always in a fieldset. Mixed: `input.indeterminate = true` in script. |
+| Checkbox, radio | `<label class="ds-check"><input type="checkbox"> Text</label>`; group in `<fieldset class="ds-fieldset">` with `<legend>` | Radios always in a fieldset. Group error: a `ds-field-error` right after the `<legend>`, its id in the fieldset's `aria-describedby`. Mixed: `input.indeterminate = true` in script. |
 | Card | `ds-card` > `ds-card-header` (`ds-card-title`, `ds-card-meta`), `ds-card-body`, `ds-card-footer` | Link card: add `ds-card--link` and put one `<a>` in the title. Do not wrap the card in `<a>`. |
 | Empty, loading | `ds-card--empty`; `ds-skeleton` (`--title`, `--short`) | Empty: say what is missing and give the next step. Loading: `aria-busy="true"` on the container. |
 | Callout | `ds-callout` (info) or `--success` / `--warning` / `--danger`; `ds-callout-icon`, `-body`, `-title`, `-actions`, `-close` | `role="note"` by default, `role="status"` for confirmations, `role="alert"` only for new urgent problems. |
 | Table | `ds-table-wrap` > `table.ds-table`; `ds-num`, `ds-table-select`, `ds-table-sort`, `ds-table-empty` | `<caption>`. First cell of a row: `<th scope="row">`. If the wrap can scroll: `tabindex="0" role="region" aria-labelledby="<caption id>"`. Sort: `aria-sort` on the `th`, a `<button class="ds-table-sort">` inside. |
-| Tag | `ds-tag` + `--accent` / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"`. |
-| Badge | `ds-badge`, `ds-badge--dot` | A dot needs `role="img"` and `aria-label`. |
-| Header | `ds-header` > `ds-header-brand`, `ds-header-menu`, `ds-nav`, `ds-header-actions` | Menu: `<button aria-expanded="false" aria-controls="<nav id>">`. The nav folds below 46rem of header width. |
+| Tag | `ds-tag` + `--accent` (neutral highlight with an edge) / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"`. |
+| Badge | `ds-badge`, `ds-badge--dot` (neutral: counts are not actions) | A dot needs `role="img"` and `aria-label`. |
+| Header | `ds-header` > `ds-header-brand`, `ds-header-menu`, `ds-nav`, `ds-header-actions` | Menu: `<button aria-expanded="false" aria-controls="<nav id>">`; Esc closes it (script). The nav folds below 46rem of header width. |
 | Navigation | `ds-nav` > `ul` > `li` > `a.ds-nav-link`; `ds-sidenav` + `ds-sidenav-heading` | Current page: `aria-current="page"`. Each `nav` gets its own `aria-label`. |
-| Tabs | wrapper `div`, `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"`, `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
+| Tabs | wrapper `div`, `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"` only if the panel holds nothing focusable (the script removes it otherwise), `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
 
 ## 5. Patterns
 

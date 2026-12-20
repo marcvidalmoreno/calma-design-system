@@ -1,11 +1,11 @@
 /* Picked: C – Guided (round 4b, 2026-12-20). */
 /* Form fields – layout shared by every variant.
    Inputs use the base text size (16px): smaller text makes iOS zoom the page on focus. */
-.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-1); min-inline-size: 0; }
+.ds-field { position: relative; display: flex; flex-direction: column; gap: var(--ds-space-1); min-inline-size: 0; }
 .ds-label { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); color: var(--ds-color-text); }
 .ds-label-note { font-weight: var(--ds-weight-regular); color: var(--ds-color-text-muted); }
-.ds-hint { margin: 0; font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
-.ds-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--ds-space-1); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); color: var(--ds-color-danger); }
+.ds-hint { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--ds-space-1); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); font-weight: var(--ds-weight-semibold); color: var(--ds-color-danger); }
 .ds-field-error::before {
 	content: "!" / ""; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
 	border-radius: 50%; background: var(--ds-color-danger); color: var(--ds-color-on-danger); font-size: 0.85em; line-height: 1;
@@ -28,7 +28,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	inline-size: 0.45em; block-size: 0.45em; border-inline-end: 1.5px solid; border-block-end: 1.5px solid;
 	color: var(--ds-color-text-muted); transform: translateY(-70%) rotate(45deg);
 }
-.ds-fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--ds-space-2); min-inline-size: 0; }
+.ds-fieldset { position: relative; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--ds-space-2); min-inline-size: 0; }
 .ds-fieldset > legend { padding: 0; margin-block-end: var(--ds-space-2); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); }
 .ds-check { display: flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); cursor: pointer; }
 .ds-check input {
@@ -56,7 +56,13 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 /* Anything else in a field (input, select, a wrapper with a button) comes after the error. */
 .ds-field > :not(.ds-label, .ds-hint, .ds-field-error) { order: 4; }
 .ds-field > .ds-input, .ds-field > .ds-select { margin-block-start: var(--ds-space-1); }
-.ds-field:has([aria-invalid="true"]) { border-inline-start: 3px solid var(--ds-color-danger); padding-inline-start: var(--ds-space-3); }
+/* The red bar sits outside the field's box, in the gutter, so the field does not move when the first error appears. */
+.ds-field:has([aria-invalid="true"])::before, .ds-fieldset:has(> .ds-field-error)::before {
+	content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--ds-space-3));
+	border-inline-start: 3px solid var(--ds-color-danger);
+}
+/* Group error (checkbox or radio group): one message under the legend, tied to the fieldset with aria-describedby. */
+.ds-fieldset > .ds-field-error { margin-block-end: var(--ds-space-1); }
 .ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
 .ds-input:hover, .ds-select select:hover { border-color: var(--ds-color-text-muted); }
 .ds-input:focus-visible, .ds-select select:focus-visible {

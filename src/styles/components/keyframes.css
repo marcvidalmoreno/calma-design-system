@@ -1,3 +1,12 @@
 /* Shared motion for components. Durations come from tokens, so reduced motion stops them. */
 @keyframes ds-spin { to { transform: rotate(1turn); } }
 @keyframes ds-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+/* Tab row edge fade (tabs.css): the fade widths are registered so they animate smoothly with the scroll. */
+@property --_ds-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --_ds-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes ds-tablist-fade {
+	from { --_ds-fade-start: 0px; --_ds-fade-end: 2.5rem; }
+	8% { --_ds-fade-start: 2.5rem; }
+	92% { --_ds-fade-end: 2.5rem; }
+	to { --_ds-fade-start: 2.5rem; --_ds-fade-end: 0px; }
+}
