@@ -13,6 +13,8 @@ export default defineConfig({
 				{ label: 'Overview', link: '/' },
 				{ label: 'Token inventory', link: '/inventory/' },
 				{ label: 'Decision rounds', items: [{ autogenerate: { directory: 'rounds' } }] },
+				{ label: 'Foundations', items: [{ autogenerate: { directory: 'foundations' } }] },
+				{ label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
 			],
 		}),
 	],

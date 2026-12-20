@@ -1,0 +1,65 @@
+---
+title: Tabs
+description: Switch views of the same thing; the current tab uses the navigation's mark.
+sidebar:
+  order: 7
+---
+import Live from '../../../components/docs/Live.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+import TabsDemo from '../../../components/round4/TabsDemo.astro';
+
+Tabs switch between views of the same content without leaving the page. The current tab is marked like the current
+page in navigation – a dark line and a grey fill – so it is learned once and never confused with an action. A thin rule
+under the row keeps the panel part of the page instead of boxing it in. All tabs use one font weight, so the row never
+shifts when the selection moves. Click a tab or use the arrow keys below.
+
+<Live group="tabs"><TabsDemo /></Live>
+
+## Usage
+
+- **Tabs are views, not steps.** If the order matters or one view depends on another, use a sequence of pages.
+- **Keep the panel directly under the tabs.** Without a frame, the link between tab and panel is proximity; anything in between breaks it.
+- **Short labels, one or two words.** Counts go in a badge, not in the label.
+- **Two to six tabs.** With many tabs, the row scrolls sideways; consider a select or side navigation instead.
+
+<DoDont yes="Use tabs for alternative views of one study." no="Use tabs for steps of a process: people jump ahead, miss a step, and cannot tell what is done.">
+	<Fragment slot="do">
+		<div class="ds-tabs">
+			<div class="ds-tablist" role="tablist" aria-label="Study views (do)">
+				<button class="ds-tab" role="tab" type="button" id="dd-t1" aria-selected="true" aria-controls="dd-p1">Answers</button>
+				<button class="ds-tab" role="tab" type="button" id="dd-t2" aria-selected="false" tabindex="-1">Highlights</button>
+				<button class="ds-tab" role="tab" type="button" id="dd-t3" aria-selected="false" tabindex="-1">Participants</button>
+			</div>
+			<div class="ds-tabpanel" role="tabpanel" id="dd-p1" aria-labelledby="dd-t1" tabindex="0"><p>42 answers.</p></div>
+		</div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div class="ds-tabs">
+			<div class="ds-tablist" role="tablist" aria-label="Survey steps (don't)">
+				<button class="ds-tab" role="tab" type="button" id="dd-t4" aria-selected="true" aria-controls="dd-p2">1. Questions</button>
+				<button class="ds-tab" role="tab" type="button" id="dd-t5" aria-selected="false" tabindex="-1">2. Audience</button>
+				<button class="ds-tab" role="tab" type="button" id="dd-t6" aria-selected="false" tabindex="-1">3. Publish</button>
+			</div>
+			<div class="ds-tabpanel" role="tabpanel" id="dd-p2" aria-labelledby="dd-t4" tabindex="0"><p>Write your questions.</p></div>
+		</div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<div class="ds-tabs">
+  <div class="ds-tablist" role="tablist" aria-label="Study views">
+    <button class="ds-tab" role="tab" type="button" id="tab-answers" aria-selected="true" aria-controls="panel-answers">Answers <span class="ds-badge">42</span></button>
+    <button class="ds-tab" role="tab" type="button" id="tab-highlights" aria-selected="false" aria-controls="panel-highlights" tabindex="-1">Highlights</button>
+  </div>
+  <div class="ds-tabpanel" role="tabpanel" id="panel-answers" aria-labelledby="tab-answers" tabindex="0">…</div>
+  <div class="ds-tabpanel" role="tabpanel" id="panel-highlights" aria-labelledby="tab-highlights" tabindex="0" hidden>…</div>
+</div>
+```
+
+## Accessibility
+
+- Only the selected tab is in the Tab order (`tabindex="-1"` on the rest); arrow keys, Home and End move between tabs.
+  This needs a small script – see [the starter](https://github.com/marcvidalmoreno/calma-design-system/blob/master/templates/starter.html).
+- Every tab with a panel needs `aria-controls`, and every panel `aria-labelledby` its tab.

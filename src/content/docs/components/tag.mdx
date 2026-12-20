@@ -1,0 +1,54 @@
+---
+title: Tag and badge
+description: Soft pills for status, filter chips that fill when on, count badges.
+sidebar:
+  order: 5
+---
+import Live from '../../../components/docs/Live.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+import TagDemo from '../../../components/round4/TagDemo.astro';
+
+**Tags** label things. A soft tint is sorted by the eye before the word is read (pre-attentive colour), and the round
+pill shape keeps a tag apart from the 4px-cornered buttons, so a label is not mistaken for an action. **Filter chips**
+are the exception: they are buttons, and when on they fill solid cobalt – the strongest "this filter is active" signal,
+the same fill as the one primary action. **Badges** count things on a button or tab.
+
+<Live group="tag"><TagDemo /></Live>
+
+## Usage
+
+- **The word carries the meaning, the colour only sorts it.** "Export failed", not a red dot alone.
+- **Few tones per screen.** Neutral for most states, a colour only where it changes what someone does next.
+- **Filter chips** toggle `aria-pressed`; removable tags hold a real remove button with its own label.
+- **Badges:** show a number up to 99, then "99+". A dot (`.ds-badge--dot`) only says "something new" and needs a label.
+
+<DoDont yes="Name the status in the tag; colour backs it up." no="Use colour alone: colour-blind readers and screen readers get no status at all, and every reader has to learn a code.">
+	<Fragment slot="do">
+		<div class="dd-row"><span class="ds-tag ds-tag--success">Running</span><span class="ds-tag ds-tag--warning">Closes in 2 days</span><span class="ds-tag ds-tag--danger">Export failed</span></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div class="dd-row"><span class="ds-tag ds-tag--success">Study 1</span><span class="ds-tag ds-tag--warning">Study 2</span><span class="ds-tag ds-tag--danger">Study 3</span></div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<span class="ds-tag ds-tag--success">Running</span>          <!-- tones: (neutral) --accent --success --warning --danger -->
+
+<button class="ds-tag" type="button" aria-pressed="false">Surveys</button>   <!-- filter chip -->
+
+<ul class="ds-tag-list" aria-label="Applied filters">
+  <li><span class="ds-tag">Research
+    <button class="ds-tag-remove" type="button" aria-label="Remove Research"><svg aria-hidden="true">…</svg></button>
+  </span></li>
+</ul>
+
+<button class="ds-btn ds-btn--secondary" type="button">Inbox <span class="ds-badge">3</span></button>
+<button class="ds-btn ds-btn--ghost" type="button">Updates <span class="ds-badge ds-badge--dot" role="img" aria-label="new"></span></button>
+```
+
+## Accessibility
+
+- Filter chips are 24px high, the WCAG 2.5.8 minimum target; on touch-first screens leave space between them.
+- A count read alone is ambiguous: if the button text does not explain it, add context ("3 unread").

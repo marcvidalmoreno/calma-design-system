@@ -1,0 +1,72 @@
+---
+title: Header and navigation
+description: An ink line and grey fill for "you are here"; the nav folds behind a Menu button in narrow space.
+sidebar:
+  order: 6
+---
+import Live from '../../../components/docs/Live.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+import NavDemo from '../../../components/round4/NavDemo.astro';
+
+The header holds the brand, the main navigation and a few actions. The **current page** is marked by two cues – a dark
+line and a grey fill – so it is found in a glance without colour. Cobalt stays out of navigation: it is saved for
+actions and links, so it keeps meaning "you can act here". Nav links are the one place links are not underlined; they
+are identified by their place. The header is a size container: below 46rem of its own width the nav folds behind a
+real **Menu** button. Try the Menu buttons below.
+
+<Live group="nav"><NavDemo /></Live>
+
+## Usage
+
+- **Five or fewer top-level items.** More than that and people read the list instead of recognising it.
+- **Mark the current page with `aria-current="page"`.** The style follows the attribute, so the visual and the spoken state never disagree.
+- **Side navigation** (`.ds-sidenav`) for sections inside one area, with a short heading saying which area.
+- **Keep header actions few:** search and the account. Page actions belong on the page.
+
+<DoDont yes="Mark the current page with the ink line and grey fill (aria-current)." no="Mark it with cobalt: it then looks like a link or button you should press, and competes with the page's real action.">
+	<Fragment slot="do">
+		<nav class="ds-sidenav" aria-label="Study sections (do)">
+			<ul>
+				<li><a class="ds-nav-link" href="#">Overview</a></li>
+				<li><a class="ds-nav-link" href="#" aria-current="page">Answers</a></li>
+				<li><a class="ds-nav-link" href="#">Highlights</a></li>
+			</ul>
+		</nav>
+	</Fragment>
+	<Fragment slot="dont">
+		<nav class="ds-sidenav" aria-label="Study sections (don't)">
+			<ul>
+				<li><a class="ds-nav-link" href="#">Overview</a></li>
+				<li><a class="ds-nav-link" href="#" aria-current="page" style="background:var(--ds-color-accent);color:var(--ds-color-on-accent);box-shadow:none">Answers</a></li>
+				<li><a class="ds-nav-link" href="#">Highlights</a></li>
+			</ul>
+		</nav>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<header class="ds-header">
+  <a class="ds-header-brand" href="/">Calma <span>Research</span></a>
+  <button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav class="ds-nav" id="main-nav" aria-label="Main">
+    <ul>
+      <li><a class="ds-nav-link" href="/studies/" aria-current="page">Studies</a></li>
+      <li><a class="ds-nav-link" href="/reports/">Reports</a></li>
+    </ul>
+  </nav>
+  <div class="ds-header-actions">
+    <button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search"><svg aria-hidden="true">…</svg></button>
+  </div>
+</header>
+```
+
+The Menu button needs one line of script to flip `aria-expanded`; the CSS does the rest. See
+[the starter's script](https://github.com/marcvidalmoreno/calma-design-system/blob/master/templates/starter.html).
+
+## Accessibility
+
+- Give each `nav` a distinct `aria-label` ("Main", "Study sections").
+- Folded rows are 44px high, a comfortable touch target.
+- The focus ring stays cobalt, also in navigation: visibility beats the "no cobalt" rule.

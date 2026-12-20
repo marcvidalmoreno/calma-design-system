@@ -1,0 +1,48 @@
+---
+title: Type
+description: Atkinson Hyperlegible on a ×1.25 scale.
+sidebar:
+  order: 2
+---
+import TypeScale from '../../../components/docs/TypeScale.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+Calma sets everything in **Atkinson Hyperlegible Next**, with **Atkinson Hyperlegible Mono** for code. The Braille
+Institute drew it for low-vision readers: letters that are easy to confuse (I l 1, O 0, rn m) are pulled apart, so
+fewer words are misread at small sizes. One family for headings and text keeps a single voice; hierarchy comes from size
+and weight, not from switching fonts.
+
+<TypeScale />
+
+## Rules
+
+- **Size steps, not pixel values.** Use `--ds-text-*` with its matching `--ds-leading-*`. Each step is 1.25× the one
+  below, so the levels stay clearly apart (a reader sorts them by size before reading them).
+- **Body text is 16px** (`--ds-text-base`) and inputs too, so iOS never zooms into a field.
+- **Keep lines to about 64 characters** (`max-inline-size: 64ch`). The face is slightly wide; a short measure keeps the
+  eye's return sweep easy.
+- **Weights:** 400 for text, 600 for labels and UI, 700 for headings. Avoid more than two weights in one block.
+- **Sentence case everywhere.** Capitals only for the tiny section labels (`xs`, letter-spaced), never for sentences.
+
+<DoDont yes="Let size and weight make the hierarchy, in sentence case." no="Set whole sentences in capitals or bold: word shapes disappear, so reading slows and every line shouts equally.">
+	<Fragment slot="do">
+		<h4 style="margin:0">Your survey is ready to share</h4>
+		<p>People with the link can answer until 14 March. You can still edit the questions.</p>
+	</Fragment>
+	<Fragment slot="dont">
+		<h4 style="margin:0;text-transform:uppercase">Your survey is ready to share</h4>
+		<p style="font-weight:700;text-transform:uppercase">People with the link can answer until 14 March. You can still edit the questions.</p>
+	</Fragment>
+</DoDont>
+
+## In code
+
+```css
+.my-intro {
+  font-size: var(--ds-text-lg);
+  line-height: var(--ds-leading-lg);
+  max-inline-size: 64ch;
+}
+```
+
+Inside `.ds`, headings `h1`–`h4` and paragraphs already use the scale; numbers in tables use fixed-width digits (`.ds-num`).

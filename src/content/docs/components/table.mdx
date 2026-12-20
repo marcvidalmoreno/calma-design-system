@@ -1,0 +1,75 @@
+---
+title: Table
+description: Lined rows, a firm header line, numbers aligned right, sideways scroll inside its frame.
+sidebar:
+  order: 4
+---
+import Live from '../../../components/docs/Live.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+import TableDemo from '../../../components/round4/TableDemo.astro';
+
+Calma's table uses the fewest marks that still guide the eye along a row: one thin line per row and a firmer line under
+the header. No bands or frames compete with the data, so names and numbers carry the weight and the table reads like
+the text around it. Hover and selection add a tint only when the user acts.
+
+<Live group="table"><TableDemo /></Live>
+
+## Usage
+
+- **Numbers right-aligned in fixed-width digits** (`.ds-num`), so magnitudes line up and can be compared at a glance.
+- **The first column names the row:** make it a `<th scope="row">`, so screen readers announce it with every cell.
+- **Sortable columns** are real buttons inside the header; the current sort sits on the `th` as `aria-sort`.
+- **Empty:** one row that says why and what happens next. **Loading:** skeleton rows in the shape of the data.
+- **Wide tables scroll inside their frame** (`.ds-table-wrap`); the page itself never scrolls sideways.
+
+<DoDont yes="Align numbers right so their digits stack." no="Centre or left-align numbers: the reader has to read every value to compare them.">
+	<Fragment slot="do">
+		<div class="ds-table-wrap"><table class="ds-table">
+			<caption>Answers</caption>
+			<thead><tr><th scope="col">Study</th><th scope="col" class="ds-num">Answers</th></tr></thead>
+			<tbody><tr><th scope="row">Pricing test</th><td class="ds-num">1,204</td></tr><tr><th scope="row">Checkout test</th><td class="ds-num">42</td></tr><tr><th scope="row">Interviews</th><td class="ds-num">8</td></tr></tbody>
+		</table></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div class="ds-table-wrap"><table class="ds-table">
+			<caption>Answers</caption>
+			<thead><tr><th scope="col">Study</th><th scope="col" style="text-align:center">Answers</th></tr></thead>
+			<tbody><tr><th scope="row">Pricing test</th><td style="text-align:center">1,204</td></tr><tr><th scope="row">Checkout test</th><td style="text-align:center">42</td></tr><tr><th scope="row">Interviews</th><td style="text-align:center">8</td></tr></tbody>
+		</table></div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="studies-cap">
+  <table class="ds-table">
+    <caption id="studies-cap">Studies this quarter</caption>
+    <thead>
+      <tr>
+        <th class="ds-table-select" scope="col"><label class="ds-check"><input type="checkbox" aria-label="Select all studies"></label></th>
+        <th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Study</button></th>
+        <th scope="col">Owner</th>
+        <th scope="col" class="ds-num">Answers</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Checkout usability test"></label></td>
+        <th scope="row">Checkout usability test</th>
+        <td>Marta P.</td>
+        <td class="ds-num">42</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+Empty: `<td class="ds-table-empty" colspan="…"><p>No archived studies.</p><p>Closed studies move here after 90 days.</p></td>`.
+A selected row is styled from its checked checkbox; no extra class.
+
+## Accessibility
+
+- The wrapper gets `tabindex="0"`, `role="region"` and a name only when it can scroll, so keyboard users can scroll it.
+- Every checkbox needs its own `aria-label` naming the row.
+- Update `aria-sort` (`ascending` / `descending`) on the sorted column only; remove it from the others.

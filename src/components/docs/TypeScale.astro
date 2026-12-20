@@ -1,0 +1,45 @@
+---
+// The type scale of the active pairing, each step set in its own size.
+import { scale, pairings } from '../../../tokens/type.mjs';
+import { config } from '../../../tokens/config.mjs';
+import '../../styles/demo.css';
+const p = pairings[config.typePairing];
+const use: Record<string, string> = {
+	xs: 'Captions, table meta, tag text.',
+	sm: 'UI labels, buttons, nav links, hints.',
+	base: 'Body text and inputs (16px: no zoom on iOS).',
+	lg: 'Card titles, h4, lead paragraphs.',
+	xl: 'h3 – section titles inside a page.',
+	'2xl': 'h2 – page sections.',
+	'3xl': 'h1 – one per page.',
+};
+const px = (rem: string) => Math.round(parseFloat(rem) * 16 * 10) / 10;
+---
+<div class="docs-wide not-content">
+	<div class="ds ds-table-wrap ts-wrap" tabindex="0" role="region" aria-labelledby="ts-cap">
+		<table class="ds-table">
+			<caption id="ts-cap">Scale – major third (×1.25) from 16px, {p.name}</caption>
+			<thead><tr><th scope="col">Token</th><th scope="col" class="ds-num">Size</th><th scope="col" class="ds-num">Line height</th><th scope="col">Sample and use</th></tr></thead>
+			<tbody>
+				{Object.entries(scale).reverse().map(([k, [size, lh]]) => (
+					<tr>
+						<th scope="row"><code>--ds-text-{k}</code></th>
+						<td class="ds-num">{px(size)}px</td>
+						<td class="ds-num">{lh}</td>
+						<td>
+							<span class="ts-sample" style={`font-size:var(--ds-text-${k});line-height:var(--ds-leading-${k});${['lg','xl','2xl','3xl'].includes(k) ? 'font-family:var(--ds-font-heading);font-weight:var(--ds-heading-weight);letter-spacing:var(--ds-heading-tracking)' : ''}`}>Calm screens, clear choices</span>
+							<span class="ts-use">{use[k]}</span>
+						</td>
+					</tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<style is:global>
+	.ts-wrap { margin-block: 1.5rem 2rem; background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg); padding: var(--ds-space-2) var(--ds-space-4); }
+	.ts-wrap caption { text-align: start; }
+	.ts-sample { display: block; }
+	.ts-use { display: block; font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
+</style>

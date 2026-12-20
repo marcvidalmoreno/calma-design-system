@@ -1,0 +1,73 @@
+---
+title: Form fields
+description: Input, textarea, select, checkbox and radio – hint and error above the field.
+sidebar:
+  order: 2
+---
+import Live from '../../../components/docs/Live.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+import FieldDemo from '../../../components/round4/FieldDemo.astro';
+
+Calma's fields are **guided**: the label, then the hint, then any error sit *above* the box, so they are read before
+typing, where they can still prevent a mistake. A field in error gets a red bar on its leading edge as well as the red
+border, so it is found while scanning a long form. In a group, checkboxes and radios become full-width tiles: the whole
+row is the target (Fitts's law), which also helps on touch.
+
+<Live group="field"><FieldDemo /></Live>
+
+## Usage
+
+- **Always a visible label**, above the field. Placeholders are examples ("e.g. Marta Puig"), never the label: they vanish as soon as someone types.
+- **Hint before, error after the fact.** Put the rule in the hint ("work address"), and make the error say how to fix it, with an example.
+- **Mark the exception.** If most fields are required, mark the optional ones "(optional)", not every required one.
+- **Group related fields** in a `fieldset` with a `legend`; radios always in a group.
+- **Use the `lg` size** (`.ds-input--lg`) on touch-first screens.
+
+<DoDont yes="Say what went wrong and how to fix it, next to the field." no="Show a generic message far from the field: the reader has to find the problem and then guess the fix.">
+	<Fragment slot="do">
+		<div class="ds-field">
+			<label class="ds-label" for="dd-email-do">Email</label>
+			<input class="ds-input" id="dd-email-do" type="email" value="marta.puig@" aria-invalid="true" aria-describedby="dd-email-do-err" />
+			<p class="ds-field-error" id="dd-email-do-err">Add the part after @, for example marta.puig@studio.cat</p>
+		</div>
+	</Fragment>
+	<Fragment slot="dont">
+		<p class="ds-field-error" style="order:0">Invalid input.</p>
+		<div class="ds-field">
+			<label class="ds-label" for="dd-email-dont">Email</label>
+			<input class="ds-input" id="dd-email-dont" type="email" value="marta.puig@" />
+		</div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+The visual order (label, hint, error, field) comes from CSS `order`; keep this source order so screen readers hear the
+label first.
+
+```html
+<div class="ds-field">
+  <label class="ds-label" for="email">Email <span class="ds-label-note">(work address)</span></label>
+  <input class="ds-input" id="email" type="email"
+         aria-invalid="true" aria-describedby="email-hint email-err">
+  <p class="ds-hint" id="email-hint">We only use it to send the weekly summary.</p>
+  <p class="ds-field-error" id="email-err">Add the part after @, for example marta.puig@studio.cat</p>
+</div>
+
+<div class="ds-field">
+  <label class="ds-label" for="team">Team</label>
+  <span class="ds-select"><select id="team"><option>Design</option><option>Research</option></select></span>
+</div>
+
+<fieldset class="ds-fieldset">
+  <legend>Send me</legend>
+  <label class="ds-check"><input type="checkbox" checked> Weekly summary</label>
+  <label class="ds-check"><input type="checkbox"> Decision log updates</label>
+</fieldset>
+```
+
+## Accessibility
+
+- Tie hint and error to the field with `aria-describedby`; mark the field `aria-invalid="true"` while it is wrong.
+- Wrap each checkbox or radio in its `label` (the tile is the label, so the whole row toggles it).
+- A mixed ("some selected") checkbox is set from script: `input.indeterminate = true`.

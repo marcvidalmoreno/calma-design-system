@@ -1,0 +1,77 @@
+---
+title: Card and callout
+description: Outlined cards, whole-card links, empty and loading states, callouts with a coloured bar.
+sidebar:
+  order: 3
+---
+import Live from '../../../components/docs/Live.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+import CardDemo from '../../../components/round4/CardDemo.astro';
+
+A **card** groups one item's content inside a thin grey edge (common region), without adding visual weight, so the
+page's hierarchy still comes from type and the one cobalt action. A card can be a **link**: one real link in the title is
+stretched over the whole card, so the target is large but screen readers hear a single link. A **callout** says how
+serious it is twice: a soft tint fills the area, and a coloured bar on the leading edge catches the eye while scanning –
+the same bar a field in error carries, so "coloured bar = look here" is learned once.
+
+<Live group="card"><CardDemo /></Live>
+
+## Usage
+
+- **Cards for items of the same kind** (studies, reports). For one-off content, plain sections read calmer.
+- **Empty card:** say what is missing and offer the next step ("No studies yet" + "Start a study").
+- **Loading:** skeleton bars in the shape of the content, so the layout does not jump when it arrives.
+- **Callout tone = consequence:** info (good to know), success (done), warning (act soon), danger (something failed).
+  Use `role="alert"` only for urgent, new problems; `role="status"` for confirmations; `role="note"` otherwise.
+- **One callout per message.** Stacked callouts compete; merge them or move the less urgent one into the content.
+
+<DoDont yes="In a link card, make the title the one link and keep any button above the stretched link." no="Wrap the whole card in an <a>: screen readers read every word of the card as one long link name.">
+	<Fragment slot="do">
+		<article class="ds-card ds-card--link">
+			<header class="ds-card-header">
+				<h3 class="ds-card-title"><a href="#">Checkout usability test</a></h3>
+				<p class="ds-card-meta">6 participants</p>
+			</header>
+			<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+		</article>
+	</Fragment>
+	<Fragment slot="dont">
+		<a href="#" class="ds-card" style="color:inherit">
+			<span class="ds-card-title">Checkout usability test</span>
+			<span class="ds-card-meta">6 participants</span>
+			<span>Three people missed the promo-code field.</span>
+		</a>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<article class="ds-card ds-card--link">
+  <header class="ds-card-header">
+    <h3 class="ds-card-title"><a href="/studies/checkout/">Checkout usability test</a></h3>
+    <p class="ds-card-meta">6 participants</p>
+  </header>
+  <div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+  <footer class="ds-card-footer"><button type="button" class="ds-btn ds-btn--secondary">Edit</button></footer>
+</article>
+
+<div class="ds-callout ds-callout--warning" role="note">
+  <svg class="ds-callout-icon" aria-hidden="true">…</svg>
+  <div class="ds-callout-body">
+    <p class="ds-callout-title">The survey closes in 2 days</p>
+    <p>Only 42 of 60 people have answered.</p>
+    <div class="ds-callout-actions"><button type="button" class="ds-btn ds-btn--secondary">Send a reminder</button></div>
+  </div>
+  <button type="button" class="ds-btn ds-btn--ghost ds-btn--icon ds-callout-close" aria-label="Dismiss"><svg aria-hidden="true">…</svg></button>
+</div>
+```
+
+Tones: `ds-callout--info` (default tint is cobalt), `--success`, `--warning`, `--danger`. Loading: `aria-busy="true"` on
+the card and `<span class="ds-skeleton">` bars (`--title`, `--short`).
+
+## Accessibility
+
+- Focus on a link card's title draws the ring around the whole card.
+- Callout icons are decorative (`aria-hidden`); the title or text carries the meaning.
+- A dismiss button needs `aria-label="Dismiss"` and should move focus somewhere sensible after closing.

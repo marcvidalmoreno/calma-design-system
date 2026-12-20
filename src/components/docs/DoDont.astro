@@ -1,0 +1,28 @@
+---
+// One do/don't pair. Both examples are real Calma markup in named slots ("do", "dont").
+// The verdict is written out (✓ Do / ✕ Don't), so it never relies on the green/red edge alone.
+import '../../styles/demo.css';
+interface Props { yes: string; no: string }
+const { yes, no } = Astro.props;
+---
+<div class="dd not-content docs-wide">
+	<figure class="dd-item dd-item--do">
+		<div class="ds r4-stage dd-stage"><slot name="do" /></div>
+		<figcaption><strong>✓ Do</strong> {yes}</figcaption>
+	</figure>
+	<figure class="dd-item dd-item--dont">
+		<div class="ds r4-stage dd-stage"><slot name="dont" /></div>
+		<figcaption><strong>✕ Don’t</strong> {no}</figcaption>
+	</figure>
+</div>
+
+<style is:global>
+	.dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin-block: 1.5rem 2rem; }
+	.dd-item { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+	.dd-stage { flex: 1; border-block-start-width: 3px !important; }
+	.dd-item--do .dd-stage { border-block-start-color: var(--ds-color-success) !important; }
+	.dd-item--dont .dd-stage { border-block-start-color: var(--ds-color-danger) !important; }
+	.dd-item figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); line-height: 1.5; }
+	.dd-item figcaption strong { color: var(--sl-color-white); margin-inline-end: 0.35rem; }
+	.dd-stage .dd-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+</style>

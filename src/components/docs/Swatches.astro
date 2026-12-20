@@ -1,0 +1,74 @@
+---
+// Semantic colour roles of the active palette, light and dark side by side. The swatch column uses the live
+// variable, so it follows the theme switch; the hex columns show both themes at once.
+import { resolve, variants } from '../../../tokens/colour.mjs';
+import { config } from '../../../tokens/config.mjs';
+import '../../styles/demo.css';
+const light = resolve(config.colourVariant, 'light');
+const dark = resolve(config.colourVariant, 'dark');
+const groups: [string, [string, string][]][] = [
+	['Surfaces and edges', [
+		['bg', 'Page background.'],
+		['surface', 'Cards, header, inputs: anything that sits on the page.'],
+		['surface-sunken', 'Wells, hover and "current" fills, disabled controls.'],
+		['border-subtle', 'Decorative dividers: table rows, card edges.'],
+		['border', 'Control edges that must be seen (3:1).'],
+	]],
+	['Text', [
+		['text', 'Body text and headings.'],
+		['text-muted', 'Meta, hints, captions. Still 4.5:1, never for the only copy of key information.'],
+	]],
+	['Action (cobalt = “you can act here”)', [
+		['accent', 'Primary button, links, selected filter chip. Nothing decorative.'],
+		['accent-hover', 'Hover and pressed state of the above.'],
+		['on-accent', 'Text and icons on an accent fill.'],
+		['accent-soft', 'Soft accent tint: accent tag, info callout.'],
+		['accent-soft-text', 'Text on the soft accent tint.'],
+		['focus', 'Keyboard focus ring (always visible, also in nav).'],
+	]],
+	['Status (always paired with words or an icon)', [
+		['success', 'Success text, icons and bars.'],
+		['success-soft', 'Success tint.'],
+		['warning', 'Warning text, icons and bars.'],
+		['warning-soft', 'Warning tint.'],
+		['danger', 'Errors, destructive actions, error bars.'],
+		['danger-hover', 'Hover on danger actions.'],
+		['on-danger', 'Text on a danger fill.'],
+		['danger-soft', 'Danger tint, danger button hover.'],
+	]],
+];
+---
+<div class="docs-wide not-content sw">
+	<p class="sw-note">Palette {config.colourVariant} – {variants[config.colourVariant].name}. Use the role (<code>--ds-color-*</code>), never the ramp step or the hex.</p>
+	{groups.map(([title, roles], gi) => (
+		<div class="ds ds-table-wrap sw-wrap" tabindex="0" role="region" aria-labelledby={`sw-cap-${gi}`}>
+			<table class="ds-table">
+				<caption id={`sw-cap-${gi}`}>{title}</caption>
+				<thead><tr><th scope="col">Role</th><th scope="col">Now</th><th scope="col">Light</th><th scope="col">Dark</th><th scope="col">Use for</th></tr></thead>
+				<tbody>
+					{roles.map(([role, use]) => (
+						<tr>
+							<th scope="row"><code>--ds-color-{role}</code></th>
+							<td><span class="sw-chip" style={`background:var(--ds-color-${role})`} /></td>
+							<td><span class="sw-hex"><span class="sw-dot" style={`background:${light[role]?.hex}`} /><code>{light[role]?.hex}</code></span></td>
+							<td><span class="sw-hex"><span class="sw-dot" style={`background:${dark[role]?.hex}`} /><code>{dark[role]?.hex}</code></span></td>
+							<td>{use}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+	))}
+</div>
+
+<style is:global>
+	.sw { display: flex; flex-direction: column; gap: 1.5rem; margin-block: 1.5rem 2rem; }
+	.sw-note { margin: 0; color: var(--sl-color-gray-2); }
+	.sw-wrap { background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg); padding: var(--ds-space-2) var(--ds-space-4); }
+	.sw-wrap caption { text-align: start; }
+	.sw-wrap th code, .ts-wrap th code { white-space: nowrap; }
+	.sw-chip { display: block; inline-size: 2.5rem; block-size: 1.5rem; border-radius: var(--ds-radius-sm); box-shadow: inset 0 0 0 1px var(--ds-color-border); }
+	.sw-hex { display: inline-flex; align-items: center; gap: var(--ds-space-2); white-space: nowrap; }
+	.sw-dot { inline-size: 0.9rem; block-size: 0.9rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--ds-color-border); flex: none; }
+	.sw-wrap td:last-child { min-inline-size: 16rem; }
+</style>

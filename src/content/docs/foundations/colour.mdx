@@ -1,0 +1,50 @@
+---
+title: Colour
+description: Stone greys and one cobalt accent. Roles, not hex values.
+sidebar:
+  order: 1
+---
+import Swatches from '../../../components/docs/Swatches.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+Calma's screens are almost colourless on purpose. Near-neutral stone greys carry the structure, and one saturated colour,
+cobalt, marks what you can act on. Because nothing else competes on hue, the eye finds the primary action before it
+reads a word (pre-attentive pop-out). Status colours (green, amber, red) appear only when something needs attention.
+
+Every pair you can combine is checked by `npm run check:contrast`: text 4.5:1, control edges and icons 3:1, in light and
+dark. Switch the theme at the top to see the live column change.
+
+<Swatches />
+
+## Rules
+
+- **Cobalt means "you can act here".** Primary button, links, focus ring, an active filter chip. Never decoration, and
+  never the "you are here" mark in navigation or tabs (that is ink + grey, see [Header and navigation](/components/nav/)).
+- **One cobalt fill per view.** A second filled primary splits attention; make the other action secondary.
+- **Status colour always comes with words or an icon** (WCAG 1.4.1). A red bar says "look here"; the message says why.
+- **Use roles, not ramps.** `--ds-color-text-muted`, not `--ds-neutral-700`. Roles switch for dark mode; ramps do not.
+
+<DoDont yes="Keep headings in ink and spend cobalt on the one thing to do next." no="Colour headings or icons cobalt for decoration: the action stops standing out, and readers try to click the heading.">
+	<Fragment slot="do">
+		<h3 style="margin:0">Spring onboarding survey</h3>
+		<p>42 answers. The survey closes on 14 March.</p>
+		<div class="dd-row"><button type="button" class="ds-btn ds-btn--primary">Open results</button></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<h3 style="margin:0;color:var(--ds-color-accent)">Spring onboarding survey</h3>
+		<p style="color:var(--ds-color-accent)">42 answers. The survey closes on 14 March.</p>
+		<div class="dd-row"><button type="button" class="ds-btn ds-btn--primary">Open results</button></div>
+	</Fragment>
+</DoDont>
+
+## In code
+
+```css
+.my-panel {
+  background: var(--ds-color-surface);
+  border: 1px solid var(--ds-color-border-subtle);
+  color: var(--ds-color-text);
+}
+```
+
+Dark mode follows the system; set `data-theme="light"` or `data-theme="dark"` on `<html>` to force one.

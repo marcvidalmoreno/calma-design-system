@@ -1,0 +1,40 @@
+---
+title: Space, shape and motion
+description: A 4px grid, small radii, flat surfaces and quick motion.
+sidebar:
+  order: 3
+---
+import ShapeTokens from '../../../components/docs/ShapeTokens.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+Calma is **crisp and compact**. Surfaces are held by thin borders rather than shadows, corners are small (4–8px), and
+controls are 32px high, so dense screens such as tables and dashboards stay scannable with short eye travel. Motion is
+fast: under ~200ms a change reads as an instant cause and effect, so it confirms an action without making anyone wait.
+
+<ShapeTokens />
+
+## Rules
+
+- **Space by proximity.** Related things sit closer than unrelated ones (Gestalt proximity): label to field `space-1`/`2`,
+  fields in a group `space-4`, sections `space-8` or more. The gaps alone should show the grouping.
+- **Only steps of the 4px grid.** `--ds-space-*`; no in-between values.
+- **Touch needs 44px.** Default controls are 32px; use the `lg` size (`--ds-control-height-lg`, `.ds-btn--lg`,
+  `.ds-input--lg`) on touch-first screens.
+- **Borders first, shadows rarely.** A border groups (common region) without adding weight; keep shadows for things
+  that float or respond (a link card on hover, overlays).
+- **Enter and exit curves differ.** Open with `--ds-ease-enter`, close with `--ds-ease-exit`. Reduced-motion users get 0ms.
+
+<DoDont yes="Make the gap between groups clearly larger than the gap inside them." no="Use the same gap everywhere: the reader can no longer see which label belongs to which field.">
+	<Fragment slot="do">
+		<div style="display:grid;gap:var(--ds-space-6)">
+			<div style="display:grid;gap:var(--ds-space-1)"><strong>Owner</strong><span>Marta Puig</span></div>
+			<div style="display:grid;gap:var(--ds-space-1)"><strong>Closes</strong><span>14 March</span></div>
+		</div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div style="display:grid;gap:var(--ds-space-3)">
+			<strong>Owner</strong><span>Marta Puig</span>
+			<strong>Closes</strong><span>14 March</span>
+		</div>
+	</Fragment>
+</DoDont>

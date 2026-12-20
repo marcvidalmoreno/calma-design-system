@@ -1,0 +1,24 @@
+---
+// Live demo on a docs page: the round-4 demo markup, rendered once with the picked CSS.
+// The '<group>-picked' scope (round-components.css) also maps data-force to :hover / :focus-visible / :active,
+// so frozen states still show next to the real, interactive ones.
+import '../../styles/generated/round-components.css';
+import '../../styles/demo.css';
+interface Props { group: string; label?: string }
+const { group, label = 'Live example' } = Astro.props;
+const demo = await Astro.slots.render('default');
+---
+<section class="docs-live docs-wide not-content" aria-label={label}>
+	<div class="r4" data-v={`${group}-picked`}>
+		<div class="ds r4-stage" set:html={demo.replaceAll('__v__', `doc-${group}`)} />
+	</div>
+</section>
+
+<script>
+	import { calmaBehaviour } from './behaviour';
+	calmaBehaviour();
+</script>
+
+<style is:global>
+	.docs-live { margin-block: 1.5rem 2rem; }
+</style>
