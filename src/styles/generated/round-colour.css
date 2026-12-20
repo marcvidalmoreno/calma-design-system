@@ -1,0 +1,133 @@
+/* Round 1 comparison scopes – generated */
+.round-colour[data-variant='A'][data-scheme='light'] {
+  color-scheme: light;
+  --ds-color-bg: #faf6f1;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-sunken: #f0ece7;
+  --ds-color-text: #1a1814;
+  --ds-color-text-muted: #524f4b;
+  --ds-color-border-subtle: #dddad5;
+  --ds-color-border: #83807b;
+  --ds-color-accent: #007681;
+  --ds-color-accent-hover: #005d68;
+  --ds-color-on-accent: #ffffff;
+  --ds-color-accent-soft: #ddf1f4;
+  --ds-color-accent-soft-text: #00454d;
+  --ds-color-focus: #007681;
+  --ds-color-success: #1b5f30;
+  --ds-color-success-soft: #e2f2e4;
+  --ds-color-warning: #724400;
+  --ds-color-warning-soft: #f8eadc;
+  --ds-color-danger: #8c2622;
+  --ds-color-danger-soft: #ffe5e1;
+}
+.round-colour[data-variant='A'][data-scheme='dark'] {
+  color-scheme: dark;
+  --ds-color-bg: #1a1814;
+  --ds-color-surface: #282622;
+  --ds-color-surface-sunken: #110f0c;
+  --ds-color-text: #faf6f1;
+  --ds-color-text-muted: #c4c0bb;
+  --ds-color-border-subtle: #3d3a36;
+  --ds-color-border: #83807b;
+  --ds-color-accent: #91cdd4;
+  --ds-color-accent-hover: #bde3e7;
+  --ds-color-on-accent: #1a1814;
+  --ds-color-accent-soft: #002e33;
+  --ds-color-accent-soft-text: #bde3e7;
+  --ds-color-focus: #91cdd4;
+  --ds-color-success: #a2ceaa;
+  --ds-color-success-soft: #0b2e16;
+  --ds-color-warning: #deba91;
+  --ds-color-warning-soft: #392000;
+  --ds-color-danger: #f7aaa1;
+  --ds-color-danger-soft: #47110e;
+}
+.round-colour[data-variant='B'][data-scheme='light'] {
+  color-scheme: light;
+  --ds-color-bg: #f8f7f3;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-sunken: #eeede9;
+  --ds-color-text: #191816;
+  --ds-color-text-muted: #51504d;
+  --ds-color-border-subtle: #dcdad7;
+  --ds-color-border: #81807d;
+  --ds-color-accent: #2f60c0;
+  --ds-color-accent-hover: #1e4a9f;
+  --ds-color-on-accent: #ffffff;
+  --ds-color-accent-soft: #e0eeff;
+  --ds-color-accent-soft-text: #143678;
+  --ds-color-focus: #2f60c0;
+  --ds-color-success: #1b5f30;
+  --ds-color-success-soft: #e2f2e4;
+  --ds-color-warning: #724400;
+  --ds-color-warning-soft: #f8eadc;
+  --ds-color-danger: #8c2622;
+  --ds-color-danger-soft: #ffe5e1;
+}
+.round-colour[data-variant='B'][data-scheme='dark'] {
+  color-scheme: dark;
+  --ds-color-bg: #191816;
+  --ds-color-surface: #272624;
+  --ds-color-surface-sunken: #100f0d;
+  --ds-color-text: #f8f7f3;
+  --ds-color-text-muted: #c2c1bd;
+  --ds-color-border-subtle: #3c3a38;
+  --ds-color-border: #81807d;
+  --ds-color-accent: #9ec1ff;
+  --ds-color-accent-hover: #c4dcff;
+  --ds-color-on-accent: #191816;
+  --ds-color-accent-soft: #0c2351;
+  --ds-color-accent-soft-text: #c4dcff;
+  --ds-color-focus: #9ec1ff;
+  --ds-color-success: #a2ceaa;
+  --ds-color-success-soft: #0b2e16;
+  --ds-color-warning: #deba91;
+  --ds-color-warning-soft: #392000;
+  --ds-color-danger: #f7aaa1;
+  --ds-color-danger-soft: #47110e;
+}
+.round-colour[data-variant='C'][data-scheme='light'] {
+  color-scheme: light;
+  --ds-color-bg: #fdf5ee;
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-sunken: #f3ebe4;
+  --ds-color-text: #1c1712;
+  --ds-color-text-muted: #554f48;
+  --ds-color-border-subtle: #e0d9d2;
+  --ds-color-border: #857f78;
+  --ds-color-accent: #92477b;
+  --ds-color-accent-hover: #763463;
+  --ds-color-on-accent: #ffffff;
+  --ds-color-accent-soft: #fae6f2;
+  --ds-color-accent-soft-text: #582549;
+  --ds-color-focus: #92477b;
+  --ds-color-success: #1b5f30;
+  --ds-color-success-soft: #e2f2e4;
+  --ds-color-warning: #724400;
+  --ds-color-warning-soft: #f8eadc;
+  --ds-color-danger: #8c2622;
+  --ds-color-danger-soft: #ffe5e1;
+}
+.round-colour[data-variant='C'][data-scheme='dark'] {
+  color-scheme: dark;
+  --ds-color-bg: #1c1712;
+  --ds-color-surface: #2b2520;
+  --ds-color-surface-sunken: #130f0a;
+  --ds-color-text: #fdf5ee;
+  --ds-color-text-muted: #c6c0b8;
+  --ds-color-border-subtle: #3f3933;
+  --ds-color-border: #857f78;
+  --ds-color-accent: #e3afd0;
+  --ds-color-accent-hover: #f2cfe5;
+  --ds-color-on-accent: #1c1712;
+  --ds-color-accent-soft: #3b1830;
+  --ds-color-accent-soft-text: #f2cfe5;
+  --ds-color-focus: #e3afd0;
+  --ds-color-success: #a2ceaa;
+  --ds-color-success-soft: #0b2e16;
+  --ds-color-warning: #deba91;
+  --ds-color-warning-soft: #392000;
+  --ds-color-danger: #f7aaa1;
+  --ds-color-danger-soft: #47110e;
+}

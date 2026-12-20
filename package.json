@@ -1,0 +1,18 @@
+{
+  "name": "design-system",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "tokens": "node scripts/build-css.mjs",
+    "dev": "node scripts/build-css.mjs && astro dev",
+    "build": "node scripts/build-css.mjs && node scripts/check-contrast.mjs && astro build",
+    "preview": "astro preview",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.8",
+    "astro": "^7.4.4"
+  }
+}

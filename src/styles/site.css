@@ -1,0 +1,11 @@
+/* Docs-site chrome only (not part of design-system.css). Starlight's accent follows the system's palette. */
+:root {
+	--sl-color-accent-low: var(--ds-accent-900);
+	--sl-color-accent: var(--ds-accent-400);
+	--sl-color-accent-high: var(--ds-accent-200);
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: var(--ds-accent-100);
+	--sl-color-accent: var(--ds-accent-600);
+	--sl-color-accent-high: var(--ds-accent-800);
+}

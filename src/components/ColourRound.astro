@@ -1,0 +1,126 @@
+---
+// Round 1: three palettes stacked, each shown in light and dark with the same small UI sample.
+import { variants, resolve, pairs, primitivesFor } from '../../tokens/colour.mjs';
+import { contrast } from '../../tokens/oklch.mjs';
+import '../styles/generated/round-colour.css';
+
+const lowest = (key: string, theme: 'light' | 'dark', kind: string) =>
+	Math.min(
+		...pairs.filter((p) => p[2] === kind).map(([f, b]) => {
+			const r = resolve(key, theme);
+			return contrast(r[f].hex, r[b].hex);
+		}),
+	).toFixed(1);
+---
+
+<div class="rc not-content">
+	{
+		Object.entries(variants).map(([key, v]) => (
+			<section class="rc-variant" aria-labelledby={`rc-${key}`}>
+				<header class="rc-head">
+					<h2 id={`rc-${key}`}>
+						<span class="rc-letter">{key}</span> {v.name}
+					</h2>
+					<p>{v.pitch}</p>
+				</header>
+
+				<div class="rc-ramps" aria-label={`${v.name} ramps`}>
+					{(['accent', 'neutral'] as const).map((name) => (
+						<div class="rc-ramp">
+							<span class="rc-ramp-label">{name}</span>
+							<div class="rc-steps">
+								{Object.entries(primitivesFor(key)[name]).map(([step, hex]) => (
+									<span class="rc-step" style={`background:${hex}`} title={`${name}-${step} ${hex}`} />
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+
+				<div class="rc-pair">
+					{(['light', 'dark'] as const).map((scheme) => (
+						<div class="round-colour rc-panel" data-variant={key} data-scheme={scheme}>
+							<p class="rc-scheme">
+								{scheme} · lowest text {lowest(key, scheme, 'text')}:1 · lowest UI {lowest(key, scheme, 'ui')}:1
+							</p>
+							<div class="rc-card">
+								<h3>Weekly focus report</h3>
+								<p>
+									Deep-work hours rose to 14.5 this week. <a href="#rc-top">See how it was measured</a>.
+								</p>
+								<p class="rc-muted">Updated 2 hours ago · 3 sources</p>
+								<label class="rc-field">
+									<span>Goal for next week</span>
+									<input type="text" value="16 hours" />
+								</label>
+								<div class="rc-actions">
+									<button type="button" class="rc-btn rc-primary">Save goal</button>
+									<button type="button" class="rc-btn">Cancel</button>
+								</div>
+							</div>
+							<div class="rc-tint">Tip: the accent tint marks selection and info, never errors.</div>
+							<div class="rc-badges">
+								<span class="rc-badge" data-tone="success">On track</span>
+								<span class="rc-badge" data-tone="warning">2 overdue</span>
+								<span class="rc-badge" data-tone="danger">Sync failed</span>
+							</div>
+						</div>
+					))}
+				</div>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.rc { display: flex; flex-direction: column; gap: 3rem; margin-top: 1.5rem; }
+	.rc-head h2 { font-size: var(--sl-text-h3); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.6rem; }
+	.rc-letter {
+		display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%;
+		border: 1px solid var(--sl-color-gray-4); font-size: var(--sl-text-sm);
+	}
+	.rc-head p { margin: 0 0 1rem; color: var(--sl-color-gray-2); max-width: 65ch; }
+	.rc-ramps { display: grid; gap: 0.4rem; margin-bottom: 1rem; }
+	.rc-ramp { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: 0.5rem; }
+	.rc-ramp-label { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+	.rc-steps { display: flex; block-size: 1.5rem; border-radius: 6px; overflow: hidden; }
+	.rc-step { flex: 1; }
+	.rc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+	@media (max-width: 60rem) { .rc-pair { grid-template-columns: 1fr; } }
+
+	/* Sample UI – uses only semantic roles, so each panel shows exactly what that palette would ship. */
+	.rc-panel {
+		background: var(--ds-color-bg); color: var(--ds-color-text); border-radius: 12px; padding: 1rem;
+		font: 15px/1.55 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+		display: flex; flex-direction: column; gap: 0.75rem;
+		box-shadow: inset 0 0 0 1px var(--ds-color-border-subtle);
+	}
+	.rc-scheme { margin: 0; font-size: 12px; color: var(--ds-color-text-muted); }
+	.rc-card {
+		background: var(--ds-color-surface); border: 1px solid var(--ds-color-border-subtle); border-radius: 10px; padding: 1rem;
+	}
+	.rc-card h3 { margin: 0 0 0.35rem; font-size: 1.05rem; color: var(--ds-color-text); }
+	.rc-card p { margin: 0 0 0.35rem; }
+	.rc-card a { color: var(--ds-color-accent); text-underline-offset: 0.18em; }
+	.rc-card a:hover { color: var(--ds-color-accent-hover); }
+	.rc-muted { color: var(--ds-color-text-muted); font-size: 13px; }
+	.rc-field { display: grid; gap: 0.25rem; margin: 0.75rem 0; font-size: 13px; color: var(--ds-color-text-muted); }
+	.rc-field input {
+		font: inherit; font-size: 14px; color: var(--ds-color-text); background: var(--ds-color-surface);
+		border: 1px solid var(--ds-color-border); border-radius: 6px; padding: 0.4rem 0.6rem; max-width: 16rem;
+	}
+	.rc-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+	.rc-btn {
+		font: inherit; font-size: 14px; font-weight: 500; padding: 0.4rem 0.9rem; border-radius: 6px; cursor: pointer;
+		background: var(--ds-color-surface); color: var(--ds-color-text); border: 1px solid var(--ds-color-border);
+	}
+	.rc-primary { background: var(--ds-color-accent); color: var(--ds-color-on-accent); border-color: var(--ds-color-accent); }
+	.rc-primary:hover { background: var(--ds-color-accent-hover); border-color: var(--ds-color-accent-hover); }
+	.rc-panel :focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+	.rc-tint { background: var(--ds-color-accent-soft); color: var(--ds-color-accent-soft-text); border-radius: 8px; padding: 0.5rem 0.75rem; font-size: 14px; }
+	.rc-badges { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+	.rc-badge { font-size: 12.5px; font-weight: 500; padding: 0.1rem 0.6rem; border-radius: 999px; }
+	.rc-badge[data-tone='success'] { background: var(--ds-color-success-soft); color: var(--ds-color-success); }
+	.rc-badge[data-tone='warning'] { background: var(--ds-color-warning-soft); color: var(--ds-color-warning); }
+	.rc-badge[data-tone='danger'] { background: var(--ds-color-danger-soft); color: var(--ds-color-danger); }
+</style>

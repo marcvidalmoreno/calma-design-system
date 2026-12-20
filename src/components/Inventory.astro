@@ -1,0 +1,109 @@
+---
+import { sources, colours, other, clashes } from '../data/inventory.mjs';
+const keys = ['v1', 'dash', 'lab'] as const;
+const isColour = (v: string | null) => !!v && /^(#|rgba)/.test(v);
+---
+
+<div class="inv not-content">
+	<h2 id="colour">Colour</h2>
+	<p class="inv-note">One row per job. Each cell: token name, light swatch, dark swatch (– = the source has none).</p>
+	<div class="inv-scroll">
+		<table class="inv-table">
+			<thead>
+				<tr>
+					<th scope="col">Role</th>
+					{keys.map((k) => <th scope="col">{sources[k].name}</th>)}
+				</tr>
+			</thead>
+			<tbody>
+				{
+					colours.map((row) => (
+						<tr>
+							<th scope="row">{row.role}</th>
+							{keys.map((k) => {
+								const c = row[k];
+								return (
+									<td>
+										{c ? (
+											<>
+												<code>{c[0]}</code>
+												<span class="inv-sw">
+													{[c[1], c[2]].map((v, i) =>
+														v ? (
+															<span class="inv-chip">
+																<span class="inv-dot" style={`background:${v}`} aria-hidden="true" />
+																<span class="inv-val">{i ? 'dark ' : 'light '}{v}</span>
+															</span>
+														) : (
+															<span class="inv-val inv-none">{i ? 'no dark' : 'no light'}</span>
+														),
+													)}
+												</span>
+											</>
+										) : (
+											<span class="inv-none">–</span>
+										)}
+									</td>
+								);
+							})}
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<h2 id="other">Type, space, shape, motion</h2>
+	<div class="inv-scroll">
+		<table class="inv-table">
+			<thead>
+				<tr>
+					<th scope="col">Role</th>
+					{keys.map((k) => <th scope="col">{sources[k].name}</th>)}
+				</tr>
+			</thead>
+			<tbody>
+				{
+					other.map((row) => (
+						<tr>
+							<th scope="row">{row.role}</th>
+							{keys.map((k) => {
+								const c = row[k];
+								return <td>{c ? <><code>{c[0]}</code><span class="inv-val">{c[1]}</span></> : <span class="inv-none">–</span>}</td>;
+							})}
+						</tr>
+					))
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<h2 id="clashes">Where they clash</h2>
+	<div class="inv-scroll">
+		<table class="inv-table">
+			<thead>
+				<tr><th scope="col">Topic</th><th scope="col">What differs</th><th scope="col">What the system does</th></tr>
+			</thead>
+			<tbody>
+				{clashes.map(([t, what, fix]) => <tr><th scope="row">{t}</th><td>{what}</td><td>{fix}</td></tr>)}
+			</tbody>
+		</table>
+	</div>
+	<p class="inv-note">Sources: {keys.map((k, i) => <>{i ? ' · ' : ''}<code>{sources[k].name}/{sources[k].file}</code></>)}</p>
+</div>
+
+<style>
+	.inv h2 { margin: 2rem 0 0.5rem; font-size: var(--sl-text-h3); }
+	.inv-note { color: var(--sl-color-gray-3); font-size: var(--sl-text-sm); margin: 0.25rem 0 0.75rem; }
+	.inv-scroll { overflow-x: auto; }
+	.inv-table { width: 100%; border-collapse: collapse; font-size: var(--sl-text-sm); }
+	.inv-table th, .inv-table td { text-align: left; vertical-align: top; padding: 0.5rem 0.75rem 0.5rem 0; border-top: 1px solid var(--sl-color-hairline); }
+	.inv-table thead th { color: var(--sl-color-gray-3); font-weight: 500; border-top: 0; }
+	.inv-table tbody th { font-weight: 600; width: 11rem; }
+	.inv code { font-family: var(--__sl-font-mono); font-size: 0.85em; display: block; margin-bottom: 0.25rem; }
+	.inv-sw { display: flex; flex-direction: column; gap: 0.2rem; }
+	.inv-chip { display: inline-flex; align-items: center; gap: 0.4rem; }
+	.inv-dot { inline-size: 1rem; block-size: 1rem; border-radius: 3px; box-shadow: inset 0 0 0 1px rgb(128 128 128 / 0.45); flex: none; }
+	.inv-val { color: var(--sl-color-gray-2); font-family: var(--__sl-font-mono); font-size: 0.8em; overflow-wrap: anywhere; }
+	.inv-none { color: var(--sl-color-gray-3); }
+</style>

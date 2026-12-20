@@ -1,0 +1,18 @@
+---
+title: Round 1 – colour
+description: Three palettes for the system, each in light and dark, with the same sample UI.
+sidebar:
+  order: 1
+---
+import ColourRound from '../../../components/ColourRound.astro';
+
+<span id="rc-top"></span>
+All three keep warm, paper-like neutrals and one accent; none uses clay, so nothing reads as Anthropic's brand.
+They differ in **neutral warmth** and **accent hue**: the two choices that set the system's mood before any
+component exists. Status colours (green, amber, red) are shared on purpose: their meaning must not shift with the
+brand colour.
+
+Every text pair below passes 4.5:1 and every control edge 3:1 in both themes (`npm run check:contrast -- --variants`).
+Pick one, or ask for a tweak ("B, but warmer neutrals").
+
+<ColourRound />
