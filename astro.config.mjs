@@ -5,7 +5,7 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
 	integrations: [
 		starlight({
-			title: 'Calma'
+			title: 'Calma',
 			description: 'Calma – Marc Vidal Moreno’s design system: warm tokens, calm components, one linkable CSS file.',
 			customCss: ['./src/styles/generated/design-system.css', './src/styles/site.css'],
 			tableOfContents: false,
