@@ -1,0 +1,94 @@
+# Using Calma in another project
+
+Calma is one CSS file: `public/design-system.css`. It holds the tokens, the base styles and every component.
+This guide tells another project, or Claude working in it, how to use the file. Live docs: the `/foundations/` and
+`/components/` pages of this site. Working example: [`templates/starter.html`](templates/starter.html).
+
+## 1. Add the file
+
+1. Copy `public/design-system.css` and the `public/fonts/` folder into the project. Keep `fonts/` next to the CSS file.
+2. Link the file in the page `<head>`: `<link rel="stylesheet" href="design-system.css">`.
+3. Put `class="ds"` on `<body>`. Base styles apply only inside `.ds`.
+4. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
+
+The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.
+Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
+
+## 2. Rules
+
+1. Use tokens only. Do not write hex, `rgb()` or pixel values that are not on the 4px grid.
+2. Use colour roles (`--ds-color-*`). Do not use ramp steps (`--ds-neutral-700`) in components.
+3. Use cobalt (`accent`) only for things the user can act on: the primary button, links, the focus ring, an active filter chip.
+4. Show one primary button per view. Make the other actions secondary or ghost.
+5. Keep links underlined. Nav links (`.ds-nav-link`) are the only exception.
+6. Mark "you are here" with `aria-current="page"` (nav) or `aria-selected="true"` (tabs). Do not mark it with cobalt.
+7. Give every status colour a word or an icon. Colour alone never carries meaning.
+8. Write labels in sentence case. Start button labels with a verb ("Save changes").
+9. If a screen is touch-first, use the `lg` sizes (44px): `.ds-btn--lg`, `.ds-input--lg`, `.ds-select--lg`.
+10. Use the class names below. Do not invent new `ds-` classes in a project. Put project classes in your own namespace.
+
+## 3. Tokens
+
+| Group | Tokens |
+| --- | --- |
+| Surfaces | `--ds-color-bg`, `-surface`, `-surface-sunken`, `-border-subtle` (dividers), `-border` (control edges) |
+| Text | `--ds-color-text`, `-text-muted` |
+| Action | `--ds-color-accent`, `-accent-hover`, `-on-accent`, `-accent-soft`, `-accent-soft-text`, `-focus` |
+| Status | `--ds-color-success`, `-warning`, `-danger`, each with `-soft`; `-danger-hover`, `-on-danger` |
+| Type | `--ds-font-sans`, `-heading`, `-mono`; `--ds-text-{xs,sm,base,lg,xl,2xl,3xl}` with `--ds-leading-*`; `--ds-weight-{regular,medium,semibold,bold}` |
+| Space | `--ds-space-{1,2,3,4,5,6,8,10,12,16}` (4px steps: `space-4` = 16px) |
+| Shape | `--ds-radius-{sm,md,lg,full}`, `--ds-shadow-{1,2,3}`, `--ds-control-height` (32px), `--ds-control-height-lg` (44px), `--ds-card-pad` |
+| Motion | `--ds-duration-{fast,base,slow}`, `--ds-ease-{standard,enter,exit}`. Reduced motion sets durations to 0. |
+
+## 4. Components
+
+| Component | Classes | Required markup and ARIA |
+| --- | --- | --- |
+| Button | `ds-btn` + `--primary` / `--secondary` / `--ghost` / `--danger`; `--lg`, `--icon` | `<button type="button">`. Icon-only: `aria-label`, SVG `aria-hidden="true"`. Loading: `aria-busy="true"`, keep the label. |
+| Link | plain `<a>` inside `.ds`, or `ds-link`, `ds-link--standalone` | A button does something. A link goes somewhere. |
+| Field | `ds-field` > `ds-label` (+ `ds-label-note`), `ds-input` (`--lg`), `ds-hint`, `ds-field-error` | Source order: label, input, hint, error. Link hint and error with `aria-describedby`. Error: `aria-invalid="true"`. |
+| Select | `<span class="ds-select">` around `<select>` (`ds-select--lg`) | Label it like an input. |
+| Checkbox, radio | `<label class="ds-check"><input type="checkbox"> Text</label>`; group in `<fieldset class="ds-fieldset">` with `<legend>` | Radios always in a fieldset. Mixed: `input.indeterminate = true` in script. |
+| Card | `ds-card` > `ds-card-header` (`ds-card-title`, `ds-card-meta`), `ds-card-body`, `ds-card-footer` | Link card: add `ds-card--link` and put one `<a>` in the title. Do not wrap the card in `<a>`. |
+| Empty, loading | `ds-card--empty`; `ds-skeleton` (`--title`, `--short`) | Empty: say what is missing and give the next step. Loading: `aria-busy="true"` on the container. |
+| Callout | `ds-callout` (info) or `--success` / `--warning` / `--danger`; `ds-callout-icon`, `-body`, `-title`, `-actions`, `-close` | `role="note"` by default, `role="status"` for confirmations, `role="alert"` only for new urgent problems. |
+| Table | `ds-table-wrap` > `table.ds-table`; `ds-num`, `ds-table-select`, `ds-table-sort`, `ds-table-empty` | `<caption>`. First cell of a row: `<th scope="row">`. If the wrap can scroll: `tabindex="0" role="region" aria-labelledby="<caption id>"`. Sort: `aria-sort` on the `th`, a `<button class="ds-table-sort">` inside. |
+| Tag | `ds-tag` + `--accent` / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"`. |
+| Badge | `ds-badge`, `ds-badge--dot` | A dot needs `role="img"` and `aria-label`. |
+| Header | `ds-header` > `ds-header-brand`, `ds-header-menu`, `ds-nav`, `ds-header-actions` | Menu: `<button aria-expanded="false" aria-controls="<nav id>">`. The nav folds below 46rem of header width. |
+| Navigation | `ds-nav` > `ul` > `li` > `a.ds-nav-link`; `ds-sidenav` + `ds-sidenav-heading` | Current page: `aria-current="page"`. Each `nav` gets its own `aria-label`. |
+| Tabs | wrapper `div`, `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"`, `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
+
+## 5. Patterns
+
+Field with hint and error:
+
+```html
+<div class="ds-field">
+  <label class="ds-label" for="email">Email <span class="ds-label-note">(work address)</span></label>
+  <input class="ds-input" id="email" type="email" aria-invalid="true" aria-describedby="email-hint email-err">
+  <p class="ds-hint" id="email-hint">We only use it to send the weekly summary.</p>
+  <p class="ds-field-error" id="email-err">Add the part after @, for example marta.puig@studio.cat</p>
+</div>
+```
+
+Link card:
+
+```html
+<article class="ds-card ds-card--link">
+  <header class="ds-card-header">
+    <h3 class="ds-card-title"><a href="/studies/checkout/">Checkout usability test</a></h3>
+    <p class="ds-card-meta">6 participants</p>
+  </header>
+  <div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+</article>
+```
+
+Header, tabs and table: copy them from `templates/starter.html`.
+
+## 6. Check your page
+
+1. Open the page at 1920, 1440, 1024 and 768px wide. The page must not scroll sideways.
+2. Switch the system to dark mode. All text must stay readable.
+3. Press Tab through the page. Every control must show the cobalt focus ring.
+4. Run axe (WCAG 2.2 AA). Fix every serious and critical result.
