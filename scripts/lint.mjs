@@ -1,0 +1,37 @@
+// `npm run lint`: Calma's own rules.
+//  1. No hex / rgb() / hsl() in component and base CSS (tokens only).
+//  2. templates/starter.html passes the page check (Calma linked, no raw colours, known ds- classes).
+//  3. Every ds- class that CLAUDE-USAGE.md names exists in the built CSS.
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const problems = [];
+
+const dir = join(root, 'src/styles/components');
+const files = [...readdirSync(dir).filter((n) => n.endsWith('.css')).map((n) => join(dir, n)), join(root, 'src/styles/base.css')];
+for (const f of files) {
+	const css = readFileSync(f, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+	css.split('\n').forEach((line, i) => {
+		const m = line.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/);
+		if (m) problems.push(`${f.replace(root, '').slice(1)}:${i + 1} raw colour ${m[0]}`);
+	});
+}
+
+const cssFile = join(root, 'public/design-system.css');
+if (!existsSync(cssFile)) problems.push('public/design-system.css missing: run npm run tokens first');
+else {
+	const known = new Set([...readFileSync(cssFile, 'utf8').matchAll(/\.(ds-[a-z0-9_-]+)/g)].map((m) => m[1]));
+	const doc = readFileSync(join(root, 'CLAUDE-USAGE.md'), 'utf8');
+	const named = new Set([...doc.matchAll(/`(ds-[a-z0-9-]+)`/g)].map((m) => m[1]));
+	// Short forms such as `--primary` or `-surface` are not class names; only full ds- names are checked.
+	for (const c of named) if (!known.has(c)) problems.push(`CLAUDE-USAGE.md names .${c}, which is not in design-system.css`);
+}
+
+const r = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), join(root, 'templates/starter.html')], { encoding: 'utf8' });
+if (r.status !== 0) problems.push('templates/starter.html: ' + r.stdout.trim());
+
+if (problems.length) { console.log('lint: ' + problems.length + ' problem(s)\n' + problems.map((p) => '  - ' + p).join('\n')); process.exit(1); }
+console.log('lint: ok');

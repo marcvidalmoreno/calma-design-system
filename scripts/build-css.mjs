@@ -12,6 +12,7 @@ import { config } from '../tokens/config.mjs';
 import * as f from '../tokens/foundations.mjs';
 import { pairings, scale, stack, fontFaces, fontFiles, faces } from '../tokens/type.mjs';
 import { copyFileSync, rmSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { space, variants as shapeVariants, shapeDecls } from '../tokens/shape.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -172,3 +173,15 @@ out('src/styles/generated/round-components.css', roundComponentsCss());
 out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 out('public/design-system.css', bundle);
 console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);
+
+// Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, fonts, page checker, starter, usage guide).
+// Pages link `calma/design-system.css` relatively, so a double-click works from ~/Claude/pages/.
+const stable = join(homedir(), 'Claude', 'pages', 'calma');
+rmSync(join(stable, 'fonts'), { recursive: true, force: true });
+mkdirSync(join(stable, 'fonts'), { recursive: true });
+copyFileSync(join(root, 'public/design-system.css'), join(stable, 'design-system.css'));
+for (const { name } of fontFiles(Object.keys(faces))) copyFileSync(join(root, 'public/fonts', name), join(stable, 'fonts', name));
+copyFileSync(join(root, 'scripts/check-page.mjs'), join(stable, 'check-page.mjs'));
+copyFileSync(join(root, 'CLAUDE-USAGE.md'), join(stable, 'CLAUDE-USAGE.md'));
+copyFileSync(join(root, 'templates/starter.html'), join(stable, 'starter.html'));
+console.log(`stable copy → ${stable}`);

@@ -8,6 +8,7 @@
     "dev": "node scripts/build-css.mjs && astro dev",
     "build": "node scripts/build-css.mjs && node scripts/check-contrast.mjs && astro build",
     "preview": "astro preview",
+    "lint": "node scripts/lint.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "astro": "astro"
   },
