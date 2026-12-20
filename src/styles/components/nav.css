@@ -27,8 +27,9 @@
 .ds-nav-link[aria-current="page"] { font-weight: var(--ds-weight-semibold); }
 .ds-nav-link:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
 @container ds-header (max-width: 46rem) {
-	.ds-header-menu { display: inline-flex; order: 2; }
-	.ds-header-actions { order: 1; }
+	/* Visual order = Tab order: brand, Menu, actions; the opened nav takes the next row. */
+	.ds-header-menu { display: inline-flex; margin-inline-start: auto; }
+	.ds-header-menu ~ .ds-header-actions { margin-inline-start: 0; }
 	.ds-header > .ds-nav { display: none; order: 3; flex-basis: 100%; padding-block: var(--ds-space-2); }
 	.ds-header:has(.ds-header-menu[aria-expanded="true"]) > .ds-nav { display: block; }
 	.ds-header > .ds-nav ul { flex-direction: column; }
@@ -57,3 +58,7 @@
 .ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset 2px 0 0 var(--ds-color-border-subtle); }
 .ds-sidenav .ds-nav-link:hover { box-shadow: inset 2px 0 0 var(--ds-color-border); }
 .ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+/* Windows high contrast drops box-shadows and fills: mark the current page with an underline instead. */
+@media (forced-colors: active) {
+	.ds-nav-link[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
+}

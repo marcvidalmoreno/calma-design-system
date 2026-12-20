@@ -15,3 +15,7 @@
 	--sl-font: var(--ds-font-sans);
 	--sl-font-mono: var(--ds-font-mono);
 }
+
+/* Starlight's search button shows "Ctrl K" but is named "Search": axe flags it (WCAG 2.5.3 label in name, serious).
+   Hide the visual hint; the shortcut still works and is announced through aria-keyshortcuts. */
+button[data-open-modal] > kbd { display: none !important; }

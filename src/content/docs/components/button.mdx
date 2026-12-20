@@ -20,7 +20,8 @@ underlined**, so they never depend on colour alone. Hover, pressed and focus are
 - **One primary per view.** Two filled buttons split attention and slow the decision (Hick's law works on visual weight too).
 - **Order:** primary last in a row of actions (reading order ends on the commitment); danger kept apart from it.
 - **Label with a verb and the object:** "Save changes", "Delete survey". The label should still make sense out of context.
-- **Loading keeps the label** and adds a spinner (`aria-busy="true"`), so the width does not jump and repeat clicks are blocked.
+- **Loading keeps the label** and adds a spinner (`aria-busy="true"`), so the width does not jump. The style blocks repeat
+  mouse clicks only: also ignore the action in your script while it runs, and announce the result in a `role="status"` region.
 - **Button or link?** A button does something here; a link goes somewhere. Don't style one as the other.
 
 <DoDont yes="Give the view one filled primary and let the rest step back." no="Fill every action: nothing stands out, and the eye has to read all labels to find the main one.">

@@ -61,3 +61,7 @@
 	box-shadow: inset 4px 0 0 var(--_edge); padding-inline-start: calc(var(--ds-space-4) + 4px);
 }
 .ds-callout-icon { color: var(--_ink); }
+/* Windows high contrast drops box-shadows: draw the callout bar as a border instead. */
+@media (forced-colors: active) {
+	.ds-callout { border-inline-start: 4px solid CanvasText; padding-inline-start: var(--ds-space-4); }
+}

@@ -7,7 +7,7 @@
 .ds-hint { margin: 0; font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
 .ds-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--ds-space-1); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); color: var(--ds-color-danger); }
 .ds-field-error::before {
-	content: "!"; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
+	content: "!" / ""; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
 	border-radius: 50%; background: var(--ds-color-danger); color: var(--ds-color-on-danger); font-size: 0.85em; line-height: 1;
 }
 .ds-input, .ds-select select {
@@ -53,7 +53,9 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-field > .ds-label { order: 1; }
 .ds-field > .ds-hint { order: 2; }
 .ds-field > .ds-field-error { order: 3; }
-.ds-field > .ds-input, .ds-field > .ds-select { order: 4; margin-block-start: var(--ds-space-1); }
+/* Anything else in a field (input, select, a wrapper with a button) comes after the error. */
+.ds-field > :not(.ds-label, .ds-hint, .ds-field-error) { order: 4; }
+.ds-field > .ds-input, .ds-field > .ds-select { margin-block-start: var(--ds-space-1); }
 .ds-field:has([aria-invalid="true"]) { border-inline-start: 3px solid var(--ds-color-danger); padding-inline-start: var(--ds-space-3); }
 .ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
 .ds-input:hover, .ds-select select:hover { border-color: var(--ds-color-text-muted); }
@@ -79,3 +81,16 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-check input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
 .ds-check input:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
 .ds-check input:disabled:checked { background: var(--ds-color-border); }
+/* Focus on a field in error keeps the red edge, so the error cue stays while the user fixes it. */
+.ds-input[aria-invalid="true"]:focus-visible, .ds-select select[aria-invalid="true"]:focus-visible {
+	border-color: var(--ds-color-danger); box-shadow: 0 0 0 1px var(--ds-color-danger), 0 0 0 4px var(--ds-color-accent-soft);
+}
+/* Windows high contrast drops box-shadows: give focus a real outline. */
+@media (forced-colors: active) {
+	.ds-input:focus-visible, .ds-select select:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
+	/* The tick and the radio dot are drawn as fills: keep them in the system text colour. */
+	.ds-check input { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
+	.ds-check input:checked, .ds-check input[type="checkbox"]:indeterminate { background: Highlight; border-color: Highlight; }
+	.ds-check input::before { background: HighlightText; }
+	.ds-check input:disabled { border-color: GrayText; }
+}

@@ -288,6 +288,10 @@
 	box-shadow: inset 4px 0 0 var(--_edge); padding-inline-start: calc(var(--ds-space-4) + 4px);
 }
 .ds-callout-icon { color: var(--_ink); }
+/* Windows high contrast drops box-shadows: draw the callout bar as a border instead. */
+@media (forced-colors: active) {
+	.ds-callout { border-inline-start: 4px solid CanvasText; padding-inline-start: var(--ds-space-4); }
+}
 
 }
 .r4[data-v='card-A'] {
@@ -500,7 +504,7 @@
 .ds-hint { margin: 0; font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
 .ds-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--ds-space-1); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); color: var(--ds-color-danger); }
 .ds-field-error::before {
-	content: "!"; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
+	content: "!" / ""; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
 	border-radius: 50%; background: var(--ds-color-danger); color: var(--ds-color-on-danger); font-size: 0.85em; line-height: 1;
 }
 .ds-input, .ds-select select {
@@ -546,7 +550,9 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-field > .ds-label { order: 1; }
 .ds-field > .ds-hint { order: 2; }
 .ds-field > .ds-field-error { order: 3; }
-.ds-field > .ds-input, .ds-field > .ds-select { order: 4; margin-block-start: var(--ds-space-1); }
+/* Anything else in a field (input, select, a wrapper with a button) comes after the error. */
+.ds-field > :not(.ds-label, .ds-hint, .ds-field-error) { order: 4; }
+.ds-field > .ds-input, .ds-field > .ds-select { margin-block-start: var(--ds-space-1); }
 .ds-field:has([aria-invalid="true"]) { border-inline-start: 3px solid var(--ds-color-danger); padding-inline-start: var(--ds-space-3); }
 .ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
 .ds-input:is(:hover, [data-force~="hover"]), .ds-select select:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-text-muted); }
@@ -572,6 +578,19 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-check input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
 .ds-check input:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
 .ds-check input:disabled:checked { background: var(--ds-color-border); }
+/* Focus on a field in error keeps the red edge, so the error cue stays while the user fixes it. */
+.ds-input[aria-invalid="true"]:is(:focus-visible, [data-force~="focus"]), .ds-select select[aria-invalid="true"]:is(:focus-visible, [data-force~="focus"]) {
+	border-color: var(--ds-color-danger); box-shadow: 0 0 0 1px var(--ds-color-danger), 0 0 0 4px var(--ds-color-accent-soft);
+}
+/* Windows high contrast drops box-shadows: give focus a real outline. */
+@media (forced-colors: active) {
+	.ds-input:is(:focus-visible, [data-force~="focus"]), .ds-select select:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid Highlight; outline-offset: 2px; }
+	/* The tick and the radio dot are drawn as fills: keep them in the system text colour. */
+	.ds-check input { forced-color-adjust: none; background: Canvas; border-color: CanvasText; }
+	.ds-check input:checked, .ds-check input[type="checkbox"]:indeterminate { background: Highlight; border-color: Highlight; }
+	.ds-check input::before { background: HighlightText; }
+	.ds-check input:disabled { border-color: GrayText; }
+}
 
 }
 .r4[data-v='field-A'] {
@@ -823,8 +842,9 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-nav-link[aria-current="page"] { font-weight: var(--ds-weight-semibold); }
 .ds-nav-link:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
 @container ds-header (max-width: 46rem) {
-	.ds-header-menu { display: inline-flex; order: 2; }
-	.ds-header-actions { order: 1; }
+	/* Visual order = Tab order: brand, Menu, actions; the opened nav takes the next row. */
+	.ds-header-menu { display: inline-flex; margin-inline-start: auto; }
+	.ds-header-menu ~ .ds-header-actions { margin-inline-start: 0; }
 	.ds-header > .ds-nav { display: none; order: 3; flex-basis: 100%; padding-block: var(--ds-space-2); }
 	.ds-header:has(.ds-header-menu[aria-expanded="true"]) > .ds-nav { display: block; }
 	.ds-header > .ds-nav ul { flex-direction: column; }
@@ -853,6 +873,10 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset 2px 0 0 var(--ds-color-border-subtle); }
 .ds-sidenav .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 2px 0 0 var(--ds-color-border); }
 .ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+/* Windows high contrast drops box-shadows and fills: mark the current page with an underline instead. */
+@media (forced-colors: active) {
+	.ds-nav-link[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
+}
 
 }
 .r4[data-v='nav-A'] {
@@ -1439,6 +1463,10 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-tab:is(:hover, [data-force~="hover"]) { box-shadow: inset 0 -2px 0 var(--ds-color-border); }
 .ds-tab[aria-selected="true"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); }
 .ds-tab:disabled { box-shadow: none; background: none; }
+/* Windows high contrast drops box-shadows and fills: mark the selected tab with an underline instead. */
+@media (forced-colors: active) {
+	.ds-tab[aria-selected="true"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
+}
 
 }
 .r4[data-v='tabs-A'] {
