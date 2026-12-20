@@ -1,0 +1,42 @@
+/* Table – layout shared by every variant */
+.ds-table-wrap { max-inline-size: 100%; overflow-x: auto; }
+.ds-table-wrap:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-table {
+	inline-size: 100%; border-collapse: separate; border-spacing: 0;
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text);
+	font-variant-numeric: tabular-nums;
+}
+.ds-table caption {
+	caption-side: top; text-align: start; padding-block-end: var(--ds-space-2);
+	font-size: var(--ds-text-base); font-weight: var(--ds-weight-semibold);
+}
+.ds-table :is(th, td) { padding: var(--ds-space-2) var(--ds-space-3); text-align: start; vertical-align: top; }
+.ds-table thead th { font-weight: var(--ds-weight-semibold); white-space: nowrap; vertical-align: bottom; }
+.ds-table tbody th { font-weight: var(--ds-weight-medium); }
+.ds-table tbody tr { transition: background-color var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-table :is(th, td).ds-num { text-align: end; }
+/* Row selection: a checkbox in the first cell; the row is styled from the checkbox, no extra class. */
+.ds-table :is(th, td).ds-table-select { inline-size: 1px; padding-inline-end: 0; }
+.ds-table .ds-check { display: inline-flex; vertical-align: middle; }
+/* Sortable header: a real button, aria-sort on the th says the current order. */
+.ds-table-sort {
+	display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 0; margin: 0;
+	font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit;
+	background: none; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer;
+}
+.ds-table-sort::after { content: "↕" / ""; color: var(--ds-color-text-muted); font-weight: var(--ds-weight-regular); }
+[aria-sort="ascending"] > .ds-table-sort::after { content: "↑" / ""; color: inherit; }
+[aria-sort="descending"] > .ds-table-sort::after { content: "↓" / ""; color: inherit; }
+.ds-table-sort:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.ds-table-sort:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* Empty: one cell across the table that says why and what to do. */
+.ds-table td.ds-table-empty { padding-block: var(--ds-space-8); text-align: center; color: var(--ds-color-text-muted); }
+.ds-table td.ds-table-empty > * { margin: 0 auto; }
+.ds-table td.ds-table-empty > * + * { margin-top: var(--ds-space-3); }
+.ds-table .ds-skeleton { margin-block: 0.35em; }
+
+/* A – Lined: thin lines between rows, a firmer line under the header, no fills. The page shows through. */
+.ds-table thead th { color: var(--ds-color-text-muted); border-block-end: 1px solid var(--ds-color-border); }
+.ds-table tbody :is(th, td) { border-block-end: 1px solid var(--ds-color-border-subtle); }
+.ds-table tbody tr:hover { background: var(--ds-color-surface-sunken); }
+.ds-table tbody tr:has(.ds-table-select input:checked) { background: var(--ds-color-accent-soft); }

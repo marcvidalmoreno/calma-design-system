@@ -1,0 +1,51 @@
+---
+// Demo markup for the tag + badge round. Forced states use data-force on the filter chip.
+const x = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke-linecap="round"/></svg>';
+const chips = [
+	['Default', {}],
+	['Hover', { 'data-force': 'hover' }],
+	['Focus (keyboard)', { 'data-force': 'focus' }],
+	['On', { 'aria-pressed': 'true' }],
+	['On + hover', { 'aria-pressed': 'true', 'data-force': 'hover' }],
+	['Disabled', { disabled: true }],
+];
+---
+<p class="r4-label">Status tags – neutral, accent, success, warning, danger</p>
+<div class="r4-row">
+	<span class="ds-tag">Draft</span>
+	<span class="ds-tag ds-tag--accent">In review</span>
+	<span class="ds-tag ds-tag--success">Running</span>
+	<span class="ds-tag ds-tag--warning">Closes in 2 days</span>
+	<span class="ds-tag ds-tag--danger">Export failed</span>
+</div>
+
+<p class="r4-label">In a sentence and a list row</p>
+<div class="r4-prose">
+	<p>Checkout usability test <span class="ds-tag ds-tag--success">Running</span> · 42 answers · owner Marta&nbsp;P.</p>
+	<p>Pricing page first-click test <span class="ds-tag">Closed</span> · 1,204 answers</p>
+</div>
+
+<p class="r4-label">Removable tags (applied filters)</p>
+<ul class="ds-tag-list" aria-label="Applied filters">
+	<li><span class="ds-tag">Research <button class="ds-tag-remove" type="button" aria-label="Remove Research"><Fragment set:html={x} /></button></span></li>
+	<li><span class="ds-tag">Owner: Marta&nbsp;P. <button class="ds-tag-remove" type="button" aria-label="Remove Owner: Marta P." data-force="hover"><Fragment set:html={x} /></button></span></li>
+	<li><span class="ds-tag">This quarter <button class="ds-tag-remove" type="button" aria-label="Remove This quarter"><Fragment set:html={x} /></button></span></li>
+</ul>
+
+<p class="r4-label">Filter chips – states</p>
+<div class="r4-row">
+	{chips.map(([cap, attrs]) => (
+		<div class="r4-cell">
+			<button class="ds-tag" type="button" {...{ "aria-pressed": "false", ...attrs }}>Surveys</button>
+			<span class="r4-cap">{cap}</span>
+		</div>
+	))}
+</div>
+
+<p class="r4-label">Badges – counts and a dot</p>
+<div class="r4-row">
+	<button class="ds-btn ds-btn--secondary" type="button">Inbox <span class="ds-badge">3</span></button>
+	<button class="ds-btn ds-btn--primary" type="button">Review answers <span class="ds-badge">12</span></button>
+	<button class="ds-btn ds-btn--ghost" type="button">Comments <span class="ds-badge">99+</span></button>
+	<button class="ds-btn ds-btn--ghost" type="button">Updates <span class="ds-badge ds-badge--dot" role="img" aria-label="new"></span></button>
+</div>

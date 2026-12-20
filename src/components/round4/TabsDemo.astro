@@ -1,0 +1,49 @@
+---
+// Demo markup for the tabs round. "__v__" keeps ids unique per variant.
+// Forced states: data-force on tabs. Only the selected tab is in the Tab order (tabindex="-1" on the rest).
+const many = ['Overview', 'Answers', 'Highlights', 'Participants', 'Recruitment', 'Exports', 'Settings'];
+---
+<p class="r4-label">Tabs – selected (Answers, with a count), hover (Highlights), keyboard focus (Participants), disabled (Exports)</p>
+<div class="ds-tabs">
+	<div class="ds-tablist" role="tablist" aria-label="Study views">
+		<button class="ds-tab" role="tab" type="button" id="__v__-t1" aria-selected="true" aria-controls="__v__-p1">Answers <span class="ds-badge">42</span></button>
+		<button class="ds-tab" role="tab" type="button" id="__v__-t2" aria-selected="false" tabindex="-1" data-force="hover">Highlights</button>
+		<button class="ds-tab" role="tab" type="button" id="__v__-t3" aria-selected="false" tabindex="-1" data-force="focus">Participants</button>
+		<button class="ds-tab" role="tab" type="button" id="__v__-t4" aria-selected="false" tabindex="-1" disabled>Exports</button>
+	</div>
+	<div class="ds-tabpanel" role="tabpanel" id="__v__-p1" aria-labelledby="__v__-t1" tabindex="0">
+		<p>42 people answered. Most finished in under four minutes; three stopped at the promo-code step.</p>
+	</div>
+</div>
+
+<p class="r4-label">Empty panel and loading panel</p>
+<div class="r4-grid r4-grid--wide">
+	<div class="ds-tabs">
+		<div class="ds-tablist" role="tablist" aria-label="Highlights views">
+			<button class="ds-tab" role="tab" type="button" id="__v__-e1" aria-selected="false" tabindex="-1">Answers</button>
+			<button class="ds-tab" role="tab" type="button" id="__v__-e2" aria-selected="true" aria-controls="__v__-ep">Highlights</button>
+		</div>
+		<div class="ds-tabpanel" role="tabpanel" id="__v__-ep" aria-labelledby="__v__-e2" tabindex="0">
+			<p style="color:var(--ds-color-text-muted)">No highlights yet. Select text in an answer and choose “Highlight”.</p>
+		</div>
+	</div>
+	<div class="ds-tabs">
+		<div class="ds-tablist" role="tablist" aria-label="Report views">
+			<button class="ds-tab" role="tab" type="button" id="__v__-l1" aria-selected="true" aria-controls="__v__-lp">Summary</button>
+			<button class="ds-tab" role="tab" type="button" id="__v__-l2" aria-selected="false" tabindex="-1">By question</button>
+		</div>
+		<div class="ds-tabpanel" role="tabpanel" id="__v__-lp" aria-labelledby="__v__-l1" tabindex="0" aria-busy="true" style="display:grid;gap:var(--ds-space-2)">
+			<span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton ds-skeleton--short"></span>
+		</div>
+	</div>
+</div>
+
+<p class="r4-label">Many tabs in a narrow space – the row scrolls sideways, the page does not</p>
+<div class="ds-tabs" style="max-inline-size:22rem">
+	<div class="ds-tablist" role="tablist" aria-label="All study views">
+		{many.map((t, i) => (
+			<button class="ds-tab" role="tab" type="button" id={`__v__-m${i}`} aria-selected={i === 1 ? 'true' : 'false'} tabindex={i === 1 ? undefined : -1} aria-controls={i === 1 ? '__v__-mp' : undefined}>{t}</button>
+		))}
+	</div>
+	<div class="ds-tabpanel" role="tabpanel" id="__v__-mp" aria-labelledby="__v__-m1" tabindex="0"><p>Answers panel.</p></div>
+</div>

@@ -1,0 +1,29 @@
+/* Tabs – layout shared by every variant. ARIA tabs pattern: role="tablist" / "tab" / "tabpanel",
+   aria-selected on the current tab; arrow keys move between tabs (page script). Weight never changes
+   on selection, so the row does not shift. Too many tabs scroll sideways inside the list. */
+.ds-tablist { display: flex; gap: var(--ds-space-1); overflow-x: auto; scrollbar-width: thin; }
+.ds-tab {
+	display: inline-flex; align-items: center; gap: var(--ds-space-2); flex: none;
+	min-block-size: 2.5rem; padding: 0 var(--ds-space-3); margin: 0;
+	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); white-space: nowrap;
+	color: var(--ds-color-text-muted); background: none; border: 0; cursor: pointer;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-tab:hover, .ds-tab[aria-selected="true"] { color: var(--ds-color-text); }
+.ds-tab:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
+.ds-tab:disabled { color: var(--ds-color-text-muted); opacity: 0.55; cursor: not-allowed; }
+.ds-tabpanel { padding-block: var(--ds-space-4); }
+.ds-tabpanel > :last-child { margin-bottom: 0; }
+.ds-tabpanel:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+
+/* C – Segmented: tabs as a switch, a grey track with the current tab raised in white. Compact; suits
+   two to five short views of the same data (table / chart / map). */
+.ds-tablist {
+	display: inline-flex; max-inline-size: 100%; gap: 2px; padding: 3px;
+	background: var(--ds-color-surface-sunken); border-radius: var(--ds-radius-lg);
+}
+.ds-tab { min-block-size: calc(var(--ds-control-height) - 2px); border-radius: var(--ds-radius-md); }
+.ds-tab:hover { background: var(--ds-color-border-subtle); }
+.ds-tab[aria-selected="true"] { background: var(--ds-color-surface); box-shadow: 0 0 0 1px var(--ds-color-border-subtle), var(--ds-shadow-1); }
+.ds-tab:disabled { background: none; }

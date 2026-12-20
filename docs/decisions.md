@@ -52,3 +52,135 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 ## Name
 
 - **Pick (Marc, 2026-12-20):** "Calma" ("calm" in Catalan, Spanish and Italian). Folder stays `design-system`, CSS prefix stays `--ds-` / `.ds`.
+
+## Round 4a – button and link
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/button/`, source: `src/styles/variants/button/`):
+  - **A – Solid & outline:** filled cobalt primary, white secondary with grey outline, solid red danger; links always 1px underlined.
+  - **B – Tonal:** filled primary, secondary on a soft cobalt tint with no border, danger soft until hover; quieter underline.
+  - **C – Outline-led:** primary with a pressable bottom edge, cobalt-outline secondary and danger, standalone links end in an arrow.
+- **Shared:** 32px default, 44px `lg` (`--ds-control-height-lg`, new touch size), icon-only square, loading keeps the label and adds a spinner, disabled uses sunken surface. New colour roles `danger-hover` and `on-danger` (contrast-checked).
+- **Pick (Marc, 2026-12-20):** "A option with the weighted primary with a pressable bottom edge from C".
+- **Why it holds up:** the familiar outline pattern costs nobody any learning, and the weighted primary adds a
+  physical affordance (a raised edge reads as "pressable") only where it matters, so the one primary action pops
+  further from its outlined neighbours. Always-underlined links never rely on colour alone (WCAG 1.4.1).
+- **Active in:** `src/styles/components/button.css`.
+
+## Round 4a – tweak
+
+- **Pick (Marc, 2026-12-20):** "can we have the delete actions more like on C than A? (outline)".
+- **Change:** `.ds-btn--danger` is now a red outline with red text, filling with the soft red on hover (C's rule).
+- **Why it holds up:** a solid red block competed with the cobalt primary for first glance; the outline keeps the
+  warning colour while leaving the primary as the one filled action, so destructive actions are recognised but not invited.
+- **Active in:** `src/styles/components/button.css`.
+- **Tweak 2 (Marc, 2026-12-20):** "can you also add on hover underlining the link text in the state used by Skip?" →
+  the ghost button keeps A's grey hover fill and also underlines its label (from C). Two cues instead of one: the
+  fill says "this is a target", the underline says "this is text you can act on", which helps where the grey fill is faint.
+
+## Round 4b – input, select, checkbox, radio
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/field/`, source: `src/styles/variants/field/`):
+  - **A – Outlined:** white boxes with a grey edge that turns cobalt on focus; hint and error under the field; classic checkboxes.
+  - **B – Filled:** grey wells with a bottom line; the focused field lifts to the surface; an error tints the whole well.
+  - **C – Guided:** hint and error above the field; a red bar marks a field in error; checkboxes and radios become full-width tiles in a group.
+- **Shared:** label above, inputs at 16px text (no iOS zoom on focus), 32px default and 44px `lg`, custom select chevron and
+  checkbox/radio marks drawn in CSS (no images, no hex), states empty, hover, focus, filled, disabled, read-only, error, mixed.
+- **Pick (Marc, 2026-12-20):** "C – Guided" (chosen from the three options, no tweak).
+- **Why it holds up:** a hint read before typing prevents the error instead of explaining it afterwards; the error message
+  sits where the eye already is, and the red bar marks the whole field, so it is found while scanning a long form and does
+  not rely on the red border alone. Tiles turn the whole option row into the target (Fitts's law), which also helps touch.
+  Trade-off: more vertical room per field. Markup keeps label, field, hint, error (CSS `order` sets the visual order);
+  tie hint and error to the field with `aria-describedby`.
+- **Active in:** `src/styles/components/field.css`.
+
+
+## Round 4c – card and callout
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/card/`, source: `src/styles/variants/card/`):
+  - **A – Outlined & tinted:** cards held by a thin grey edge that darkens and lifts on hover; callouts a soft tint, no border.
+  - **B – Raised & barred:** cards on a soft shadow that rise on hover, title underline only on hover; callouts white with a coloured left bar.
+  - **C – Sectioned:** cards split into a grey title band, body and footer band, link cards end in an arrow; callouts outlined in their colour.
+- **Shared:** whole-card link = one real link in the title stretched over the card (screen readers hear one link), focus ring on
+  the whole card, empty card (what is missing + next step), loading card with skeleton bars in the content's shape;
+  callouts info / success / warning / danger, optional title, actions and dismiss button. Tokens only, existing contrast pairs.
+- **Pick (Marc, 2026-12-20):** "A with left colored border in the callout alerts".
+- **Why it holds up:** a thin edge groups the card's content (common region) without adding weight, so the page's hierarchy
+  still comes from type and the one cobalt action; the always-underlined card title keeps the link rule. The callout says
+  how serious it is twice: the tint fills the area, and the coloured bar gives a sharp leading edge the eye catches while
+  scanning – the same mark a field in error carries (4b), so "coloured bar = look here" is learned once.
+- **Active in:** `src/styles/components/card.css` (holds card, callout and `.ds-skeleton`).
+
+## Round 4d – table
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/table/`, source: `src/styles/variants/table/`):
+  - **A – Lined:** thin lines between rows, a firmer line under the header, no fills.
+  - **B – Striped:** no lines, a grey header band and every other row tinted.
+  - **C – Contained:** a framed box with a small-caps header band; a selected row gets the accent bar on its edge.
+- **Shared:** `.ds-table-wrap` scrolls sideways inside its frame (focusable region, so keyboard users can scroll it),
+  caption as the table's name, numbers in fixed-width digits aligned right (`.ds-num`), sortable headers are real buttons
+  with `aria-sort` on the `th`, row selection styled from the row's checkbox (no extra class), row hover, empty row with
+  reason and next step, loading rows with skeleton bars.
+- **Pick (Marc, 2026-12-20):** "A – Lined" (chosen from the three options, no tweak).
+- **Why it holds up:** the fewest marks that still guide the eye along a row: one thin line per row, a firmer line to
+  split header from data. No bands or frames compete with the content, so the numbers and names carry the weight and the
+  table reads like the text around it. Hover and selection add a tint only when the user acts.
+- **Active in:** `src/styles/components/table.css`.
+
+## Round 4e – tag and badge
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/tag/`, source: `src/styles/variants/tag/`):
+  - **A – Soft pills:** rounded tags in a soft tint of their colour; filter chips fill cobalt when on; cobalt count pills.
+  - **B – Outlined labels:** square-cornered tags outlined in their colour on white; filter chips tinted when on; tinted counts.
+  - **C – Dot & text:** one grey chip for all, colour in a dot before the text; filter chips gain a check mark; dark counts.
+- **Shared:** 24px tags (filter chips meet the WCAG 2.5.8 minimum target), tones neutral / accent / success / warning / danger
+  on existing contrast-checked pairs, filter chips are buttons with `aria-pressed`, removable tags hold a real remove button
+  with its own label, `.ds-tag-list` for a row of tags, `.ds-badge` count and `.ds-badge--dot`; a badge on the primary button
+  inverts so it stays visible. Neutral tags use the divider grey so they still show on the dark background.
+- **Pick (Marc, 2026-12-20):** "A – Soft pills" (chosen from the three options, no tweak).
+- **Why it holds up:** a soft tint is sorted by the eye before the word is read (pre-attentive colour), while the round
+  shape keeps tags apart from the 4px-cornered buttons, so a label is not mistaken for an action. A chip that fills solid
+  cobalt when on gives the strongest possible "this filter is active" signal, the same fill as the one primary action.
+  Trade-off: colour carries the sorting, so the tag text must always name the status (never colour alone).
+- **Active in:** `src/styles/components/tag.css`.
+
+## Round 4f – header and navigation
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/nav/`, source: `src/styles/variants/nav/`):
+  - **A – Underline:** white bar, thin bottom edge, cobalt line under the current page; side nav with a cobalt left line.
+  - **B – Tinted pill:** header on the page colour, current page a soft cobalt pill, hover a grey pill.
+  - **C – Segmented:** links in a grey track, current page a raised white segment.
+- **Shared:** `aria-current="page"`, nav links as `.ds-nav-link` (no underline: navigation is identified by its place, not
+  by colour), the header is a size container that folds the nav behind a real Menu button (`aria-expanded`) below 46rem of
+  its own width, 44px rows when folded, `.ds-sidenav` with a heading. Round pages now use a 64rem column (demo site only).
+- **Marc's feedback (2026-12-20):** "I prefer A in general but – not like blue cobalt combination in here – I prefer also
+  background color (or at least see it in action to compare) in the active item (together with the left border)".
+  Offered A1 ink line + grey fill, A2 ink line only, A3 grey line + grey fill.
+- **Pick (Marc, 2026-12-20):** "A1 – Ink line + grey fill".
+- **Why it holds up:** two cues for "you are here" (a line and a fill) make the current page findable in a glance without
+  colour, and keeping cobalt out of the navigation saves it for actions and links, so cobalt keeps meaning "you can act
+  here". The dark line also separates "current" (ink) from "hover" (grey) by contrast alone. The keyboard focus ring stays
+  cobalt for visibility.
+- **Active in:** `src/styles/components/nav.css`.
+
+## Round 4g – tabs
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/tabs/`, source: `src/styles/variants/tabs/`):
+  - **A – Line:** a thin rule under the row; the current tab marked by a dark line and a grey fill (the 4f nav language).
+  - **B – Enclosed:** folder tabs; the current tab is white and opens into a framed panel.
+  - **C – Segmented:** a grey track with the current tab raised in white.
+- **Shared:** ARIA tabs pattern (`role="tablist"`/`tab`/`tabpanel`, `aria-selected`, only the selected tab in the Tab order,
+  arrow keys handled by the page script), one font weight for all tabs so the row never shifts, counts as `.ds-badge`,
+  disabled tab, empty and loading panels, the tab row scrolls sideways when it does not fit.
+- **Pick (Marc, 2026-12-20):** "A – Line" (chosen from the three options, no tweak).
+- **Why it holds up:** tabs and navigation now share one mark for "current" (dark line + grey fill), so it is learned once
+  and never confused with an action (cobalt). The light rule keeps the panel part of the page instead of boxing it in,
+  which suits views of the same content. Trade-off: the tab-to-panel link relies on proximity rather than a frame, so keep
+  the panel directly under the tabs.
+- **Active in:** `src/styles/components/tabs.css`.

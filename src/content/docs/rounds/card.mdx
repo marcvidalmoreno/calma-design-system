@@ -1,0 +1,16 @@
+---
+title: Round 4c – card and callout
+description: Three ways to group content and to flag what needs attention.
+sidebar:
+  order: 6
+---
+import Round4 from '../../../components/Round4.astro';
+import CardDemo from '../../../components/round4/CardDemo.astro';
+
+A card groups things that belong together, so the eye reads them as one object (Gestalt common region). A callout
+interrupts the reading flow on purpose, so it has to say how serious it is before it is read. The three variants
+share tokens, markup and states (content, link, hover, focus, empty, loading); they differ in how the card is held
+together and how loudly the callout speaks. Hover and focus are frozen so they can be compared. Use the theme switch
+at the top to check dark mode.
+
+<Round4 group="card"><CardDemo /></Round4>

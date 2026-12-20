@@ -1,0 +1,55 @@
+/* Button – layout shared by every variant */
+.ds-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+	block-size: var(--ds-control-height); padding: 0 var(--ds-control-pad-x);
+	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); line-height: 1;
+	white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+	border: 1px solid transparent; border-radius: var(--ds-radius-md);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard),
+		border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-btn svg { inline-size: 1em; block-size: 1em; flex: none; }
+.ds-btn--lg { block-size: var(--ds-control-height-lg); padding: 0 var(--ds-control-pad-x-lg); font-size: var(--ds-text-base); }
+.ds-btn--icon { padding: 0; inline-size: var(--ds-control-height); }
+.ds-btn--icon.ds-btn--lg { inline-size: var(--ds-control-height-lg); }
+.ds-btn:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* Loading: keep the label (the width must not jump), add a spinner, block repeat clicks. */
+.ds-btn[aria-busy="true"] { pointer-events: none; }
+.ds-btn[aria-busy="true"]::before {
+	content: ""; inline-size: 0.9em; block-size: 0.9em; flex: none; border-radius: 50%;
+	border: 2px solid currentColor; border-inline-end-color: transparent;
+	animation: ds-spin calc(var(--ds-duration-slow) * 3.5) linear infinite;
+}
+
+/* C – Outline-led: a weighted primary with a pressable edge; secondary actions are accent outlines. */
+.ds-btn--primary {
+	background: var(--ds-color-accent); color: var(--ds-color-on-accent);
+	box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.22), var(--ds-shadow-1);
+}
+.ds-btn--primary:hover { background: var(--ds-color-accent-hover); }
+.ds-btn--primary:active { box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.28); }
+.ds-btn--secondary { background: transparent; border-color: var(--ds-color-accent); color: var(--ds-color-accent); }
+.ds-btn--secondary:hover { background: var(--ds-color-accent-soft); color: var(--ds-color-accent-soft-text); }
+.ds-btn--secondary:active { background: var(--ds-color-accent-soft); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12); }
+.ds-btn--ghost { background: transparent; color: var(--ds-color-text-muted); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em; }
+.ds-btn--ghost:hover, .ds-btn--ghost:active { color: var(--ds-color-text); text-decoration-color: currentColor; }
+.ds-btn--danger { background: transparent; border-color: var(--ds-color-danger); color: var(--ds-color-danger); }
+.ds-btn--danger:hover, .ds-btn--danger:active { background: var(--ds-color-danger-soft); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] {
+	background: transparent; border-color: var(--ds-color-border-subtle);
+	color: var(--ds-color-text-muted); box-shadow: none; text-decoration: none; cursor: not-allowed;
+}
+
+/* Links: a thicker underline set lower, so it reads as a link without crossing descenders. */
+.ds a:not([class]), .ds-link {
+	color: var(--ds-color-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.28em;
+	text-decoration-skip-ink: auto;
+}
+.ds a:not([class]):hover, .ds-link:hover { color: var(--ds-color-text); text-decoration-color: var(--ds-color-accent); }
+.ds a:not([class]):focus-visible, .ds-link:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
+.ds-link--standalone { font-weight: var(--ds-weight-semibold); text-decoration: none; display: inline-flex; gap: 0.35em; align-items: center; }
+.ds-link--standalone::after { content: "→"; transition: transform var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-link--standalone:hover::after { transform: translateX(3px); }
+.ds-btn--ghost:disabled, .ds-btn--ghost[aria-disabled="true"] { background: transparent; border-color: transparent; }

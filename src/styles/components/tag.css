@@ -1,0 +1,44 @@
+/* Tag and badge – layout shared by every variant.
+   Tag: a short label (status, category). As a <button> it is a filter chip (aria-pressed) or holds a remove button.
+   Badge: a count or a dot attached to something else. */
+.ds-tag {
+	--_ink: var(--ds-color-text); --_soft: var(--ds-color-border-subtle); --_edge: var(--ds-color-border);
+	display: inline-flex; align-items: center; gap: var(--ds-space-1); vertical-align: middle;
+	min-block-size: 1.5rem; padding: 0 var(--ds-space-2); max-inline-size: 100%;
+	font: inherit; font-size: var(--ds-text-xs); line-height: 1.2; font-weight: var(--ds-weight-medium); white-space: nowrap;
+	border: 1px solid transparent;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-tag--accent { --_ink: var(--ds-color-accent-soft-text); --_soft: var(--ds-color-accent-soft); --_edge: var(--ds-color-accent); }
+.ds-tag--success { --_ink: var(--ds-color-success); --_soft: var(--ds-color-success-soft); --_edge: var(--ds-color-success); }
+.ds-tag--warning { --_ink: var(--ds-color-warning); --_soft: var(--ds-color-warning-soft); --_edge: var(--ds-color-warning); }
+.ds-tag--danger { --_ink: var(--ds-color-danger); --_soft: var(--ds-color-danger-soft); --_edge: var(--ds-color-danger); }
+button.ds-tag { cursor: pointer; }
+.ds-tag:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted); background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
+.ds-tag-remove {
+	display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; flex: none;
+	margin-inline-end: calc(-1 * var(--ds-space-1)); padding: 0; border: 0; border-radius: var(--ds-radius-sm);
+	background: transparent; color: inherit; cursor: pointer;
+}
+.ds-tag-remove svg { inline-size: 0.75rem; block-size: 0.75rem; }
+.ds-tag-remove:hover { background: var(--ds-color-border-subtle); }
+.ds-tag-remove:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 1px; }
+.ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
+
+.ds-badge {
+	display: inline-grid; place-items: center; min-inline-size: 1.25rem; block-size: 1.25rem; padding: 0 0.375rem;
+	border-radius: var(--ds-radius-full); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold);
+	line-height: 1; font-variant-numeric: tabular-nums; vertical-align: middle;
+}
+.ds-badge--dot { min-inline-size: 0.5rem; inline-size: 0.5rem; block-size: 0.5rem; padding: 0; }
+
+/* Picked: A – Soft pills (round 4e, 2026-12-20). Rounded tags in a soft tint of their colour; filter chips fill with cobalt when on;
+   counts are small cobalt pills. */
+.ds-tag { border-radius: var(--ds-radius-full); background: var(--_soft); color: var(--_ink); }
+button.ds-tag { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
+button.ds-tag:hover { background: var(--ds-color-surface-sunken); }
+button.ds-tag[aria-pressed="true"] { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+button.ds-tag[aria-pressed="true"]:hover { background: var(--ds-color-accent-hover); }
+.ds-badge { background: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+.ds-btn--primary .ds-badge { background: var(--ds-color-on-accent); color: var(--ds-color-accent); }

@@ -1,0 +1,50 @@
+---
+// Demo markup for the header + navigation round. Forced states: data-force on nav links.
+// "__v__" keeps ids unique per variant. Narrow headers are the same markup in a narrow frame.
+const search = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>';
+const links = [
+	['Studies', { 'aria-current': 'page' }],
+	['Participants', {}],
+	['Reports', { 'data-force': 'hover' }],
+	['Settings', { 'data-force': 'focus' }],
+];
+---
+<p class="r4-label">Header – current page (Studies), hover (Reports), keyboard focus (Settings)</p>
+<header class="ds-header">
+	<a class="ds-header-brand" href="#">Calma <span>Research</span></a>
+	<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="__v__-nav1">Menu</button>
+	<nav class="ds-nav" id="__v__-nav1" aria-label="Main">
+		<ul>{links.map(([t, a]) => <li><a class="ds-nav-link" href="#" {...a}>{t}</a></li>)}</ul>
+	</nav>
+	<div class="ds-header-actions">
+		<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search"><Fragment set:html={search} /></button>
+		<button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button>
+	</div>
+</header>
+
+<p class="r4-label">Narrow space – menu closed, then open</p>
+<div class="r4-grid r4-grid--wide">
+	{[['__v__-nav2', 'false'], ['__v__-nav3', 'true']].map(([id, exp]) => (
+		<header class="ds-header" style="max-inline-size:22rem">
+			<a class="ds-header-brand" href="#">Calma</a>
+			<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded={exp} aria-controls={id}>Menu</button>
+			<nav class="ds-nav" id={id} aria-label="Main">
+				<ul>{links.slice(0, 3).map(([t, a]) => <li><a class="ds-nav-link" href="#" {...(t === 'Studies' ? a : {})}>{t}</a></li>)}</ul>
+			</nav>
+			<div class="ds-header-actions">
+				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search"><Fragment set:html={search} /></button>
+			</div>
+		</header>
+	))}
+</div>
+
+<p class="r4-label">Side navigation – inside one study</p>
+<nav class="ds-sidenav" aria-labelledby="__v__-side">
+	<p class="ds-sidenav-heading" id="__v__-side">Checkout usability test</p>
+	<ul>
+		<li><a class="ds-nav-link" href="#">Overview</a></li>
+		<li><a class="ds-nav-link" href="#" aria-current="page">Answers</a></li>
+		<li><a class="ds-nav-link" href="#" data-force="hover">Highlights</a></li>
+		<li><a class="ds-nav-link" href="#">Participants and recruitment notes</a></li>
+	</ul>
+</nav>

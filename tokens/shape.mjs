@@ -60,5 +60,9 @@ export function shapeDecls(v, indent = '  ') {
 	for (const [k, val] of Object.entries(v.duration)) lines.push(`--ds-duration-${k}: ${val};`);
 	for (const [k, val] of Object.entries(v.easing)) lines.push(`--ds-ease-${k}: ${val};`);
 	lines.push(`--ds-control-height: ${v.control.height};`, `--ds-control-pad-x: ${v.control.padX};`, `--ds-control-gap: ${v.control.gap};`, `--ds-card-pad: ${v.cardPad};`);
+	// Touch size: 44px is the minimum touch target (WCAG 2.5.5 / Apple HIG), the same in every feel.
+	lines.push('--ds-control-height-lg: 2.75rem;', '--ds-control-pad-x-lg: 1rem;');
+	// Press shadows for the weighted primary and pressed buttons (round 4a): the same in every feel.
+	lines.push('--ds-shadow-edge: inset 0 -2px 0 rgb(0 0 0 / 0.22);', '--ds-shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.28);', '--ds-shadow-pressed-soft: inset 0 1px 2px rgb(0 0 0 / 0.12);');
 	return lines.map((l) => indent + l).join('\n');
 }

@@ -1,0 +1,64 @@
+/* Card and callout – layout shared by every variant */
+.ds-card {
+	position: relative; display: flex; flex-direction: column; gap: var(--ds-space-3); min-inline-size: 0;
+	padding: var(--ds-card-pad); border-radius: var(--ds-radius-lg);
+	background: var(--ds-color-surface); color: var(--ds-color-text);
+	transition: border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-base) var(--ds-ease-standard),
+		transform var(--ds-duration-base) var(--ds-ease-standard);
+}
+.ds-card > * { margin: 0; }
+.ds-card-header { display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.ds-card-title { margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
+.ds-card-meta { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-card-body > :last-child { margin-bottom: 0; }
+.ds-card-footer { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: auto; }
+/* Whole-card link: one real link in the title, stretched over the card by ::before,
+   so screen readers hear one link (the title) and the whole card is the target. */
+.ds-card--link .ds-card-title a { color: inherit; text-underline-offset: 0.18em; }
+.ds-card--link .ds-card-title a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ds-card--link .ds-card-title a:focus-visible { outline: none; }
+.ds-card--link:has(.ds-card-title a:focus-visible) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-card--link :is(.ds-card-footer, .ds-card-body) :is(a, button) { position: relative; z-index: 1; }
+/* Empty: say what is missing and offer the next step. */
+.ds-card--empty { align-items: center; justify-content: center; text-align: center; color: var(--ds-color-text-muted); }
+.ds-card--empty .ds-card-title { color: var(--ds-color-text); font-size: var(--ds-text-base); }
+/* Loading: grey bars in the shape of the content, so the layout does not jump when it arrives. */
+.ds-skeleton {
+	display: block; block-size: 0.8em; border-radius: var(--ds-radius-sm);
+	background: linear-gradient(90deg, var(--ds-color-surface-sunken) 30%, var(--ds-color-border-subtle) 50%, var(--ds-color-surface-sunken) 70%);
+	background-size: 200% 100%; animation: ds-shimmer calc(var(--ds-duration-slow) * 7) linear infinite;
+}
+.ds-skeleton--title { block-size: 1.1em; inline-size: 60%; }
+.ds-skeleton--short { inline-size: 40%; }
+
+.ds-callout {
+	--_ink: var(--ds-color-accent-soft-text); --_edge: var(--ds-color-accent); --_soft: var(--ds-color-accent-soft);
+	display: grid; grid-template-columns: auto 1fr auto; gap: var(--ds-space-3); align-items: start;
+	padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-md);
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text);
+}
+.ds-callout--success { --_ink: var(--ds-color-success); --_edge: var(--ds-color-success); --_soft: var(--ds-color-success-soft); }
+.ds-callout--warning { --_ink: var(--ds-color-warning); --_edge: var(--ds-color-warning); --_soft: var(--ds-color-warning-soft); }
+.ds-callout--danger { --_ink: var(--ds-color-danger); --_edge: var(--ds-color-danger); --_soft: var(--ds-color-danger-soft); }
+.ds-callout-icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+.ds-callout-body { min-inline-size: 0; }
+.ds-callout-body > * { margin: 0; }
+.ds-callout-body > * + * { margin-top: var(--ds-space-1); }
+.ds-callout-title { font-weight: var(--ds-weight-semibold); }
+.ds-callout-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3) !important; }
+.ds-callout-close { margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-2)) 0 0; }
+
+/* B – Raised & barred: cards float on a soft shadow with no edge; callouts carry a coloured bar
+   on the leading side, the same mark a field in error carries (round 4b). */
+.ds-card { box-shadow: var(--ds-shadow-2), 0 0 0 1px var(--ds-color-border-subtle); }
+.ds-card--link .ds-card-title a { text-decoration: underline; text-decoration-color: transparent; }
+.ds-card--link:hover { box-shadow: var(--ds-shadow-3), 0 0 0 1px var(--ds-color-border); transform: translateY(-2px); }
+.ds-card--link:hover .ds-card-title a { text-decoration-color: currentColor; }
+.ds-card--empty { box-shadow: none; background: var(--ds-color-surface-sunken); }
+.ds-callout {
+	background: var(--ds-color-surface); border-radius: var(--ds-radius-sm);
+	box-shadow: inset 4px 0 0 var(--_edge), 0 0 0 1px var(--ds-color-border-subtle);
+	padding-inline-start: calc(var(--ds-space-4) + 4px);
+}
+.ds-callout-icon, .ds-callout-title { color: var(--_edge); }

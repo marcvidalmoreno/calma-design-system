@@ -1,0 +1,46 @@
+---
+// Round 4 pattern: the demo slot is rendered once and repeated inside each variant's scope.
+import { groups } from '../data/round4.mjs';
+import '../styles/generated/round-components.css';
+interface Props { group: string }
+const { group } = Astro.props;
+const variants = groups[group];
+const demo = await Astro.slots.render('default');
+---
+<div class="r4-page not-content">
+	{Object.entries(variants).map(([key, v]) => (
+		<section class="r4-variant" aria-labelledby={`r4-${group}-${key}`}>
+			<header class="r4-head">
+				<h2 id={`r4-${group}-${key}`}><span class="r4-letter">{key === 'picked' ? '✓' : key}</span> {v.name}</h2>
+				<p>{v.pitch}</p>
+			</header>
+			<div class="r4" data-v={`${group}-${key}`}>
+				<div class="ds r4-stage" set:html={demo.replaceAll('__v__', `${group}-${key}`)} />
+			</div>
+		</section>
+	))}
+</div>
+
+<style is:global>
+	/* Round pages get a wider column so full-width components (header, table) show at their real size. */
+	:root:has(.r4-page) { --sl-content-width: 64rem; }
+	.r4-page { display: flex; flex-direction: column; gap: 3rem; margin-top: 1.5rem; }
+	.r4-head h2 { font-size: var(--sl-text-h3); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.6rem; }
+	.r4-letter { display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 1px solid var(--sl-color-gray-4); font-size: var(--sl-text-sm); }
+	.r4-head p { margin: 0 0 0.75rem; color: var(--sl-color-gray-2); max-width: 65ch; }
+	.r4-stage {
+		background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg);
+		padding: var(--ds-space-6); display: flex; flex-direction: column; gap: var(--ds-space-6);
+	}
+	.r4-stage p { margin: 0; }
+	.r4-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-4) var(--ds-space-5); align-items: flex-end; }
+	.r4-label { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); font-weight: var(--ds-weight-semibold); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: calc(-1 * var(--ds-space-3)) !important; }
+	.r4-cell { display: flex; flex-direction: column; gap: var(--ds-space-2); align-items: flex-start; }
+	.r4-stage .ds-field > .r4-cap { order: 9; }
+	.r4-cap { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
+	.r4-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--ds-space-5); align-items: start; }
+	.r4-grid--wide { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+	.r4-inline { inline-size: min(100%, 24rem); }
+	.r4-with-btn { display: flex; gap: var(--ds-space-2); }
+	.r4-prose { max-width: 60ch; font-size: var(--ds-text-base); }
+</style>

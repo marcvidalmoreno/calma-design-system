@@ -1,0 +1,16 @@
+---
+title: Round 4f – header and navigation
+description: Three ways to show where you are and where you can go.
+sidebar:
+  order: 9
+---
+import Round4 from '../../../components/Round4.astro';
+import NavDemo from '../../../components/round4/NavDemo.astro';
+
+Navigation answers two questions without being read: "where am I?" and "where can I go?". The current page needs a
+mark the eye finds in under a glance, and the other links should stay quiet until wanted. The three variants share
+markup (`aria-current="page"`, a real Menu button with `aria-expanded`), sizes and states; the header folds into a Menu
+button when its own space is narrow, not only on phones. Hover and focus are frozen so they can be compared. Use the
+theme switch at the top to check dark mode.
+
+<Round4 group="nav"><NavDemo /></Round4>

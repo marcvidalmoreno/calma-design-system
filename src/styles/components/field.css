@@ -1,0 +1,81 @@
+/* Picked: C – Guided (round 4b, 2026-12-20). */
+/* Form fields – layout shared by every variant.
+   Inputs use the base text size (16px): smaller text makes iOS zoom the page on focus. */
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-1); min-inline-size: 0; }
+.ds-label { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); color: var(--ds-color-text); }
+.ds-label-note { font-weight: var(--ds-weight-regular); color: var(--ds-color-text-muted); }
+.ds-hint { margin: 0; font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
+.ds-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--ds-space-1); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); color: var(--ds-color-danger); }
+.ds-field-error::before {
+	content: "!"; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
+	border-radius: 50%; background: var(--ds-color-danger); color: var(--ds-color-on-danger); font-size: 0.85em; line-height: 1;
+}
+.ds-input, .ds-select select {
+	box-sizing: border-box; inline-size: 100%; block-size: var(--ds-control-height); margin: 0; padding: 0 var(--ds-space-3);
+	font: inherit; font-size: var(--ds-text-base); line-height: var(--ds-leading-sm); color: var(--ds-color-text);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard),
+		border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-height) * 2.5); padding-block: var(--ds-space-2); resize: vertical; }
+.ds-input::placeholder { color: var(--ds-color-text-muted); opacity: 1; }
+.ds-input--lg, .ds-select--lg select { block-size: var(--ds-control-height-lg); }
+.ds-input:disabled, .ds-select select:disabled { cursor: not-allowed; }
+.ds-select { position: relative; display: block; }
+.ds-select select { appearance: none; padding-inline-end: calc(var(--ds-space-3) * 2 + 0.5em); cursor: pointer; }
+.ds-select::after {
+	content: ""; position: absolute; inset-inline-end: calc(var(--ds-space-3) + 0.1em); inset-block-start: 50%; pointer-events: none;
+	inline-size: 0.45em; block-size: 0.45em; border-inline-end: 1.5px solid; border-block-end: 1.5px solid;
+	color: var(--ds-color-text-muted); transform: translateY(-70%) rotate(45deg);
+}
+.ds-fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--ds-space-2); min-inline-size: 0; }
+.ds-fieldset > legend { padding: 0; margin-block-end: var(--ds-space-2); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); }
+.ds-check { display: flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); cursor: pointer; }
+.ds-check input {
+	appearance: none; flex: none; display: inline-grid; place-content: center; margin: 0.05em 0 0;
+	inline-size: 1.15rem; block-size: 1.15rem; cursor: pointer;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-check input::before { content: ""; inline-size: 0.7em; block-size: 0.7em; transform: scale(0); transition: transform var(--ds-duration-fast) var(--ds-ease-enter); }
+.ds-check input[type="checkbox"]::before { clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); background: var(--ds-color-on-accent); }
+.ds-check input[type="checkbox"]:indeterminate::before { clip-path: inset(40% 5%); }
+.ds-check input[type="radio"] { border-radius: 50%; }
+.ds-check input[type="radio"]::before { inline-size: 0.5em; block-size: 0.5em; border-radius: 50%; background: var(--ds-color-on-accent); }
+.ds-check input:checked::before, .ds-check input[type="checkbox"]:indeterminate::before { transform: scale(1); }
+.ds-check input:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-check:has(input:disabled) { color: var(--ds-color-text-muted); cursor: not-allowed; }
+.ds-check input:disabled { cursor: not-allowed; }
+
+/* C – Guided: hint and error sit above the field, so they are read before typing; a red bar marks
+   the whole field in error; checkboxes and radios become full-width tiles (bigger targets).
+   Visual order only: the markup keeps label, field, hint, error, all tied with aria-describedby. */
+.ds-field { gap: var(--ds-space-1); }
+.ds-field > .ds-label { order: 1; }
+.ds-field > .ds-hint { order: 2; }
+.ds-field > .ds-field-error { order: 3; }
+.ds-field > .ds-input, .ds-field > .ds-select { order: 4; margin-block-start: var(--ds-space-1); }
+.ds-field:has([aria-invalid="true"]) { border-inline-start: 3px solid var(--ds-color-danger); padding-inline-start: var(--ds-space-3); }
+.ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
+.ds-input:hover, .ds-select select:hover { border-color: var(--ds-color-text-muted); }
+.ds-input:focus-visible, .ds-select select:focus-visible {
+	outline: none; border-color: var(--ds-color-accent);
+	box-shadow: 0 0 0 1px var(--ds-color-accent), 0 0 0 4px var(--ds-color-accent-soft);
+}
+.ds-input[aria-invalid="true"], .ds-select select[aria-invalid="true"] { border-color: var(--ds-color-danger); box-shadow: 0 0 0 1px var(--ds-color-danger); }
+.ds-input:disabled, .ds-select select:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); color: var(--ds-color-text-muted); }
+.ds-input[readonly] { background: var(--ds-color-surface-sunken); }
+.ds-fieldset .ds-check {
+	padding: var(--ds-space-3); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md); background: var(--ds-color-surface);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-fieldset .ds-check:hover { border-color: var(--ds-color-border); }
+.ds-fieldset .ds-check:has(input:checked) { border-color: var(--ds-color-accent); background: var(--ds-color-accent-soft); }
+.ds-fieldset .ds-check:has(input:disabled) { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
+.ds-fieldset .ds-check:has(input[aria-invalid="true"]) { border-color: var(--ds-color-danger); }
+.ds-check input { background: var(--ds-color-surface); border: 1.5px solid var(--ds-color-border); border-radius: var(--ds-radius-sm); }
+.ds-check input[type="radio"] { border-radius: 50%; }
+.ds-check input:hover { border-color: var(--ds-color-text-muted); }
+.ds-check input:checked, .ds-check input[type="checkbox"]:indeterminate { background: var(--ds-color-accent); border-color: var(--ds-color-accent); }
+.ds-check input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
+.ds-check input:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
+.ds-check input:disabled:checked { background: var(--ds-color-border); }

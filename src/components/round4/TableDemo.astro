@@ -1,0 +1,73 @@
+---
+// Demo markup for the table round. "__v__" is replaced per variant by Round4.astro.
+// Forced states: data-force="hover" on a row, data-force="focus" on a sort button.
+const rows = [
+	['Checkout usability test', 'Marta\u00a0P.', 'Running', '42', '18 Mar', {}, false],
+	['Spring onboarding survey', 'Jordi\u00a0R.', 'Draft', '0', '17 Mar', { 'data-force': 'hover' }, false],
+	['Interviews with the night-shift nursing team, second round', 'Ana\u00a0L.', 'Analysing', '8', '12 Mar', {}, true],
+	['Pricing page first-click test', 'Marta\u00a0P.', 'Closed', '1,204', '2 Mar', {}, false],
+];
+---
+<p class="r4-label">Table – sort, hover (row 2), selected (row 3), long text</p>
+<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="__v__-cap">
+	<table class="ds-table">
+		<caption id="__v__-cap">Studies this quarter</caption>
+		<thead>
+			<tr>
+				<th class="ds-table-select" scope="col"><label class="ds-check"><input type="checkbox" aria-label="Select all studies" /></label></th>
+				<th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Study</button></th>
+				<th scope="col">Owner</th>
+				<th scope="col">Status</th>
+				<th scope="col" class="ds-num"><button class="ds-table-sort" type="button" data-force="focus">Answers</button></th>
+				<th scope="col" class="ds-num">Updated</th>
+			</tr>
+		</thead>
+		<tbody>
+			{rows.map(([name, owner, status, n, date, attrs, checked]) => (
+				<tr {...attrs}>
+					<td class="ds-table-select"><label class="ds-check"><input type="checkbox" checked={checked} aria-label={`Select ${name}`} /></label></td>
+					<th scope="row">{name}</th>
+					<td>{owner}</td>
+					<td>{status}</td>
+					<td class="ds-num">{n}</td>
+					<td class="ds-num">{date}</td>
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>
+
+<p class="r4-label">Empty and loading</p>
+<div class="r4-grid r4-grid--wide">
+	<div class="ds-table-wrap">
+		<table class="ds-table">
+			<caption>Archived studies</caption>
+			<thead><tr><th scope="col">Study</th><th scope="col">Owner</th><th scope="col" class="ds-num">Answers</th></tr></thead>
+			<tbody><tr><td class="ds-table-empty" colspan="3"><p>No archived studies.</p><p>Closed studies move here after 90 days.</p></td></tr></tbody>
+		</table>
+	</div>
+	<div class="ds-table-wrap" aria-busy="true">
+		<table class="ds-table">
+			<caption>Recent answers</caption>
+			<thead><tr><th scope="col">Study</th><th scope="col">Owner</th><th scope="col" class="ds-num">Answers</th></tr></thead>
+			<tbody>
+				{[1, 2, 3].map(() => (
+					<tr><td><span class="ds-skeleton"></span></td><td><span class="ds-skeleton ds-skeleton--short"></span></td><td><span class="ds-skeleton ds-skeleton--short" style="margin-inline-start:auto"></span></td></tr>
+				))}
+			</tbody>
+		</table>
+	</div>
+</div>
+
+<p class="r4-label">Narrow container – the table scrolls inside its frame, the page does not</p>
+<div class="ds-table-wrap" style="max-inline-size:22rem" tabindex="0" role="region" aria-labelledby="__v__-cap2">
+	<table class="ds-table">
+		<caption id="__v__-cap2">Studies (narrow)</caption>
+		<thead><tr><th scope="col">Study</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="ds-num">Answers</th><th scope="col" class="ds-num">Updated</th></tr></thead>
+		<tbody>
+			{rows.slice(0, 2).map(([name, owner, status, n, date]) => (
+				<tr><th scope="row" style="white-space:nowrap">{name}</th><td>{owner}</td><td>{status}</td><td class="ds-num">{n}</td><td class="ds-num">{date}</td></tr>
+			))}
+		</tbody>
+	</table>
+</div>

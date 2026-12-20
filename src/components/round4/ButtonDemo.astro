@@ -1,0 +1,47 @@
+---
+// Demo markup for the button + link round. Forced states use data-force (round pages only).
+const plus = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>';
+const states = [
+	['Default', {}],
+	['Hover', { 'data-force': 'hover' }],
+	['Pressed', { 'data-force': 'active' }],
+	['Focus (keyboard)', { 'data-force': 'focus' }],
+	['Disabled', { disabled: true }],
+	['Loading', { 'aria-busy': 'true' }],
+];
+const kinds = [['primary', 'Save changes'], ['secondary', 'Cancel'], ['ghost', 'Skip'], ['danger', 'Delete']];
+---
+<p class="r4-label">Hierarchy – one primary per view</p>
+<div class="r4-row">
+	{kinds.map(([k, t]) => <button type="button" class={`ds-btn ds-btn--${k}`}>{t}</button>)}
+</div>
+
+{kinds.map(([k, t]) => (
+	<>
+		<p class="r4-label">{k} – states</p>
+		<div class="r4-row">
+			{states.map(([cap, attrs]) => (
+				<div class="r4-cell">
+					<button type="button" class={`ds-btn ds-btn--${k}`} {...attrs}>{cap === 'Loading' ? 'Saving…' : t}</button>
+					<span class="r4-cap">{cap}</span>
+				</div>
+			))}
+		</div>
+	</>
+))}
+
+<p class="r4-label">Sizes – default 32px, large 44px for touch</p>
+<div class="r4-row">
+	<div class="r4-cell"><button type="button" class="ds-btn ds-btn--primary">Save</button><span class="r4-cap">Default · 32px</span></div>
+	<div class="r4-cell"><button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Save</button><span class="r4-cap">Large · 44px</span></div>
+	<div class="r4-cell"><button type="button" class="ds-btn ds-btn--secondary ds-btn--icon" aria-label="Add item" set:html={plus} /><span class="r4-cap">Icon · 32px</span></div>
+	<div class="r4-cell"><button type="button" class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--lg" aria-label="Add item" set:html={plus} /><span class="r4-cap">Icon · 44px</span></div>
+	<div class="r4-cell"><button type="button" class="ds-btn ds-btn--secondary"><Fragment set:html={plus} />Add item</button><span class="r4-cap">With icon</span></div>
+</div>
+
+<p class="r4-label">Links</p>
+<p class="r4-prose">Calma keeps one <a href="#">linkable stylesheet</a> for every page. The tokens are listed in the <a href="#" data-force="hover">inventory (hover)</a>, and each layer is settled in a <a href="#" data-force="focus">decision round (focus)</a>.</p>
+<div class="r4-row">
+	<a href="#" class="ds-link ds-link--standalone">View all decisions</a>
+	<a href="#" class="ds-link ds-link--standalone" data-force="hover">View all decisions (hover)</a>
+</div>

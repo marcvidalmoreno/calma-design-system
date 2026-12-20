@@ -1,0 +1,106 @@
+---
+// Demo markup for the input / select / checkbox round. "__v__" is replaced per variant by Round4.astro,
+// so ids and radio names stay unique when the demo is repeated. Forced states use data-force.
+const states = [
+	['Empty', {}, ''],
+	['Hover', { 'data-force': 'hover' }, ''],
+	['Focus (keyboard)', { 'data-force': 'focus' }, ''],
+	['Filled', {}, 'Marta Puig'],
+	['Disabled', { disabled: true }, 'Marta Puig'],
+	['Read-only', { readonly: true }, 'Marta Puig'],
+	['Error', { 'aria-invalid': 'true' }, ''],
+];
+const checkStates = [
+	['Off', {}],
+	['Hover', { 'data-force': 'hover' }],
+	['Focus', { 'data-force': 'focus' }],
+	['On', { checked: true }],
+	['Mixed', { 'data-indeterminate': '' }],
+	['Disabled', { disabled: true }],
+	['Disabled on', { disabled: true, checked: true }],
+	['Error', { 'aria-invalid': 'true' }],
+];
+---
+<p class="r4-label">Text input – states</p>
+<div class="r4-grid">
+	{states.map(([cap, attrs, val], i) => (
+		<div class="ds-field">
+			<label class="ds-label" for={`__v__-in-${i}`}>Full name</label>
+			<input class="ds-input" id={`__v__-in-${i}`} type="text" placeholder="e.g. Marta Puig" value={val} {...attrs} />
+			<span class="r4-cap">{cap}</span>
+		</div>
+	))}
+</div>
+
+<p class="r4-label">A whole field – label, hint, error</p>
+<div class="r4-grid r4-grid--wide">
+	<div class="ds-field">
+		<label class="ds-label" for="__v__-email">Email <span class="ds-label-note">(work address)</span></label>
+		<input class="ds-input" id="__v__-email" type="email" aria-describedby="__v__-email-hint" />
+		<p class="ds-hint" id="__v__-email-hint">We only use it to send the weekly summary.</p>
+	</div>
+	<div class="ds-field">
+		<label class="ds-label" for="__v__-email2">Email <span class="ds-label-note">(work address)</span></label>
+		<input class="ds-input" id="__v__-email2" type="email" value="marta.puig@" aria-invalid="true" aria-describedby="__v__-email2-hint __v__-email2-err" />
+		<p class="ds-hint" id="__v__-email2-hint">We only use it to send the weekly summary.</p>
+		<p class="ds-field-error" id="__v__-email2-err">Add the part after @, for example marta.puig@studio.cat</p>
+	</div>
+	<div class="ds-field">
+		<label class="ds-label" for="__v__-notes">Notes <span class="ds-label-note">(optional)</span></label>
+		<textarea class="ds-input" id="__v__-notes" placeholder="Anything the team should know"></textarea>
+	</div>
+</div>
+
+<p class="r4-label">Select – states</p>
+<div class="r4-grid">
+	{[['Default', {}], ['Hover', { 'data-force': 'hover' }], ['Focus (keyboard)', { 'data-force': 'focus' }], ['Disabled', { disabled: true }], ['Error', { 'aria-invalid': 'true' }]].map(([cap, attrs], i) => (
+		<div class="ds-field">
+			<label class="ds-label" for={`__v__-sel-${i}`}>Team</label>
+			<span class="ds-select"><select id={`__v__-sel-${i}`} {...attrs}><option>Design</option><option>Research</option><option>Engineering</option></select></span>
+			<span class="r4-cap">{cap}</span>
+		</div>
+	))}
+</div>
+
+<p class="r4-label">Checkbox and radio groups</p>
+<div class="r4-grid r4-grid--wide">
+	<fieldset class="ds-fieldset">
+		<legend>Send me</legend>
+		<label class="ds-check"><input type="checkbox" checked /> Weekly summary</label>
+		<label class="ds-check"><input type="checkbox" /> Decision log updates</label>
+		<label class="ds-check"><input type="checkbox" disabled /> Release notes (coming soon)</label>
+	</fieldset>
+	<fieldset class="ds-fieldset">
+		<legend>Density</legend>
+		<label class="ds-check"><input type="radio" name="__v__-density" checked /> Compact – more rows per screen</label>
+		<label class="ds-check"><input type="radio" name="__v__-density" /> Comfortable – more space between rows</label>
+	</fieldset>
+</div>
+
+<p class="r4-label">Checkbox and radio – states</p>
+<div class="r4-row">
+	{checkStates.map(([cap, attrs]) => (
+		<div class="r4-cell">
+			<label class="ds-check"><input type="checkbox" {...attrs} /> Label</label>
+			<span class="r4-cap">{cap}</span>
+		</div>
+	))}
+</div>
+<div class="r4-row">
+	{checkStates.filter(([c]) => c !== 'Mixed').map(([cap, attrs], i) => (
+		<div class="r4-cell">
+			<label class="ds-check"><input type="radio" name={`__v__-rs-${i}`} {...attrs} /> Label</label>
+			<span class="r4-cap">{cap}</span>
+		</div>
+	))}
+</div>
+
+<p class="r4-label">Sizes, next to a button – default 32px, large 44px for touch</p>
+<div class="r4-row">
+	<div class="ds-field r4-inline"><label class="ds-label" for="__v__-q1">Search decisions</label><span class="r4-with-btn"><input class="ds-input" id="__v__-q1" type="search" placeholder="e.g. links" /><button type="button" class="ds-btn ds-btn--secondary">Search</button></span></div>
+	<div class="ds-field r4-inline"><label class="ds-label" for="__v__-q2">Search decisions</label><span class="r4-with-btn"><input class="ds-input ds-input--lg" id="__v__-q2" type="search" placeholder="e.g. links" /><button type="button" class="ds-btn ds-btn--secondary ds-btn--lg">Search</button></span></div>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLInputElement>('input[data-indeterminate]').forEach((el) => { el.indeterminate = true; });
+</script>

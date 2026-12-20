@@ -113,6 +113,32 @@ function roundShapeCss() {
 		Object.entries(shapeVariants).map(([k, v]) => `.round-shape[data-shape='${k}'] {\n${shapeDecls(v)}\n}`).join('\n') + '\n';
 }
 
+/**
+ * Round 4 comparison: each component variant is plain CSS with the final class names
+ * (src/styles/variants/<group>/<key>.css), so promoting a pick is a copy into src/styles/components/.
+ * Here each file is nested under its own scope, and :hover / :focus-visible / :active also match
+ * [data-force~=…] so the page can show those states side by side.
+ */
+function roundComponentsCss() {
+	const dir = join(root, 'src/styles/variants');
+	if (!existsSync(dir)) return '';
+	let s = '/* Round 4 comparison scopes – generated */\n';
+	for (const group of readdirSync(dir).sort()) {
+		// The locked pick (src/styles/components/<group>.css) is shown too, as '<group>-picked'.
+		const files = readdirSync(join(dir, group)).filter((n) => n.endsWith('.css')).sort().map((n) => [n.replace('.css', ''), join(dir, group, n)]);
+		const picked = join(root, 'src/styles/components', `${group}.css`);
+		if (existsSync(picked)) files.unshift(['picked', picked]);
+		for (const [key, path] of files) {
+			const css = readFileSync(path, 'utf8')
+				.replace(/:hover/g, ':is(:hover, [data-force~="hover"])')
+				.replace(/:focus-visible/g, ':is(:focus-visible, [data-force~="focus"])')
+				.replace(/:active/g, ':is(:active, [data-force~="active"])');
+			s += `.r4[data-v='${group}-${key}'] {\n${css}\n}\n`;
+		}
+	}
+	return s;
+}
+
 const read = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : '');
 const componentsDir = join(root, 'src/styles/components');
 const components = existsSync(componentsDir)
@@ -142,6 +168,7 @@ out('src/styles/generated/tokens.css', tokens);
 out('src/styles/generated/round-colour.css', roundColourCss());
 out('src/styles/generated/round-type.css', roundTypeCss());
 out('src/styles/generated/round-shape.css', roundShapeCss());
+out('src/styles/generated/round-components.css', roundComponentsCss());
 out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 out('public/design-system.css', bundle);
 console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);

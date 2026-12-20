@@ -1,0 +1,107 @@
+---
+// Demo markup for the card + callout round. "__v__" is replaced per variant by Round4.astro.
+// Forced states use data-force (hover on the card, focus on the title link).
+const icon = {
+	info: '<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6.2v.1" stroke-linecap="round"/></svg>',
+	success: '<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+	warning: '<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.8 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>',
+	danger: '<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="m7.2 7.2 5.6 5.6m0-5.6-5.6 5.6" stroke-linecap="round"/></svg>',
+};
+const close = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8m0-8-8 8" stroke-linecap="round"/></svg>';
+const linkCards = [
+	['Default', {}, {}],
+	['Hover', { 'data-force': 'hover' }, {}],
+	['Focus (keyboard)', {}, { 'data-force': 'focus' }],
+];
+---
+<p class="r4-label">Card – content and actions</p>
+<div class="r4-grid r4-grid--wide">
+	<article class="ds-card">
+		<header class="ds-card-header">
+			<h3 class="ds-card-title">Spring onboarding survey</h3>
+			<p class="ds-card-meta">42 answers · closes 14 March</p>
+		</header>
+		<div class="ds-card-body"><p>New starters rate their first week. Two questions changed since the last round.</p></div>
+		<footer class="ds-card-footer">
+			<button class="ds-btn ds-btn--primary" type="button">Open results</button>
+			<button class="ds-btn ds-btn--secondary" type="button">Edit</button>
+		</footer>
+	</article>
+	<article class="ds-card">
+		<header class="ds-card-header">
+			<h3 class="ds-card-title">Interviews with the night-shift nursing team at Hospital del Mar, second round</h3>
+			<p class="ds-card-meta">Long title · wraps without breaking the card</p>
+		</header>
+		<div class="ds-card-body"><p>Eight sessions, notes tagged by theme.</p></div>
+	</article>
+</div>
+
+<p class="r4-label">Card as a link – the whole card is the target</p>
+<div class="r4-grid r4-grid--wide">
+	{linkCards.map(([cap, cardAttrs, linkAttrs]) => (
+		<article class="ds-card ds-card--link" {...cardAttrs}>
+			<header class="ds-card-header">
+				<h3 class="ds-card-title"><a href="#" {...linkAttrs}>Checkout usability test</a></h3>
+				<p class="ds-card-meta">{cap} · 6 participants</p>
+			</header>
+			<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+		</article>
+	))}
+</div>
+
+<p class="r4-label">Card – empty and loading</p>
+<div class="r4-grid r4-grid--wide">
+	<section class="ds-card ds-card--empty" aria-labelledby="__v__-empty">
+		<div class="ds-card-body">
+			<h3 class="ds-card-title" id="__v__-empty">No studies yet</h3>
+			<p>Studies you start or join show up here.</p>
+		</div>
+		<footer class="ds-card-footer"><button class="ds-btn ds-btn--secondary" type="button">Start a study</button></footer>
+	</section>
+	<article class="ds-card" aria-busy="true" aria-label="Loading study">
+		<header class="ds-card-header">
+			<span class="ds-skeleton ds-skeleton--title"></span>
+			<span class="ds-skeleton ds-skeleton--short"></span>
+		</header>
+		<div class="ds-card-body" style="display:grid;gap:var(--ds-space-2)">
+			<span class="ds-skeleton"></span>
+			<span class="ds-skeleton"></span>
+			<span class="ds-skeleton ds-skeleton--short"></span>
+		</div>
+	</article>
+</div>
+
+<p class="r4-label">Callout – info, success, warning, danger</p>
+<div class="r4-prose" style="display:grid;gap:var(--ds-space-3);max-width:44rem">
+	<div class="ds-callout ds-callout--info" role="note">
+		<Fragment set:html={icon.info} />
+		<div class="ds-callout-body">
+			<p class="ds-callout-title">Answers are anonymous</p>
+			<p>Names are removed before the team sees the results. <a href="#">How we handle answers</a></p>
+		</div>
+	</div>
+	<div class="ds-callout ds-callout--success" role="status">
+		<Fragment set:html={icon.success} />
+		<div class="ds-callout-body"><p>Survey published. People with the link can answer now.</p></div>
+		<button class="ds-btn ds-btn--ghost ds-btn--icon ds-callout-close" type="button" aria-label="Dismiss"><Fragment set:html={close} /></button>
+	</div>
+	<div class="ds-callout ds-callout--warning" role="note">
+		<Fragment set:html={icon.warning} />
+		<div class="ds-callout-body">
+			<p class="ds-callout-title">The survey closes in 2 days</p>
+			<p>Only 42 of 60 people have answered. A reminder usually brings in a third of the rest.</p>
+			<div class="ds-callout-actions">
+				<button class="ds-btn ds-btn--secondary" type="button">Send a reminder</button>
+				<button class="ds-btn ds-btn--ghost" type="button">Extend by a week</button>
+			</div>
+		</div>
+	</div>
+	<div class="ds-callout ds-callout--danger" role="alert">
+		<Fragment set:html={icon.danger} />
+		<div class="ds-callout-body">
+			<p class="ds-callout-title">The export failed</p>
+			<p>The file was bigger than 25 MB. Export one month at a time, or <a href="#">ask for a full export</a>.</p>
+		</div>
+		<button class="ds-btn ds-btn--ghost ds-btn--icon ds-callout-close" type="button" aria-label="Dismiss"><Fragment set:html={close} /></button>
+	</div>
+</div>

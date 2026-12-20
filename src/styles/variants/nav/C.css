@@ -1,0 +1,58 @@
+/* Header and navigation – layout shared by every variant.
+   The header is a size container: below 46rem the nav hides behind a Menu button (aria-expanded,
+   toggled by the page's script), so it adapts to the space it gets, not to the window. */
+.ds-header {
+	container: ds-header / inline-size;
+	display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--ds-space-4);
+	min-block-size: 3.5rem; padding: 0 var(--ds-space-4); color: var(--ds-color-text);
+}
+.ds-header-brand {
+	display: inline-flex; align-items: baseline; gap: var(--ds-space-2); white-space: nowrap;
+	font-size: var(--ds-text-lg); font-weight: var(--ds-weight-bold); color: var(--ds-color-text); text-decoration: none;
+	border-radius: var(--ds-radius-sm);
+}
+.ds-header-brand span { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-regular); color: var(--ds-color-text-muted); }
+.ds-header-brand:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-header-actions { display: flex; align-items: center; gap: var(--ds-space-2); margin-inline-start: auto; }
+.ds-header-menu { display: none; }
+.ds-nav ul { display: flex; gap: var(--ds-space-1); margin: 0; padding: 0; list-style: none; }
+.ds-nav-link {
+	display: inline-flex; align-items: center; min-block-size: var(--ds-control-height); padding: 0 var(--ds-space-3);
+	font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); white-space: nowrap;
+	color: var(--ds-color-text-muted); text-decoration: none; border-radius: var(--ds-radius-md);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-nav-link:hover, .ds-nav-link[aria-current="page"] { color: var(--ds-color-text); }
+.ds-nav-link[aria-current="page"] { font-weight: var(--ds-weight-semibold); }
+.ds-nav-link:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
+@container ds-header (max-width: 46rem) {
+	.ds-header-menu { display: inline-flex; order: 2; }
+	.ds-header-actions { order: 1; }
+	.ds-header > .ds-nav { display: none; order: 3; flex-basis: 100%; padding-block: var(--ds-space-2); }
+	.ds-header:has(.ds-header-menu[aria-expanded="true"]) > .ds-nav { display: block; }
+	.ds-header > .ds-nav ul { flex-direction: column; }
+	.ds-header > .ds-nav .ds-nav-link { display: flex; }
+}
+/* Side navigation: a vertical list for sections inside one area. */
+.ds-sidenav { display: flex; flex-direction: column; gap: var(--ds-space-2); inline-size: min(100%, 15rem); }
+.ds-sidenav-heading {
+	margin: 0; padding: 0 var(--ds-space-3); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold);
+	text-transform: uppercase; letter-spacing: 0.04em; color: var(--ds-color-text-muted);
+}
+.ds-sidenav ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ds-sidenav .ds-nav-link { display: flex; }
+
+/* C – Segmented: the links sit in a grey track and the current page is a raised white segment, like a
+   switch set to one position; the side nav is the same track, vertical. */
+.ds-header { background: var(--ds-color-surface); border-block-end: 1px solid var(--ds-color-border-subtle); }
+.ds-nav ul, .ds-sidenav ul { padding: 3px; gap: 2px; background: var(--ds-color-surface-sunken); border-radius: var(--ds-radius-lg); }
+.ds-nav-link { min-block-size: calc(var(--ds-control-height) - 4px); }
+.ds-nav-link:hover { background: var(--ds-color-border-subtle); }
+.ds-nav-link[aria-current="page"] {
+	background: var(--ds-color-surface); color: var(--ds-color-text);
+	box-shadow: 0 0 0 1px var(--ds-color-border-subtle), var(--ds-shadow-1);
+}
+@container ds-header (max-width: 46rem) {
+	.ds-header .ds-nav-link { min-block-size: var(--ds-control-height-lg); }
+}

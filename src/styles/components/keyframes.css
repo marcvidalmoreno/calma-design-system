@@ -1,0 +1,3 @@
+/* Shared motion for components. Durations come from tokens, so reduced motion stops them. */
+@keyframes ds-spin { to { transform: rotate(1turn); } }
+@keyframes ds-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }

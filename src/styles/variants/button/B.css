@@ -1,0 +1,52 @@
+/* Button – layout shared by every variant */
+.ds-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+	block-size: var(--ds-control-height); padding: 0 var(--ds-control-pad-x);
+	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); line-height: 1;
+	white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+	border: 1px solid transparent; border-radius: var(--ds-radius-md);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard),
+		border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-btn svg { inline-size: 1em; block-size: 1em; flex: none; }
+.ds-btn--lg { block-size: var(--ds-control-height-lg); padding: 0 var(--ds-control-pad-x-lg); font-size: var(--ds-text-base); }
+.ds-btn--icon { padding: 0; inline-size: var(--ds-control-height); }
+.ds-btn--icon.ds-btn--lg { inline-size: var(--ds-control-height-lg); }
+.ds-btn:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* Loading: keep the label (the width must not jump), add a spinner, block repeat clicks. */
+.ds-btn[aria-busy="true"] { pointer-events: none; }
+.ds-btn[aria-busy="true"]::before {
+	content: ""; inline-size: 0.9em; block-size: 0.9em; flex: none; border-radius: 50%;
+	border: 2px solid currentColor; border-inline-end-color: transparent;
+	animation: ds-spin calc(var(--ds-duration-slow) * 3.5) linear infinite;
+}
+
+/* B – Tonal: one filled action; secondary actions sit on a soft accent tint, no borders. */
+.ds-btn--primary { background: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+.ds-btn--primary:hover { background: var(--ds-color-accent-hover); }
+.ds-btn--primary:active { background: var(--ds-color-accent-hover); transform: scale(0.98); }
+.ds-btn--secondary { background: var(--ds-color-accent-soft); color: var(--ds-color-accent-soft-text); }
+.ds-btn--secondary:hover { background: color-mix(in oklab, var(--ds-color-accent-soft), var(--ds-color-accent) 14%); }
+.ds-btn--secondary:active { background: color-mix(in oklab, var(--ds-color-accent-soft), var(--ds-color-accent) 22%); transform: scale(0.98); }
+.ds-btn--ghost { background: transparent; color: var(--ds-color-accent); }
+.ds-btn--ghost:hover, .ds-btn--ghost:active { background: var(--ds-color-accent-soft); color: var(--ds-color-accent-soft-text); }
+.ds-btn--danger { background: var(--ds-color-danger-soft); color: var(--ds-color-danger); }
+.ds-btn--danger:hover, .ds-btn--danger:active { background: var(--ds-color-danger); color: var(--ds-color-on-danger); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] {
+	background: var(--ds-color-surface-sunken); color: var(--ds-color-text-muted); transform: none; cursor: not-allowed;
+}
+.ds-btn { transition-property: background-color, color, transform; }
+
+/* Links: a light underline that fills in on hover – present, but quieter than the text. */
+.ds a:not([class]), .ds-link {
+	color: var(--ds-color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+	text-decoration-color: color-mix(in oklab, var(--ds-color-accent), transparent 55%);
+	transition: text-decoration-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds a:not([class]):hover, .ds-link:hover { color: var(--ds-color-accent-hover); text-decoration-color: currentColor; }
+.ds a:not([class]):focus-visible, .ds-link:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
+.ds-link--standalone { font-weight: var(--ds-weight-semibold); text-decoration: none; }
+.ds-link--standalone:hover { text-decoration: underline; }
+.ds-btn--ghost:disabled, .ds-btn--ghost[aria-disabled="true"] { background: transparent; }

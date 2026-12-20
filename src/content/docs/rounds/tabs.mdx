@@ -1,0 +1,16 @@
+---
+title: Round 4g – tabs
+description: Three ways to switch between views of the same thing.
+sidebar:
+  order: 10
+---
+import Round4 from '../../../components/Round4.astro';
+import TabsDemo from '../../../components/round4/TabsDemo.astro';
+
+Tabs switch views without leaving the page, so they must say two things at once: which view is showing, and that the
+panel below belongs to that tab (Gestalt connectedness). The three variants share markup (the ARIA tabs pattern, only
+the selected tab in the Tab order), a fixed font weight so the row never shifts, counts as badges, disabled, empty and
+loading panels, and sideways scrolling when tabs do not fit. Hover and focus are frozen so they can be compared. Use
+the theme switch at the top to check dark mode.
+
+<Round4 group="tabs"><TabsDemo /></Round4>

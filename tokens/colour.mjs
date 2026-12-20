@@ -58,6 +58,8 @@ export const semantic = {
 		warning: ['amber', 700],
 		'warning-soft': ['amber', 100],
 		danger: ['red', 700],
+		'danger-hover': ['red', 800],
+		'on-danger': '#ffffff',
 		'danger-soft': ['red', 100],
 	},
 	dark: {
@@ -79,6 +81,8 @@ export const semantic = {
 		warning: ['amber', 300],
 		'warning-soft': ['amber', 900],
 		danger: ['red', 300],
+		'danger-hover': ['red', 200],
+		'on-danger': ['neutral', 950],
 		'danger-soft': ['red', 900],
 	},
 };
@@ -116,6 +120,8 @@ export const pairs = [
 	]),
 	['on-accent', 'accent', 'text'],
 	['on-accent', 'accent-hover', 'text'],
+	['on-danger', 'danger', 'text'], // destructive buttons
+	['on-danger', 'danger-hover', 'text'],
 	['accent-soft-text', 'accent-soft', 'text'],
 	['text', 'accent-soft', 'text'],
 	['success', 'success-soft', 'text'],

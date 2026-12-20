@@ -19,6 +19,8 @@
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
   --ds-color-danger: #8c2622;
+  --ds-color-danger-hover: #691a17;
+  --ds-color-on-danger: #ffffff;
   --ds-color-danger-soft: #ffe5e1;
 }
 .round-colour[data-variant='A'][data-scheme='dark'] {
@@ -41,6 +43,8 @@
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
   --ds-color-danger: #f7aaa1;
+  --ds-color-danger-hover: #ffccc6;
+  --ds-color-on-danger: #1a1814;
   --ds-color-danger-soft: #47110e;
 }
 .round-colour[data-variant='B'][data-scheme='light'] {
@@ -63,6 +67,8 @@
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
   --ds-color-danger: #8c2622;
+  --ds-color-danger-hover: #691a17;
+  --ds-color-on-danger: #ffffff;
   --ds-color-danger-soft: #ffe5e1;
 }
 .round-colour[data-variant='B'][data-scheme='dark'] {
@@ -85,6 +91,8 @@
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
   --ds-color-danger: #f7aaa1;
+  --ds-color-danger-hover: #ffccc6;
+  --ds-color-on-danger: #191816;
   --ds-color-danger-soft: #47110e;
 }
 .round-colour[data-variant='C'][data-scheme='light'] {
@@ -107,6 +115,8 @@
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
   --ds-color-danger: #8c2622;
+  --ds-color-danger-hover: #691a17;
+  --ds-color-on-danger: #ffffff;
   --ds-color-danger-soft: #ffe5e1;
 }
 .round-colour[data-variant='C'][data-scheme='dark'] {
@@ -129,5 +139,7 @@
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
   --ds-color-danger: #f7aaa1;
+  --ds-color-danger-hover: #ffccc6;
+  --ds-color-on-danger: #1c1712;
   --ds-color-danger-soft: #47110e;
 }

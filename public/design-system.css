@@ -151,6 +151,11 @@
   --ds-control-pad-x: 0.75rem;
   --ds-control-gap: 0.5rem;
   --ds-card-pad: 1rem;
+  --ds-control-height-lg: 2.75rem;
+  --ds-control-pad-x-lg: 1rem;
+  --ds-shadow-edge: inset 0 -2px 0 rgb(0 0 0 / 0.22);
+  --ds-shadow-pressed: inset 0 1px 2px rgb(0 0 0 / 0.28);
+  --ds-shadow-pressed-soft: inset 0 1px 2px rgb(0 0 0 / 0.12);
 
   /* semantic: light (default) */
   color-scheme: light;
@@ -172,6 +177,8 @@
   --ds-color-warning: var(--ds-amber-700);
   --ds-color-warning-soft: var(--ds-amber-100);
   --ds-color-danger: var(--ds-red-700);
+  --ds-color-danger-hover: var(--ds-red-800);
+  --ds-color-on-danger: #ffffff;
   --ds-color-danger-soft: var(--ds-red-100);
 }
 @media (prefers-color-scheme: dark) {
@@ -195,6 +202,8 @@
     --ds-color-warning: var(--ds-amber-300);
     --ds-color-warning-soft: var(--ds-amber-900);
     --ds-color-danger: var(--ds-red-300);
+    --ds-color-danger-hover: var(--ds-red-200);
+    --ds-color-on-danger: var(--ds-neutral-950);
     --ds-color-danger-soft: var(--ds-red-900);
   }
 }
@@ -218,6 +227,8 @@
   --ds-color-warning: var(--ds-amber-300);
   --ds-color-warning-soft: var(--ds-amber-900);
   --ds-color-danger: var(--ds-red-300);
+  --ds-color-danger-hover: var(--ds-red-200);
+  --ds-color-on-danger: var(--ds-neutral-950);
   --ds-color-danger-soft: var(--ds-red-900);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -273,4 +284,394 @@
 }
 
 @layer ds.components {
+/* ── components/button.css ── */
+/* Button – layout shared by every variant */
+.ds-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: var(--ds-space-2);
+	block-size: var(--ds-control-height); padding: 0 var(--ds-control-pad-x);
+	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); line-height: 1;
+	white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+	border: 1px solid transparent; border-radius: var(--ds-radius-md);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard),
+		border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-btn svg { inline-size: 1em; block-size: 1em; flex: none; }
+.ds-btn--lg { block-size: var(--ds-control-height-lg); padding: 0 var(--ds-control-pad-x-lg); font-size: var(--ds-text-base); }
+.ds-btn--icon { padding: 0; inline-size: var(--ds-control-height); }
+.ds-btn--icon.ds-btn--lg { inline-size: var(--ds-control-height-lg); }
+.ds-btn:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* Loading: keep the label (the width must not jump), add a spinner, block repeat clicks. */
+.ds-btn[aria-busy="true"] { pointer-events: none; }
+.ds-btn[aria-busy="true"]::before {
+	content: ""; inline-size: 0.9em; block-size: 0.9em; flex: none; border-radius: 50%;
+	border: 2px solid currentColor; border-inline-end-color: transparent;
+	animation: ds-spin calc(var(--ds-duration-slow) * 3.5) linear infinite;
+}
+
+/* Picked: A – Solid & outline, with C's weighted primary C's outlined danger and an underline on ghost hover (round 4a, 2026-12-20).
+   One filled action with a pressable bottom edge; the rest outlined. */
+.ds-btn--primary {
+	background: var(--ds-color-accent); color: var(--ds-color-on-accent);
+	box-shadow: var(--ds-shadow-edge), var(--ds-shadow-1);
+}
+.ds-btn--primary:hover { background: var(--ds-color-accent-hover); }
+.ds-btn--primary:active { background: var(--ds-color-accent-hover); box-shadow: var(--ds-shadow-pressed); }
+.ds-btn--secondary { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
+.ds-btn--secondary:hover { background: var(--ds-color-surface-sunken); }
+.ds-btn--secondary:active { background: var(--ds-color-surface-sunken); box-shadow: var(--ds-shadow-pressed-soft); }
+.ds-btn--ghost {
+	background: transparent; color: var(--ds-color-text);
+	text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em;
+}
+.ds-btn--ghost:hover, .ds-btn--ghost:active { background: var(--ds-color-surface-sunken); text-decoration-color: currentColor; }
+.ds-btn--ghost:disabled { text-decoration: none; }
+.ds-btn--danger { background: transparent; border-color: var(--ds-color-danger); color: var(--ds-color-danger); }
+.ds-btn--danger:hover, .ds-btn--danger:active { background: var(--ds-color-danger-soft); }
+.ds-btn:disabled, .ds-btn[aria-disabled="true"] {
+	background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle);
+	color: var(--ds-color-text-muted); box-shadow: none; cursor: not-allowed;
+}
+
+/* Links: always underlined, so they never depend on colour alone (WCAG 1.4.1). */
+.ds a:not([class]), .ds-link {
+	color: var(--ds-color-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em;
+}
+.ds a:not([class]):hover, .ds-link:hover { color: var(--ds-color-accent-hover); text-decoration-thickness: 2px; }
+.ds a:not([class]):focus-visible, .ds-link:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
+.ds-link--standalone { font-weight: var(--ds-weight-semibold); }
+.ds-btn--ghost:disabled, .ds-btn--ghost[aria-disabled="true"] { background: transparent; border-color: transparent; }
+
+/* ── components/card.css ── */
+/* Card and callout – layout shared by every variant */
+.ds-card {
+	position: relative; display: flex; flex-direction: column; gap: var(--ds-space-3); min-inline-size: 0;
+	padding: var(--ds-card-pad); border-radius: var(--ds-radius-lg);
+	background: var(--ds-color-surface); color: var(--ds-color-text);
+	transition: border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-base) var(--ds-ease-standard),
+		transform var(--ds-duration-base) var(--ds-ease-standard);
+}
+.ds-card > * { margin: 0; }
+.ds-card-header { display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.ds-card-title { margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
+.ds-card-meta { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-card-body > :last-child { margin-bottom: 0; }
+.ds-card-footer { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: auto; }
+/* Whole-card link: one real link in the title, stretched over the card by ::before,
+   so screen readers hear one link (the title) and the whole card is the target. */
+.ds-card--link .ds-card-title a { color: inherit; text-underline-offset: 0.18em; }
+.ds-card--link .ds-card-title a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.ds-card--link .ds-card-title a:focus-visible { outline: none; }
+.ds-card--link:has(.ds-card-title a:focus-visible) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-card--link :is(.ds-card-footer, .ds-card-body) :is(a, button) { position: relative; z-index: 1; }
+/* Empty: say what is missing and offer the next step. */
+.ds-card--empty { align-items: center; justify-content: center; text-align: center; color: var(--ds-color-text-muted); }
+.ds-card--empty .ds-card-title { color: var(--ds-color-text); font-size: var(--ds-text-base); }
+/* Loading: grey bars in the shape of the content, so the layout does not jump when it arrives. */
+.ds-skeleton {
+	display: block; block-size: 0.8em; border-radius: var(--ds-radius-sm);
+	background: linear-gradient(90deg, var(--ds-color-surface-sunken) 30%, var(--ds-color-border-subtle) 50%, var(--ds-color-surface-sunken) 70%);
+	background-size: 200% 100%; animation: ds-shimmer calc(var(--ds-duration-slow) * 7) linear infinite;
+}
+.ds-skeleton--title { block-size: 1.1em; inline-size: 60%; }
+.ds-skeleton--short { inline-size: 40%; }
+
+.ds-callout {
+	--_ink: var(--ds-color-accent-soft-text); --_edge: var(--ds-color-accent); --_soft: var(--ds-color-accent-soft);
+	display: grid; grid-template-columns: auto 1fr auto; gap: var(--ds-space-3); align-items: start;
+	padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-md);
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text);
+}
+.ds-callout--success { --_ink: var(--ds-color-success); --_edge: var(--ds-color-success); --_soft: var(--ds-color-success-soft); }
+.ds-callout--warning { --_ink: var(--ds-color-warning); --_edge: var(--ds-color-warning); --_soft: var(--ds-color-warning-soft); }
+.ds-callout--danger { --_ink: var(--ds-color-danger); --_edge: var(--ds-color-danger); --_soft: var(--ds-color-danger-soft); }
+.ds-callout-icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+.ds-callout-body { min-inline-size: 0; }
+.ds-callout-body > * { margin: 0; }
+.ds-callout-body > * + * { margin-top: var(--ds-space-1); }
+.ds-callout-title { font-weight: var(--ds-weight-semibold); }
+.ds-callout-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3) !important; }
+.ds-callout-close { margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-2)) 0 0; }
+
+/* Picked: A – Outlined & tinted, with a coloured bar on the callout's leading side (round 4c, 2026-12-20).
+   Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */
+.ds-card { border: 1px solid var(--ds-color-border-subtle); }
+.ds-card--link .ds-card-title a { text-decoration: underline; text-decoration-thickness: 1px; }
+.ds-card--link:hover { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-2); }
+.ds-card--link:hover .ds-card-title a { text-decoration-thickness: 2px; }
+.ds-card--empty { border-style: dashed; border-color: var(--ds-color-border); background: transparent; }
+.ds-callout {
+	background: var(--_soft); border-radius: var(--ds-radius-sm);
+	box-shadow: inset 4px 0 0 var(--_edge); padding-inline-start: calc(var(--ds-space-4) + 4px);
+}
+.ds-callout-icon { color: var(--_ink); }
+
+/* ── components/field.css ── */
+/* Picked: C – Guided (round 4b, 2026-12-20). */
+/* Form fields – layout shared by every variant.
+   Inputs use the base text size (16px): smaller text makes iOS zoom the page on focus. */
+.ds-field { display: flex; flex-direction: column; gap: var(--ds-space-1); min-inline-size: 0; }
+.ds-label { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); color: var(--ds-color-text); }
+.ds-label-note { font-weight: var(--ds-weight-regular); color: var(--ds-color-text-muted); }
+.ds-hint { margin: 0; font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); }
+.ds-field-error { margin: 0; display: flex; align-items: flex-start; gap: var(--ds-space-1); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); color: var(--ds-color-danger); }
+.ds-field-error::before {
+	content: "!"; flex: none; display: inline-grid; place-items: center; inline-size: 1.15em; block-size: 1.15em; margin-block-start: 0.1em;
+	border-radius: 50%; background: var(--ds-color-danger); color: var(--ds-color-on-danger); font-size: 0.85em; line-height: 1;
+}
+.ds-input, .ds-select select {
+	box-sizing: border-box; inline-size: 100%; block-size: var(--ds-control-height); margin: 0; padding: 0 var(--ds-space-3);
+	font: inherit; font-size: var(--ds-text-base); line-height: var(--ds-leading-sm); color: var(--ds-color-text);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard),
+		border-color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-height) * 2.5); padding-block: var(--ds-space-2); resize: vertical; }
+.ds-input::placeholder { color: var(--ds-color-text-muted); opacity: 1; }
+.ds-input--lg, .ds-select--lg select { block-size: var(--ds-control-height-lg); }
+.ds-input:disabled, .ds-select select:disabled { cursor: not-allowed; }
+.ds-select { position: relative; display: block; }
+.ds-select select { appearance: none; padding-inline-end: calc(var(--ds-space-3) * 2 + 0.5em); cursor: pointer; }
+.ds-select::after {
+	content: ""; position: absolute; inset-inline-end: calc(var(--ds-space-3) + 0.1em); inset-block-start: 50%; pointer-events: none;
+	inline-size: 0.45em; block-size: 0.45em; border-inline-end: 1.5px solid; border-block-end: 1.5px solid;
+	color: var(--ds-color-text-muted); transform: translateY(-70%) rotate(45deg);
+}
+.ds-fieldset { margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: var(--ds-space-2); min-inline-size: 0; }
+.ds-fieldset > legend { padding: 0; margin-block-end: var(--ds-space-2); font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); }
+.ds-check { display: flex; align-items: flex-start; gap: var(--ds-space-2); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); cursor: pointer; }
+.ds-check input {
+	appearance: none; flex: none; display: inline-grid; place-content: center; margin: 0.05em 0 0;
+	inline-size: 1.15rem; block-size: 1.15rem; cursor: pointer;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-check input::before { content: ""; inline-size: 0.7em; block-size: 0.7em; transform: scale(0); transition: transform var(--ds-duration-fast) var(--ds-ease-enter); }
+.ds-check input[type="checkbox"]::before { clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%); background: var(--ds-color-on-accent); }
+.ds-check input[type="checkbox"]:indeterminate::before { clip-path: inset(40% 5%); }
+.ds-check input[type="radio"] { border-radius: 50%; }
+.ds-check input[type="radio"]::before { inline-size: 0.5em; block-size: 0.5em; border-radius: 50%; background: var(--ds-color-on-accent); }
+.ds-check input:checked::before, .ds-check input[type="checkbox"]:indeterminate::before { transform: scale(1); }
+.ds-check input:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-check:has(input:disabled) { color: var(--ds-color-text-muted); cursor: not-allowed; }
+.ds-check input:disabled { cursor: not-allowed; }
+
+/* C – Guided: hint and error sit above the field, so they are read before typing; a red bar marks
+   the whole field in error; checkboxes and radios become full-width tiles (bigger targets).
+   Visual order only: the markup keeps label, field, hint, error, all tied with aria-describedby. */
+.ds-field { gap: var(--ds-space-1); }
+.ds-field > .ds-label { order: 1; }
+.ds-field > .ds-hint { order: 2; }
+.ds-field > .ds-field-error { order: 3; }
+.ds-field > .ds-input, .ds-field > .ds-select { order: 4; margin-block-start: var(--ds-space-1); }
+.ds-field:has([aria-invalid="true"]) { border-inline-start: 3px solid var(--ds-color-danger); padding-inline-start: var(--ds-space-3); }
+.ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
+.ds-input:hover, .ds-select select:hover { border-color: var(--ds-color-text-muted); }
+.ds-input:focus-visible, .ds-select select:focus-visible {
+	outline: none; border-color: var(--ds-color-accent);
+	box-shadow: 0 0 0 1px var(--ds-color-accent), 0 0 0 4px var(--ds-color-accent-soft);
+}
+.ds-input[aria-invalid="true"], .ds-select select[aria-invalid="true"] { border-color: var(--ds-color-danger); box-shadow: 0 0 0 1px var(--ds-color-danger); }
+.ds-input:disabled, .ds-select select:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); color: var(--ds-color-text-muted); }
+.ds-input[readonly] { background: var(--ds-color-surface-sunken); }
+.ds-fieldset .ds-check {
+	padding: var(--ds-space-3); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md); background: var(--ds-color-surface);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-fieldset .ds-check:hover { border-color: var(--ds-color-border); }
+.ds-fieldset .ds-check:has(input:checked) { border-color: var(--ds-color-accent); background: var(--ds-color-accent-soft); }
+.ds-fieldset .ds-check:has(input:disabled) { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
+.ds-fieldset .ds-check:has(input[aria-invalid="true"]) { border-color: var(--ds-color-danger); }
+.ds-check input { background: var(--ds-color-surface); border: 1.5px solid var(--ds-color-border); border-radius: var(--ds-radius-sm); }
+.ds-check input[type="radio"] { border-radius: 50%; }
+.ds-check input:hover { border-color: var(--ds-color-text-muted); }
+.ds-check input:checked, .ds-check input[type="checkbox"]:indeterminate { background: var(--ds-color-accent); border-color: var(--ds-color-accent); }
+.ds-check input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
+.ds-check input:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
+.ds-check input:disabled:checked { background: var(--ds-color-border); }
+
+/* ── components/keyframes.css ── */
+/* Shared motion for components. Durations come from tokens, so reduced motion stops them. */
+@keyframes ds-spin { to { transform: rotate(1turn); } }
+@keyframes ds-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* ── components/nav.css ── */
+/* Header and navigation – layout shared by every variant.
+   The header is a size container: below 46rem the nav hides behind a Menu button (aria-expanded,
+   toggled by the page's script), so it adapts to the space it gets, not to the window. */
+.ds-header {
+	container: ds-header / inline-size;
+	display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--ds-space-4);
+	min-block-size: 3.5rem; padding: 0 var(--ds-space-4); color: var(--ds-color-text);
+}
+.ds-header-brand {
+	display: inline-flex; align-items: baseline; gap: var(--ds-space-2); white-space: nowrap;
+	font-size: var(--ds-text-lg); font-weight: var(--ds-weight-bold); color: var(--ds-color-text); text-decoration: none;
+	border-radius: var(--ds-radius-sm);
+}
+.ds-header-brand span { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-regular); color: var(--ds-color-text-muted); }
+.ds-header-brand:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-header-actions { display: flex; align-items: center; gap: var(--ds-space-2); margin-inline-start: auto; }
+.ds-header-menu { display: none; }
+.ds-nav ul { display: flex; gap: var(--ds-space-1); margin: 0; padding: 0; list-style: none; }
+.ds-nav-link {
+	display: inline-flex; align-items: center; min-block-size: var(--ds-control-height); padding: 0 var(--ds-space-3);
+	font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); white-space: nowrap;
+	color: var(--ds-color-text-muted); text-decoration: none; border-radius: var(--ds-radius-md);
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-nav-link:hover, .ds-nav-link[aria-current="page"] { color: var(--ds-color-text); }
+.ds-nav-link[aria-current="page"] { font-weight: var(--ds-weight-semibold); }
+.ds-nav-link:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
+@container ds-header (max-width: 46rem) {
+	.ds-header-menu { display: inline-flex; order: 2; }
+	.ds-header-actions { order: 1; }
+	.ds-header > .ds-nav { display: none; order: 3; flex-basis: 100%; padding-block: var(--ds-space-2); }
+	.ds-header:has(.ds-header-menu[aria-expanded="true"]) > .ds-nav { display: block; }
+	.ds-header > .ds-nav ul { flex-direction: column; }
+	.ds-header > .ds-nav .ds-nav-link { display: flex; }
+}
+/* Side navigation: a vertical list for sections inside one area. */
+.ds-sidenav { display: flex; flex-direction: column; gap: var(--ds-space-2); inline-size: min(100%, 15rem); }
+.ds-sidenav-heading {
+	margin: 0; padding: 0 var(--ds-space-3); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold);
+	text-transform: uppercase; letter-spacing: 0.04em; color: var(--ds-color-text-muted);
+}
+.ds-sidenav ul { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.ds-sidenav .ds-nav-link { display: flex; }
+
+/* Picked: A – Underline, tweaked to A1 (round 4f, 2026-12-20): the current page is marked by a dark line and a grey fill, no cobalt. */
+.ds-header { background: var(--ds-color-surface); border-block-end: 1px solid var(--ds-color-border-subtle); }
+@container ds-header (min-width: 46.01rem) { .ds-header > .ds-nav { align-self: stretch; display: flex; } }
+.ds-header .ds-nav-link { min-block-size: 3.5rem; block-size: 100%; border-radius: 0; box-shadow: inset 0 -2px 0 transparent; }
+.ds-header .ds-nav-link:hover { box-shadow: inset 0 -2px 0 var(--ds-color-border); }
+.ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+@container ds-header (max-width: 46rem) {
+	.ds-header .ds-nav-link { min-block-size: var(--ds-control-height-lg); box-shadow: inset 2px 0 0 transparent; }
+	.ds-header .ds-nav-link:hover { box-shadow: inset 2px 0 0 var(--ds-color-border); }
+	.ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); }
+}
+.ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset 2px 0 0 var(--ds-color-border-subtle); }
+.ds-sidenav .ds-nav-link:hover { box-shadow: inset 2px 0 0 var(--ds-color-border); }
+.ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+
+/* ── components/table.css ── */
+/* Table – layout shared by every variant */
+.ds-table-wrap { max-inline-size: 100%; overflow-x: auto; }
+.ds-table-wrap:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+.ds-table {
+	inline-size: 100%; border-collapse: separate; border-spacing: 0;
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text);
+	font-variant-numeric: tabular-nums;
+}
+.ds-table caption {
+	caption-side: top; text-align: start; padding-block-end: var(--ds-space-2);
+	font-size: var(--ds-text-base); font-weight: var(--ds-weight-semibold);
+}
+.ds-table :is(th, td) { padding: var(--ds-space-2) var(--ds-space-3); text-align: start; vertical-align: top; }
+.ds-table thead th { font-weight: var(--ds-weight-semibold); white-space: nowrap; vertical-align: bottom; }
+.ds-table tbody th { font-weight: var(--ds-weight-medium); }
+.ds-table tbody tr { transition: background-color var(--ds-duration-fast) var(--ds-ease-standard); }
+.ds-table :is(th, td).ds-num { text-align: end; }
+/* Row selection: a checkbox in the first cell; the row is styled from the checkbox, no extra class. */
+.ds-table :is(th, td).ds-table-select { inline-size: 1px; padding-inline-end: 0; }
+.ds-table .ds-check { display: inline-flex; vertical-align: middle; }
+/* Sortable header: a real button, aria-sort on the th says the current order. */
+.ds-table-sort {
+	display: inline-flex; align-items: center; gap: var(--ds-space-1); padding: 0; margin: 0;
+	font: inherit; color: inherit; text-transform: inherit; letter-spacing: inherit;
+	background: none; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer;
+}
+.ds-table-sort::after { content: "↕" / ""; color: var(--ds-color-text-muted); font-weight: var(--ds-weight-regular); }
+[aria-sort="ascending"] > .ds-table-sort::after { content: "↑" / ""; color: inherit; }
+[aria-sort="descending"] > .ds-table-sort::after { content: "↓" / ""; color: inherit; }
+.ds-table-sort:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.ds-table-sort:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* Empty: one cell across the table that says why and what to do. */
+.ds-table td.ds-table-empty { padding-block: var(--ds-space-8); text-align: center; color: var(--ds-color-text-muted); }
+.ds-table td.ds-table-empty > * { margin: 0 auto; }
+.ds-table td.ds-table-empty > * + * { margin-top: var(--ds-space-3); }
+.ds-table .ds-skeleton { margin-block: 0.35em; }
+
+/* Picked: A – Lined (round 4d, 2026-12-20). Thin lines between rows, a firmer line under the header, no fills. */
+.ds-table thead th { color: var(--ds-color-text-muted); border-block-end: 1px solid var(--ds-color-border); }
+.ds-table tbody :is(th, td) { border-block-end: 1px solid var(--ds-color-border-subtle); }
+.ds-table tbody tr:hover { background: var(--ds-color-surface-sunken); }
+.ds-table tbody tr:has(.ds-table-select input:checked) { background: var(--ds-color-accent-soft); }
+
+/* ── components/tabs.css ── */
+/* Tabs – layout shared by every variant. ARIA tabs pattern: role="tablist" / "tab" / "tabpanel",
+   aria-selected on the current tab; arrow keys move between tabs (page script). Weight never changes
+   on selection, so the row does not shift. Too many tabs scroll sideways inside the list. */
+.ds-tablist { display: flex; gap: var(--ds-space-1); overflow-x: auto; scrollbar-width: thin; }
+.ds-tab {
+	display: inline-flex; align-items: center; gap: var(--ds-space-2); flex: none;
+	min-block-size: 2.5rem; padding: 0 var(--ds-space-3); margin: 0;
+	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); white-space: nowrap;
+	color: var(--ds-color-text-muted); background: none; border: 0; cursor: pointer;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
+		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-tab:hover, .ds-tab[aria-selected="true"] { color: var(--ds-color-text); }
+.ds-tab:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
+.ds-tab:disabled { color: var(--ds-color-text-muted); opacity: 0.55; cursor: not-allowed; }
+.ds-tabpanel { padding-block: var(--ds-space-4); }
+.ds-tabpanel > :last-child { margin-bottom: 0; }
+.ds-tabpanel:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+
+/* Picked: A – Line (round 4g, 2026-12-20). The same language as the navigation (4f): a thin rule under the row, the current tab marked by
+   a dark line and a grey fill, hover by a grey line. */
+.ds-tablist { gap: 0; box-shadow: inset 0 -1px 0 var(--ds-color-border-subtle); }
+.ds-tab { border-start-start-radius: var(--ds-radius-sm); border-start-end-radius: var(--ds-radius-sm); box-shadow: inset 0 -2px 0 transparent; }
+.ds-tab:hover { box-shadow: inset 0 -2px 0 var(--ds-color-border); }
+.ds-tab[aria-selected="true"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); }
+.ds-tab:disabled { box-shadow: none; background: none; }
+
+/* ── components/tag.css ── */
+/* Tag and badge – layout shared by every variant.
+   Tag: a short label (status, category). As a <button> it is a filter chip (aria-pressed) or holds a remove button.
+   Badge: a count or a dot attached to something else. */
+.ds-tag {
+	--_ink: var(--ds-color-text); --_soft: var(--ds-color-border-subtle); --_edge: var(--ds-color-border);
+	display: inline-flex; align-items: center; gap: var(--ds-space-1); vertical-align: middle;
+	min-block-size: 1.5rem; padding: 0 var(--ds-space-2); max-inline-size: 100%;
+	font: inherit; font-size: var(--ds-text-xs); line-height: 1.2; font-weight: var(--ds-weight-medium); white-space: nowrap;
+	border: 1px solid transparent;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-tag--accent { --_ink: var(--ds-color-accent-soft-text); --_soft: var(--ds-color-accent-soft); --_edge: var(--ds-color-accent); }
+.ds-tag--success { --_ink: var(--ds-color-success); --_soft: var(--ds-color-success-soft); --_edge: var(--ds-color-success); }
+.ds-tag--warning { --_ink: var(--ds-color-warning); --_soft: var(--ds-color-warning-soft); --_edge: var(--ds-color-warning); }
+.ds-tag--danger { --_ink: var(--ds-color-danger); --_soft: var(--ds-color-danger-soft); --_edge: var(--ds-color-danger); }
+button.ds-tag { cursor: pointer; }
+.ds-tag:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted); background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
+.ds-tag-remove {
+	display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; flex: none;
+	margin-inline-end: calc(-1 * var(--ds-space-1)); padding: 0; border: 0; border-radius: var(--ds-radius-sm);
+	background: transparent; color: inherit; cursor: pointer;
+}
+.ds-tag-remove svg { inline-size: 0.75rem; block-size: 0.75rem; }
+.ds-tag-remove:hover { background: var(--ds-color-border-subtle); }
+.ds-tag-remove:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 1px; }
+.ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
+
+.ds-badge {
+	display: inline-grid; place-items: center; min-inline-size: 1.25rem; block-size: 1.25rem; padding: 0 0.375rem;
+	border-radius: var(--ds-radius-full); font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold);
+	line-height: 1; font-variant-numeric: tabular-nums; vertical-align: middle;
+}
+.ds-badge--dot { min-inline-size: 0.5rem; inline-size: 0.5rem; block-size: 0.5rem; padding: 0; }
+
+/* Picked: A – Soft pills (round 4e, 2026-12-20). Rounded tags in a soft tint of their colour; filter chips fill with cobalt when on;
+   counts are small cobalt pills. */
+.ds-tag { border-radius: var(--ds-radius-full); background: var(--_soft); color: var(--_ink); }
+button.ds-tag { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
+button.ds-tag:hover { background: var(--ds-color-surface-sunken); }
+button.ds-tag[aria-pressed="true"] { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+button.ds-tag[aria-pressed="true"]:hover { background: var(--ds-color-accent-hover); }
+.ds-badge { background: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+.ds-btn--primary .ds-badge { background: var(--ds-color-on-accent); color: var(--ds-color-accent); }
 }
