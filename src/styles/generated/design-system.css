@@ -37,21 +37,21 @@
 }
 
 @layer ds.tokens {
-/* ── Tokens ── palette B (Stone & cobalt) */
+/* ── Tokens ── palette B1 (Warm stone & cobalt) */
 :root {
   /* primitives: raw ramps. Use semantic roles in components, never these. */
-  --ds-neutral-50: #f8f7f3;
-  --ds-neutral-100: #eeede9;
-  --ds-neutral-200: #dcdad7;
-  --ds-neutral-300: #c2c1bd;
-  --ds-neutral-400: #a3a19e;
-  --ds-neutral-500: #81807d;
-  --ds-neutral-600: #676663;
-  --ds-neutral-700: #51504d;
-  --ds-neutral-800: #3c3a38;
-  --ds-neutral-900: #272624;
-  --ds-neutral-950: #191816;
-  --ds-neutral-975: #100f0d;
+  --ds-neutral-50: #faf6f1;
+  --ds-neutral-100: #f0ece7;
+  --ds-neutral-200: #dddad5;
+  --ds-neutral-300: #c4c0bb;
+  --ds-neutral-400: #a4a19c;
+  --ds-neutral-500: #83807b;
+  --ds-neutral-600: #686661;
+  --ds-neutral-700: #524f4b;
+  --ds-neutral-800: #3d3a36;
+  --ds-neutral-900: #282622;
+  --ds-neutral-950: #1a1814;
+  --ds-neutral-975: #110f0c;
   --ds-accent-50: #f0f7ff;
   --ds-accent-100: #e0eeff;
   --ds-accent-200: #c4dcff;

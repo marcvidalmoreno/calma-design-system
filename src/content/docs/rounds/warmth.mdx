@@ -1,0 +1,23 @@
+---
+title: Round 1b – neutral warmth
+description: The active palette (B) next to two warmer neutral ramps, cobalt and status colours unchanged.
+sidebar:
+  order: 1.5
+---
+import ColourRound from '../../../components/ColourRound.astro';
+
+<span id="rc-top"></span>
+Are Calma's greys too grey? **B0 is today's palette** (hue 85, chroma 0.005: almost colourless). B1 and B2 warm
+only the neutral ramp, so the page, cards, borders and muted text shift; the cobalt and the status colours stay
+exactly as they are.
+
+What to look at:
+
+- **Light:** does the page still read as calm and clean, or does it start to look beige?
+- **Dark:** warm greys can turn muddy or brown at the dark end. Check the dark panels first.
+- **Cobalt:** blue sits opposite orange, so it pops a little more as the neutrals warm up.
+
+Every text pair passes 4.5:1 and every control edge 3:1 in both themes (`npm run check:contrast -- --variants`).
+Pick one, or ask for a tweak ("B1, but a touch warmer in dark").
+
+<ColourRound keys={['B', 'B1', 'B2']} labels={{ B: 'B0' }} />

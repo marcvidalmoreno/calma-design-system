@@ -4,6 +4,9 @@ import { variants, resolve, pairs, primitivesFor } from '../../tokens/colour.mjs
 import { contrast } from '../../tokens/oklch.mjs';
 import '../styles/generated/round-colour.css';
 
+interface Props { keys?: string[]; labels?: Record<string, string> }
+const { keys = ['A', 'B', 'C'], labels = {} } = Astro.props;
+
 const lowest = (key: string, theme: 'light' | 'dark', kind: string) =>
 	Math.min(
 		...pairs.filter((p) => p[2] === kind).map(([f, b]) => {
@@ -15,11 +18,11 @@ const lowest = (key: string, theme: 'light' | 'dark', kind: string) =>
 
 <div class="rc not-content">
 	{
-		Object.entries(variants).map(([key, v]) => (
+		keys.map((key) => [key, variants[key]] as const).map(([key, v]) => (
 			<section class="rc-variant" aria-labelledby={`rc-${key}`}>
 				<header class="rc-head">
 					<h2 id={`rc-${key}`}>
-						<span class="rc-letter">{key}</span> {v.name}
+						<span class="rc-letter">{labels[key] ?? key}</span> {v.name}
 					</h2>
 					<p>{v.pitch}</p>
 				</header>

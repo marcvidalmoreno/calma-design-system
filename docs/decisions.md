@@ -184,3 +184,18 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   which suits views of the same content. Trade-off: the tab-to-panel link relies on proximity rather than a frame, so keep
   the panel directly under the tabs.
 - **Active in:** `src/styles/components/tabs.css`.
+
+## Round 1b – neutral warmth
+
+- **Date offered:** 2026-12-20
+- **Why a round:** next to an Anthropic-style design file, B's stone neutrals read as too grey.
+- **Variants** (page: `/rounds/warmth/`, source: `tokens/colour.mjs`), only the neutrals change; all keep B's cobalt
+  accent (hue 262) and the status hues:
+  - **B0 – Stone (today):** hue 85, chroma 0.005.
+  - **B1 – Warm stone:** hue 80, chroma 0.008 (round 1's A neutrals, now with cobalt).
+  - **B2 – Paper:** hue 75, chroma 0.012.
+- **Pick (Marc, 2026-12-21):** "B1 Warm stone" (chosen from the three options, no tweak).
+- **Why it holds up:** a small step in warmth makes surfaces feel softer and less clinical without becoming a colour of
+  their own, so cobalt stays the only saturated hue and keeps its "you can act" pop-out. B1 avoids B2's brown cast in
+  dark mode. Contrast is unchanged in practice: lowest light text 5.02:1, UI 3.34:1; dark 8.07:1 / 3.84:1.
+- **Active in:** `tokens/config.mjs` → `colourVariant: 'B1'` (replaces round 1's `'B'`).

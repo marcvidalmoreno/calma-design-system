@@ -35,6 +35,19 @@ export const variants = {
 		neutral: neutralRamp(70, 0.013),
 		accent: ramp(340, 0.12),
 	},
+	// Round 1b – neutral warmth. B's cobalt kept; only the neutral ramp gets warmer. B itself is option B0.
+	B1: {
+		name: 'Warm stone & cobalt',
+		pitch: 'B with the neutrals of round 1’s A (hue 80, chroma 0.008). Just off grey: warmer, but never reads as beige.',
+		neutral: neutralRamp(80, 0.008),
+		accent: ramp(262, 0.16),
+	},
+	B2: {
+		name: 'Paper & cobalt',
+		pitch: 'B on clearly warm paper neutrals (hue 75, chroma 0.012). Closest to an ivory page; the cobalt pops most.',
+		neutral: neutralRamp(75, 0.012),
+		accent: ramp(262, 0.16),
+	},
 };
 
 /** Semantic roles. Values are primitive references: [ramp, step] or a literal. */
