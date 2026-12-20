@@ -1,4 +1,5 @@
 // Which round result is active. Each value is locked in docs/decisions.md before it changes here.
 export const config = {
-	colourVariant: 'A', // round 1 – pending Marc's pick (A, B or C)
+	colourVariant: 'B', // round 1 – picked 2026-12-20 (docs/decisions.md)
+	typePairing: null, // round 2 – pending Marc's pick (A, B or C); null = system sans
 };

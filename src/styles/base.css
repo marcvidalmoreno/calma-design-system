@@ -10,8 +10,9 @@
 	text-rendering: optimizeLegibility;
 }
 .ds :where(h1, h2, h3, h4) {
-	line-height: 1.2;
-	font-weight: var(--ds-weight-semibold);
+	font-family: var(--ds-font-heading);
+	font-weight: var(--ds-heading-weight);
+	letter-spacing: var(--ds-heading-tracking);
 	text-wrap: balance;
 	margin: 0 0 var(--ds-space-3);
 }

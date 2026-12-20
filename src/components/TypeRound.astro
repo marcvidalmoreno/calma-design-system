@@ -1,0 +1,107 @@
+---
+// Round 2: three type pairings stacked, same content, on the chosen palette (follows the site theme).
+import { pairings, scale } from '../../tokens/type.mjs';
+import '../styles/generated/round-type.css';
+const steps = ['3xl', '2xl', 'xl', 'lg', 'base', 'sm', 'xs'] as const;
+---
+
+<div class="rt not-content">
+	{
+		Object.entries(pairings).map(([key, p]) => (
+			<section class="rt-variant" aria-labelledby={`rt-${key}`}>
+				<header class="rt-head">
+					<h2 id={`rt-${key}`}>
+						<span class="rt-letter">{key}</span> {p.name}
+					</h2>
+					<p>{p.pitch}</p>
+					<p class="rt-fonts">
+						Headings: {p.heading.replace(' Variable', '')} {p.headingWeight} · Text: {p.body.replace(' Variable', '')} · Code: {p.mono.replace(' Variable', '')}
+					</p>
+				</header>
+
+				<div class="round-type rt-panel" data-pairing={key}>
+					<div class="rt-article">
+						<p class="rt-eyebrow">Perception · 6 min read</p>
+						<p class="rt-h1">Why calm interfaces feel faster</p>
+						<p class="rt-lead">
+							People judge speed by how much they must notice, not by milliseconds alone. Fewer competing signals
+							leave attention free for the task.
+						</p>
+						<p class="rt-h2">One primary action per moment</p>
+						<p>
+							When two buttons share the same weight, the eye has to compare them before the hand can move. Hick's
+							law prices that comparison; a single clear primary removes it. The rest of the screen can stay quiet
+							because grouping (proximity, common region) already tells the reader what belongs together.
+						</p>
+						<p class="rt-h3">Numbers that line up</p>
+						<table class="rt-table">
+							<thead><tr><th scope="col">Week</th><th scope="col">Deep work</th><th scope="col">Change</th></tr></thead>
+							<tbody>
+								<tr><td>48</td><td>11.0 h</td><td>−1.5</td></tr>
+								<tr><td>49</td><td>14.5 h</td><td>+3.5</td></tr>
+							</tbody>
+						</table>
+						<p class="rt-ui">
+							<label>Goal <input type="text" value="16 hours" /></label>
+							<button type="button">Save goal</button>
+						</p>
+						<p class="rt-code"><code>--ds-color-accent: var(--ds-accent-600);</code></p>
+						<p class="rt-glyphs" aria-label="Easily confused characters">Il1 | O0o | rn m | 5S 2Z | “quotes” – dash</p>
+					</div>
+					<ol class="rt-scale" aria-label="Type scale">
+						{steps.map((s) => (
+							<li style={`font-size:${scale[s][0]};line-height:${scale[s][1]}`}>
+								<span class="rt-scale-label">{s} · {scale[s][0]}</span>Aa
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.rt { display: flex; flex-direction: column; gap: 3rem; margin-top: 1.5rem; }
+	.rt-head h2 { font-size: var(--sl-text-h3); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.6rem; }
+	.rt-letter {
+		display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%;
+		border: 1px solid var(--sl-color-gray-4); font-size: var(--sl-text-sm);
+	}
+	.rt-head p { margin: 0 0 0.5rem; color: var(--sl-color-gray-2); max-width: 65ch; }
+	.rt-head .rt-fonts { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+
+	.rt-panel {
+		display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem;
+		background: var(--ds-color-surface); color: var(--ds-color-text);
+		border: 1px solid var(--ds-color-border-subtle); border-radius: 12px; padding: 1.5rem;
+		font-family: var(--rt-body); font-size: 1rem; line-height: 1.6;
+	}
+	@media (max-width: 60rem) { .rt-panel { grid-template-columns: 1fr; } }
+	.rt-article { max-width: 64ch; }
+	.rt-article p { margin: 0 0 0.9rem; }
+	.rt-eyebrow { font-size: 0.8rem; color: var(--ds-color-text-muted); letter-spacing: 0.02em; }
+	.rt-h1, .rt-h2, .rt-h3 {
+		font-family: var(--rt-heading); font-weight: var(--rt-heading-weight); letter-spacing: var(--rt-heading-tracking);
+		color: var(--ds-color-text); text-wrap: balance;
+	}
+	.rt-h1 { font-size: 2.441rem; line-height: 1.1; }
+	.rt-h2 { font-size: 1.563rem; line-height: 1.3; margin-top: 1.5rem !important; }
+	.rt-h3 { font-size: 1.25rem; line-height: 1.45; }
+	.rt-lead { font-size: 1.25rem; line-height: 1.45; color: var(--ds-color-text-muted); }
+	.rt-table { border-collapse: collapse; font-variant-numeric: tabular-nums; margin-bottom: 1rem; font-size: 0.875rem; }
+	.rt-table th, .rt-table td { text-align: right; padding: 0.3rem 1.25rem 0.3rem 0; border-bottom: 1px solid var(--ds-color-border-subtle); }
+	.rt-table th:first-child, .rt-table td:first-child { text-align: left; }
+	.rt-table th { font-weight: 600; color: var(--ds-color-text-muted); }
+	.rt-ui { display: flex; gap: 0.75rem; align-items: end; flex-wrap: wrap; font-size: 0.875rem; }
+	.rt-ui label { display: grid; gap: 0.2rem; color: var(--ds-color-text-muted); }
+	.rt-ui input, .rt-ui button { font: inherit; font-size: 0.9375rem; border-radius: 6px; padding: 0.4rem 0.7rem; }
+	.rt-ui input { color: var(--ds-color-text); background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); }
+	.rt-ui button { font-weight: 550; background: var(--ds-color-accent); color: var(--ds-color-on-accent); border: 1px solid var(--ds-color-accent); cursor: pointer; }
+	.rt-panel :focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+	.rt-code code { font-family: var(--rt-mono); font-size: 0.875rem; background: var(--ds-color-surface-sunken); padding: 0.15rem 0.4rem; border-radius: 4px; }
+	.rt-glyphs { font-size: 1.25rem; color: var(--ds-color-text-muted); }
+	.rt-scale { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px solid var(--ds-color-border-subtle); font-family: var(--rt-heading); font-weight: var(--rt-heading-weight); }
+	.rt-scale li { display: flex; align-items: baseline; gap: 0.75rem; white-space: nowrap; }
+	.rt-scale-label { font-family: var(--rt-mono); font-weight: 400; font-size: 0.75rem; color: var(--ds-color-text-muted); inline-size: 6.5rem; }
+</style>

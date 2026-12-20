@@ -1,29 +1,29 @@
-/* ── Tokens ── palette A (Paper & teal) */
+/* ── Tokens ── palette B (Stone & cobalt) */
 :root {
   /* primitives: raw ramps. Use semantic roles in components, never these. */
-  --ds-neutral-50: #faf6f1;
-  --ds-neutral-100: #f0ece7;
-  --ds-neutral-200: #dddad5;
-  --ds-neutral-300: #c4c0bb;
-  --ds-neutral-400: #a4a19c;
-  --ds-neutral-500: #83807b;
-  --ds-neutral-600: #686661;
-  --ds-neutral-700: #524f4b;
-  --ds-neutral-800: #3d3a36;
-  --ds-neutral-900: #282622;
-  --ds-neutral-950: #1a1814;
-  --ds-neutral-975: #110f0c;
-  --ds-accent-50: #eef9fb;
-  --ds-accent-100: #ddf1f4;
-  --ds-accent-200: #bde3e7;
-  --ds-accent-300: #91cdd4;
-  --ds-accent-400: #5ab1bb;
-  --ds-accent-500: #0f919c;
-  --ds-accent-600: #007681;
-  --ds-accent-700: #005d68;
-  --ds-accent-800: #00454d;
-  --ds-accent-900: #002e33;
-  --ds-accent-950: #001d21;
+  --ds-neutral-50: #f8f7f3;
+  --ds-neutral-100: #eeede9;
+  --ds-neutral-200: #dcdad7;
+  --ds-neutral-300: #c2c1bd;
+  --ds-neutral-400: #a3a19e;
+  --ds-neutral-500: #81807d;
+  --ds-neutral-600: #676663;
+  --ds-neutral-700: #51504d;
+  --ds-neutral-800: #3c3a38;
+  --ds-neutral-900: #272624;
+  --ds-neutral-950: #191816;
+  --ds-neutral-975: #100f0d;
+  --ds-accent-50: #f0f7ff;
+  --ds-accent-100: #e0eeff;
+  --ds-accent-200: #c4dcff;
+  --ds-accent-300: #9ec1ff;
+  --ds-accent-400: #72a0f6;
+  --ds-accent-500: #487cde;
+  --ds-accent-600: #2f60c0;
+  --ds-accent-700: #1e4a9f;
+  --ds-accent-800: #143678;
+  --ds-accent-900: #0c2351;
+  --ds-accent-950: #071635;
   --ds-green-50: #f1f9f2;
   --ds-green-100: #e2f2e4;
   --ds-green-200: #c7e3cc;
@@ -60,7 +60,10 @@
 
   /* type */
   --ds-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ds-font-heading: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --ds-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+  --ds-heading-weight: 600;
+  --ds-heading-tracking: 0;
   --ds-text-xs: 0.8125rem;
   --ds-leading-xs: 1.4;
   --ds-text-sm: 0.875rem;
