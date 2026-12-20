@@ -22,6 +22,6 @@ Brief: the side-session brief "Marc's design system" (9 parts). Checklist state:
 - [x] 10 `templates/starter.html` (header/nav, callout, cards, tabs with table and form, inline script) – checked light, dark and forced colours.
 - [x] 11 `CLAUDE-USAGE.md` – how another project or Claude uses the file: rules, tokens, classes, ARIA, patterns.
 - [x] 12 Quality pass: axe-core 4.14 (WCAG 2.2 A/AA) on 14 pages + starter at 1920/1440/1024/768, light and dark: 120 runs, 0 violations, no sideways scroll. ux-reviewer serious items fixed: forced-colours fallbacks (nav, tabs, callout bar, input focus, checkbox ticks), folded header visual order = Tab order, any non-label child of `.ds-field` sits after the error. Also: invalid field keeps its red edge on focus, "!" icon silent for screen readers, Starlight search "Ctrl K" hint hidden (axe label-in-name). Open reviewer items (moderate/minor, not fixed): field error bar shifts the field sideways on first error; hints/errors at 12.8px; long tag/button labels don't wrap; badge and accent tag are cobalt but not actions (rule text vs use); no fade on a scrolling tab row; table-wrap always focusable inside a focusable tab panel; Menu has no Esc close; no group-level error pattern for checkbox/radio groups; card meta/body lack overflow-wrap.
-- [ ] 13 delegate-judge verdict; then ask Marc about Vercel.
+- [x] 13 delegate-judge verdict; then ask Marc about Vercel. Vercel: not now (2026-12-20); docs stay local.
 
 Marc's preferences: variants stacked one per line, not side by side; scoped class names (`ds-` prefix).
