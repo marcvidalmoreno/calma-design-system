@@ -30,3 +30,25 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   misreading at small sizes and for low-vision readers: legibility as a design value, not an add-on. One family plus
   its matching mono keeps the voice consistent; the wider set is offset by the 64ch measure.
 - **Active in:** `tokens/config.mjs` → `typePairing: 'B'`.
+
+## Round 3 – spacing, radius, elevation, motion
+
+- **Date offered:** 2026-12-20
+- **Variants** (page: `/rounds/shape/`, source: `tokens/shape.mjs`), offered as whole "feels" because the four are
+  perceived together. Shared: 4px spacing grid (`space-1` 4px … `space-16` 64px).
+  - **A – Crisp & compact:** radius 4 / 6 / 8px, flat surfaces held by borders with faint shadows, 32px controls,
+    16px card padding, motion 90 / 140 / 220ms.
+  - **B – Balanced:** radius 6 / 8 / 12px, soft lift, 36px controls, 20px card padding, motion 120 / 180 / 280ms.
+  - **C – Soft & roomy:** radius 8 / 12 / 16px, diffuse shadows, 40px controls, 24px card padding, motion 150 / 240 / 380ms.
+- **Motion rule (all):** enter curve on open, exit curve on close; `prefers-reduced-motion` sets every duration to 0.
+- **Pick (Marc, 2026-12-20):** "A – Crisp & compact" (chosen from the three options, no tweak).
+- **Why it holds up:** borders and small radii keep structure without decoration, so hierarchy comes from type and
+  the single cobalt accent. Dense layouts stay scannable (more rows per screen, shorter eye travel). Fast motion
+  confirms an action without making the reader wait: under ~200ms a change reads as instant cause → effect.
+  Trade-off to watch: 32px controls are below the 44px touch target, so touch layouts need the larger size
+  (round 4 adds a `lg` control size).
+- **Active in:** `tokens/config.mjs` → `shapeVariant: 'A'`.
+
+## Name
+
+- **Pick (Marc, 2026-12-20):** "Calma" ("calm" in Catalan, Spanish and Italian). Folder stays `design-system`, CSS prefix stays `--ds-` / `.ds`.
