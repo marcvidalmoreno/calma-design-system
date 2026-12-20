@@ -68,7 +68,10 @@ const px = (rem: string) => (rem === '0' ? 0 : Math.round(parseFloat(rem) * 16))
 	.st-tiles li { display: flex; flex-direction: column; gap: var(--ds-space-1); }
 	.st-box { inline-size: 4rem; block-size: 3rem; background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); margin-block-end: var(--ds-space-1); }
 	.st-box--raised { border-color: var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg); }
-	.st-motion li { display: grid; grid-template-columns: max-content 3rem minmax(4rem, 1fr); align-items: center; gap: var(--ds-space-3); }
+	/* Name and duration on one line, the track below at full width: it can never leave a narrow card. */
+	.st-motion { gap: var(--ds-space-3) !important; }
+	.st-motion li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--ds-space-3); row-gap: var(--ds-space-1); }
+	.st-motion .st-track { grid-column: 1 / -1; }
 	.st-track { position: relative; block-size: 0.75rem; border-radius: var(--ds-radius-full); background: var(--ds-color-surface-sunken); }
 	.st-dot { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: 0.75rem; border-radius: 50%; background: var(--ds-color-accent); transition-property: inset-inline-start; transition-timing-function: var(--ds-ease-standard); }
 	.st-motion.is-on .st-dot { inset-inline-start: calc(100% - 0.75rem); }
