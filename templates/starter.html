@@ -6,17 +6,6 @@
 	<title>Studies – Calma starter</title>
 	<!-- Calma: one file. Copy design-system.css and its fonts/ folder next to your page, or keep this relative path. -->
 	<link rel="stylesheet" href="../public/design-system.css">
-	<style>
-		/* Page layout only. Tokens only: no hex, no raw pixel values outside the 4px grid. */
-		body { margin: 0; min-block-size: 100vh; }
-		.page { max-inline-size: 72rem; margin-inline: auto; padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-16); display: grid; gap: var(--ds-space-8); }
-		.page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-4); }
-		.page-head h1 { margin: 0; }
-		.page-head p { margin: var(--ds-space-1) 0 0; color: var(--ds-color-text-muted); max-inline-size: 64ch; }
-		.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--ds-space-4); }
-		.form { display: grid; gap: var(--ds-space-5); max-inline-size: 32rem; }
-		.form-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
-	</style>
 </head>
 <body class="ds">
 	<header class="ds-header">
@@ -37,11 +26,11 @@
 		</div>
 	</header>
 
-	<main class="page" id="main">
-		<div class="page-head">
+	<main class="ds-shell" id="main">
+		<div class="ds-page-head">
 			<div>
-				<h1>Studies</h1>
-				<p>Everything your team is running this quarter. Open a study to see its answers.</p>
+				<h1 class="ds-page-head-title">Studies</h1>
+				<p class="ds-page-head-lede">Everything your team is running this quarter. Open a study to see its answers.</p>
 			</div>
 			<button class="ds-btn ds-btn--primary" type="button">New study</button>
 		</div>
@@ -57,7 +46,7 @@
 
 		<section aria-labelledby="recent">
 			<h2 id="recent">Recent</h2>
-			<div class="cards">
+			<div class="ds-grid">
 				<article class="ds-card ds-card--link">
 					<header class="ds-card-header">
 						<h3 class="ds-card-title"><a href="#">Checkout usability test</a></h3>
@@ -128,7 +117,7 @@
 				</div>
 
 				<div class="ds-tabpanel" role="tabpanel" id="panel-new" aria-labelledby="tab-new" tabindex="0" hidden>
-					<form class="form" novalidate>
+					<form class="ds-form" novalidate>
 						<div class="ds-field">
 							<label class="ds-label" for="study-name">Study name</label>
 							<input class="ds-input" id="study-name" type="text" placeholder="e.g. Checkout usability test" aria-describedby="study-name-hint">
@@ -153,7 +142,7 @@
 							<label class="ds-label" for="study-notes">Notes <span class="ds-label-note">(optional)</span></label>
 							<textarea class="ds-input" id="study-notes" placeholder="Anything the team should know"></textarea>
 						</div>
-						<div class="form-actions">
+						<div class="ds-cluster">
 							<button class="ds-btn ds-btn--primary" type="submit">Create study</button>
 							<button class="ds-btn ds-btn--ghost" type="reset">Cancel</button>
 						</div>

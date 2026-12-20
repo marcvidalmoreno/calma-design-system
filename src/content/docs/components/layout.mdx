@@ -1,0 +1,51 @@
+---
+title: Layout
+description: Page shell, page head, stack, cluster, grid and form, plus a print style, so a page needs no CSS of its own.
+sidebar:
+  order: 8
+---
+
+Pages kept re-inventing the same five things: a centred column, a title row, a vertical rhythm, a row of buttons and a
+grid of cards. Calma now names them. Gaps come only from the 4px space scale, so the white space repeats and the eye
+learns where a group ends (Gestalt proximity: closer means related).
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-shell` | On `<main>`. Centred, 72rem max, side padding, `space-8` between blocks. `--narrow` (48rem) for forms and reading, `--wide` for dashboards. |
+| `ds-page-head` | Title row. `ds-page-head-title` is the `h1`, `ds-page-head-lede` the muted line (64ch max). Actions go in a second child and sit right. |
+| `ds-stack` | Vertical rhythm. Default gap `space-4`; `--tight` is `space-2`, `--loose` is `space-8`. |
+| `ds-cluster` | Wrapping row of buttons or tags. `--between` and `--end` set the alignment. |
+| `ds-grid` | Auto-fill columns, 16rem minimum. `--sm` is 12rem (stat tiles), `--lg` is 24rem. `--cols-2` and `--cols-3` fix the count and fold to one column below 46rem. |
+| `ds-form` | A form column capped at 32rem, `space-5` between fields. |
+
+Measures are tokens: `--ds-measure-page`, `--ds-measure-narrow`, `--ds-measure-prose`, `--ds-measure-form`.
+
+## Markup
+
+```html
+<main class="ds-shell" id="main">
+  <div class="ds-page-head">
+    <div>
+      <h1 class="ds-page-head-title">Studies</h1>
+      <p class="ds-page-head-lede">Everything your team is running this quarter.</p>
+    </div>
+    <button class="ds-btn ds-btn--primary" type="button">New study</button>
+  </div>
+  <div class="ds-grid"> <!-- cards --> </div>
+  <form class="ds-form"> <!-- fields --> <div class="ds-cluster"> <!-- buttons --> </div> </form>
+</main>
+```
+
+## Print
+
+`@media print` hides the header, side nav, tab bars and buttons, sets a white page with dark text, keeps cards,
+callouts and table rows whole, repeats table headers on each page, opens every tab panel and writes the address after
+external links. A report printed or saved as PDF reads as a document, not a screenshot of an app.
+
+## Accessibility
+
+- One `main` per page, with `id="main"` as the skip-link target.
+- Source order is reading order: the grid never reorders items visually.
+- Hidden tab panels print on purpose: nothing is lost on paper.

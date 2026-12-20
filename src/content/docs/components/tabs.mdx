@@ -24,7 +24,7 @@ shifts when the selection moves. Click a tab or use the arrow keys below.
 
 <DoDont yes="Use tabs for alternative views of one study." no="Use tabs for steps of a process: people jump ahead, miss a step, and cannot tell what is done.">
 	<Fragment slot="do">
-		<div class="ds-tabs">
+		<div>
 			<div class="ds-tablist" role="tablist" aria-label="Study views (do)">
 				<button class="ds-tab" role="tab" type="button" id="dd-t1" aria-selected="true" aria-controls="dd-p1">Answers</button>
 				<button class="ds-tab" role="tab" type="button" id="dd-t2" aria-selected="false" tabindex="-1">Highlights</button>
@@ -34,7 +34,7 @@ shifts when the selection moves. Click a tab or use the arrow keys below.
 		</div>
 	</Fragment>
 	<Fragment slot="dont">
-		<div class="ds-tabs">
+		<div>
 			<div class="ds-tablist" role="tablist" aria-label="Survey steps (don't)">
 				<button class="ds-tab" role="tab" type="button" id="dd-t4" aria-selected="true" aria-controls="dd-p2">1. Questions</button>
 				<button class="ds-tab" role="tab" type="button" id="dd-t5" aria-selected="false" tabindex="-1">2. Audience</button>
@@ -48,7 +48,7 @@ shifts when the selection moves. Click a tab or use the arrow keys below.
 ## Markup
 
 ```html
-<div class="ds-tabs">
+<div>
   <div class="ds-tablist" role="tablist" aria-label="Study views">
     <button class="ds-tab" role="tab" type="button" id="tab-answers" aria-selected="true" aria-controls="panel-answers">Answers <span class="ds-badge">42</span></button>
     <button class="ds-tab" role="tab" type="button" id="tab-highlights" aria-selected="false" aria-controls="panel-highlights" tabindex="-1">Highlights</button>

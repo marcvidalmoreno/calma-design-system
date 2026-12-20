@@ -531,6 +531,70 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	to { --_ds-fade-start: 2.5rem; --_ds-fade-end: 0px; }
 }
 
+/* ── components/layout.css ── */
+/* Layout primitives: page shell, page head, stack, cluster, grid, form. Tokens only.
+   Width tokens live here as measures: one page width, one reading width. */
+.ds {
+	--ds-measure-page: 72rem;
+	--ds-measure-narrow: 48rem;
+	--ds-measure-prose: 64ch;
+	--ds-measure-form: 32rem;
+}
+
+/* Shell: put it on <main>. Centred, capped, with room at the sides and a calm gap between blocks. */
+.ds-shell {
+	box-sizing: border-box; display: grid; gap: var(--ds-space-8); align-content: start;
+	max-inline-size: var(--ds-measure-page); margin-inline: auto;
+	padding: var(--ds-space-8) var(--ds-space-6) var(--ds-space-16);
+}
+.ds-shell--narrow { max-inline-size: var(--ds-measure-narrow); }
+.ds-shell--wide { max-inline-size: none; }
+.ds-shell > * { min-inline-size: 0; }
+
+/* Page head: title and lede left, actions right; wraps when tight. */
+.ds-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--ds-space-4); }
+.ds-page-head-title { margin: 0; }
+.ds-page-head-lede { margin: var(--ds-space-1) 0 0; color: var(--ds-color-text-muted); max-inline-size: var(--ds-measure-prose); }
+
+/* Stack: vertical rhythm for any run of blocks. */
+.ds-stack { display: flex; flex-direction: column; gap: var(--ds-space-4); }
+.ds-stack--tight { gap: var(--ds-space-2); }
+.ds-stack--loose { gap: var(--ds-space-8); }
+.ds-stack > * { margin-block: 0; min-inline-size: 0; }
+
+/* Cluster: a wrapping row of small things (buttons, tags). */
+.ds-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); }
+.ds-cluster--between { justify-content: space-between; }
+.ds-cluster--end { justify-content: flex-end; }
+
+/* Grid: as many columns as fit, never narrower than the minimum. */
+.ds-grid { --_min: 16rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--_min), 100%), 1fr)); gap: var(--ds-space-4); }
+.ds-grid--sm { --_min: 12rem; }
+.ds-grid--lg { --_min: 24rem; }
+.ds-grid--cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ds-grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 46rem) {
+	.ds-grid--cols-2, .ds-grid--cols-3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Form: a stack capped at a comfortable line length. */
+.ds-form { display: flex; flex-direction: column; gap: var(--ds-space-5); max-inline-size: var(--ds-measure-form); }
+
+/* Print: reports leave the screen clean. */
+@media print {
+	.ds { color-scheme: light; background: Canvas; color: CanvasText; }
+	.ds-header, .ds-sidenav, .ds-tablist, .ds-callout-close, .ds-btn, .ds-table-sort { display: none !important; }
+	.ds-shell { max-inline-size: none; padding: 0; }
+	.ds-card, .ds-callout, .ds-table tr, figure { break-inside: avoid; box-shadow: none; }
+	.ds-table thead { display: table-header-group; }
+	h1, h2, h3 { break-after: avoid; }
+	.ds-tabpanel[hidden] { display: block; }
+	.ds-shell a[href^="http"]::after { content: " (" attr(href) ")"; font-size: var(--ds-text-sm); overflow-wrap: anywhere; }
+}
+
+/* A page that wears .ds on <body> starts flush and at least one screen tall. */
+body.ds { margin: 0; min-block-size: 100vh; }
+
 /* ── components/nav.css ── */
 /* Header and navigation – layout shared by every variant.
    The header is a size container: below 46rem the nav hides behind a Menu button (aria-expanded,

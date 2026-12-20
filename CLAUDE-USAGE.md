@@ -57,7 +57,12 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Badge | `ds-badge`, `ds-badge--dot` (neutral: counts are not actions) | A dot needs `role="img"` and `aria-label`. |
 | Header | `ds-header` > `ds-header-brand`, `ds-header-menu`, `ds-nav`, `ds-header-actions` | Menu: `<button aria-expanded="false" aria-controls="<nav id>">`; Esc closes it (script). The nav folds below 46rem of header width. |
 | Navigation | `ds-nav` > `ul` > `li` > `a.ds-nav-link`; `ds-sidenav` + `ds-sidenav-heading` | Current page: `aria-current="page"`. Each `nav` gets its own `aria-label`. |
-| Tabs | wrapper `div`, `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"` only if the panel holds nothing focusable (the script removes it otherwise), `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
+| Tabs | `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"` only if the panel holds nothing focusable (the script removes it otherwise), `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
+| Page shell | `ds-shell` on `<main id="main">` (`--narrow`, `--wide`) | One per page. No page CSS: use these instead of your own width, padding or gap. |
+| Page head | `ds-page-head` > `ds-page-head-title` (the h1), `ds-page-head-lede`; actions as a second child | One h1 per page. |
+| Stack, cluster | `ds-stack` (`--tight`, `--loose`); `ds-cluster` (`--between`, `--end`) | Stack: vertical gaps. Cluster: wrapping row of buttons or tags. |
+| Grid | `ds-grid` (`--sm`, `--lg`, `--cols-2`, `--cols-3`) | Auto-fill columns. Keep source order equal to reading order. |
+| Form | `ds-form` | Caps the form at 32rem; put buttons in a `ds-cluster`. Printing is handled for you (`@media print`). |
 
 ## 5. Patterns
 
