@@ -1,0 +1,61 @@
+# Calma
+
+My own design system for calm, low-effort interfaces. The goal is a UI that doesn't compete for attention:
+quiet surfaces, one clear action per view, and colour that means something.
+
+The whole system is one CSS file: [`public/design-system.css`](public/design-system.css). It holds the tokens, the
+base styles and every component. This repo also holds the docs site (Astro + Starlight) that shows and explains it.
+
+## Use it in a project
+
+1. Copy `public/design-system.css` and the `public/fonts/` folder into the project, keeping them side by side.
+2. Link the CSS file in the `<head>`, then put `class="ds"` on `<body>`.
+3. For the Menu button or tabs, copy the small script at the end of [`templates/starter.html`](templates/starter.html).
+
+Dark mode follows the system. You can force a theme with `data-theme="light"` or `"dark"` on `<html>`.
+Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Working example page:
+[`templates/starter.html`](templates/starter.html).
+
+## What's in it
+
+- **Foundations:** colour (stone neutrals, cobalt accent, status colours), type (Atkinson Hyperlegible, ×1.25 scale),
+  shape (4px grid, 32px controls with a 44px touch size, radii, shadows) and motion tokens.
+- **Components:** button, link, field (input, select, checkbox, radio), card, callout, table, tag and badge,
+  header and navigation, tabs. Each one has hover, focus, disabled, error, empty and loading states where they apply.
+
+## Principles
+
+- **Cobalt means "you can act."** It goes on primary buttons, links and the focus ring, nothing else. "You are here"
+  marks in nav and tabs stay neutral.
+- **One primary button per view.** Everything else is secondary or ghost.
+- **Links are always underlined,** except nav links.
+- **Colour never carries meaning alone.** Every status colour comes with a word or an icon.
+- **Tokens only.** Components use no raw hex or off-grid values.
+
+## Run the docs locally
+
+```
+npm install
+npm run build
+npm run preview
+```
+
+`npm run build` regenerates `public/design-system.css` from `tokens/`, checks contrast, then builds the site.
+The preview serves the built site at http://localhost:4321 (add `-- --port 4322` to run it next to `npm run dev`).
+Run `npm run build` again after each change, or the preview shows stale CSS. The docs aren't hosted anywhere yet.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `tokens/` | Token sources (colour, type, shape); `config.mjs` picks the active set |
+| `scripts/` | `build-css.mjs` (writes the CSS file), `check-contrast.mjs` |
+| `src/styles/components/` | Component CSS |
+| `src/content/docs/` | Docs pages: `/foundations/`, `/components/` |
+| `templates/starter.html` | A starter page using the system |
+| `docs/` | [`progress.md`](docs/progress.md) (checklist) and [`decisions.md`](docs/decisions.md) (why each choice) |
+
+## Status
+
+Version 0.1. Foundations, components, docs, starter page and an accessibility pass (axe: 0 issues at 1920–768,
+light and dark) are done. Small open polish items are listed in [`docs/progress.md`](docs/progress.md).
