@@ -1,7 +1,18 @@
 # Calma
 
-My own design system for calm, low-effort interfaces. The goal is a UI that doesn't compete for attention:
-quiet surfaces, one clear action per view, and colour that means something.
+My own design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that
+means something.
+
+## Why it exists
+
+1. **Learn to build a design system from zero** with Astro and Starlight: tokens, a build step, a docs site.
+2. **Learn the parts of a design system** in depth: foundations, components, states, accessibility, usage rules.
+3. **Use it for the web pages Claude makes with me.** When a piece of Claude's output becomes a page (a report, an
+   interactive tool to help decide something, a prototype or a proof of concept), it uses Calma. All those pages
+   then look the same, follow the same patterns and are easy to recognise. It is also practice for my day job, where
+   I work with and build design systems.
+
+## How it works
 
 The whole system is one CSS file: [`public/design-system.css`](public/design-system.css). It holds the tokens, the
 base styles and every component. This repo also holds the docs site (Astro + Starlight) that shows and explains it.
