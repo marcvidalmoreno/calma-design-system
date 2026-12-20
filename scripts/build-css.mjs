@@ -12,6 +12,7 @@ import { config } from '../tokens/config.mjs';
 import * as f from '../tokens/foundations.mjs';
 import { pairings, scale, stack, fontFaces, fontFiles, faces } from '../tokens/type.mjs';
 import { copyFileSync, rmSync } from 'node:fs';
+import { space, variants as shapeVariants, shapeDecls } from '../tokens/shape.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = (p, s) => {
@@ -50,12 +51,9 @@ ${primDecls}
 ${textDecls}
 ${decl(f.weight, 'weight-')}
 
-  /* space, radius, elevation, motion */
-${decl(f.space, 'space-')}
-${decl(f.radius, 'radius-')}
-${decl(f.shadow, 'shadow-')}
-${decl(f.duration, 'duration-')}
-${decl(f.easing, 'ease-')}
+  /* space (4px grid), radius, elevation, motion – shape ${config.shapeVariant ?? 'interim B'} */
+${decl(space, 'space-')}
+${shapeDecls(shapeVariants[config.shapeVariant ?? 'B'])}
 
   /* semantic: light (default) */
   color-scheme: light;
@@ -110,6 +108,11 @@ function roundTypeCss() {
 	return s;
 }
 
+function roundShapeCss() {
+	return '/* Round 3 comparison scopes – generated */\n' +
+		Object.entries(shapeVariants).map(([k, v]) => `.round-shape[data-shape='${k}'] {\n${shapeDecls(v)}\n}`).join('\n') + '\n';
+}
+
 const read = (p) => (existsSync(join(root, p)) ? readFileSync(join(root, p), 'utf8') : '');
 const componentsDir = join(root, 'src/styles/components');
 const components = existsSync(componentsDir)
@@ -138,6 +141,7 @@ const bundle = makeBundle('fonts/');
 out('src/styles/generated/tokens.css', tokens);
 out('src/styles/generated/round-colour.css', roundColourCss());
 out('src/styles/generated/round-type.css', roundTypeCss());
+out('src/styles/generated/round-shape.css', roundShapeCss());
 out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 out('public/design-system.css', bundle);
-console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);
+console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);

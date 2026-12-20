@@ -9,3 +9,9 @@
 	--sl-color-accent: var(--ds-accent-600);
 	--sl-color-accent-high: var(--ds-accent-800);
 }
+
+/* Docs text uses the system's type. */
+:root {
+	--sl-font: var(--ds-font-sans);
+	--sl-font-mono: var(--ds-font-mono);
+}

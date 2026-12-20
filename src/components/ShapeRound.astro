@@ -1,0 +1,141 @@
+---
+// Round 3: three "feels" for density, radius, elevation and motion, on the chosen palette and type.
+import { variants, space } from '../../tokens/shape.mjs';
+import '../styles/generated/round-shape.css';
+---
+
+<div class="rs not-content">
+	<div class="rs-grid" aria-label="Spacing scale (shared)">
+		{Object.entries(space).filter(([k]) => k !== '0').map(([k, v]) => (
+			<div class="rs-space"><span class="rs-bar" style={`inline-size:${v}`} /><code>space-{k} · {parseFloat(v) * 16}px</code></div>
+		))}
+	</div>
+
+	{
+		Object.entries(variants).map(([key, v]) => (
+			<section class="rs-variant" aria-labelledby={`rs-${key}`}>
+				<header class="rs-head">
+					<h2 id={`rs-${key}`}><span class="rs-letter">{key}</span> {v.name}</h2>
+					<p>{v.pitch}</p>
+					<p class="rs-specs">
+						Radius {v.radius.sm} / {v.radius.md} / {v.radius.lg} · control {parseFloat(v.control.height) * 16}px tall · card padding {parseFloat(v.cardPad) * 16}px · motion {v.duration.fast} / {v.duration.base} / {v.duration.slow}
+					</p>
+				</header>
+
+				<div class="round-shape rs-stage" data-shape={key}>
+					<div class="rs-card rs-e1">
+						<p class="rs-cap rs-cap-card">Elevation 1 · card</p>
+						<p class="rs-title">Notification settings</p>
+						<label class="rs-field">Email address<input type="email" value="name@example.com" /></label>
+						<label class="rs-check"><input type="checkbox" checked /> Weekly summary</label>
+						<div class="rs-actions">
+							<button type="button" class="rs-btn rs-primary">Save</button>
+							<button type="button" class="rs-btn">Cancel</button>
+						</div>
+					</div>
+
+					<div class="rs-col">
+						<div class="rs-menu rs-e2" role="presentation">
+							<p class="rs-cap">Elevation 2 · menu</p>
+							<span>Rename</span><span>Duplicate</span><span>Move to…</span>
+						</div>
+						<div class="rs-dialog rs-e3">
+							<p class="rs-cap">Elevation 3 · dialog</p>
+							<p>Discard 3 unsaved changes?</p>
+						</div>
+					</div>
+
+					<div class="rs-motion">
+						<button type="button" class="rs-btn" aria-expanded="false" data-rs-toggle>Show details</button>
+						<div class="rs-drawer" data-open="false">
+							<div class="rs-drawer-inner">
+								<p>Panels open with the <em>enter</em> curve (fast start, soft landing) and close with the <em>exit</em> curve: the eye tracks where content comes from, so change is noticed without searching.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		))
+	}
+	<p class="rs-note">Motion turns off when the system asks for reduced motion (<code>prefers-reduced-motion</code>): durations drop to 0 and panels simply appear.</p>
+</div>
+
+<script>
+	for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-rs-toggle]')) {
+		btn.addEventListener('click', () => {
+			const open = btn.getAttribute('aria-expanded') !== 'true';
+			btn.setAttribute('aria-expanded', String(open));
+			btn.textContent = open ? 'Hide details' : 'Show details';
+			const drawer = btn.nextElementSibling as HTMLElement;
+			drawer.dataset.open = String(open);
+		});
+	}
+</script>
+
+<style>
+	.rs { display: flex; flex-direction: column; gap: 3rem; margin-top: 1.5rem; }
+	.rs-grid { display: grid; gap: 0.3rem; }
+	.rs-space { display: flex; align-items: center; gap: 0.75rem; }
+	.rs-bar { block-size: 0.75rem; background: var(--ds-color-accent); border-radius: 2px; flex: none; }
+	.rs-space code { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+	.rs-head h2 { font-size: var(--sl-text-h3); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.6rem; }
+	.rs-letter { display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 1px solid var(--sl-color-gray-4); font-size: var(--sl-text-sm); }
+	.rs-head p { margin: 0 0 0.5rem; color: var(--sl-color-gray-2); max-width: 65ch; }
+	.rs-head .rs-specs { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); }
+
+	.rs-stage {
+		display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem; align-items: start;
+		background: var(--ds-color-surface-sunken); color: var(--ds-color-text); padding: 1.5rem; border-radius: var(--ds-radius-lg);
+		font-family: var(--ds-font-sans); font-size: 0.9375rem; line-height: 1.5;
+	}
+	.rs-stage p { margin: 0; }
+	.rs-e1 { box-shadow: var(--ds-shadow-1); }
+	.rs-e2 { box-shadow: var(--ds-shadow-2); }
+	.rs-e3 { box-shadow: var(--ds-shadow-3); }
+	.rs-card, .rs-menu, .rs-dialog {
+		background: var(--ds-color-surface); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg);
+	}
+	.rs-card { padding: var(--ds-card-pad); display: flex; flex-direction: column; gap: var(--ds-control-gap); }
+	.rs-title { font-family: var(--ds-font-heading); font-weight: var(--ds-heading-weight); font-size: 1.0625rem; }
+	.rs-field { display: grid; gap: 0.25rem; font-size: 0.875rem; color: var(--ds-color-text-muted); }
+	.rs-field input {
+		font: inherit; font-size: 0.9375rem; color: var(--ds-color-text); background: var(--ds-color-surface);
+		block-size: var(--ds-control-height); padding: 0 var(--ds-control-pad-x); min-inline-size: 0;
+		border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md);
+	}
+	.rs-check { display: flex; gap: 0.5rem; align-items: center; font-size: 0.9375rem; }
+	.rs-check input { inline-size: 1.05rem; block-size: 1.05rem; accent-color: var(--ds-color-accent); }
+	.rs-actions { display: flex; gap: var(--ds-control-gap); flex-wrap: wrap; }
+	.rs-btn {
+		font: inherit; font-weight: 600; font-size: 0.9375rem; block-size: var(--ds-control-height); padding: 0 var(--ds-control-pad-x);
+		border-radius: var(--ds-radius-md); border: 1px solid var(--ds-color-border); background: var(--ds-color-surface); color: var(--ds-color-text);
+		cursor: pointer; transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+	}
+	.rs-btn:hover { background: var(--ds-color-surface-sunken); }
+	.rs-primary { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
+	.rs-primary:hover { background: var(--ds-color-accent-hover); }
+	.rs-stage :focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+	.rs-col { display: flex; flex-direction: column; gap: 1.25rem; }
+	.rs-menu { padding: 0.375rem; display: flex; flex-direction: column; }
+	.rs-menu span { padding: 0.375rem 0.625rem; border-radius: var(--ds-radius-sm); }
+	.rs-menu span:first-of-type { background: var(--ds-color-accent-soft); color: var(--ds-color-accent-soft-text); }
+	.rs-dialog { padding: var(--ds-card-pad); display: grid; gap: 0.25rem; }
+	.rs-cap { font-size: 0.75rem; color: var(--ds-color-text-muted); padding: 0.125rem 0.625rem 0.25rem; }
+	.rs-dialog .rs-cap, .rs-cap-card { padding: 0; }
+	.rs-motion { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+	.rs-drawer {
+		display: grid; grid-template-rows: 0fr; opacity: 0;
+		transition: grid-template-rows var(--ds-duration-slow) var(--ds-ease-exit), opacity var(--ds-duration-base) var(--ds-ease-exit);
+	}
+	.rs-drawer[data-open='true'] {
+		grid-template-rows: 1fr; opacity: 1;
+		transition: grid-template-rows var(--ds-duration-slow) var(--ds-ease-enter), opacity var(--ds-duration-base) var(--ds-ease-enter);
+	}
+	.rs-drawer-inner { overflow: hidden; }
+	.rs-drawer-inner p {
+		background: var(--ds-color-surface); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md);
+		padding: var(--ds-card-pad); font-size: 0.875rem;
+	}
+	.rs-note { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+	@media (prefers-reduced-motion: reduce) { .rs-drawer, .rs-drawer[data-open='true'], .rs-btn { transition: none; } }
+</style>

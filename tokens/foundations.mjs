@@ -19,13 +19,4 @@ export const text = {
 
 export const weight = { regular: 400, medium: 500, semibold: 600, bold: 700 };
 
-// interim – round 3 decides spacing, radius, elevation and motion
-export const space = { 0: '0', 1: '0.25rem', 2: '0.5rem', 3: '0.75rem', 4: '1rem', 5: '1.5rem', 6: '2rem', 7: '3rem', 8: '4rem' };
-export const radius = { sm: '0.25rem', md: '0.5rem', lg: '0.75rem', full: '9999px' };
-export const shadow = {
-	sm: '0 1px 2px rgb(0 0 0 / 0.06)',
-	md: '0 1px 2px rgb(0 0 0 / 0.06), 0 4px 12px rgb(0 0 0 / 0.06)',
-	lg: '0 2px 4px rgb(0 0 0 / 0.06), 0 12px 32px rgb(0 0 0 / 0.1)',
-};
-export const duration = { fast: '120ms', base: '200ms', slow: '320ms' };
-export const easing = { standard: 'cubic-bezier(0.2, 0, 0, 1)', exit: 'cubic-bezier(0.4, 0, 1, 1)' };
+// Space, radius, elevation and motion: tokens/shape.mjs (round 3).
