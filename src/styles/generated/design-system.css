@@ -500,7 +500,11 @@
 .ds-progress::-webkit-progress-bar { background: var(--ds-color-surface-sunken); }
 .ds-progress::-webkit-progress-value { background: var(--ds-color-text); border-radius: var(--ds-radius-full); transition: inline-size var(--ds-duration-base) var(--ds-ease-standard); }
 .ds-progress::-moz-progress-bar { background: var(--ds-color-text); border-radius: var(--ds-radius-full); }
-.ds-meter::-webkit-meter-bar { background: var(--ds-color-surface-sunken); border: 0; block-size: 100%; }
+/* Chrome draws the meter fill at half height and square by default; make it fill the track like the progress fill.
+   block-size: 100% does not resolve inside Chrome's meter, so the bar repeats the track height. */
+.ds-meter::-webkit-meter-bar { background: var(--ds-color-surface-sunken); border: 0; border-radius: 0; margin: 0; padding: 0; block-size: var(--ds-space-2); box-sizing: border-box; }
+.ds-meter::-webkit-meter-optimum-value, .ds-meter::-webkit-meter-suboptimum-value, .ds-meter::-webkit-meter-even-less-good-value { block-size: 100%; border-radius: var(--ds-radius-full); transition: inline-size var(--ds-duration-base) var(--ds-ease-standard); }
+.ds-meter::-moz-meter-bar { border-radius: var(--ds-radius-full); }
 .ds-meter::-webkit-meter-optimum-value { background: var(--ds-color-success); }
 .ds-meter::-webkit-meter-suboptimum-value { background: var(--ds-color-warning); }
 .ds-meter::-webkit-meter-even-less-good-value { background: var(--ds-color-danger); }
