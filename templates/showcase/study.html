@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Checkout usability test – Calma Research showcase</title>
+	<script>try { var t = localStorage.getItem('sc-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+	<link rel="stylesheet" href="../../public/design-system.css">
+	<link rel="stylesheet" href="showcase.css">
+	<script src="showcase.js" defer></script>
+</head>
+<body class="ds">
+	<a class="ds-skip-link" href="#main">Skip to content</a>
+	<header class="ds-header">
+		<a class="ds-header-brand" href="index.html">Calma <span>Research</span></a>
+		<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+		<nav class="ds-nav" id="main-nav" aria-label="Main">
+			<ul>
+				<!-- A study page sits inside Studies: aria-current="true" (in this section), not "page". Calma styles only "page". -->
+				<li><a class="ds-nav-link" href="index.html" aria-current="true">Studies</a></li>
+				<li><a class="ds-nav-link" href="participants.html">Participants</a></li>
+				<li><a class="ds-nav-link" href="reports.html">Reports</a></li>
+			</ul>
+		</nav>
+		<div class="ds-header-actions">
+			<label class="ds-visually-hidden" for="theme">Colour theme</label>
+			<span class="ds-select sc-theme"><select id="theme" data-sc-theme><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></span>
+			<button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button>
+		</div>
+	</header>
+
+	<main class="ds-shell" id="main">
+		<div class="ds-stack ds-stack--tight">
+			<nav class="sc-breadcrumb" aria-label="Breadcrumb">
+				<ol>
+					<li><a href="index.html">Studies</a></li>
+					<li><a href="index.html">Payments &amp; checkout</a></li>
+					<li><span aria-current="page">Checkout usability test</span></li>
+				</ol>
+			</nav>
+			<span class="sc-proto">Not in Calma yet · Breadcrumbs</span>
+		</div>
+
+		<div class="ds-page-head">
+			<div>
+				<h1 class="ds-page-head-title">Checkout usability test</h1>
+				<p class="ds-page-head-lede">Twelve shoppers try the new guest checkout on their own phones. Owner: Marta&nbsp;P. Runs until 28 March.</p>
+			</div>
+			<div class="ds-cluster">
+				<span class="sc-proto">Not in Calma yet · Tooltip</span>
+				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Copy link" data-sc-tip="Copy link">
+					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1" stroke-linecap="round"/></svg>
+				</button>
+				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Export answers" data-sc-tip="Export answers">
+					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M5 7.5l3 3 3-3M3 13.5h10" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				</button>
+				<button class="ds-btn ds-btn--primary" type="button">Share report</button>
+			</div>
+		</div>
+
+		<div class="ds-callout ds-callout--success" role="status">
+			<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.5 10 2.5 2.5 4.5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			<div class="ds-callout-body">
+				<p class="ds-callout-title">Report shared with 4 people</p>
+				<p>Jordi&nbsp;R., Ana&nbsp;L., Pau&nbsp;G. and Laia&nbsp;M. can now read the answers.</p>
+			</div>
+			<button class="ds-btn ds-btn--ghost ds-btn--icon ds-callout-close" type="button" aria-label="Dismiss">
+				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+			</button>
+		</div>
+
+		<section aria-labelledby="study-tabs-title">
+			<h2 class="ds-visually-hidden" id="study-tabs-title">Study sections</h2>
+			<div class="ds-tablist" role="tablist" aria-label="Study sections">
+				<button class="ds-tab" role="tab" type="button" id="tab-overview" aria-selected="true" aria-controls="panel-overview">Overview</button>
+				<button class="ds-tab" role="tab" type="button" id="tab-answers" aria-selected="false" aria-controls="panel-answers" tabindex="-1">Answers <span class="ds-badge">1,204</span></button>
+				<button class="ds-tab" role="tab" type="button" id="tab-people" aria-selected="false" aria-controls="panel-people" tabindex="-1">Participants <span class="ds-badge">12</span></button>
+				<button class="ds-tab" role="tab" type="button" id="tab-notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1">Notes <span class="ds-badge ds-badge--dot" role="img" aria-label="new"></span></button>
+				<button class="ds-tab" role="tab" type="button" id="tab-recordings" aria-selected="false" aria-controls="panel-recordings" tabindex="-1">Recordings <span class="ds-badge">9</span></button>
+				<button class="ds-tab" role="tab" type="button" id="tab-highlights" aria-selected="false" aria-controls="panel-highlights" tabindex="-1">Highlights <span class="ds-badge">27</span></button>
+				<button class="ds-tab" role="tab" type="button" id="tab-tasks" aria-selected="false" aria-controls="panel-tasks" tabindex="-1">Tasks and screener questions <span class="ds-badge">5</span></button>
+				<button class="ds-tab" role="tab" type="button" id="tab-settings" aria-selected="false" aria-controls="panel-settings" tabindex="-1">Settings</button>
+			</div>
+
+			<div class="ds-tabpanel" role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+				<div class="ds-stack ds-stack--loose">
+					<div class="ds-grid ds-grid--cols-2">
+						<section class="ds-card" aria-labelledby="recruit-title">
+							<header class="ds-card-header">
+								<h3 class="ds-card-title" id="recruit-title">Recruitment</h3>
+								<p class="ds-card-meta">Target: 12 shoppers, at least 4 on Android</p>
+							</header>
+							<div class="ds-card-body ds-stack ds-stack--tight">
+								<div class="ds-cluster ds-cluster--between"><label for="recruit">Sessions booked</label><span>9 of 12</span></div>
+								<progress class="ds-progress" id="recruit" max="12" value="9">9 of 12</progress>
+								<div class="ds-cluster ds-cluster--between"><label for="consent">Consent forms back</label><span>Waiting for the first</span></div>
+								<progress class="ds-progress" id="consent">Waiting for the first</progress>
+							</div>
+						</section>
+						<section class="ds-card" aria-labelledby="satisfaction-title">
+							<header class="ds-card-header">
+								<h3 class="ds-card-title" id="satisfaction-title">Satisfaction</h3>
+								<p class="ds-card-meta">After each session, 9 people so far</p>
+							</header>
+							<div class="ds-card-body ds-stack ds-stack--tight">
+								<div class="ds-cluster ds-cluster--between"><label for="sus">System usability score</label><span>72 of 100 · Good</span></div>
+								<meter class="ds-meter" id="sus" min="0" max="100" low="50" high="68" optimum="100" value="72">72 of 100</meter>
+								<div class="ds-cluster ds-cluster--between"><label for="ease">“Easy to pay” rating</label><span>3.1 of 5 · Fair</span></div>
+								<meter class="ds-meter" id="ease" min="1" max="5" low="2.5" high="4" optimum="5" value="3.1">3.1 of 5</meter>
+								<div class="ds-cluster ds-cluster--between"><label for="errors">Errors per session</label><span>2.4 · Poor (aim: under 1)</span></div>
+								<meter class="ds-meter" id="errors" min="0" max="5" low="1" high="2" optimum="0" value="2.4">2.4</meter>
+							</div>
+						</section>
+					</div>
+
+					<div class="ds-grid ds-grid--cols-2">
+						<section class="ds-card" aria-labelledby="facts-title">
+							<header class="ds-card-header">
+								<h3 class="ds-card-title" id="facts-title">Study facts</h3>
+								<span class="sc-proto">Not in Calma yet · Description list</span>
+							</header>
+							<div class="ds-card-body sc-dl-wrap">
+								<dl class="sc-dl">
+									<dt>Method</dt><dd>Moderated usability test, remote</dd>
+									<dt>Devices</dt><dd>Participants' own phones (iOS 7, Android 5)</dd>
+									<dt>Length</dt><dd>45 minutes</dd>
+									<dt>Incentive</dt><dd>€30 voucher</dd>
+									<dt>Team</dt><dd>Payments&amp;checkout-EMEA-research-ops-shared-workspace</dd>
+								</dl>
+							</div>
+						</section>
+						<section class="ds-card" aria-labelledby="activity-title">
+							<header class="ds-card-header">
+								<h3 class="ds-card-title" id="activity-title">Activity</h3>
+								<span class="sc-proto">Not in Calma yet · Timeline</span>
+							</header>
+							<div class="ds-card-body">
+								<ol class="sc-timeline">
+									<li><time datetime="2026-03-18T10:40">18 March, 10:40</time><p>Marta&nbsp;P. shared the report with 4 people.</p></li>
+									<li><time datetime="2026-03-17T16:05">17 March, 16:05</time><p>Session 9 finished. Recording upload failed.</p></li>
+									<li><time datetime="2026-03-12T09:00">12 March, 09:00</time><p>Núria Fàbregas-Castellví i Puigdomènech added the screener question “Have you bought from us as a guest in the last 6 months?”</p></li>
+									<li><time datetime="2026-03-10T08:30">10 March, 08:30</time><p>Study opened.</p></li>
+								</ol>
+							</div>
+						</section>
+					</div>
+
+					<figure class="ds-figure" aria-labelledby="tasks-cap">
+						<figcaption class="ds-figure-caption" id="tasks-cap"><strong>Only 42% applied the promo code</strong>Share of the 12 participants who finished each task without help.</figcaption>
+						<svg viewBox="0 0 460 204" role="img" aria-label="Task completion: Find a product 92%, Add to basket 83%, Choose delivery 75%, Pay as a guest 67%, Apply a promo code 42%.">
+							<g class="ds-chart-grid"><path d="M100 0V180M200 0V180M300 0V180M400 0V180"/></g>
+							<g class="ds-series-1" fill="currentColor">
+								<rect x="0" y="18" width="368" height="12" rx="2"/>
+								<rect x="0" y="54" width="332" height="12" rx="2"/>
+								<rect x="0" y="90" width="300" height="12" rx="2"/>
+								<rect x="0" y="126" width="268" height="12" rx="2"/>
+								<rect x="0" y="162" width="168" height="12" rx="2"/>
+							</g>
+							<g class="ds-chart-text">
+								<text x="0" y="12">Find a product</text><text x="374" y="28">92%</text>
+								<text x="0" y="48">Add to basket</text><text x="338" y="64">83%</text>
+								<text x="0" y="84">Choose delivery</text><text x="306" y="100">75%</text>
+								<text x="0" y="120">Pay as a guest</text><text x="274" y="136">67%</text>
+								<text x="0" y="156">Apply a promo code</text><text x="174" y="172">42%</text>
+								<text x="0" y="200">0%</text><text x="200" y="200" text-anchor="middle">50%</text><text x="400" y="200" text-anchor="end">100%</text>
+							</g>
+							<path class="ds-chart-axis" d="M0 0V180H400"/>
+						</svg>
+						<ul class="ds-legend"><li class="ds-series-1">Finished without help</li></ul>
+						<details>
+							<summary>Show the numbers</summary>
+							<div class="ds-table-wrap">
+								<table class="ds-table">
+									<caption>Task completion, 12 participants</caption>
+									<thead><tr><th scope="col">Task</th><th scope="col" class="ds-num">Finished</th><th scope="col" class="ds-num">Share</th></tr></thead>
+									<tbody>
+										<tr><th scope="row">Find a product</th><td class="ds-num">11</td><td class="ds-num">92%</td></tr>
+										<tr><th scope="row">Add to basket</th><td class="ds-num">10</td><td class="ds-num">83%</td></tr>
+										<tr><th scope="row">Choose delivery</th><td class="ds-num">9</td><td class="ds-num">75%</td></tr>
+										<tr><th scope="row">Pay as a guest</th><td class="ds-num">8</td><td class="ds-num">67%</td></tr>
+										<tr><th scope="row">Apply a promo code</th><td class="ds-num">5</td><td class="ds-num">42%</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</details>
+					</figure>
+
+					<figure class="ds-figure" aria-labelledby="likert-cap">
+						<figcaption class="ds-figure-caption" id="likert-cap"><strong>The promo code field splits opinion most</strong>“How much do you agree?” after the session, 9 answers, as a share of each statement. <span class="sc-proto">Not in Calma yet · Diverging and sequential step classes</span></figcaption>
+						<svg viewBox="0 0 440 164" role="img" aria-label="Agreement with four statements. Checkout felt quick: 70% agree. I trusted the payment page: 70% agree. The promo code field was easy to find: 60% disagree. I would buy as a guest again: 60% agree.">
+							<g class="ds-chart-text">
+								<text x="0" y="12">Checkout felt quick</text>
+								<text x="0" y="52">I trusted the payment page</text>
+								<text x="0" y="92">The promo code field was easy to find</text>
+								<text x="0" y="132">I would buy as a guest again</text>
+							</g>
+							<g fill="currentColor">
+								<rect class="sc-div-1" x="0" y="18" width="20" height="14"/><rect class="sc-div-2" x="20" y="18" width="40" height="14"/><rect class="sc-div-4" x="60" y="18" width="60" height="14"/><rect class="sc-div-6" x="120" y="18" width="160" height="14"/><rect class="sc-div-7" x="280" y="18" width="120" height="14"/>
+								<rect class="sc-div-1" x="0" y="58" width="12" height="14"/><rect class="sc-div-2" x="12" y="58" width="28" height="14"/><rect class="sc-div-4" x="40" y="58" width="80" height="14"/><rect class="sc-div-6" x="120" y="58" width="180" height="14"/><rect class="sc-div-7" x="300" y="58" width="100" height="14"/>
+								<rect class="sc-div-1" x="0" y="98" width="100" height="14"/><rect class="sc-div-2" x="100" y="98" width="140" height="14"/><rect class="sc-div-4" x="240" y="98" width="60" height="14"/><rect class="sc-div-6" x="300" y="98" width="60" height="14"/><rect class="sc-div-7" x="360" y="98" width="40" height="14"/>
+								<rect class="sc-div-1" x="0" y="138" width="32" height="14"/><rect class="sc-div-2" x="32" y="138" width="48" height="14"/><rect class="sc-div-4" x="80" y="138" width="80" height="14"/><rect class="sc-div-6" x="160" y="138" width="140" height="14"/><rect class="sc-div-7" x="300" y="138" width="100" height="14"/>
+							</g>
+						</svg>
+						<ul class="ds-legend">
+							<li class="sc-div-1">Strongly disagree</li><li class="sc-div-2">Disagree</li><li class="sc-div-4">Neither</li><li class="sc-div-6">Agree</li><li class="sc-div-7">Strongly agree</li>
+						</ul>
+						<details>
+							<summary>Show the numbers</summary>
+							<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="likert-table-cap">
+								<table class="ds-table">
+									<caption id="likert-table-cap">Agreement, % of 9 answers</caption>
+									<thead><tr><th scope="col">Statement</th><th scope="col" class="ds-num">Strongly disagree</th><th scope="col" class="ds-num">Disagree</th><th scope="col" class="ds-num">Neither</th><th scope="col" class="ds-num">Agree</th><th scope="col" class="ds-num">Strongly agree</th></tr></thead>
+									<tbody>
+										<tr><th scope="row">Checkout felt quick</th><td class="ds-num">5</td><td class="ds-num">10</td><td class="ds-num">15</td><td class="ds-num">40</td><td class="ds-num">30</td></tr>
+										<tr><th scope="row">I trusted the payment page</th><td class="ds-num">3</td><td class="ds-num">7</td><td class="ds-num">20</td><td class="ds-num">45</td><td class="ds-num">25</td></tr>
+										<tr><th scope="row">The promo code field was easy to find</th><td class="ds-num">25</td><td class="ds-num">35</td><td class="ds-num">15</td><td class="ds-num">15</td><td class="ds-num">10</td></tr>
+										<tr><th scope="row">I would buy as a guest again</th><td class="ds-num">8</td><td class="ds-num">12</td><td class="ds-num">20</td><td class="ds-num">35</td><td class="ds-num">25</td></tr>
+									</tbody>
+								</table>
+							</div>
+						</details>
+					</figure>
+				</div>
+			</div>
+
+			<div class="ds-tabpanel" role="tabpanel" id="panel-answers" aria-labelledby="tab-answers" tabindex="0" hidden>
+				<div class="ds-stack">
+					<div class="ds-callout ds-callout--danger" role="alert">
+						<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 13.6v.1" stroke-linecap="round"/></svg>
+						<div class="ds-callout-body">
+							<p class="ds-callout-title">The recording of session 9 did not upload</p>
+							<p>The answers are safe. The video is still on Laia's laptop; it retries every hour.</p>
+							<div class="ds-callout-actions"><button class="ds-btn ds-btn--secondary" type="button" data-sc-retry="Upload still failing. Try again later.">Retry the upload</button></div>
+						</div>
+					</div>
+					<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="answers-cap">
+						<table class="ds-table">
+							<caption id="answers-cap">Latest answers, 5 of 1,204</caption>
+							<thead><tr><th scope="col">Participant</th><th scope="col">Task</th><th scope="col">Answer</th><th scope="col" class="ds-num">Time</th></tr></thead>
+							<tbody>
+								<tr><th scope="row">Zoë Ålund</th><td>Apply a promo code</td><td>“I scrolled twice and then gave up. I thought codes were only for members.”</td><td class="ds-num">3:41</td></tr>
+								<tr><th scope="row">Joan Pérez Ñúñez</th><td>Pay as a guest</td><td>Done</td><td class="ds-num">1:12</td></tr>
+								<tr><th scope="row">Łukasz Wójcik</th><td>Choose delivery</td><td>Picked collection by mistake, then fixed it.</td><td class="ds-num">2:05</td></tr>
+								<tr><th scope="row">Nguyễn Ngọc Ánh</th><td>Find a product</td><td>Done</td><td class="ds-num">0:48</td></tr>
+								<tr><th scope="row">Søren Kierkegaard-Østergaard</th><td>Apply a promo code</td><td>Done, after help</td><td class="ds-num">4:59</td></tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+
+			<div class="ds-tabpanel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" tabindex="0" hidden>
+				<div class="ds-stack">
+					<div class="ds-callout ds-callout--warning" role="note">
+						<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.8 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>
+						<div class="ds-callout-body">
+							<p class="ds-callout-title">Only 3 of the 4 Android places are filled</p>
+							<p>Recruit one more Android user before 25 March.</p>
+						</div>
+					</div>
+					<p>12 people take part. <a class="ds-link--standalone ds-link" href="participants.html">See them on the Participants page</a></p>
+				</div>
+			</div>
+
+			<div class="ds-tabpanel" role="tabpanel" id="panel-notes" aria-labelledby="tab-notes" tabindex="0" hidden>
+				<div class="ds-stack">
+					<div class="ds-callout" role="note">
+						<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.4v.1" stroke-linecap="round"/></svg>
+						<div class="ds-callout-body">
+							<p class="ds-callout-title">Observers take notes on tablets</p>
+							<p>This form uses the large touch sizes (44px).</p>
+						</div>
+					</div>
+					<form class="ds-form" novalidate>
+						<div class="ds-field">
+							<label class="ds-label" for="note-title">What happened</label>
+							<input class="ds-input ds-input--lg" id="note-title" type="text" aria-describedby="note-title-hint">
+							<p class="ds-hint" id="note-title-hint">One line, as the participant would say it.</p>
+						</div>
+						<div class="ds-field">
+							<label class="ds-label" for="note-severity">Severity</label>
+							<span class="ds-select ds-select--lg"><select id="note-severity"><option>Minor – slowed them down</option><option>Serious – needed help</option><option>Blocker – gave up</option></select></span>
+						</div>
+						<fieldset class="ds-fieldset" aria-describedby="note-task-err">
+							<legend>Which task?</legend>
+							<p class="ds-field-error" id="note-task-err">Choose the task this note belongs to.</p>
+							<label class="ds-check"><input type="radio" name="note-task" aria-invalid="true"> Find a product</label>
+							<label class="ds-check"><input type="radio" name="note-task" aria-invalid="true"> Apply a promo code</label>
+							<label class="ds-check"><input type="radio" name="note-task" aria-invalid="true"> Pay as a guest</label>
+						</fieldset>
+						<div class="ds-field">
+							<label class="ds-label" for="note-detail">Details <span class="ds-label-note">(optional)</span></label>
+							<textarea class="ds-input" id="note-detail"></textarea>
+						</div>
+						<div class="ds-cluster">
+							<button class="ds-btn ds-btn--primary ds-btn--lg" type="submit">Save note</button>
+							<button class="ds-btn ds-btn--ghost ds-btn--lg" type="reset">Cancel</button>
+						</div>
+					</form>
+				</div>
+			</div>
+
+			<div class="ds-tabpanel" role="tabpanel" id="panel-recordings" aria-labelledby="tab-recordings" tabindex="0" hidden>
+				<p>9 recordings, 6 hours 12 minutes in all. One is still uploading (see Answers).</p>
+			</div>
+			<div class="ds-tabpanel" role="tabpanel" id="panel-highlights" aria-labelledby="tab-highlights" tabindex="0" hidden>
+				<p>27 highlights from 9 sessions. The most common: “I thought codes were only for members.”</p>
+			</div>
+			<div class="ds-tabpanel" role="tabpanel" id="panel-tasks" aria-labelledby="tab-tasks" tabindex="0" hidden>
+				<p>5 tasks and 2 screener questions. Participants see them in this order.</p>
+			</div>
+			<div class="ds-tabpanel" role="tabpanel" id="panel-settings" aria-labelledby="tab-settings" tabindex="0" hidden>
+				<p>Only the owner can change settings.</p>
+			</div>
+		</section>
+	</main>
+	<div class="sc-toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
