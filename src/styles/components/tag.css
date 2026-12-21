@@ -18,12 +18,12 @@ button.ds-tag { cursor: pointer; }
 .ds-tag:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted); background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
 .ds-tag-remove {
-	display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; flex: none;
+	display: inline-grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; flex: none; /* 24px: WCAG 2.5.8 target size */
 	margin-inline-end: calc(-1 * var(--ds-space-1)); padding: 0; border: 0; border-radius: var(--ds-radius-sm);
 	background: transparent; color: inherit; cursor: pointer;
 }
 .ds-tag-remove svg { inline-size: 0.75rem; block-size: 0.75rem; }
-.ds-tag-remove:hover { background: var(--ds-color-border-subtle); }
+@media (hover: hover) { .ds-tag-remove:hover { background: var(--ds-color-border-subtle); } }
 .ds-tag-remove:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 1px; }
 .ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
 
@@ -39,9 +39,17 @@ button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted);
 .ds-tag { border-radius: var(--ds-radius-full); background: var(--_soft); color: var(--_ink); }
 .ds-tag--accent { border-color: var(--_edge); }
 button.ds-tag { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
-button.ds-tag:hover { background: var(--ds-color-surface-sunken); }
+@media (hover: hover) { button.ds-tag:hover { background: var(--ds-color-surface-sunken); } }
 button.ds-tag[aria-pressed="true"] { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
-button.ds-tag[aria-pressed="true"]:hover { background: var(--ds-color-accent-hover); }
+@media (hover: hover) { button.ds-tag[aria-pressed="true"]:hover { background: var(--ds-color-accent-hover); } }
 /* Counts are neutral and strong: they inform, they are not actions. Inside a primary button they invert. */
 .ds-badge { background: var(--ds-color-text); color: var(--ds-color-bg); }
 .ds-btn--primary .ds-badge { background: var(--ds-color-on-accent); color: var(--ds-color-accent); }
+/* Windows high contrast drops fills: give every tag an edge, keep the "on" chip filled with system Highlight,
+   and keep the dot badge visible (it has no text). */
+@media (forced-colors: active) {
+	.ds-tag, .ds-badge { border: 1px solid CanvasText; }
+	button.ds-tag { border-color: ButtonText; }
+	button.ds-tag[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+	.ds-badge--dot { forced-color-adjust: none; background: CanvasText; }
+}

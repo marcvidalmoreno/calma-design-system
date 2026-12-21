@@ -54,8 +54,8 @@
    Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */
 .ds-card { border: 1px solid var(--ds-color-border-subtle); }
 .ds-card--link .ds-card-title a { text-decoration: underline; text-decoration-thickness: 1px; }
-.ds-card--link:hover { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-2); }
-.ds-card--link:hover .ds-card-title a { text-decoration-thickness: 2px; }
+@media (hover: hover) { .ds-card--link:hover { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-2); } }
+@media (hover: hover) { .ds-card--link:hover .ds-card-title a { text-decoration-thickness: 2px; } }
 .ds-card--empty { border-style: dashed; border-color: var(--ds-color-border); background: transparent; }
 .ds-callout {
 	background: var(--_soft); border-radius: var(--ds-radius-sm);

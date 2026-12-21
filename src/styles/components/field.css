@@ -64,7 +64,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 /* Group error (checkbox or radio group): one message under the legend, tied to the fieldset with aria-describedby. */
 .ds-fieldset > .ds-field-error { margin-block-end: var(--ds-space-1); }
 .ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
-.ds-input:hover, .ds-select select:hover { border-color: var(--ds-color-text-muted); }
+@media (hover: hover) { .ds-input:hover, .ds-select select:hover { border-color: var(--ds-color-text-muted); } }
 .ds-input:focus-visible, .ds-select select:focus-visible {
 	outline: none; border-color: var(--ds-color-accent);
 	box-shadow: 0 0 0 1px var(--ds-color-accent), 0 0 0 4px var(--ds-color-accent-soft);
@@ -76,13 +76,13 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	padding: var(--ds-space-3); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md); background: var(--ds-color-surface);
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
 }
-.ds-fieldset .ds-check:hover { border-color: var(--ds-color-border); }
+@media (hover: hover) { .ds-fieldset .ds-check:hover { border-color: var(--ds-color-border); } }
 .ds-fieldset .ds-check:has(input:checked) { border-color: var(--ds-color-accent); background: var(--ds-color-accent-soft); }
 .ds-fieldset .ds-check:has(input:disabled) { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
 .ds-fieldset .ds-check:has(input[aria-invalid="true"]) { border-color: var(--ds-color-danger); }
 .ds-check input { background: var(--ds-color-surface); border: 1.5px solid var(--ds-color-border); border-radius: var(--ds-radius-sm); }
 .ds-check input[type="radio"] { border-radius: 50%; }
-.ds-check input:hover { border-color: var(--ds-color-text-muted); }
+@media (hover: hover) { .ds-check input:hover { border-color: var(--ds-color-text-muted); } }
 .ds-check input:checked, .ds-check input[type="checkbox"]:indeterminate { background: var(--ds-color-accent); border-color: var(--ds-color-accent); }
 .ds-check input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
 .ds-check input:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }

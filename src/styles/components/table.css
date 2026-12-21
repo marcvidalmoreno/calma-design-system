@@ -27,7 +27,7 @@
 .ds-table-sort::after { content: "↕" / ""; color: var(--ds-color-text-muted); font-weight: var(--ds-weight-regular); }
 [aria-sort="ascending"] > .ds-table-sort::after { content: "↑" / ""; color: inherit; }
 [aria-sort="descending"] > .ds-table-sort::after { content: "↓" / ""; color: inherit; }
-.ds-table-sort:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (hover: hover) { .ds-table-sort:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
 .ds-table-sort:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 /* Empty: one cell across the table that says why and what to do. */
 .ds-table td.ds-table-empty { padding-block: var(--ds-space-8); text-align: center; color: var(--ds-color-text-muted); }
@@ -38,5 +38,9 @@
 /* Picked: A – Lined (round 4d, 2026-12-20). Thin lines between rows, a firmer line under the header, no fills. */
 .ds-table thead th { color: var(--ds-color-text-muted); border-block-end: 1px solid var(--ds-color-border); }
 .ds-table tbody :is(th, td) { border-block-end: 1px solid var(--ds-color-border-subtle); }
-.ds-table tbody tr:hover { background: var(--ds-color-surface-sunken); }
+@media (hover: hover) { .ds-table tbody tr:hover { background: var(--ds-color-surface-sunken); } }
 .ds-table tbody tr:has(.ds-table-select input:checked) { background: var(--ds-color-accent-soft); }
+/* Windows high contrast drops the tint: outline the selected row in system Highlight instead. */
+@media (forced-colors: active) {
+	.ds-table tbody tr:has(.ds-table-select input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
