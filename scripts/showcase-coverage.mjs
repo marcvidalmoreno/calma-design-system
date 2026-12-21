@@ -1,0 +1,34 @@
+// `node scripts/showcase-coverage.mjs`: does the showcase use every Calma class?
+// Lists every `.ds-…` class in public/design-system.css (comments stripped, so `ds-series-N` in a note is skipped)
+// and reports the ones that no class="…" attribute in templates/showcase/*.html uses. Whole class tokens only.
+// Prints "all covered" and exits 0, or lists the missing classes and exits 1.
+// Add --map to print each class with the pages that use it (used to write docs/showcase-findings.md).
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const css = readFileSync(join(root, 'public/design-system.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+const classes = [...new Set([...css.matchAll(/\.(ds-[a-zA-Z0-9_-]+)/g)].map((m) => m[1]))]
+	.filter((c) => !c.endsWith('-')) // a bare prefix such as ds-series- is not a class
+	.sort();
+
+const dir = join(root, 'templates/showcase');
+const pages = readdirSync(dir).filter((n) => n.endsWith('.html')).sort();
+const used = new Map(); // class → pages
+for (const page of pages) {
+	const html = readFileSync(join(dir, page), 'utf8');
+	for (const m of html.matchAll(/\sclass=["']([^"']*)["']/gi)) {
+		for (const c of m[1].split(/\s+/)) if (c) used.set(c, new Set([...(used.get(c) ?? []), page]));
+	}
+}
+
+if (process.argv.includes('--map')) {
+	for (const c of classes) console.log(`${c}\t${[...(used.get(c) ?? [])].join(', ') || '–'}`);
+}
+const missing = classes.filter((c) => !used.has(c));
+if (missing.length) {
+	console.log(`showcase-coverage: ${missing.length} of ${classes.length} classes not used:\n${missing.map((c) => '  - ' + c).join('\n')}`);
+	process.exit(1);
+}
+console.log(`all covered – ${classes.length} classes across ${pages.length} page(s)`);
