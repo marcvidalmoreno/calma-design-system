@@ -204,3 +204,19 @@ Generated with `node scripts/showcase-coverage.mjs --map`.
 | `ds-visually-hidden` | index, participants, reports, study |
 
 107 classes, all used.
+
+## UX review (ux-reviewer agent, read from the code, 2026-12-21)
+
+Fixed in the showcase: callout close moves focus to a visible heading (it focused a visually hidden one); "Try again"
+writes "Attempt N failed …" into the callout, not only to a hidden live region; rows hidden by a filter are
+unselected, and the delete dialog says how many ("Delete 2 studies?"); one primary button per view on the study page;
+counts on the Studies page no longer contradict the filter; search announces once you pause; "–" sorts first in
+"Last session"; the sticky header leaves room for focused rows; the Likert chart is now centred on "Neither"; the row
+menu closes on page scroll only.
+
+Left as they are (showcase demo limits, not Calma gaps): owner tags cannot be added back once removed; "Remove from
+study" in the row menu has no confirmation (P1 would serve it); demo actions (Copy link, Share, Archive's Undo) change
+nothing; the "Shared with you" skeleton never finishes loading; the radio group shows its error before any attempt.
+
+Calma-level, added to the list above as notes: disabled buttons and chips give no reason, and keyboard users never
+reach them to find out (guidance for CLAUDE-USAGE: prefer `aria-disabled` plus a hint, or say why next to the control).

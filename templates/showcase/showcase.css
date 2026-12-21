@@ -99,7 +99,7 @@
 
 /* Sticky table header: the header row stays in view while a long table scrolls. Needs its own scroll box,
    because .ds-table-wrap scrolls sideways and so already traps position: sticky. */
-.sc-table-scroll { max-block-size: 36rem; overflow: auto; }
+.sc-table-scroll { max-block-size: 36rem; overflow: auto; scroll-padding-block-start: var(--ds-space-12); }
 .sc-table-scroll thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--ds-color-bg); }
 
 /* Tooltip for an icon-only button: shows its name on hover and keyboard focus; Esc hides it (WCAG 1.4.13). */

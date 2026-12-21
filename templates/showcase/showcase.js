@@ -177,6 +177,8 @@
 				Object.keys(facets).every(function (k) { return facets[k].indexOf(r.getAttribute('data-' + k)) > -1; }) &&
 				(!q || r.textContent.toLowerCase().indexOf(q) > -1);
 			r.hidden = !ok;
+			// A row the filters hide is unselected too, so a bulk action never touches rows the user cannot see.
+			if (!ok) { var box = $('.ds-table-select input', r); if (box) box.checked = false; }
 			if (ok) shown++;
 		});
 		var empty = $('[data-sc-empty]', table);
@@ -194,7 +196,16 @@
 		if (t) applyFilters(t, true);
 	});
 	$$('input[data-sc-facet]').forEach(function (i) { i.addEventListener('change', function () { applyFilters(document.getElementById(i.getAttribute('data-sc-facet'))); }); });
-	$$('input[data-sc-search]').forEach(function (i) { i.addEventListener('input', function () { applyFilters(document.getElementById(i.getAttribute('data-sc-search'))); }); });
+	// Search filters as you type but speaks once you pause, so a screen reader is not interrupted on every key.
+	$$('input[data-sc-search]').forEach(function (i) {
+		var timer;
+		i.addEventListener('input', function () {
+			var t = document.getElementById(i.getAttribute('data-sc-search'));
+			applyFilters(t, true);
+			clearTimeout(timer);
+			timer = setTimeout(function () { applyFilters(t); }, 500);
+		});
+	});
 	$$('[data-sc-filter]').forEach(function (group) {
 		var table = document.getElementById(group.getAttribute('data-sc-filter'));
 		group.addEventListener('click', function (e) {
@@ -246,7 +257,17 @@
 	$$('[data-sc-dialog]').forEach(function (btn) {
 		var dialog = document.getElementById(btn.getAttribute('data-sc-dialog'));
 		if (!dialog || typeof dialog.showModal !== 'function') return;
-		btn.addEventListener('click', function () { dialog.returnValue = ''; dialog.showModal(); });
+		btn.addEventListener('click', function () {
+			// Say how many: the user confirms what they chose, not "the selected" in general.
+			var table = document.getElementById(btn.getAttribute('data-sc-table') || '');
+			var title = $('h2', dialog);
+			if (table && title) {
+				var n = $$('tbody .ds-table-select input:checked', table).length;
+				title.textContent = 'Delete ' + n + (n === 1 ? ' study?' : ' studies?');
+			}
+			dialog.returnValue = '';
+			dialog.showModal();
+		});
 		dialog.addEventListener('close', function () {
 			if (dialog.returnValue === 'confirm') toast(dialog.getAttribute('data-sc-done') || 'Done');
 			btn.focus();
@@ -259,7 +280,9 @@
 			var callout = btn.closest('.ds-callout');
 			var section = callout.closest('section, .ds-tabpanel, main');
 			callout.hidden = true;
-			var heading = section && $('h2, h3', section);
+			// A visible heading only: a visually hidden one would take focus without a visible focus ring.
+			var heading = section && $$('h1, h2, h3', section).filter(function (h) { return h.offsetParent && !h.classList.contains('ds-visually-hidden'); })[0];
+			if (!heading) heading = $('main h1');
 			if (heading) { heading.tabIndex = -1; heading.focus(); }
 		});
 	});
@@ -311,7 +334,7 @@
 	});
 
 	// The menu is placed once, under its button: close it when the page scrolls, so it never floats away from the row.
-	window.addEventListener('scroll', function () { $$('.sc-menu:popover-open').forEach(function (m) { m.hidePopover(); }); }, { passive: true, capture: true });
+	window.addEventListener('scroll', function () { $$('.sc-menu:popover-open').forEach(function (m) { m.hidePopover(); }); }, { passive: true });
 
 	// Print: open every closed <details> (chart data tables) so the printout carries the numbers; restore after.
 	// Workaround: Calma's print styles set a white page but keep dark-theme tokens, so cards print dark on white.
@@ -333,10 +356,21 @@
 	$$('[data-sc-print]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
 
 	// Retry demo (error state): the busy state, then the error stays, as a real retry might.
+	// The outcome is written into the callout as visible text (sighted users see that something happened).
 	$$('[data-sc-retry]').forEach(function (btn) {
+		var attempt = 0;
 		btn.addEventListener('click', function () {
+			var body = btn.closest('.ds-callout-body');
+			var status = body && $('[data-sc-attempt]', body);
+			if (body && !status) { status = document.createElement('p'); status.setAttribute('data-sc-attempt', ''); body.insertBefore(status, btn.closest('.ds-callout-actions')); }
 			btn.setAttribute('aria-busy', 'true');
-			setTimeout(function () { btn.removeAttribute('aria-busy'); announce(btn.getAttribute('data-sc-retry')); }, 1600);
+			if (status) status.textContent = 'Trying again…';
+			setTimeout(function () {
+				attempt++;
+				btn.removeAttribute('aria-busy');
+				var text = 'Attempt ' + attempt + ' failed. ' + btn.getAttribute('data-sc-retry');
+				if (status) status.textContent = text; else announce(text);
+			}, 1600);
 		});
 	});
 
