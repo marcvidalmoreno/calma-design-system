@@ -31,19 +31,21 @@
 	background: var(--ds-color-accent); color: var(--ds-color-on-accent);
 	box-shadow: var(--ds-shadow-edge), var(--ds-shadow-1);
 }
-.ds-btn--primary:is(:hover, [data-force~="hover"]) { background: var(--ds-color-accent-hover); }
+@media (hover: hover) { .ds-btn--primary:is(:hover, [data-force~="hover"]) { background: var(--ds-color-accent-hover); } }
 .ds-btn--primary:is(:active, [data-force~="active"]) { background: var(--ds-color-accent-hover); box-shadow: var(--ds-shadow-pressed); }
 .ds-btn--secondary { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
-.ds-btn--secondary:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); }
+@media (hover: hover) { .ds-btn--secondary:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); } }
 .ds-btn--secondary:is(:active, [data-force~="active"]) { background: var(--ds-color-surface-sunken); box-shadow: var(--ds-shadow-pressed-soft); }
 .ds-btn--ghost {
 	background: transparent; color: var(--ds-color-text);
 	text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 0.25em;
 }
-.ds-btn--ghost:is(:hover, [data-force~="hover"]), .ds-btn--ghost:is(:active, [data-force~="active"]) { background: var(--ds-color-surface-sunken); text-decoration-color: currentColor; }
+@media (hover: hover) { .ds-btn--ghost:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); text-decoration-color: currentColor; } }
+.ds-btn--ghost:is(:active, [data-force~="active"]) { background: var(--ds-color-surface-sunken); text-decoration-color: currentColor; }
 .ds-btn--ghost:disabled { text-decoration: none; }
 .ds-btn--danger { background: transparent; border-color: var(--ds-color-danger); color: var(--ds-color-danger); }
-.ds-btn--danger:is(:hover, [data-force~="hover"]), .ds-btn--danger:is(:active, [data-force~="active"]) { background: var(--ds-color-danger-soft); }
+@media (hover: hover) { .ds-btn--danger:is(:hover, [data-force~="hover"]) { background: var(--ds-color-danger-soft); } }
+.ds-btn--danger:is(:active, [data-force~="active"]) { background: var(--ds-color-danger-soft); }
 .ds-btn:disabled, .ds-btn[aria-disabled="true"] {
 	background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle);
 	color: var(--ds-color-text-muted); box-shadow: none; cursor: not-allowed;
@@ -57,6 +59,10 @@
 .ds a:not([class]):is(:focus-visible, [data-force~="focus"]), .ds-link:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; border-radius: var(--ds-radius-sm); }
 .ds-link--standalone { font-weight: var(--ds-weight-semibold); }
 .ds-btn--ghost:disabled, .ds-btn--ghost[aria-disabled="true"] { background: transparent; border-color: transparent; }
+/* Windows high contrast: the browser gives every button an edge; disabled ones must look disabled too. */
+@media (forced-colors: active) {
+	.ds-btn:disabled, .ds-btn[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+}
 
 }
 .r4[data-v='button-A'] {
@@ -281,8 +287,8 @@
    Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */
 .ds-card { border: 1px solid var(--ds-color-border-subtle); }
 .ds-card--link .ds-card-title a { text-decoration: underline; text-decoration-thickness: 1px; }
-.ds-card--link:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-2); }
-.ds-card--link:is(:hover, [data-force~="hover"]) .ds-card-title a { text-decoration-thickness: 2px; }
+@media (hover: hover) { .ds-card--link:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-border); box-shadow: var(--ds-shadow-2); } }
+@media (hover: hover) { .ds-card--link:is(:hover, [data-force~="hover"]) .ds-card-title a { text-decoration-thickness: 2px; } }
 .ds-card--empty { border-style: dashed; border-color: var(--ds-color-border); background: transparent; }
 .ds-callout {
 	background: var(--_soft); border-radius: var(--ds-radius-sm);
@@ -562,7 +568,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 /* Group error (checkbox or radio group): one message under the legend, tied to the fieldset with aria-describedby. */
 .ds-fieldset > .ds-field-error { margin-block-end: var(--ds-space-1); }
 .ds-input, .ds-select select { background: var(--ds-color-surface); border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); }
-.ds-input:is(:hover, [data-force~="hover"]), .ds-select select:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-text-muted); }
+@media (hover: hover) { .ds-input:is(:hover, [data-force~="hover"]), .ds-select select:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-text-muted); } }
 .ds-input:is(:focus-visible, [data-force~="focus"]), .ds-select select:is(:focus-visible, [data-force~="focus"]) {
 	outline: none; border-color: var(--ds-color-accent);
 	box-shadow: 0 0 0 1px var(--ds-color-accent), 0 0 0 4px var(--ds-color-accent-soft);
@@ -574,13 +580,13 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	padding: var(--ds-space-3); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md); background: var(--ds-color-surface);
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), border-color var(--ds-duration-fast) var(--ds-ease-standard);
 }
-.ds-fieldset .ds-check:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-border); }
+@media (hover: hover) { .ds-fieldset .ds-check:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-border); } }
 .ds-fieldset .ds-check:has(input:checked) { border-color: var(--ds-color-accent); background: var(--ds-color-accent-soft); }
 .ds-fieldset .ds-check:has(input:disabled) { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
 .ds-fieldset .ds-check:has(input[aria-invalid="true"]) { border-color: var(--ds-color-danger); }
 .ds-check input { background: var(--ds-color-surface); border: 1.5px solid var(--ds-color-border); border-radius: var(--ds-radius-sm); }
 .ds-check input[type="radio"] { border-radius: 50%; }
-.ds-check input:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-text-muted); }
+@media (hover: hover) { .ds-check input:is(:hover, [data-force~="hover"]) { border-color: var(--ds-color-text-muted); } }
 .ds-check input:checked, .ds-check input[type="checkbox"]:indeterminate { background: var(--ds-color-accent); border-color: var(--ds-color-accent); }
 .ds-check input[aria-invalid="true"] { border-color: var(--ds-color-danger); }
 .ds-check input:disabled { background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
@@ -845,7 +851,8 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
 		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
 }
-.ds-nav-link:is(:hover, [data-force~="hover"]), .ds-nav-link[aria-current="page"] { color: var(--ds-color-text); }
+@media (hover: hover) { .ds-nav-link:is(:hover, [data-force~="hover"]) { color: var(--ds-color-text); } }
+.ds-nav-link[aria-current="page"] { color: var(--ds-color-text); }
 .ds-nav-link[aria-current="page"] { font-weight: var(--ds-weight-semibold); }
 .ds-nav-link:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
 @container ds-header (max-width: 46rem) {
@@ -870,15 +877,15 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-header { background: var(--ds-color-surface); border-block-end: 1px solid var(--ds-color-border-subtle); }
 @container ds-header (min-width: 46.01rem) { .ds-header > .ds-nav { align-self: stretch; display: flex; } }
 .ds-header .ds-nav-link { min-block-size: 3.5rem; block-size: 100%; border-radius: 0; box-shadow: inset 0 -2px 0 transparent; }
-.ds-header .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 0 -2px 0 var(--ds-color-border); }
+@media (hover: hover) { .ds-header .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 0 -2px 0 var(--ds-color-border); } }
 .ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
 @container ds-header (max-width: 46rem) {
 	.ds-header .ds-nav-link { min-block-size: var(--ds-control-height-lg); box-shadow: inset 2px 0 0 transparent; }
-	.ds-header .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 2px 0 0 var(--ds-color-border); }
+	@media (hover: hover) { .ds-header .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 2px 0 0 var(--ds-color-border); } }
 	.ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); }
 }
 .ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset 2px 0 0 var(--ds-color-border-subtle); }
-.ds-sidenav .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 2px 0 0 var(--ds-color-border); }
+@media (hover: hover) { .ds-sidenav .ds-nav-link:is(:hover, [data-force~="hover"]) { box-shadow: inset 2px 0 0 var(--ds-color-border); } }
 .ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
 /* Windows high contrast drops box-shadows and fills: mark the current page with an underline instead. */
 @media (forced-colors: active) {
@@ -1282,7 +1289,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-table-sort::after { content: "↕" / ""; color: var(--ds-color-text-muted); font-weight: var(--ds-weight-regular); }
 [aria-sort="ascending"] > .ds-table-sort::after { content: "↑" / ""; color: inherit; }
 [aria-sort="descending"] > .ds-table-sort::after { content: "↓" / ""; color: inherit; }
-.ds-table-sort:is(:hover, [data-force~="hover"]) { text-decoration: underline; text-underline-offset: 0.2em; }
+@media (hover: hover) { .ds-table-sort:is(:hover, [data-force~="hover"]) { text-decoration: underline; text-underline-offset: 0.2em; } }
 .ds-table-sort:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 /* Empty: one cell across the table that says why and what to do. */
 .ds-table td.ds-table-empty { padding-block: var(--ds-space-8); text-align: center; color: var(--ds-color-text-muted); }
@@ -1293,8 +1300,12 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 /* Picked: A – Lined (round 4d, 2026-12-20). Thin lines between rows, a firmer line under the header, no fills. */
 .ds-table thead th { color: var(--ds-color-text-muted); border-block-end: 1px solid var(--ds-color-border); }
 .ds-table tbody :is(th, td) { border-block-end: 1px solid var(--ds-color-border-subtle); }
-.ds-table tbody tr:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); }
+@media (hover: hover) { .ds-table tbody tr:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); } }
 .ds-table tbody tr:has(.ds-table-select input:checked) { background: var(--ds-color-accent-soft); }
+/* Windows high contrast drops the tint: outline the selected row in system Highlight instead. */
+@media (forced-colors: active) {
+	.ds-table tbody tr:has(.ds-table-select input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
+}
 
 }
 .r4[data-v='table-A'] {
@@ -1456,7 +1467,8 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
 		box-shadow var(--ds-duration-fast) var(--ds-ease-standard);
 }
-.ds-tab:is(:hover, [data-force~="hover"]), .ds-tab[aria-selected="true"] { color: var(--ds-color-text); }
+@media (hover: hover) { .ds-tab:is(:hover, [data-force~="hover"]) { color: var(--ds-color-text); } }
+.ds-tab[aria-selected="true"] { color: var(--ds-color-text); }
 .ds-tab:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
 .ds-tab:disabled { color: var(--ds-color-text-muted); opacity: 0.55; cursor: not-allowed; }
 .ds-tabpanel { padding-block: var(--ds-space-4); }
@@ -1467,7 +1479,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
    a dark line and a grey fill, hover by a grey line. */
 .ds-tablist { gap: 0; box-shadow: inset 0 -1px 0 var(--ds-color-border-subtle); }
 .ds-tab { border-start-start-radius: var(--ds-radius-sm); border-start-end-radius: var(--ds-radius-sm); box-shadow: inset 0 -2px 0 transparent; }
-.ds-tab:is(:hover, [data-force~="hover"]) { box-shadow: inset 0 -2px 0 var(--ds-color-border); }
+@media (hover: hover) { .ds-tab:is(:hover, [data-force~="hover"]) { box-shadow: inset 0 -2px 0 var(--ds-color-border); } }
 .ds-tab[aria-selected="true"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); }
 .ds-tab:disabled { box-shadow: none; background: none; }
 /* Windows high contrast drops box-shadows and fills: mark the selected tab with an underline instead. */
@@ -1482,6 +1494,11 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 			var(--ds-color-text) calc(100% - var(--_ds-fade-end)), transparent);
 		/* Longhands on purpose: the minifier would fold a shorthand + timeline into one invalid shorthand. */
 		animation-name: ds-tablist-fade; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: scroll(self inline);
+	}
+	/* Right-to-left: the row starts at the right, so the fade runs the other way. */
+	.ds-tablist:dir(rtl) {
+		mask-image: linear-gradient(to left, transparent, var(--ds-color-text) var(--_ds-fade-start),
+			var(--ds-color-text) calc(100% - var(--_ds-fade-end)), transparent);
 	}
 }
 
@@ -1605,12 +1622,12 @@ button.ds-tag { cursor: pointer; }
 .ds-tag:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted); background: var(--ds-color-surface-sunken); border-color: var(--ds-color-border-subtle); }
 .ds-tag-remove {
-	display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; flex: none;
+	display: inline-grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; flex: none; /* 24px: WCAG 2.5.8 target size */
 	margin-inline-end: calc(-1 * var(--ds-space-1)); padding: 0; border: 0; border-radius: var(--ds-radius-sm);
 	background: transparent; color: inherit; cursor: pointer;
 }
 .ds-tag-remove svg { inline-size: 0.75rem; block-size: 0.75rem; }
-.ds-tag-remove:is(:hover, [data-force~="hover"]) { background: var(--ds-color-border-subtle); }
+@media (hover: hover) { .ds-tag-remove:is(:hover, [data-force~="hover"]) { background: var(--ds-color-border-subtle); } }
 .ds-tag-remove:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: 1px; }
 .ds-tag-list { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin: 0; padding: 0; list-style: none; }
 
@@ -1626,12 +1643,20 @@ button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted);
 .ds-tag { border-radius: var(--ds-radius-full); background: var(--_soft); color: var(--_ink); }
 .ds-tag--accent { border-color: var(--_edge); }
 button.ds-tag { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
-button.ds-tag:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); }
+@media (hover: hover) { button.ds-tag:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); } }
 button.ds-tag[aria-pressed="true"] { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
-button.ds-tag[aria-pressed="true"]:is(:hover, [data-force~="hover"]) { background: var(--ds-color-accent-hover); }
+@media (hover: hover) { button.ds-tag[aria-pressed="true"]:is(:hover, [data-force~="hover"]) { background: var(--ds-color-accent-hover); } }
 /* Counts are neutral and strong: they inform, they are not actions. Inside a primary button they invert. */
 .ds-badge { background: var(--ds-color-text); color: var(--ds-color-bg); }
 .ds-btn--primary .ds-badge { background: var(--ds-color-on-accent); color: var(--ds-color-accent); }
+/* Windows high contrast drops fills: give every tag an edge, keep the "on" chip filled with system Highlight,
+   and keep the dot badge visible (it has no text). */
+@media (forced-colors: active) {
+	.ds-tag, .ds-badge { border: 1px solid CanvasText; }
+	button.ds-tag { border-color: ButtonText; }
+	button.ds-tag[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+	.ds-badge--dot { forced-color-adjust: none; background: CanvasText; }
+}
 
 }
 .r4[data-v='tag-A'] {

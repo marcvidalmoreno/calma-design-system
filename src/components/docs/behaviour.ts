@@ -2,7 +2,12 @@
 // 1. Menu button: toggles aria-expanded; the CSS shows the folded nav when it is "true". Esc closes it.
 // 2. Tabs (ARIA tabs pattern): click or arrow keys / Home / End select a tab; only the selected tab is in the Tab order.
 //    A panel that holds something focusable leaves the Tab order itself, so there is no extra empty stop.
+//    On a right-to-left page the arrow keys follow the reading direction.
+// 3. Loading button: while aria-busy="true", clicks, Enter and Space do nothing (CSS alone only stops the mouse).
 export function calmaBehaviour(root: ParentNode = document) {
+	(root as unknown as EventTarget).addEventListener('click', (e) => {
+		if ((e.target as Element | null)?.closest?.('.ds-btn[aria-busy="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+	}, true);
 	root.querySelectorAll<HTMLButtonElement>('.ds-header-menu').forEach((btn) => {
 		btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true')));
 		(btn.closest('.ds-header') ?? btn.parentElement)?.addEventListener('keydown', (e) => {
@@ -36,7 +41,9 @@ export function calmaBehaviour(root: ParentNode = document) {
 		list.addEventListener('keydown', (e) => {
 			const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
 			if (i < 0) return;
-			const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+			const rtl = getComputedStyle(list).direction === 'rtl';
+			const keys: Record<string, number> = { ArrowRight: rtl ? i - 1 : i + 1, ArrowLeft: rtl ? i + 1 : i - 1, Home: 0, End: tabs.length - 1 };
+			const next = keys[e.key];
 			if (next === undefined) return;
 			e.preventDefault();
 			select(tabs[(next + tabs.length) % tabs.length]);

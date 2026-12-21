@@ -45,7 +45,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 
 | Component | Classes | Required markup and ARIA |
 | --- | --- | --- |
-| Button | `ds-btn` + `--primary` / `--secondary` / `--ghost` / `--danger`; `--lg`, `--icon` | `<button type="button">`. Icon-only: `aria-label`, SVG `aria-hidden="true"`. Loading: `aria-busy="true"`, keep the label. |
+| Button | `ds-btn` + `--primary` / `--secondary` / `--ghost` / `--danger`; `--lg`, `--icon` | `<button type="button">`. Icon-only: `aria-label`, SVG `aria-hidden="true"`. Loading: `aria-busy="true"`, keep the label; the starter script then ignores clicks, Enter and Space. |
 | Link | plain `<a>` inside `.ds`, or `ds-link`, `ds-link--standalone` | A button does something. A link goes somewhere. |
 | Field | `ds-field` > `ds-label` (+ `ds-label-note`), `ds-input` (`--lg`), `ds-hint`, `ds-field-error` | Source order: label, input, hint, error. Link hint and error with `aria-describedby`. Error: `aria-invalid="true"`. |
 | Select | `<span class="ds-select">` around `<select>` (`ds-select--lg`) | Label it like an input. |
@@ -60,6 +60,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Navigation | `ds-nav` > `ul` > `li` > `a.ds-nav-link`; `ds-sidenav` + `ds-sidenav-heading` | Current page: `aria-current="page"`. Each `nav` gets its own `aria-label`. |
 | Tabs | `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"` only if the panel holds nothing focusable (the script removes it otherwise), `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
 | Page shell | `ds-shell` on `<main id="main">` (`--narrow`, `--wide`) | One per page. No page CSS: use these instead of your own width, padding or gap. |
+| Skip link | `ds-skip-link` | First element in `<body>`: `<a class="ds-skip-link" href="#main">Skip to content</a>`. Hidden until keyboard focus. |
 | Page head | `ds-page-head` > `ds-page-head-title` (the h1), `ds-page-head-lede`; actions as a second child | One h1 per page. |
 | Stack, cluster | `ds-stack` (`--tight`, `--loose`); `ds-cluster` (`--between`, `--end`) | Stack: vertical gaps. Cluster: wrapping row of buttons or tags. |
 | Grid | `ds-grid` (`--sm`, `--lg`, `--cols-2`, `--cols-3`) | Auto-fill columns. Keep source order equal to reading order. |

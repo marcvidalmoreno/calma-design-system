@@ -50,6 +50,7 @@ underlined**, so they never depend on colour alone. Hover, pressed and focus are
 
 - Icon-only buttons need `aria-label`; the SVG gets `aria-hidden="true"`.
 - Use `disabled` only when the reason is visible nearby; otherwise keep the button and explain on click.
+- Loading (`aria-busy="true"`): CSS stops the mouse, the starter script also stops Enter and Space, so a form is never sent twice.
 - Hover styles apply only on devices that can hover, so a tapped button does not stay grey on a phone.
 - In Windows high contrast, disabled buttons turn the system grey (`GrayText`).
 - Inside `.ds`, a plain `<a>` without a class is underlined automatically (WCAG 1.4.1).

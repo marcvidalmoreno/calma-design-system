@@ -24,6 +24,7 @@ See them together on a real page: <a href="/starter.html" target="_blank">open t
 | `ds-cluster` | Wrapping row of buttons or tags. `--between` and `--end` set the alignment. |
 | `ds-grid` | Auto-fill columns, 16rem minimum. `--sm` is 12rem (stat tiles), `--lg` is 24rem. `--cols-2` and `--cols-3` fix the count and fold to one column below 46rem. |
 | `ds-form` | A form column capped at 32rem, `space-5` between fields. |
+| `ds-skip-link` | First link in `<body>`, to `#main`. Hidden until keyboard focus, then shown at the top start corner. |
 
 Measures are tokens: `--ds-measure-page`, `--ds-measure-narrow`, `--ds-measure-prose`, `--ds-measure-form`.
 
@@ -51,6 +52,6 @@ external links. A report printed or saved as PDF reads as a document, not a scre
 
 ## Accessibility
 
-- One `main` per page, with `id="main"` as the skip-link target.
+- One `main` per page, with `id="main"` as the skip-link target. Put `<a class="ds-skip-link" href="#main">Skip to content</a>` first in `<body>`; it stays hidden until a keyboard user tabs to it (WCAG 2.4.1).
 - Source order is reading order: the grid never reorders items visually.
 - Hidden tab panels print on purpose: nothing is lost on paper.
