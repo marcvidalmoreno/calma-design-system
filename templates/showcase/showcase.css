@@ -1,0 +1,167 @@
+/* Calma showcase – the project's own CSS (sc- namespace). Tokens only: no hex, no rgb(), sizes on the 4px grid.
+   Calma itself is never edited from here: rule 10 of CLAUDE-USAGE.md, no new ds- classes in a project.
+   Three kinds of rule:
+   1. Frame helpers: the showcase's own small needs (theme switch width, marker label). Not proposals.
+   2. Workarounds (sc-fix-…): patches for Calma parts that break here. Each one is a finding, not a new part.
+   3. Prototypes: parts Calma does not have yet. Each one carries a visible "Not in Calma yet" label on its page
+      and an entry in docs/showcase-findings.md. Promoting one into Calma is a decision round, not an edit here. */
+
+/* ── 1. Frame helpers ── */
+
+/* The marker that sits next to every prototype. Dashed edge = "draft", muted ink = not part of the content. */
+.sc-proto {
+	display: inline-flex; align-items: center; inline-size: fit-content; min-block-size: var(--ds-space-6);
+	padding: 0 var(--ds-space-2); border: 1px dashed var(--ds-color-border); border-radius: var(--ds-radius-sm);
+	font-size: var(--ds-text-xs); font-weight: var(--ds-weight-medium); line-height: 1.2; color: var(--ds-color-text-muted);
+}
+/* Theme switch in the header: a ds-select is block-level and fills its box; give it a fixed, compact width. */
+.sc-theme { inline-size: 7rem; }
+/* A pre-wrapped description under a section heading. */
+.sc-section-head { display: flex; flex-direction: column; gap: var(--ds-space-1); }
+.sc-section-head > * { margin: 0; }
+.sc-section-head p { color: var(--ds-color-text-muted); }
+
+/* ── 2. Workarounds ── */
+/* Workarounds (sc-fix-…): Calma parts that break under stress, patched here so the page passes. Each is a finding,
+   not a new part, so it has no "Not in Calma yet" label. */
+/* .ds-table-wrap scrolls but is not positioned: a .ds-visually-hidden label inside (position: absolute) escapes
+   the scroll box and makes the whole page scroll sideways at 375px. */
+.sc-fix-contain { position: relative; }
+
+/* ── 3. Prototypes ── */
+
+/* Breadcrumbs: where a detail page sits. A list of links; the last item is the page (aria-current). */
+.sc-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.sc-breadcrumb li { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-inline-size: 0; overflow-wrap: anywhere; }
+.sc-breadcrumb li + li::before { content: "/" / ""; color: var(--ds-color-border); }
+.sc-breadcrumb [aria-current="page"] { color: var(--ds-color-text); font-weight: var(--ds-weight-medium); }
+
+/* Description list: label → value pairs (study facts, a profile). Two columns, one when narrow. */
+.sc-dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: var(--ds-space-2) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
+.sc-dl dt { color: var(--ds-color-text-muted); }
+.sc-dl dd { margin: 0; overflow-wrap: anywhere; }
+@container (max-width: 24rem) { .sc-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .sc-dl dd + dt { margin-block-start: var(--ds-space-2); } }
+.sc-dl-wrap { container-type: inline-size; }
+
+/* Timeline: what happened, newest first. A thin rule joins the events; time sits above the text. */
+.sc-timeline { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
+.sc-timeline > li { position: relative; padding-block-end: var(--ds-space-4); padding-inline-start: var(--ds-space-6); border-inline-start: 1px solid var(--ds-color-border-subtle); margin-inline-start: var(--ds-space-1); }
+.sc-timeline > li:last-child { border-inline-start-color: transparent; padding-block-end: 0; }
+.sc-timeline > li::before {
+	content: ""; position: absolute; inset-inline-start: calc(-1 * var(--ds-space-1) - 1px); inset-block-start: var(--ds-space-1);
+	inline-size: var(--ds-space-2); block-size: var(--ds-space-2); border-radius: 50%; background: var(--ds-color-text-muted);
+}
+.sc-timeline time { display: block; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); }
+.sc-timeline p { margin: 0; overflow-wrap: anywhere; }
+@media (forced-colors: active) { .sc-timeline > li::before { background: CanvasText; } }
+
+/* Avatar: initials in a circle, next to the name (so it is decoration: aria-hidden="true"). */
+.sc-avatar {
+	display: inline-grid; place-items: center; flex: none; inline-size: var(--ds-control-height); block-size: var(--ds-control-height);
+	border-radius: 50%; border: 1px solid var(--ds-color-border); background: var(--ds-color-surface-sunken); color: var(--ds-color-text);
+	font-size: var(--ds-text-xs); font-weight: var(--ds-weight-semibold); line-height: 1; text-transform: uppercase;
+}
+.sc-avatar--lg { inline-size: var(--ds-space-12); block-size: var(--ds-space-12); font-size: var(--ds-text-base); }
+.sc-person { display: inline-flex; align-items: center; gap: var(--ds-space-2); min-inline-size: 0; }
+
+/* Pagination: pages as links; the current one marked like the nav (dark line, grey fill), never cobalt. */
+.sc-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-2) var(--ds-space-4); font-size: var(--ds-text-sm); }
+.sc-pagination p { margin: 0; color: var(--ds-color-text-muted); }
+.sc-pagination ul { display: flex; flex-wrap: wrap; gap: var(--ds-space-1); margin: 0; padding: 0; list-style: none; }
+.sc-pagination .ds-btn { min-inline-size: var(--ds-control-height); }
+.sc-pagination [aria-current="page"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); text-decoration: none; }
+@media (forced-colors: active) { .sc-pagination [aria-current="page"] { text-decoration: underline 2px; } }
+
+/* Confirm dialog: native <dialog> with showModal() (focus trap, Esc, inert page for free). */
+.sc-dialog {
+	box-sizing: border-box; inline-size: min(28rem, calc(100% - var(--ds-space-8))); margin: auto; padding: 0;
+	border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg);
+	background: var(--ds-color-surface); color: var(--ds-color-text); box-shadow: var(--ds-shadow-3);
+}
+.sc-dialog[open] { animation: sc-enter var(--ds-duration-base) var(--ds-ease-enter); }
+.sc-dialog::backdrop { background: color-mix(in oklab, var(--ds-color-text) 40%, transparent); }
+.sc-dialog form { display: flex; flex-direction: column; gap: var(--ds-space-4); padding: var(--ds-space-6); }
+.sc-dialog h2 { margin: 0; font-size: var(--ds-text-xl); line-height: var(--ds-leading-xl); }
+.sc-dialog p { margin: 0; }
+@keyframes sc-enter { from { opacity: 0; transform: translateY(var(--ds-space-2)); } }
+
+/* Toast: a short confirmation after an action, bottom corner, with an optional Undo. Stays until closed. */
+.sc-toast-region { position: fixed; inset-block-end: var(--ds-space-4); inset-inline-end: var(--ds-space-4); z-index: 20; display: flex; flex-direction: column; gap: var(--ds-space-2); max-inline-size: min(24rem, calc(100% - var(--ds-space-8))); }
+.sc-toast {
+	display: flex; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
+	border-radius: var(--ds-radius-md); background: var(--ds-color-text); color: var(--ds-color-bg); box-shadow: var(--ds-shadow-3);
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); animation: sc-enter var(--ds-duration-base) var(--ds-ease-enter);
+}
+.sc-toast p { margin: 0; flex: 1; }
+.sc-toast .ds-btn { color: inherit; }
+.sc-toast .ds-btn:focus-visible { outline-color: var(--ds-color-bg); }
+@media (forced-colors: active) { .sc-toast { border: 1px solid CanvasText; } }
+
+/* Sticky table header: the header row stays in view while a long table scrolls. Needs its own scroll box,
+   because .ds-table-wrap scrolls sideways and so already traps position: sticky. */
+.sc-table-scroll { max-block-size: 36rem; overflow: auto; }
+.sc-table-scroll thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--ds-color-bg); }
+
+/* Tooltip for an icon-only button: shows its name on hover and keyboard focus; Esc hides it (WCAG 1.4.13). */
+[data-sc-tip] { position: relative; }
+[data-sc-tip]::after {
+	content: attr(data-sc-tip); position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 5;
+	padding: var(--ds-space-1) var(--ds-space-2); border-block-start: var(--ds-space-1) solid transparent; background-clip: padding-box;
+	border-radius: var(--ds-radius-sm); background-color: var(--ds-color-text); color: var(--ds-color-bg);
+	font-size: var(--ds-text-xs); font-weight: var(--ds-weight-medium); line-height: 1.4; white-space: nowrap;
+	opacity: 0; visibility: hidden; transition: opacity var(--ds-duration-fast) var(--ds-ease-standard);
+}
+@media (hover: hover) { [data-sc-tip]:hover::after { opacity: 1; visibility: visible; } }
+[data-sc-tip]:focus-visible::after { opacity: 1; visibility: visible; }
+[data-sc-tip].sc-tip-off::after { opacity: 0; visibility: hidden; }
+
+/* Row menu: a button that opens a short list of actions in the top layer (popover), so a scrolling
+   table does not clip it. The script places it under its button. */
+.sc-menu {
+	margin: 0; padding: var(--ds-space-1); min-inline-size: 12rem; inset: auto;
+	border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md);
+	background: var(--ds-color-surface); color: var(--ds-color-text); box-shadow: var(--ds-shadow-2);
+}
+.sc-menu ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.sc-menu button {
+	display: flex; inline-size: 100%; min-block-size: var(--ds-control-height); align-items: center; padding: 0 var(--ds-space-3);
+	font: inherit; font-size: var(--ds-text-sm); text-align: start; color: inherit; background: none; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer;
+}
+@media (hover: hover) { .sc-menu button:hover { background: var(--ds-color-surface-sunken); } }
+.sc-menu button:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
+.sc-menu .sc-menu-danger { color: var(--ds-color-danger); }
+
+/* Sidebar layout: a filters column beside the main content; one column below 56rem. */
+.sc-layout-sidebar { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--ds-space-8); align-items: start; }
+.sc-layout-sidebar > * { min-inline-size: 0; }
+@media (max-width: 56rem) { .sc-layout-sidebar { grid-template-columns: minmax(0, 1fr); } }
+
+/* "Other" series: the 7th-and-later series folded into one neutral mark (CLAUDE-USAGE says fold, but gives no colour). */
+.sc-series-other { color: var(--ds-color-text-muted); --ds-series: var(--ds-color-text-muted); }
+
+/* Sequential and diverging steps as classes, like .ds-series-N: they set the mark colour and the legend swatch. */
+.sc-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.sc-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.sc-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.sc-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.sc-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.sc-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.sc-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.sc-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.sc-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.sc-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.sc-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.sc-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+/* In a legend these classes only set the swatch: the name keeps the legend's ink (unlayered CSS beats Calma's layers). */
+.ds-legend > li:is([class*="sc-seq-"], [class*="sc-div-"], .sc-series-other) { color: var(--ds-color-text-muted); }
+/* Scale legend: for magnitude, the steps in a row with "low" and "high" words at the ends. */
+.sc-scale { display: flex; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-text-sm); color: var(--ds-color-text-muted); }
+.sc-scale ol { display: flex; margin: 0; padding: 0; list-style: none; }
+.sc-scale li { inline-size: var(--ds-space-6); block-size: var(--ds-space-3); background: currentColor; }
+@media (forced-colors: active) { .sc-scale li { forced-color-adjust: none; } }
+
+/* Print: a chart's data table hides in a closed <details>; the script opens them before printing. */
+@media print {
+	.sc-proto, .sc-toast-region, .sc-pagination ul, .sc-theme { display: none !important; }
+	.sc-table-scroll { max-block-size: none; overflow: visible; }
+}
