@@ -8,6 +8,7 @@
 	<link rel="stylesheet" href="../public/design-system.css">
 </head>
 <body class="ds">
+	<a class="ds-skip-link" href="#main">Skip to content</a>
 	<header class="ds-header">
 		<a class="ds-header-brand" href="#">Calma <span>Research</span></a>
 		<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
@@ -204,12 +205,17 @@
 			});
 			list.addEventListener('keydown', function (e) {
 				var i = tabs.indexOf(document.activeElement);
-				var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+				var rtl = getComputedStyle(list).direction === 'rtl'; // arrows follow the reading direction
+				var next = { ArrowRight: rtl ? i - 1 : i + 1, ArrowLeft: rtl ? i + 1 : i - 1, Home: 0, End: tabs.length - 1 }[e.key];
 				if (i < 0 || next === undefined) return;
 				e.preventDefault();
 				select(tabs[(next + tabs.length) % tabs.length]);
 			});
 		});
+		// Loading button: while aria-busy="true", clicks, Enter and Space do nothing (CSS alone only stops the mouse).
+		document.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('.ds-btn[aria-busy="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+		}, true);
 		// Mixed checkboxes are set from script: input.indeterminate = true.
 	</script>
 </body>
