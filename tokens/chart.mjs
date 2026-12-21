@@ -1,18 +1,18 @@
 // Chart tokens: categorical series, one sequential ramp, one diverging ramp. Per theme.
-// Values come from the dataviz skill's reference palette, validated with its validate_palette.js
-// (CVD ΔE ≥ 10 adjacent, normal-vision ΔE ≥ 20, dark steps ≥ 3:1 on Calma's dark surface).
-// Light slots 2–5 sit under 3:1 on white by design: every chart then needs visible labels or a table (the relief rule).
+// Palette H (lightness-led, 2 hues x 3 levels), chosen 2026-12-21 and validated with the dataviz validate_palette.js
+// in light and dark (no FAIL; adjacent CVD ΔE ≥ 21, normal-vision ΔE ≥ 27). Dark steps are ≥ 3:1 on Calma's dark surface.
+// Light slots 5–6 sit under 3:1 on white: every chart then needs visible labels or a table (the relief rule).
 // Chart colours name data, never actions: none of them is the accent.
 import { oklchToHex } from './oklch.mjs';
 
 export const series = {
-	// slot: [name, light, dark]
-	1: ['blue', '#257de0', '#338ced'],
-	2: ['orange', '#f47230', '#e76624'],
-	3: ['aqua', '#00b894', '#00a888'],
-	4: ['yellow', '#f2a600', '#d28e05'],
-	5: ['magenta', '#ee7fac', '#e24d8b'],
-	6: ['green', '#008a17', '#0aac23'],
+	// slot: [name, light, dark]. Two hue families (blue 250, orange 45), three lightness levels each, alternating.
+	1: ['blue deep', '#0056a4', '#217fd0'],
+	2: ['orange deep', '#973200', '#c15920'],
+	3: ['blue mid', '#2b87d9', '#358ee1'],
+	4: ['orange mid', '#cd632d', '#d26832'],
+	5: ['blue light', '#5fb6ff', '#48a0f4'],
+	6: ['orange light', '#ff925e', '#e57945'],
 };
 
 /** Sequential: one hue, 5 steps. 1 = least, 5 = most. Light runs pale→dark; dark runs dim→bright. */

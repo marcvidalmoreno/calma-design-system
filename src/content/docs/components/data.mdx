@@ -30,13 +30,13 @@ one-file page stays light, and Calma holds only the palette and the frame.
 
 | Token | Use |
 | --- | --- |
-| `--ds-chart-1` … `-6` | Categorical series, in this order: blue, orange, aqua, yellow, magenta, green. Never skip or cycle; a 7th series is folded into "Other" or faceted. |
+| `--ds-chart-1` … `-6` | Categorical series, in this order: deep blue, deep orange, mid blue, mid orange, light blue, light orange (two hues, three lightness levels, alternating). Never skip or cycle; a 7th series is folded into "Other" or faceted. |
 | `--ds-chart-seq-1` … `-5` | One-hue magnitude, least to most (heatmaps, maps). |
 | `--ds-chart-div-1` … `-7` | Diverging: 1 is the strongest negative (red), 4 the grey midpoint, 7 the strongest positive (blue). |
 
 Dark mode has its own steps from the same hues. They are validated, not inverted: adjacent series differ by at least
 10 ΔE for common colour-blindness types and 20 ΔE for normal vision, and every dark step reaches 3:1 on the dark surfaces.
-In light mode, orange, aqua, yellow and magenta sit under 3:1 on white. That is why a chart **always** has visible value
+In light mode, the light blue and light orange sit under 3:1 on white. That is why a chart **always** has visible value
 labels or a table, and the legend names every series: colour never carries identity alone.
 
 Chart colours name data, never actions. None of them is cobalt, and a chart mark is never the only way to reach a control.

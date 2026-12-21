@@ -182,12 +182,12 @@
   --ds-color-danger-soft: var(--ds-red-100);
 
   /* chart: series 1–6, sequential 1–5, diverging 1–7 (see tokens/chart.mjs) */
-  --ds-chart-1: #257de0;
-  --ds-chart-2: #f47230;
-  --ds-chart-3: #00b894;
-  --ds-chart-4: #f2a600;
-  --ds-chart-5: #ee7fac;
-  --ds-chart-6: #008a17;
+  --ds-chart-1: #0056a4;
+  --ds-chart-2: #973200;
+  --ds-chart-3: #2b87d9;
+  --ds-chart-4: #cd632d;
+  --ds-chart-5: #5fb6ff;
+  --ds-chart-6: #ff925e;
   --ds-chart-seq-1: #b6d5f8;
   --ds-chart-seq-2: #84b9f3;
   --ds-chart-seq-3: #519ced;
@@ -225,12 +225,12 @@
     --ds-color-danger-hover: var(--ds-red-200);
     --ds-color-on-danger: var(--ds-neutral-950);
     --ds-color-danger-soft: var(--ds-red-900);
-    --ds-chart-1: #338ced;
-    --ds-chart-2: #e76624;
-    --ds-chart-3: #00a888;
-    --ds-chart-4: #d28e05;
-    --ds-chart-5: #e24d8b;
-    --ds-chart-6: #0aac23;
+    --ds-chart-1: #217fd0;
+    --ds-chart-2: #c15920;
+    --ds-chart-3: #358ee1;
+    --ds-chart-4: #d26832;
+    --ds-chart-5: #48a0f4;
+    --ds-chart-6: #e57945;
     --ds-chart-seq-1: #1757ac;
     --ds-chart-seq-2: #2370cd;
     --ds-chart-seq-3: #338ced;
@@ -268,12 +268,12 @@
   --ds-color-danger-hover: var(--ds-red-200);
   --ds-color-on-danger: var(--ds-neutral-950);
   --ds-color-danger-soft: var(--ds-red-900);
-  --ds-chart-1: #338ced;
-  --ds-chart-2: #e76624;
-  --ds-chart-3: #00a888;
-  --ds-chart-4: #d28e05;
-  --ds-chart-5: #e24d8b;
-  --ds-chart-6: #0aac23;
+  --ds-chart-1: #217fd0;
+  --ds-chart-2: #c15920;
+  --ds-chart-3: #358ee1;
+  --ds-chart-4: #d26832;
+  --ds-chart-5: #48a0f4;
+  --ds-chart-6: #e57945;
   --ds-chart-seq-1: #1757ac;
   --ds-chart-seq-2: #2370cd;
   --ds-chart-seq-3: #338ced;
