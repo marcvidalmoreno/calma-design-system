@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Studies – Calma Research showcase</title>
+	<script>try { var t = localStorage.getItem('sc-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+	<link rel="stylesheet" href="../design-system.css">
+	<link rel="stylesheet" href="showcase.css">
+	<script src="showcase.js" defer></script>
+</head>
+<body class="ds">
+	<a class="ds-skip-link" href="#main">Skip to content</a>
+	<header class="ds-header">
+		<a class="ds-header-brand" href="index.html">Calma <span>Research</span></a>
+		<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+		<nav class="ds-nav" id="main-nav" aria-label="Main">
+			<ul>
+				<li><a class="ds-nav-link" href="index.html" aria-current="page">Studies</a></li>
+				<li><a class="ds-nav-link" href="participants.html">Participants</a></li>
+				<li><a class="ds-nav-link" href="reports.html">Reports</a></li>
+			</ul>
+		</nav>
+		<div class="ds-header-actions">
+			<label class="ds-visually-hidden" for="theme">Colour theme</label>
+			<span class="ds-select sc-theme"><select id="theme" data-sc-theme><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></span>
+			<button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button>
+		</div>
+	</header>
+
+	<main class="ds-shell" id="main">
+		<div class="ds-page-head">
+			<div>
+				<h1 class="ds-page-head-title">Studies</h1>
+				<p class="ds-page-head-lede">Everything your team is running this quarter: 46 of 132 studies on this page. Open a study to see its answers.</p>
+			</div>
+			<div class="ds-cluster">
+				<button class="ds-btn ds-btn--secondary" type="button">Import from a spreadsheet</button>
+				<button class="ds-btn ds-btn--primary" type="button">New study</button>
+			</div>
+		</div>
+
+		<div class="ds-callout ds-callout--warning" role="note">
+			<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.8 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>
+			<div class="ds-callout-body">
+				<p class="ds-callout-title">The onboarding survey closes in 2 days</p>
+				<p>Only 42 of 60 people have answered. A reminder usually brings in a third of the rest.</p>
+				<div class="ds-callout-actions"><button class="ds-btn ds-btn--secondary" type="button">Send a reminder</button></div>
+			</div>
+		</div>
+
+		<section aria-labelledby="pinned">
+			<h2 id="pinned">Pinned</h2>
+			<div class="ds-grid">
+				<article class="ds-card ds-card--link">
+					<header class="ds-card-header">
+						<h3 class="ds-card-title"><a href="study.html">Checkout usability test</a></h3>
+						<p class="ds-card-meta">12 participants · 1,204 answers · updated 18 March</p>
+					</header>
+					<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+					<footer class="ds-card-footer"><span class="ds-tag ds-tag--success">Running</span><span class="ds-tag ds-tag--accent">Pinned by you</span></footer>
+				</article>
+				<article class="ds-card ds-card--link">
+					<header class="ds-card-header">
+						<h3 class="ds-card-title"><a href="study.html">Guest payment flow with promo codes, gift cards and split payments across Spain, Italy and Portugal – second round after the March redesign</a></h3>
+						<p class="ds-card-meta">1,204,388 answers · Núria Fàbregas-Castellví i Puigdomènech · Payments&amp;checkout-EMEA-research-ops-shared-workspace</p>
+					</header>
+					<div class="ds-card-body"><p>The longest name we allow (160 characters), a 7-digit count and an owner name that does not fit one line.</p></div>
+					<footer class="ds-card-footer"><span class="ds-tag ds-tag--danger">Over budget</span><span class="ds-tag ds-tag--warning">Closes in 2 days</span><span class="ds-tag">Shared with 14 teams</span></footer>
+				</article>
+				<section class="ds-card ds-card--empty" aria-labelledby="empty-title">
+					<div class="ds-card-body">
+						<h3 class="ds-card-title" id="empty-title">Pin a study to keep it here</h3>
+						<p>Open a study and choose “Pin”. <a class="ds-link ds-link--standalone" href="study.html">Open the checkout test</a></p>
+					</div>
+				</section>
+			</div>
+		</section>
+
+		<section aria-labelledby="all" class="ds-stack">
+			<div class="sc-section-head">
+				<h2 id="all">All studies</h2>
+				<p><span id="studies-count">46 studies</span> match. Filters apply as you choose them.</p>
+			</div>
+
+			<div class="ds-field">
+				<label class="ds-label" for="study-search">Search studies</label>
+				<input class="ds-input" id="study-search" type="search" data-sc-search="studies" aria-describedby="study-search-hint" autocomplete="off">
+				<p class="ds-hint" id="study-search-hint">Searches names, owners and statuses on this page.</p>
+			</div>
+
+			<div class="ds-cluster" role="group" aria-labelledby="status-label" data-sc-filter="studies">
+				<span class="ds-label" id="status-label">Status</span>
+				<button class="ds-tag" type="button" aria-pressed="false" data-status="running">Running</button>
+				<button class="ds-tag" type="button" aria-pressed="false" data-status="draft">Draft</button>
+				<button class="ds-tag" type="button" aria-pressed="false" data-status="analysing">Analysing</button>
+				<button class="ds-tag" type="button" aria-pressed="false" data-status="closed">Closed</button>
+				<button class="ds-tag" type="button" aria-pressed="false" disabled data-status="archived">Archived (none)</button>
+			</div>
+
+			<div class="ds-cluster">
+				<span class="ds-label" id="owner-label">Owner</span>
+				<ul class="ds-tag-list" aria-labelledby="owner-label" data-sc-owner-filter="studies">
+					<li><span class="ds-tag ds-tag--accent" data-owner="Marta P.">Marta P.<button class="ds-tag-remove" type="button" aria-label="Remove Marta P."><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9" stroke-linecap="round"/></svg></button></span></li>
+					<li><span class="ds-tag ds-tag--accent" data-owner="Jordi R.">Jordi R.<button class="ds-tag-remove" type="button" aria-label="Remove Jordi R."><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9" stroke-linecap="round"/></svg></button></span></li>
+					<li><span class="ds-tag ds-tag--accent" data-owner="Núria Fàbregas-Castellví i Puigdomènech">Núria Fàbregas-Castellví i Puigdomènech<button class="ds-tag-remove" type="button" aria-label="Remove Núria Fàbregas-Castellví i Puigdomènech"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9" stroke-linecap="round"/></svg></button></span></li>
+				</ul>
+				<button class="ds-btn ds-btn--ghost" type="button" data-sc-clear="studies">Clear filters</button>
+			</div>
+
+			<div class="ds-cluster ds-cluster--between" id="studies-bulk">
+				<p data-sc-count>0 studies selected</p>
+				<div class="ds-cluster">
+					<span class="sc-proto">Not in Calma yet · Toast</span>
+					<button class="ds-btn ds-btn--secondary" type="button" data-sc-busy="Selected studies archived">Archive</button>
+					<span class="sc-proto">Not in Calma yet · Confirm dialog</span>
+					<button class="ds-btn ds-btn--danger" type="button" data-sc-dialog="confirm-delete">Delete</button>
+				</div>
+			</div>
+
+			<span class="sc-proto">Not in Calma yet · Sticky table header</span>
+			<div class="ds-table-wrap sc-table-scroll" tabindex="0" role="region" aria-labelledby="studies-cap">
+				<table class="ds-table" id="studies" data-sc-bulkbar="studies-bulk" data-sc-noun="study,studies">
+					<caption id="studies-cap">Studies this quarter, page 1 of 3</caption>
+					<thead>
+						<tr>
+							<th class="ds-table-select" scope="col"><label class="ds-check"><input type="checkbox" aria-label="Select all studies on this page"></label></th>
+							<th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Study</button></th>
+							<th scope="col">Owner</th>
+							<th scope="col">Status</th>
+							<th scope="col" class="ds-num"><button class="ds-table-sort" type="button">Answers</button></th>
+							<th scope="col" class="ds-num"><button class="ds-table-sort" type="button">Updated</button></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr data-status="running" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Checkout usability test"></label></td>
+							<th scope="row"><a href="study.html">Checkout usability test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--warning">Running · closes in 2 days</span></td><td class="ds-num" data-value="1204">1,204</td><td class="ds-num" data-value="20260331">31 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Spring onboarding survey" checked></label></td>
+							<th scope="row"><a href="study.html">Spring onboarding survey</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260330">30 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Night-shift interviews, second round" checked></label></td>
+							<th scope="row"><a href="study.html">Night-shift interviews, second round</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="8">8</td><td class="ds-num" data-value="20260329">29 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Pricing page first-click test"></label></td>
+							<th scope="row"><a href="study.html">Pricing page first-click test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="1204">1,204</td><td class="ds-num" data-value="20260328">28 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Guest payment flow with promo codes, gift cards and split payments across Spain, Italy and Portugal – second round after the March redesign"></label></td>
+							<th scope="row"><a href="study.html">Guest payment flow with promo codes, gift cards and split payments across Spain, Italy and Portugal – second round after the March redesign</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="1204388">1,204,388</td><td class="ds-num" data-value="20260327">27 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Returns portal diary study"></label></td>
+							<th scope="row"><a href="study.html">Returns portal diary study</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="57">57</td><td class="ds-num" data-value="20260326">26 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Loyalty card tree test"></label></td>
+							<th scope="row"><a href="study.html">Loyalty card tree test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="312">312</td><td class="ds-num" data-value="20260325">25 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Ana L.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Search results card sort"></label></td>
+							<th scope="row"><a href="study.html">Search results card sort</a></th><td>Ana&nbsp;L.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="96">96</td><td class="ds-num" data-value="20260324">24 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Mobile app store listing preference test"></label></td>
+							<th scope="row"><a href="study.html">Mobile app store listing preference test</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="2000000">2,000,000</td><td class="ds-num" data-value="20260323">23 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Accessibility audit with screen-reader users"></label></td>
+							<th scope="row"><a href="study.html">Accessibility audit with screen-reader users</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="14">14</td><td class="ds-num" data-value="20260322">22 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Delivery-slot-picker-v2-final-FINAL-copy-2026-03-18"></label></td>
+							<th scope="row"><a href="study.html">Delivery-slot-picker-v2-final-FINAL-copy-2026-03-18</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260321">21 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Help centre findability benchmark"></label></td>
+							<th scope="row"><a href="study.html">Help centre findability benchmark</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="4410">4,410</td><td class="ds-num" data-value="20260320">20 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Warehouse picker shadowing"></label></td>
+							<th scope="row"><a href="study.html">Warehouse picker shadowing</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260319">19 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select B2B invoice download interviews"></label></td>
+							<th scope="row"><a href="study.html">B2B invoice download interviews</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="22">22</td><td class="ds-num" data-value="20260318">18 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Price comparison concept test"></label></td>
+							<th scope="row"><a href="study.html">Price comparison concept test</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="350">350</td><td class="ds-num" data-value="20260317">17 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Subscription cancel flow, exit survey"></label></td>
+							<th scope="row"><a href="study.html">Subscription cancel flow, exit survey</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="73">73</td><td class="ds-num" data-value="20260316">16 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Home page five-second test"></label></td>
+							<th scope="row"><a href="study.html">Home page five-second test</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="9876543">9,876,543</td><td class="ds-num" data-value="20260315">15 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Out-of-stock messaging A/B follow-up"></label></td>
+							<th scope="row"><a href="study.html">Out-of-stock messaging A/B follow-up</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="41">41</td><td class="ds-num" data-value="20260314">14 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Store locator usability, rural customers"></label></td>
+							<th scope="row"><a href="study.html">Store locator usability, rural customers</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="18">18</td><td class="ds-num" data-value="20260313">13 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Pau G.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Gift wrapping add-on survey"></label></td>
+							<th scope="row"><a href="study.html">Gift wrapping add-on survey</a></th><td>Pau&nbsp;G.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="640">640</td><td class="ds-num" data-value="20260312">12 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Customer support chatbot transcripts review"></label></td>
+							<th scope="row"><a href="study.html">Customer support chatbot transcripts review</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="1500">1,500</td><td class="ds-num" data-value="20260311">11 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Size guide comprehension test"></label></td>
+							<th scope="row"><a href="study.html">Size guide comprehension test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="88">88</td><td class="ds-num" data-value="20260310">10 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Click &amp; collect journey map workshop"></label></td>
+							<th scope="row"><a href="study.html">Click &amp; collect journey map workshop</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260309">9 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Wishlist sharing prototype test"></label></td>
+							<th scope="row"><a href="study.html">Wishlist sharing prototype test</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="25">25</td><td class="ds-num" data-value="20260308">8 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Order tracking SMS wording test"></label></td>
+							<th scope="row"><a href="study.html">Order tracking SMS wording test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="210">210</td><td class="ds-num" data-value="20260307">7 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Product page reviews layout preference"></label></td>
+							<th scope="row"><a href="study.html">Product page reviews layout preference</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="77">77</td><td class="ds-num" data-value="20260306">6 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select First-time buyer onboarding interviews"></label></td>
+							<th scope="row"><a href="study.html">First-time buyer onboarding interviews</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="12">12</td><td class="ds-num" data-value="20260305">5 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Address autocomplete error rates"></label></td>
+							<th scope="row"><a href="study.html">Address autocomplete error rates</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="30500">30,500</td><td class="ds-num" data-value="20260304">4 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Ana L.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Seasonal campaign landing page test"></label></td>
+							<th scope="row"><a href="study.html">Seasonal campaign landing page test</a></th><td>Ana&nbsp;L.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="450">450</td><td class="ds-num" data-value="20260303">3 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Bulk order form usability"></label></td>
+							<th scope="row"><a href="study.html">Bulk order form usability</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="9">9</td><td class="ds-num" data-value="20260302">2 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Merchant dashboard satisfaction survey"></label></td>
+							<th scope="row"><a href="study.html">Merchant dashboard satisfaction survey</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="61">61</td><td class="ds-num" data-value="20260331">31 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Refund status expectations interviews"></label></td>
+							<th scope="row"><a href="study.html">Refund status expectations interviews</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="140">140</td><td class="ds-num" data-value="20260330">30 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Voice search pilot (Catalan and Spanish)"></label></td>
+							<th scope="row"><a href="study.html">Voice search pilot (Catalan and Spanish)</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260329">29 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Navigation menu tree test, round 3"></label></td>
+							<th scope="row"><a href="study.html">Navigation menu tree test, round 3</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="99">99</td><td class="ds-num" data-value="20260328">28 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Promo banner blindness eye-tracking"></label></td>
+							<th scope="row"><a href="study.html">Promo banner blindness eye-tracking</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="1250000">1,250,000</td><td class="ds-num" data-value="20260327">27 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Payment methods awareness survey"></label></td>
+							<th scope="row"><a href="study.html">Payment methods awareness survey</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="820">820</td><td class="ds-num" data-value="20260326">26 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Store staff tablet app field test"></label></td>
+							<th scope="row"><a href="study.html">Store staff tablet app field test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="16">16</td><td class="ds-num" data-value="20260325">25 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Newsletter preference centre test"></label></td>
+							<th scope="row"><a href="study.html">Newsletter preference centre test</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260324">24 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Checkout trust badges preference"></label></td>
+							<th scope="row"><a href="study.html">Checkout trust badges preference</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="48">48</td><td class="ds-num" data-value="20260323">23 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Login with passkeys pilot"></label></td>
+							<th scope="row"><a href="study.html">Login with passkeys pilot</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="230">230</td><td class="ds-num" data-value="20260322">22 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Account deletion flow review"></label></td>
+							<th scope="row"><a href="study.html">Account deletion flow review</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="11">11</td><td class="ds-num" data-value="20260321">21 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Laia M.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Ratings scale wording experiment"></label></td>
+							<th scope="row"><a href="study.html">Ratings scale wording experiment</a></th><td>Laia&nbsp;M.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="5">5</td><td class="ds-num" data-value="20260320">20 Mar</td>
+						</tr>
+						<tr data-status="analysing" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Back-in-stock alert concept test"></label></td>
+							<th scope="row"><a href="study.html">Back-in-stock alert concept test</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num" data-value="190">190</td><td class="ds-num" data-value="20260319">19 Mar</td>
+						</tr>
+						<tr data-status="draft" data-owner="Jordi R.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Delivery driver app interviews"></label></td>
+							<th scope="row"><a href="study.html">Delivery driver app interviews</a></th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num" data-value="28">28</td><td class="ds-num" data-value="20260318">18 Mar</td>
+						</tr>
+						<tr data-status="running" data-owner="Núria Fàbregas-Castellví i Puigdomènech">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Café menu kiosk usability"></label></td>
+							<th scope="row"><a href="study.html">Café menu kiosk usability</a></th><td>Núria Fàbregas-Castellví i Puigdomènech</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num" data-value="33">33</td><td class="ds-num" data-value="20260317">17 Mar</td>
+						</tr>
+						<tr data-status="closed" data-owner="Marta P.">
+							<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Quarterly NPS follow-up calls"></label></td>
+							<th scope="row"><a href="study.html">Quarterly NPS follow-up calls</a></th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num" data-value="4">4</td><td class="ds-num" data-value="20260316">16 Mar</td>
+						</tr>
+						<tr data-sc-empty hidden>
+							<td class="ds-table-empty" colspan="6">
+								<p>No studies match these filters.</p>
+								<button class="ds-btn ds-btn--secondary" type="button" data-sc-clear="studies">Clear filters</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<nav class="sc-pagination" aria-label="Pages of studies">
+				<p>Showing 1–46 of 132 <span class="sc-proto">Not in Calma yet · Pagination</span></p>
+				<ul>
+					<li><a class="ds-btn ds-btn--ghost" aria-disabled="true" role="link">Previous</a></li>
+					<li><a class="ds-btn ds-btn--ghost" href="index.html" aria-current="page"><span class="ds-visually-hidden">Page </span>1</a></li>
+					<li><a class="ds-btn ds-btn--ghost" href="index.html?page=2"><span class="ds-visually-hidden">Page </span>2</a></li>
+					<li><a class="ds-btn ds-btn--ghost" href="index.html?page=3"><span class="ds-visually-hidden">Page </span>3</a></li>
+					<li><a class="ds-btn ds-btn--ghost" href="index.html?page=2">Next</a></li>
+				</ul>
+			</nav>
+		</section>
+
+		<section aria-labelledby="shared">
+			<h2 id="shared">Shared with you</h2>
+			<div class="ds-table-wrap" aria-busy="true">
+				<table class="ds-table">
+					<caption>Studies other teams share with you <span class="ds-visually-hidden">(loading)</span></caption>
+					<thead>
+						<tr><th scope="col">Study</th><th scope="col">Team</th><th scope="col" class="ds-num">Answers</th></tr>
+					</thead>
+					<tbody>
+						<tr><td><span class="ds-skeleton ds-skeleton--title"></span></td><td><span class="ds-skeleton"></span></td><td class="ds-num"><span class="ds-skeleton ds-skeleton--short"></span></td></tr>
+						<tr><td><span class="ds-skeleton ds-skeleton--title"></span></td><td><span class="ds-skeleton"></span></td><td class="ds-num"><span class="ds-skeleton ds-skeleton--short"></span></td></tr>
+						<tr><td><span class="ds-skeleton ds-skeleton--title"></span></td><td><span class="ds-skeleton"></span></td><td class="ds-num"><span class="ds-skeleton ds-skeleton--short"></span></td></tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<dialog class="sc-dialog" id="confirm-delete" aria-labelledby="confirm-title" aria-describedby="confirm-text" data-sc-done="Selected studies deleted">
+		<form method="dialog">
+			<h2 id="confirm-title">Delete the selected studies?</h2>
+			<p id="confirm-text">Their answers and recordings are deleted too. You can't undo this.</p>
+			<div class="ds-cluster ds-cluster--end">
+				<button class="ds-btn ds-btn--ghost" value="cancel" autofocus>Keep them</button>
+				<button class="ds-btn ds-btn--danger" value="confirm">Delete studies</button>
+			</div>
+		</form>
+	</dialog>
+	<div class="sc-toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>

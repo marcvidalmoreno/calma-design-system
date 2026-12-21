@@ -18,6 +18,7 @@ export default defineConfig({
 				{ label: 'Decision rounds', items: [{ autogenerate: { directory: 'rounds' } }] },
 				{ label: 'Foundations', items: [{ autogenerate: { directory: 'foundations' } }] },
 				{ label: 'Components', items: [{ autogenerate: { directory: 'components' } }] },
+				{ label: 'Showcase', link: '/showcase/' },
 			],
 		}),
 	],

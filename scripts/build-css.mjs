@@ -185,6 +185,19 @@ const starter = readFileSync(join(root, 'templates/starter.html'), 'utf8');
 if (!starter.includes('href="../public/design-system.css"')) throw new Error('starter.html: CSS link changed, update build-css.mjs');
 const starterServed = starter.replace('href="../public/design-system.css"', 'href="design-system.css"');
 out('public/starter.html', starterServed);
+// The showcase app (templates/showcase/), served at /showcase/. Its pages link ../../public/design-system.css;
+// on the site the file sits one folder up. showcase.css and showcase.js are copied as they are.
+const showcaseDir = join(root, 'templates/showcase');
+if (existsSync(showcaseDir)) {
+	mkdirSync(join(root, 'public/showcase'), { recursive: true });
+	for (const name of readdirSync(showcaseDir)) {
+		if (name.endsWith('.html')) {
+			const page = readFileSync(join(showcaseDir, name), 'utf8');
+			if (!page.includes('href="../../public/design-system.css"')) throw new Error(`showcase/${name}: CSS link changed, update build-css.mjs`);
+			out(`public/showcase/${name}`, page.replace('href="../../public/design-system.css"', 'href="../design-system.css"'));
+		} else if (/\.(css|js)$/.test(name)) copyFileSync(join(showcaseDir, name), join(root, 'public/showcase', name));
+	}
+}
 console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);
 
 // Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, fonts, page checker, starter, usage guide).

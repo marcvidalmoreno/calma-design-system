@@ -1,4 +1,4 @@
-// `npm run a11y`: automated accessibility and reflow check of the built docs site and the starter page.
+// `npm run a11y`: automated accessibility and reflow check of the built docs site, the starter page and the 4 showcase pages.
 // Runs axe-core (WCAG 2.0–2.2 A and AA rules) at four widths, in light and dark, and fails when a page
 // scrolls sideways (WCAG 1.4.10 reflow). Needs `npm run build` first (it reads dist/).
 // Browser: Playwright's own Chromium if installed (CI), else the Chrome on this computer.
@@ -23,6 +23,7 @@ const pages = [
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
 	...['button', 'field', 'card', 'table', 'tag', 'nav', 'tabs', 'layout', 'data'].map((p) => `/components/${p}/`),
 	'/templates/starter.html',
+	...['index', 'study', 'participants', 'reports'].map((p) => `/templates/showcase/${p}.html`),
 ];
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 

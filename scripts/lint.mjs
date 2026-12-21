@@ -1,6 +1,7 @@
 // `npm run lint`: Calma's own rules.
 //  1. No hex / rgb() / hsl() in component and base CSS (tokens only).
-//  2. templates/starter.html passes the page check (Calma linked, no raw colours, known ds- classes).
+//  2. templates/starter.html and the showcase pages (templates/showcase/*.html) pass the page check
+//     (Calma linked, no raw colours, known ds- classes). Also no raw colours in templates/showcase/showcase.css.
 //  3. Every ds- class that CLAUDE-USAGE.md names exists in the built CSS.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -30,8 +31,17 @@ else {
 	for (const c of named) if (!known.has(c)) problems.push(`CLAUDE-USAGE.md names .${c}, which is not in design-system.css`);
 }
 
-const r = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), join(root, 'templates/starter.html')], { encoding: 'utf8' });
-if (r.status !== 0) problems.push('templates/starter.html: ' + r.stdout.trim());
+const showcase = join(root, 'templates/showcase');
+const pages = [join(root, 'templates/starter.html'), ...(existsSync(showcase) ? readdirSync(showcase).filter((n) => n.endsWith('.html')).map((n) => join(showcase, n)) : [])];
+const r = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), ...pages], { encoding: 'utf8' });
+if (r.status !== 0) problems.push('page check: ' + r.stdout.trim());
+if (existsSync(join(showcase, 'showcase.css'))) {
+	const css = readFileSync(join(showcase, 'showcase.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+	css.split('\n').forEach((line, i) => {
+		const m = line.match(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch)\(/);
+		if (m) problems.push(`templates/showcase/showcase.css:${i + 1} raw colour ${m[0]}`);
+	});
+}
 
 if (problems.length) { console.log('lint: ' + problems.length + ' problem(s)\n' + problems.map((p) => '  - ' + p).join('\n')); process.exit(1); }
 console.log('lint: ok');

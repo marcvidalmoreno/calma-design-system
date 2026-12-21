@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Participants – Calma Research showcase</title>
+	<script>try { var t = localStorage.getItem('sc-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+	<link rel="stylesheet" href="../design-system.css">
+	<link rel="stylesheet" href="showcase.css">
+	<script src="showcase.js" defer></script>
+</head>
+<body class="ds">
+	<a class="ds-skip-link" href="#main">Skip to content</a>
+	<header class="ds-header">
+		<a class="ds-header-brand" href="index.html">Calma <span>Research</span></a>
+		<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+		<nav class="ds-nav" id="main-nav" aria-label="Main">
+			<ul>
+				<li><a class="ds-nav-link" href="index.html">Studies</a></li>
+				<li><a class="ds-nav-link" href="participants.html" aria-current="page">Participants</a></li>
+				<li><a class="ds-nav-link" href="reports.html">Reports</a></li>
+			</ul>
+		</nav>
+		<div class="ds-header-actions">
+			<label class="ds-visually-hidden" for="theme">Colour theme</label>
+			<span class="ds-select sc-theme"><select id="theme" data-sc-theme><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></span>
+			<button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button>
+		</div>
+	</header>
+
+	<main class="ds-shell ds-shell--wide" id="main">
+		<div class="ds-page-head">
+			<div>
+				<h1 class="ds-page-head-title">Participants</h1>
+				<p class="ds-page-head-lede">People who agreed to take part in your studies. Names are made up for this showcase.</p>
+			</div>
+			<button class="ds-btn ds-btn--primary" type="button">Invite participants</button>
+		</div>
+
+		<div class="ds-callout ds-callout--danger" role="alert">
+			<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 6v5M10 13.6v.1" stroke-linecap="round"/></svg>
+			<div class="ds-callout-body">
+				<p class="ds-callout-title">We couldn't load the signed consent forms</p>
+				<p>The consent column may be out of date. Nothing is lost; the form store did not answer.</p>
+				<div class="ds-callout-actions"><button class="ds-btn ds-btn--secondary" type="button" data-sc-retry="The form store still does not answer. Try again in a few minutes.">Try again</button></div>
+			</div>
+		</div>
+
+		<span class="sc-proto">Not in Calma yet · Sidebar layout</span>
+		<div class="sc-layout-sidebar">
+			<div class="ds-stack ds-stack--loose">
+				<nav class="ds-sidenav" aria-label="Saved views">
+					<h2 class="ds-sidenav-heading">Saved views</h2>
+					<ul>
+						<li><a class="ds-nav-link" href="participants.html" aria-current="page">All participants</a></li>
+						<li><a class="ds-nav-link" href="participants.html?view=recruited">Recruited this month</a></li>
+						<li><a class="ds-nav-link" href="participants.html?view=pending">Consent pending</a></li>
+						<li><a class="ds-nav-link" href="participants.html?view=opted-out">Opted out</a></li>
+					</ul>
+				</nav>
+				<section class="ds-stack" aria-labelledby="filters-title">
+					<h2 class="ds-sidenav-heading" id="filters-title">Filters</h2>
+					<div class="ds-field">
+						<label class="ds-label" for="people-search">Name or country</label>
+						<input class="ds-input" id="people-search" type="search" data-sc-search="people" autocomplete="off">
+					</div>
+					<fieldset class="ds-fieldset">
+						<legend>Segment</legend>
+						<label class="ds-check"><input type="checkbox" name="segment" value="shopper" data-sc-facet="people"> Shoppers</label>
+						<label class="ds-check"><input type="checkbox" name="segment" value="merchant" data-sc-facet="people"> Merchants</label>
+						<label class="ds-check"><input type="checkbox" name="segment" value="agent" data-sc-facet="people"> Support agents</label>
+					</fieldset>
+					<fieldset class="ds-fieldset">
+						<legend>Consent</legend>
+						<label class="ds-check"><input type="checkbox" name="consent" value="given" data-sc-facet="people"> Given</label>
+						<label class="ds-check"><input type="checkbox" name="consent" value="pending" data-sc-facet="people"> Pending</label>
+						<label class="ds-check"><input type="checkbox" name="consent" value="withdrawn" data-sc-facet="people"> Withdrawn</label>
+					</fieldset>
+					<div class="ds-cluster ds-cluster--end">
+						<button class="ds-btn ds-btn--ghost" type="button" data-sc-clear="people">Clear filters</button>
+					</div>
+				</section>
+			</div>
+
+			<div class="ds-stack ds-stack--loose">
+				<section class="ds-stack" aria-labelledby="people-title">
+					<div class="sc-section-head">
+						<h2 id="people-title">Everyone</h2>
+						<p><span id="people-count">40 participants</span>. Row menus: <span class="sc-proto">Not in Calma yet · Row menu</span> <span class="sc-proto">Not in Calma yet · Avatar</span></p>
+					</div>
+					<div class="ds-table-wrap sc-fix-contain" tabindex="0" role="region" aria-labelledby="people-cap">
+						<table class="ds-table" id="people" data-sc-noun="participant,participants">
+							<caption id="people-cap">Participants</caption>
+							<thead>
+								<tr>
+									<th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Name</button></th>
+									<th scope="col">Segment</th>
+									<th scope="col">Country</th>
+									<th scope="col">Consent</th>
+									<th scope="col" class="ds-num"><button class="ds-table-sort" type="button">Sessions</button></th>
+									<th scope="col" class="ds-num"><button class="ds-table-sort" type="button">Last session</button></th>
+									<th scope="col"><span class="ds-visually-hidden">Actions</span></th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">MP</span>Marta Puig</span></th><td>Shopper</td><td>Spain</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260301">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Marta Puig" data-sc-who="Marta Puig"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">JR</span>Jordi Roca</span></th><td>Merchant</td><td>Spain</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260306">6 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Jordi Roca" data-sc-who="Jordi Roca"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">AL</span>Ana López</span></th><td>Support agent</td><td>Spain</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260311">11 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ana López" data-sc-who="Ana López"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">NF</span>Núria Fàbregas-Castellví i Puigdomènech</span></th><td>Shopper</td><td>Spain</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260316">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Núria Fàbregas-Castellví i Puigdomènech" data-sc-who="Núria Fàbregas-Castellví i Puigdomènech"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ZÅ</span>Zoë Ålund</span></th><td>Merchant</td><td>Sweden</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260321">21 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Zoë Ålund" data-sc-who="Zoë Ålund"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">JP</span>Joan Pérez Ñúñez</span></th><td>Support agent</td><td>Spain</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260326">26 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Joan Pérez Ñúñez" data-sc-who="Joan Pérez Ñúñez"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ŁW</span>Łukasz Wójcik</span></th><td>Shopper</td><td>Poland</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260303">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Łukasz Wójcik" data-sc-who="Łukasz Wójcik"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">NN</span>Nguyễn Ngọc Ánh</span></th><td>Merchant</td><td>Vietnam</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260308">8 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Nguyễn Ngọc Ánh" data-sc-who="Nguyễn Ngọc Ánh"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">SK</span>Søren Kierkegaard-Østergaard</span></th><td>Support agent</td><td>Denmark</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260313">13 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Søren Kierkegaard-Østergaard" data-sc-who="Søren Kierkegaard-Østergaard"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">FL</span>François Lefèvre</span></th><td>Shopper</td><td>France</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260318">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for François Lefèvre" data-sc-who="François Lefèvre"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ÆÞ</span>Ægir Þórðarson</span></th><td>Merchant</td><td>Iceland</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260323">23 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ægir Þórðarson" data-sc-who="Ægir Þórðarson"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">CB</span>Chloé Brontë</span></th><td>Support agent</td><td>France</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260328">28 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Chloé Brontë" data-sc-who="Chloé Brontë"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">İŞ</span>İsmail Şahin</span></th><td>Shopper</td><td>Türkiye</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260305">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for İsmail Şahin" data-sc-who="İsmail Şahin"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">DJ</span>Dvořák Jiří</span></th><td>Merchant</td><td>Czechia</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260310">10 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Dvořák Jiří" data-sc-who="Dvořák Jiří"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">MS</span>Małgorzata Szczęsna</span></th><td>Support agent</td><td>Poland</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260315">15 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Małgorzata Szczęsna" data-sc-who="Małgorzata Szczęsna"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">IG</span>Inês Gonçalves</span></th><td>Shopper</td><td>Portugal</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260320">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Inês Gonçalves" data-sc-who="Inês Gonçalves"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">BM</span>Björn Müller-Lüdenscheidt</span></th><td>Merchant</td><td>Germany</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260325">25 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Björn Müller-Lüdenscheidt" data-sc-who="Björn Müller-Lüdenscheidt"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">NT</span>Ngaio Te Rangi</span></th><td>Support agent</td><td>New Zealand</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260302">2 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ngaio Te Rangi" data-sc-who="Ngaio Te Rangi"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">AN</span>Aoife Ní Bhriain</span></th><td>Shopper</td><td>Ireland</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260307">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Aoife Ní Bhriain" data-sc-who="Aoife Ní Bhriain"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">SÓ</span>Siobhán Ó Súilleabháin</span></th><td>Merchant</td><td>Ireland</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260312">12 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Siobhán Ó Súilleabháin" data-sc-who="Siobhán Ó Súilleabháin"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">RI</span>Ramón Ibáñez</span></th><td>Support agent</td><td>Spain</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260317">17 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ramón Ibáñez" data-sc-who="Ramón Ibáñez"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">LF</span>Lucía Fernández</span></th><td>Shopper</td><td>Mexico</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260322">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Lucía Fernández" data-sc-who="Lucía Fernández"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">JB</span>João Brandão</span></th><td>Merchant</td><td>Brazil</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260327">27 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for João Brandão" data-sc-who="João Brandão"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ÓA</span>Ólafur Arnalds</span></th><td>Support agent</td><td>Iceland</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260304">4 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ólafur Arnalds" data-sc-who="Ólafur Arnalds"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ZK</span>Zsófia Kovács</span></th><td>Shopper</td><td>Hungary</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260309">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Zsófia Kovács" data-sc-who="Zsófia Kovács"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ŞP</span>Ştefan Popescu</span></th><td>Merchant</td><td>Romania</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260314">14 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ştefan Popescu" data-sc-who="Ştefan Popescu"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ĐP</span>Đorđe Petrović</span></th><td>Support agent</td><td>Serbia</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260319">19 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Đorđe Petrović" data-sc-who="Đorđe Petrović"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">EY</span>Eşref Yıldız</span></th><td>Shopper</td><td>Türkiye</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260324">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Eşref Yıldız" data-sc-who="Eşref Yıldız"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">AN</span>Anaïs Noël</span></th><td>Merchant</td><td>France</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260301">1 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Anaïs Noël" data-sc-who="Anaïs Noël"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">PG</span>Pau Gómez</span></th><td>Support agent</td><td>Spain</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260306">6 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Pau Gómez" data-sc-who="Pau Gómez"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">LM</span>Laia Martí</span></th><td>Shopper</td><td>Spain</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260311">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Laia Martí" data-sc-who="Laia Martí"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">KM</span>Kofi Mensah</span></th><td>Merchant</td><td>Ghana</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260316">16 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Kofi Mensah" data-sc-who="Kofi Mensah"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">AQ</span>Amaru Quispe</span></th><td>Support agent</td><td>Peru</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260321">21 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Amaru Quispe" data-sc-who="Amaru Quispe"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">HS</span>Hiroko Satō</span></th><td>Shopper</td><td>Japan</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260326">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Hiroko Satō" data-sc-who="Hiroko Satō"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">WN</span>Wiremu Ngata</span></th><td>Merchant</td><td>New Zealand</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260303">3 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Wiremu Ngata" data-sc-who="Wiremu Ngata"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">OA</span>Oluwaseun Adébáyọ̀</span></th><td>Support agent</td><td>Nigeria</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260308">8 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Oluwaseun Adébáyọ̀" data-sc-who="Oluwaseun Adébáyọ̀"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">GM</span>Gráinne Mhic Aodha</span></th><td>Shopper</td><td>Ireland</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260313">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Gráinne Mhic Aodha" data-sc-who="Gráinne Mhic Aodha"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="merchant" data-consent="pending">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">TM</span>Tõnis Mägi</span></th><td>Merchant</td><td>Estonia</td><td><span class="ds-tag ds-tag--warning">Pending</span></td><td class="ds-num" data-value="3">3</td><td class="ds-num" data-value="20260318">18 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Tõnis Mägi" data-sc-who="Tõnis Mägi"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="agent" data-consent="given">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">ŪŽ</span>Ūla Žemaitytė</span></th><td>Support agent</td><td>Lithuania</td><td><span class="ds-tag ds-tag--success">Given</span></td><td class="ds-num" data-value="6">6</td><td class="ds-num" data-value="20260323">23 Mar</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Ūla Žemaitytė" data-sc-who="Ūla Žemaitytė"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-segment="shopper" data-consent="withdrawn">
+									<th scope="row"><span class="sc-person"><span class="sc-avatar" aria-hidden="true">MĆ</span>Mirela Ćosić</span></th><td>Shopper</td><td>Croatia</td><td><span class="ds-tag ds-tag--danger">Withdrawn</span></td><td class="ds-num" data-value="0">0</td><td class="ds-num" data-value="20260328">–</td>
+									<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-label="Actions for Mirela Ćosić" data-sc-who="Mirela Ćosić"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3.5" cy="8" r="1.3"/><circle cx="8" cy="8" r="1.3"/><circle cx="12.5" cy="8" r="1.3"/></svg></button></td>
+								</tr>
+								<tr data-sc-empty hidden>
+									<td class="ds-table-empty" colspan="7">
+										<p>No participants match these filters.</p>
+										<button class="ds-btn ds-btn--secondary" type="button" data-sc-clear="people">Clear filters</button>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</section>
+
+				<div class="ds-grid ds-grid--lg">
+					<section class="ds-card" aria-labelledby="profile-title">
+						<header class="ds-card-header">
+							<div class="sc-person">
+								<span class="sc-avatar sc-avatar--lg" aria-hidden="true">NF</span>
+								<div>
+									<h2 class="ds-card-title" id="profile-title">Núria Fàbregas-Castellví i Puigdomènech</h2>
+									<p class="ds-card-meta">Shopper · Girona, Spain · joined 3 March 2026</p>
+								</div>
+							</div>
+							<span class="sc-proto">Not in Calma yet · Description list</span>
+						</header>
+						<div class="ds-card-body sc-dl-wrap">
+							<dl class="sc-dl">
+								<dt>Consent</dt><dd><span class="ds-tag ds-tag--success">Given</span> on 3 March 2026, for recordings and quotes</dd>
+								<dt>Sessions</dt><dd>4 – checkout test, 2 surveys, 1 interview</dd>
+								<dt>Languages</dt><dd>Catalan, Spanish, English</dd>
+								<dt>Access needs</dt><dd>Uses a screen magnifier at 200%. Send links, not screenshots.</dd>
+								<dt>Notes</dt><dd>Prefers mornings. Do not call; email only.</dd>
+							</dl>
+						</div>
+						<footer class="ds-card-footer">
+							<button class="ds-btn ds-btn--secondary" type="button">Send a message</button>
+							<button class="ds-btn ds-btn--danger" type="button">Remove from all studies</button>
+						</footer>
+					</section>
+
+					<section class="ds-stack" aria-labelledby="week-title">
+						<h2 id="week-title">Sessions this week</h2>
+						<div class="ds-table-wrap">
+							<table class="ds-table">
+								<caption>Booked sessions, 16 to 22 March</caption>
+								<thead><tr><th scope="col">Participant</th><th scope="col">Study</th><th scope="col" class="ds-num">When</th></tr></thead>
+								<tbody>
+									<tr>
+										<td class="ds-table-empty" colspan="3">
+											<p>No sessions booked this week.</p>
+											<button class="ds-btn ds-btn--secondary" type="button">Book a session</button>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+					</section>
+				</div>
+
+				<section class="ds-stack" aria-labelledby="rtl-title">
+					<div class="sc-section-head">
+						<h2 id="rtl-title">Right-to-left sample</h2>
+						<p>A participant profile in Arabic, to check that every part mirrors.</p>
+					</div>
+					<div class="ds-card" dir="rtl" lang="ar">
+						<header class="ds-card-header">
+							<h3 class="ds-card-title">ليلى حداد</h3>
+							<p class="ds-card-meta">متسوّقة · عمّان</p>
+						</header>
+						<div class="ds-card-body ds-stack">
+							<div class="ds-callout ds-callout--warning" role="note">
+								<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.8 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>
+								<div class="ds-callout-body">
+									<p class="ds-callout-title">بانتظار الموافقة</p>
+									<p>لم تصل استمارة الموافقة بعد.</p>
+								</div>
+								<button class="ds-btn ds-btn--ghost ds-btn--icon ds-callout-close" type="button" aria-label="إغلاق">
+									<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round"/></svg>
+								</button>
+							</div>
+							<ul class="ds-tag-list" aria-label="الوسوم">
+								<li><span class="ds-tag ds-tag--warning">بانتظار الموافقة</span></li>
+								<li><span class="ds-tag ds-tag--accent">العربية<button class="ds-tag-remove" type="button" aria-label="إزالة العربية"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 6 6M9 3 3 9" stroke-linecap="round"/></svg></button></span></li>
+							</ul>
+							<div class="ds-field">
+								<label class="ds-label" for="rtl-email">البريد الإلكتروني</label>
+								<input class="ds-input" id="rtl-email" type="email" dir="ltr" value="layla.haddad@" aria-invalid="true" aria-describedby="rtl-email-err">
+								<p class="ds-field-error" id="rtl-email-err">أضف الجزء الذي بعد @</p>
+							</div>
+							<div class="ds-grid ds-grid--sm">
+								<div class="ds-stat">
+									<p class="ds-stat-label">الجلسات</p>
+									<p class="ds-stat-value">٣</p>
+									<p class="ds-stat-delta ds-stat-delta--up">+١ <span class="ds-visually-hidden">زيادة </span>هذا الشهر</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+	</main>
+
+	<div class="sc-menu" id="row-menu" popover>
+		<ul>
+			<li><button type="button" data-sc-says="Message drafted">Send a message</button></li>
+			<li><button type="button" data-sc-says="Reschedule opened">Reschedule a session</button></li>
+			<li><button type="button" class="sc-menu-danger" data-sc-says="Removed from the study">Remove from study</button></li>
+		</ul>
+	</div>
+	<div class="sc-toast-region" role="status" aria-live="polite"></div>
+</body>
+</html>
