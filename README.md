@@ -51,16 +51,25 @@ npm run build
 npm run preview
 ```
 
-`npm run build` regenerates `public/design-system.css` from `tokens/`, checks contrast, then builds the site.
+`npm run build` regenerates `public/design-system.css` from `tokens/`, checks contrast, runs the lint, then builds the site.
 The preview serves the built site at http://localhost:4321 (add `-- --port 4322` to run it next to `npm run dev`).
 Run `npm run build` again after each change, or the preview shows stale CSS. The docs aren't hosted anywhere yet.
+
+## Checks
+
+| Command | What it checks |
+| --- | --- |
+| `npm run lint` | No raw colours in component CSS; the starter page passes the page check; every class CLAUDE-USAGE.md names exists |
+| `npm run check:contrast` | Every text and UI colour pair meets WCAG AA, light and dark |
+| `npm run a11y` | axe (WCAG 2.2 A/AA) and no sideways scroll on every docs page and the starter, at 1920, 1280, 768 and 375px, light and dark. Needs a build first; `-- --quick` runs one width |
+| `npm run verify` | All of the above, in order. GitHub Actions runs it on every push ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)) |
 
 ## Layout
 
 | Path | What it holds |
 | --- | --- |
 | `tokens/` | Token sources (colour, type, shape); `config.mjs` picks the active set |
-| `scripts/` | `build-css.mjs` (writes the CSS file), `check-contrast.mjs` |
+| `scripts/` | `build-css.mjs` (writes the CSS file), `check-contrast.mjs`, `lint.mjs`, `check-page.mjs` (checks one HTML page), `a11y.mjs` (axe and reflow) |
 | `src/styles/components/` | Component CSS |
 | `src/content/docs/` | Docs pages: `/foundations/`, `/components/` |
 | `templates/starter.html` | A starter page using the system |
@@ -69,4 +78,4 @@ Run `npm run build` again after each change, or the preview shows stale CSS. The
 ## Status
 
 Version 0.1. Foundations, components, docs, starter page and an accessibility pass (axe: 0 issues at 1920–768,
-light and dark) are done. Small open polish items are listed in [`docs/progress.md`](docs/progress.md).
+light and dark) are done; `npm run verify` re-checks accessibility on every push. Small open polish items are listed in [`docs/progress.md`](docs/progress.md).
