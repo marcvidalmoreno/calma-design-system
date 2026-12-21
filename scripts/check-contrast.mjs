@@ -3,6 +3,7 @@
 // Default: the active palette. --variants: every round-1 variant too.
 import { contrast } from '../tokens/oklch.mjs';
 import { variants, resolve, pairs, exempt } from '../tokens/colour.mjs';
+import { series, sequential } from '../tokens/chart.mjs';
 import { config } from '../tokens/config.mjs';
 
 const MIN = { text: 4.5, ui: 3 };
@@ -24,6 +25,25 @@ for (const key of keys) {
 		const min = (kind) =>
 			Math.min(...pairs.filter((p) => p[2] === kind).map(([f, b]) => contrast(roles[f].hex, roles[b].hex)));
 		console.log(`  lowest text ${min('text').toFixed(2)}:1 · lowest ui ${min('ui').toFixed(2)}:1`);
+	}
+}
+// Chart series: dark steps must reach 3:1 on every surface. Light steps under 3:1 are the documented relief case
+// (visible labels or a table), so they are listed, not failed.
+for (const theme of ['light', 'dark']) {
+	for (const key of keys) {
+		const roles = resolve(key, theme);
+		const low = [];
+		for (const surf of ['surface', 'bg', 'surface-sunken']) {
+			for (const [n, v] of Object.entries(series)) {
+				const hex = v[theme === 'light' ? 1 : 2];
+				const r = contrast(hex, roles[surf].hex);
+				if (r < 3) { low.push(`series ${n} on ${surf} ${r.toFixed(2)}:1`); if (theme === 'dark') failures++; }
+			}
+			const lead = sequential[theme][theme === 'light' ? 0 : 0];
+			const rs = contrast(lead, roles[surf].hex);
+			if (rs < 1.5 && theme === 'dark') { low.push(`seq-1 on ${surf} ${rs.toFixed(2)}:1`); }
+		}
+		console.log(`\nchart – ${theme}: ${low.length ? (theme === 'dark' ? 'FAIL ' : 'relief needed (labels or table): ') + low.join(', ') : 'all series ≥ 3:1'}`);
 	}
 }
 for (const [role, why] of exempt) console.log(`\nexempt: ${role} – ${why}`);

@@ -1,0 +1,84 @@
+---
+title: Data display
+description: Stat tile, progress, meter, chart palette, chart frame and legend, so a report or dashboard needs no CSS of its own.
+sidebar:
+  order: 9
+---
+import DataDemo from '../../../components/docs/DataDemo.astro';
+
+Reports and dashboards kept re-inventing the same four things: a big number with a change, a bar that fills, chart
+colours and a frame around a chart. Calma names them. It draws **no charts**: Claude writes each chart as inline SVG, so a
+one-file page stays light, and Calma holds only the palette and the frame.
+
+<DataDemo />
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-stat` | Stat tile: `ds-stat-label` (muted, small), `ds-stat-value` (large), `ds-stat-delta` (optional). Put tiles in `ds-grid ds-grid--sm`. |
+| `ds-stat-delta--up` / `--down` / `--flat` | Colour (success, danger, muted) plus a ▲ ▼ ● glyph. Always write the sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" or "down" for screen readers. |
+| `ds-progress` | On `<progress>`. Known task progress. Neutral ink fill, never cobalt: cobalt means "you can act". |
+| `ds-meter` | On `<meter>`. A value in a range (storage used). `low`, `high` and `optimum` set green, amber or red. |
+| `ds-figure` | A `<figure>` around one chart: `ds-figure-caption` (a `<strong>` title, then one line), the `<svg>`, a `ds-legend`, then a table in `<details>`. |
+| `ds-legend` | A list of series names with a colour swatch. Put `ds-series-N` on each `<li>`. |
+| `ds-series-1` … `-6` | On an SVG mark (with `fill="currentColor"` or `stroke="currentColor"`) or a legend item. |
+| `ds-chart-text`, `-grid`, `-axis` | SVG parts: tick and value labels, gridlines, the baseline. |
+| `ds-visually-hidden` | Text only a screen reader hears. |
+
+## Chart tokens
+
+| Token | Use |
+| --- | --- |
+| `--ds-chart-1` … `-6` | Categorical series, in this order: blue, orange, aqua, yellow, magenta, green. Never skip or cycle; a 7th series is folded into "Other" or faceted. |
+| `--ds-chart-seq-1` … `-5` | One-hue magnitude, least to most (heatmaps, maps). |
+| `--ds-chart-div-1` … `-7` | Diverging: 1 is the strongest negative (red), 4 the grey midpoint, 7 the strongest positive (blue). |
+
+Dark mode has its own steps from the same hues. They are validated, not inverted: adjacent series differ by at least
+10 ΔE for common colour-blindness types and 20 ΔE for normal vision, and every dark step reaches 3:1 on the dark surfaces.
+In light mode, orange, aqua, yellow and magenta sit under 3:1 on white. That is why a chart **always** has visible value
+labels or a table, and the legend names every series: colour never carries identity alone.
+
+Chart colours name data, never actions. None of them is cobalt, and a chart mark is never the only way to reach a control.
+
+## Markup
+
+```html
+<div class="ds-grid ds-grid--sm">
+  <div class="ds-stat">
+    <p class="ds-stat-label">Completed sessions</p>
+    <p class="ds-stat-value">1,284</p>
+    <p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p>
+  </div>
+</div>
+
+<div class="ds-cluster ds-cluster--between"><label for="up">Upload</label><span>60%</span></div>
+<progress id="up" class="ds-progress" max="100" value="60">60%</progress>
+
+<figure class="ds-figure" aria-labelledby="cap">
+  <figcaption class="ds-figure-caption" id="cap"><strong>Sessions per quarter</strong>Interviews grew every quarter.</figcaption>
+  <svg viewBox="0 0 360 210" role="img" aria-label="Bars. Q1 40, Q2 55. Full values in the table.">
+    <line class="ds-chart-axis" x1="40" x2="350" y1="180" y2="180"></line>
+    <rect class="ds-series-1" fill="currentColor" x="52" y="116" width="22" height="64" rx="4"></rect>
+    <text class="ds-chart-text" x="63" y="196" text-anchor="middle">Q1</text>
+  </svg>
+  <ul class="ds-legend"><li class="ds-series-1">Interviews</li></ul>
+  <details><summary>View as table</summary> <!-- ds-table-wrap > table.ds-table --> </details>
+</figure>
+```
+
+## Usage
+
+- **Pick the form first.** One number: a stat tile. Magnitude: bars from zero. Change over time: a line. If a table says it faster, use a table.
+- **One axis.** Never two y-scales. Two measures of different scale are two charts.
+- **Keep the order.** A series keeps its colour when others are filtered out.
+- **Text wears text tokens.** Values and legend names are in muted or full text ink, never the series colour.
+- **Delta needs a word or sign.** Up is not always good: colour follows good or bad only when you write "up" or "down" too.
+- **Show the value next to every bar.** The visible figure is what makes `ds-progress` and `ds-meter` readable without colour.
+
+## Accessibility
+
+- Each chart is a `<figure>` with a caption. The SVG has `role="img"` and an `aria-label` that states the headline; the full data is in a table in `<details>`.
+- `<progress>` and `<meter>` need a `<label>` and a visible value in text.
+- In forced colours the legend swatches use text colour and bars use `Highlight`; keep direct labels so identity survives.
+- Charts with more than 4 series: fold the small ones into "Other" instead of adding colours.

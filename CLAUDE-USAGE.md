@@ -38,6 +38,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Type | `--ds-font-sans`, `-heading`, `-mono`; `--ds-text-{xs,sm,base,lg,xl,2xl,3xl}` with `--ds-leading-*`; `--ds-weight-{regular,medium,semibold,bold}` |
 | Space | `--ds-space-{1,2,3,4,5,6,8,10,12,16}` (4px steps: `space-4` = 16px) |
 | Shape | `--ds-radius-{sm,md,lg,full}`, `--ds-shadow-{1,2,3}`, `--ds-control-height` (32px), `--ds-control-height-lg` (44px), `--ds-card-pad` |
+| Chart | `--ds-chart-{1..6}` (series, in order), `--ds-chart-seq-{1..5}` (magnitude), `--ds-chart-div-{1..7}` (diverging, 4 = midpoint). Data only, never actions. |
 | Motion | `--ds-duration-{fast,base,slow}`, `--ds-ease-{standard,enter,exit}`. Reduced motion sets durations to 0. |
 
 ## 4. Components
@@ -62,6 +63,10 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Page head | `ds-page-head` > `ds-page-head-title` (the h1), `ds-page-head-lede`; actions as a second child | One h1 per page. |
 | Stack, cluster | `ds-stack` (`--tight`, `--loose`); `ds-cluster` (`--between`, `--end`) | Stack: vertical gaps. Cluster: wrapping row of buttons or tags. |
 | Grid | `ds-grid` (`--sm`, `--lg`, `--cols-2`, `--cols-3`) | Auto-fill columns. Keep source order equal to reading order. |
+| Stat tile | `ds-stat` > `ds-stat-label`, `ds-stat-value`, `ds-stat-delta` (`--up` / `--down` / `--flat`) | Put tiles in `ds-grid ds-grid--sm`. The delta always has a sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" / "down" for screen readers. |
+| Progress, meter | `ds-progress` on `<progress>`; `ds-meter` on `<meter>` | A `<label>` and the value in visible text beside the bar. Meter: set `low`, `high`, `optimum`. Neutral fill: not cobalt. |
+| Chart frame | `ds-figure` > `ds-figure-caption`, an `<svg>`, `ds-legend`, a table in `<details>`; marks use `ds-series-1`…`6` with `currentColor`; SVG parts `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis` | Draw charts as inline SVG, no library. SVG: `role="img"` and `aria-label` with the headline. Name every series in the legend and show values or a table. One axis, never two. Colours in order: `--ds-chart-1`…`6`; magnitude `--ds-chart-seq-1`…`5`; diverging `--ds-chart-div-1`…`7`. 7th series: fold into "Other". |
+| Hidden text | `ds-visually-hidden` | Words only a screen reader hears. |
 | Form | `ds-form` | Caps the form at 32rem; put buttons in a `ds-cluster`. Printing is handled for you (`@media print`). |
 
 ## 5. Patterns
