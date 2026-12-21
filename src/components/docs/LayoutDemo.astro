@@ -1,0 +1,97 @@
+---
+// Live demo for the Layout docs page: a mini page built only from layout classes, then each primitive on its own
+// with dashed outlines so the gaps are visible. Plain Calma markup; the site already loads design-system.css globally.
+---
+<div class="ds ds-stack ds-stack--loose not-content docs-layout-demo">
+	<section aria-label="Example page built with layout classes">
+		<p class="docs-layout-cap">A whole page: shell, page head, grid, form and cluster. No page CSS.</p>
+		<div class="docs-layout-frame">
+			<div class="ds-shell">
+				<div class="ds-page-head">
+					<div>
+						<h2 class="ds-page-head-title">Studies</h2>
+						<p class="ds-page-head-lede">Everything your team is running this quarter.</p>
+					</div>
+					<button class="ds-btn ds-btn--primary" type="button">New study</button>
+				</div>
+				<div class="ds-grid">
+					<article class="ds-card">
+						<header class="ds-card-header">
+							<h3 class="ds-card-title">Checkout usability test</h3>
+							<p class="ds-card-meta">6 participants · updated 18 March</p>
+						</header>
+						<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+						<footer class="ds-card-footer"><span class="ds-tag ds-tag--success">Running</span></footer>
+					</article>
+					<article class="ds-card">
+						<header class="ds-card-header">
+							<h3 class="ds-card-title">Spring onboarding survey</h3>
+							<p class="ds-card-meta">42 answers · closes 14 March</p>
+						</header>
+						<div class="ds-card-body"><p>Most answers came in the first two days.</p></div>
+						<footer class="ds-card-footer"><span class="ds-tag ds-tag--warning">Closes in 2 days</span></footer>
+					</article>
+					<article class="ds-card">
+						<header class="ds-card-header">
+							<h3 class="ds-card-title">Search diary study</h3>
+							<p class="ds-card-meta">8 participants · draft</p>
+						</header>
+						<div class="ds-card-body"><p>Recruiting starts after the brief is signed off.</p></div>
+						<footer class="ds-card-footer"><span class="ds-tag">Draft</span></footer>
+					</article>
+				</div>
+				<form class="ds-form" onsubmit="return false">
+					<div class="ds-field">
+						<label class="ds-label" for="ld-name">Study name</label>
+						<input class="ds-input" id="ld-name" type="text" placeholder="e.g. Checkout usability test">
+					</div>
+					<div class="ds-cluster">
+						<button class="ds-btn ds-btn--primary" type="submit">Create study</button>
+						<button class="ds-btn ds-btn--ghost" type="button">Cancel</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<section aria-label="Layout primitives with outlines" class="ds-stack ds-stack--loose">
+		<div class="ds-stack ds-stack--tight">
+			<p class="docs-layout-cap"><code>ds-stack</code> – vertical rhythm, gap <code>space-4</code></p>
+			<div class="ds-stack docs-layout-outline">
+				<div class="docs-layout-box">Block</div><div class="docs-layout-box">Block</div><div class="docs-layout-box">Block</div>
+			</div>
+		</div>
+		<div class="ds-stack ds-stack--tight">
+			<p class="docs-layout-cap"><code>ds-cluster ds-cluster--between</code> – wrapping row</p>
+			<div class="ds-cluster ds-cluster--between docs-layout-outline">
+				<span class="ds-tag">Interviews</span>
+				<div class="ds-cluster">
+					<button class="ds-btn ds-btn--secondary" type="button">Export</button>
+					<button class="ds-btn ds-btn--primary" type="button">Share</button>
+				</div>
+			</div>
+		</div>
+		<div class="ds-stack ds-stack--tight">
+			<p class="docs-layout-cap"><code>ds-grid ds-grid--sm</code> – auto-fill, 12rem minimum</p>
+			<div class="ds-grid ds-grid--sm docs-layout-outline">
+				<div class="docs-layout-box">1</div><div class="docs-layout-box">2</div><div class="docs-layout-box">3</div><div class="docs-layout-box">4</div>
+			</div>
+		</div>
+		<div class="ds-stack ds-stack--tight">
+			<p class="docs-layout-cap"><code>ds-grid ds-grid--cols-3</code> – fixed count, one column below 46rem</p>
+			<div class="ds-grid ds-grid--cols-3 docs-layout-outline">
+				<div class="docs-layout-box">1</div><div class="docs-layout-box">2</div><div class="docs-layout-box">3</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<style is:global>
+	.docs-layout-demo { background: transparent; margin-block: 1.5rem 2rem; }
+	/* An h2 here keeps the docs page to one h1; give it the h1 size the real page would have. */
+	.docs-layout-demo .ds-page-head-title { font-size: var(--ds-text-3xl); line-height: var(--ds-leading-3xl); }
+	.docs-layout-cap { margin: 0 0 0.5rem; font-size: var(--ds-text-sm); color: var(--ds-color-text-muted); }
+	.docs-layout-frame { border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-md); padding-block: var(--ds-space-6); }
+	.docs-layout-outline { outline: 1px dashed var(--ds-color-border); outline-offset: 4px; padding: 0; }
+	.docs-layout-box { padding: 0.75rem; text-align: center; border-radius: var(--ds-radius-sm); background: var(--ds-color-surface-sunken); font-size: var(--ds-text-sm); }
+</style>

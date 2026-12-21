@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Studies – Calma starter</title>
+	<!-- Calma: one file. Copy design-system.css and its fonts/ folder next to your page, or keep this relative path. -->
+	<link rel="stylesheet" href="design-system.css">
+</head>
+<body class="ds">
+	<a class="ds-skip-link" href="#main">Skip to content</a>
+	<header class="ds-header">
+		<a class="ds-header-brand" href="#">Calma <span>Research</span></a>
+		<button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+		<nav class="ds-nav" id="main-nav" aria-label="Main">
+			<ul>
+				<li><a class="ds-nav-link" href="#" aria-current="page">Studies</a></li>
+				<li><a class="ds-nav-link" href="#">Participants</a></li>
+				<li><a class="ds-nav-link" href="#">Reports</a></li>
+			</ul>
+		</nav>
+		<div class="ds-header-actions">
+			<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search">
+				<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3" stroke-linecap="round"/></svg>
+			</button>
+			<button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button>
+		</div>
+	</header>
+
+	<main class="ds-shell" id="main">
+		<div class="ds-page-head">
+			<div>
+				<h1 class="ds-page-head-title">Studies</h1>
+				<p class="ds-page-head-lede">Everything your team is running this quarter. Open a study to see its answers.</p>
+			</div>
+			<button class="ds-btn ds-btn--primary" type="button">New study</button>
+		</div>
+
+		<div class="ds-callout ds-callout--warning" role="note">
+			<svg class="ds-callout-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 2.8 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/></svg>
+			<div class="ds-callout-body">
+				<p class="ds-callout-title">The onboarding survey closes in 2 days</p>
+				<p>Only 42 of 60 people have answered. A reminder usually brings in a third of the rest.</p>
+				<div class="ds-callout-actions"><button class="ds-btn ds-btn--secondary" type="button">Send a reminder</button></div>
+			</div>
+		</div>
+
+		<section aria-labelledby="overview">
+			<h2 id="overview">This quarter</h2>
+			<div class="ds-grid ds-grid--sm">
+				<div class="ds-stat">
+					<p class="ds-stat-label">Responses</p>
+					<p class="ds-stat-value">42 of 60</p>
+					<p class="ds-stat-delta ds-stat-delta--up">+8 <span class="ds-visually-hidden">up </span>since Monday</p>
+				</div>
+				<div class="ds-stat">
+					<p class="ds-stat-label">Studies running</p>
+					<p class="ds-stat-value">5</p>
+					<p class="ds-stat-delta ds-stat-delta--flat">No change</p>
+				</div>
+			</div>
+		</section>
+
+		<section aria-labelledby="recent">
+			<h2 id="recent">Recent</h2>
+			<div class="ds-grid">
+				<article class="ds-card ds-card--link">
+					<header class="ds-card-header">
+						<h3 class="ds-card-title"><a href="#">Checkout usability test</a></h3>
+						<p class="ds-card-meta">6 participants · updated 18 March</p>
+					</header>
+					<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+					<footer class="ds-card-footer"><span class="ds-tag ds-tag--success">Running</span></footer>
+				</article>
+				<article class="ds-card ds-card--link">
+					<header class="ds-card-header">
+						<h3 class="ds-card-title"><a href="#">Spring onboarding survey</a></h3>
+						<p class="ds-card-meta">42 answers · closes 14 March</p>
+					</header>
+					<div class="ds-card-body"><p>New starters rate their first week.</p></div>
+					<footer class="ds-card-footer"><span class="ds-tag ds-tag--warning">Closes in 2 days</span></footer>
+				</article>
+				<section class="ds-card ds-card--empty" aria-labelledby="empty-title">
+					<div class="ds-card-body">
+						<h3 class="ds-card-title" id="empty-title">No shared studies yet</h3>
+						<p>Studies other teams share with you show up here.</p>
+					</div>
+				</section>
+			</div>
+		</section>
+
+		<section aria-labelledby="all">
+			<h2 id="all">All studies</h2>
+			<div>
+				<div class="ds-tablist" role="tablist" aria-label="Study views">
+					<button class="ds-tab" role="tab" type="button" id="tab-list" aria-selected="true" aria-controls="panel-list">List <span class="ds-badge">4</span></button>
+					<button class="ds-tab" role="tab" type="button" id="tab-new" aria-selected="false" aria-controls="panel-new" tabindex="-1">Quick add</button>
+				</div>
+
+				<div class="ds-tabpanel" role="tabpanel" id="panel-list" aria-labelledby="tab-list" tabindex="0">
+					<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="studies-cap">
+						<table class="ds-table">
+							<caption id="studies-cap">Studies this quarter</caption>
+							<thead>
+								<tr>
+									<th class="ds-table-select" scope="col"><label class="ds-check"><input type="checkbox" aria-label="Select all studies"></label></th>
+									<th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Study</button></th>
+									<th scope="col">Owner</th>
+									<th scope="col">Status</th>
+									<th scope="col" class="ds-num">Answers</th>
+									<th scope="col" class="ds-num">Updated</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr>
+									<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Checkout usability test"></label></td>
+									<th scope="row">Checkout usability test</th><td>Marta&nbsp;P.</td><td><span class="ds-tag ds-tag--success">Running</span></td><td class="ds-num">42</td><td class="ds-num">18 Mar</td>
+								</tr>
+								<tr>
+									<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Spring onboarding survey"></label></td>
+									<th scope="row">Spring onboarding survey</th><td>Jordi&nbsp;R.</td><td><span class="ds-tag">Draft</span></td><td class="ds-num">0</td><td class="ds-num">17 Mar</td>
+								</tr>
+								<tr>
+									<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Night-shift interviews"></label></td>
+									<th scope="row">Night-shift interviews, second round</th><td>Ana&nbsp;L.</td><td><span class="ds-tag ds-tag--accent">Analysing</span></td><td class="ds-num">8</td><td class="ds-num">12 Mar</td>
+								</tr>
+								<tr>
+									<td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select Pricing page first-click test" checked></label></td>
+									<th scope="row">Pricing page first-click test</th><td>Marta&nbsp;P.</td><td><span class="ds-tag">Closed</span></td><td class="ds-num">1,204</td><td class="ds-num">2 Mar</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+
+				<div class="ds-tabpanel" role="tabpanel" id="panel-new" aria-labelledby="tab-new" tabindex="0" hidden>
+					<form class="ds-form" novalidate>
+						<div class="ds-field">
+							<label class="ds-label" for="study-name">Study name</label>
+							<input class="ds-input" id="study-name" type="text" placeholder="e.g. Checkout usability test" aria-describedby="study-name-hint">
+							<p class="ds-hint" id="study-name-hint">Shown to your team, not to participants.</p>
+						</div>
+						<div class="ds-field">
+							<label class="ds-label" for="study-email">Contact email <span class="ds-label-note">(work address)</span></label>
+							<input class="ds-input" id="study-email" type="email" value="marta.puig@" aria-invalid="true" aria-describedby="study-email-hint study-email-err">
+							<p class="ds-hint" id="study-email-hint">Participants write here if they have questions.</p>
+							<p class="ds-field-error" id="study-email-err">Add the part after @, for example marta.puig@studio.cat</p>
+						</div>
+						<div class="ds-field">
+							<label class="ds-label" for="study-type">Type</label>
+							<span class="ds-select"><select id="study-type"><option>Survey</option><option>Usability test</option><option>Interview</option></select></span>
+						</div>
+						<fieldset class="ds-fieldset">
+							<legend>Send me</legend>
+							<label class="ds-check"><input type="checkbox" checked> A daily summary of new answers</label>
+							<label class="ds-check"><input type="checkbox"> An email when the study closes</label>
+						</fieldset>
+						<div class="ds-field">
+							<label class="ds-label" for="study-notes">Notes <span class="ds-label-note">(optional)</span></label>
+							<textarea class="ds-input" id="study-notes" placeholder="Anything the team should know"></textarea>
+						</div>
+						<div class="ds-cluster">
+							<button class="ds-btn ds-btn--primary" type="submit">Create study</button>
+							<button class="ds-btn ds-btn--ghost" type="reset">Cancel</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<script>
+		// Calma behaviour: the only script the components need.
+		// Menu button: flips aria-expanded; the CSS shows the folded nav when it is "true". Esc closes it.
+		document.querySelectorAll('.ds-header-menu').forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+			});
+			(btn.closest('.ds-header') || btn.parentElement).addEventListener('keydown', function (e) {
+				if (e.key !== 'Escape' || btn.getAttribute('aria-expanded') !== 'true') return;
+				btn.setAttribute('aria-expanded', 'false');
+				btn.focus();
+			});
+		});
+		// A tab panel that holds something focusable leaves the Tab order itself (no extra empty stop).
+		document.querySelectorAll('.ds-tabpanel').forEach(function (panel) {
+			if (panel.querySelector('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')) panel.removeAttribute('tabindex');
+		});
+		// Tabs (ARIA tabs pattern): click, arrow keys, Home and End select; only the selected tab is in the Tab order.
+		document.querySelectorAll('.ds-tablist').forEach(function (list) {
+			var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]:not([disabled])'));
+			function panel(t) { return document.getElementById(t.getAttribute('aria-controls') || ''); }
+			function select(tab) {
+				tabs.forEach(function (t) {
+					var on = t === tab;
+					t.setAttribute('aria-selected', String(on));
+					t.tabIndex = on ? 0 : -1;
+					if (panel(t)) panel(t).hidden = !on;
+				});
+				tab.focus();
+			}
+			list.addEventListener('click', function (e) {
+				var tab = e.target.closest('[role="tab"]');
+				if (tab && tabs.indexOf(tab) > -1) select(tab);
+			});
+			list.addEventListener('keydown', function (e) {
+				var i = tabs.indexOf(document.activeElement);
+				var rtl = getComputedStyle(list).direction === 'rtl'; // arrows follow the reading direction
+				var next = { ArrowRight: rtl ? i - 1 : i + 1, ArrowLeft: rtl ? i + 1 : i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+				if (i < 0 || next === undefined) return;
+				e.preventDefault();
+				select(tabs[(next + tabs.length) % tabs.length]);
+			});
+		});
+		// Loading button: while aria-busy="true", clicks, Enter and Space do nothing (CSS alone only stops the mouse).
+		document.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('.ds-btn[aria-busy="true"]')) { e.preventDefault(); e.stopImmediatePropagation(); }
+		}, true);
+		// Mixed checkboxes are set from script: input.indeterminate = true.
+	</script>
+</body>
+</html>
