@@ -1,0 +1,73 @@
+---
+// Live demo for the data-display docs page: stat tiles, progress, meter and a chart frame with legend and table fallback.
+// Plain Calma markup; the site already loads design-system.css globally.
+const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
+const a = [40, 55, 62, 78];
+const b = [30, 38, 52, 60];
+const x0 = 40, base = 180, scale = 1.6, groupW = 70;
+---
+<div class="ds ds-stack ds-stack--loose not-content docs-data-demo">
+	<div class="ds-grid ds-grid--sm">
+		<div class="ds-stat">
+			<p class="ds-stat-label">Completed sessions</p>
+			<p class="ds-stat-value">1,284</p>
+			<p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p>
+		</div>
+		<div class="ds-stat">
+			<p class="ds-stat-label">Drop-off</p>
+			<p class="ds-stat-value">18%</p>
+			<p class="ds-stat-delta ds-stat-delta--down">-3 pts <span class="ds-visually-hidden">down </span>vs last month</p>
+		</div>
+		<div class="ds-stat">
+			<p class="ds-stat-label">Median time</p>
+			<p class="ds-stat-value">4m 20s</p>
+			<p class="ds-stat-delta ds-stat-delta--flat">No change</p>
+		</div>
+	</div>
+
+	<div class="ds-grid ds-grid--cols-2">
+		<div class="ds-stack ds-stack--tight">
+			<div class="ds-cluster ds-cluster--between"><label for="dd-prog">Upload</label><span>60%</span></div>
+			<progress id="dd-prog" class="ds-progress" max="100" value="60">60%</progress>
+		</div>
+		<div class="ds-stack ds-stack--tight">
+			<div class="ds-cluster ds-cluster--between"><label for="dd-meter">Storage used</label><span>92% · almost full</span></div>
+			<meter id="dd-meter" class="ds-meter" min="0" max="100" low="60" high="80" optimum="20" value="92">92%</meter>
+		</div>
+	</div>
+
+	<figure class="ds-figure" aria-labelledby="dd-cap">
+		<figcaption class="ds-figure-caption" id="dd-cap"><strong>Sessions per quarter, thousands</strong>Interviews grew every quarter; surveys followed.</figcaption>
+		<svg viewBox="0 0 360 210" role="img" aria-label="Clustered bars. Interviews: 40, 55, 62, 78. Surveys: 30, 38, 52, 60. Full values in the table below.">
+			<line class="ds-chart-grid" x1={x0} x2="350" y1={base - 80 * scale} y2={base - 80 * scale}></line>
+			<line class="ds-chart-axis" x1={x0} x2="350" y1={base} y2={base}></line>
+			{quarters.map((q, i) => (
+				<g>
+					<rect class="ds-series-1" fill="currentColor" x={x0 + 12 + i * groupW} y={base - a[i] * scale} width="22" height={a[i] * scale} rx="4"></rect>
+					<rect class="ds-series-2" fill="currentColor" x={x0 + 12 + i * groupW + 24} y={base - b[i] * scale} width="22" height={b[i] * scale} rx="4"></rect>
+					<text class="ds-chart-text" x={x0 + 12 + i * groupW + 23} y={base + 16} text-anchor="middle">{q}</text>
+					<text class="ds-chart-text" x={x0 + 12 + i * groupW + 11} y={base - a[i] * scale - 4} text-anchor="middle">{a[i]}</text>
+					<text class="ds-chart-text" x={x0 + 12 + i * groupW + 35} y={base - b[i] * scale - 4} text-anchor="middle">{b[i]}</text>
+				</g>
+			))}
+		</svg>
+		<ul class="ds-legend" aria-label="Legend">
+			<li class="ds-series-1">Interviews</li>
+			<li class="ds-series-2">Surveys</li>
+		</ul>
+		<details>
+			<summary>View as table</summary>
+			<div class="ds-table-wrap">
+				<table class="ds-table">
+					<caption class="ds-visually-hidden">Sessions per quarter, thousands</caption>
+					<thead><tr><th scope="col">Quarter</th><th scope="col" class="ds-num">Interviews</th><th scope="col" class="ds-num">Surveys</th></tr></thead>
+					<tbody>{quarters.map((q, i) => <tr><th scope="row">{q}</th><td class="ds-num">{a[i]}</td><td class="ds-num">{b[i]}</td></tr>)}</tbody>
+				</table>
+			</div>
+		</details>
+	</figure>
+</div>
+
+<style is:global>
+	.docs-data-demo { background: transparent; margin-block: 1.5rem 2rem; }
+</style>

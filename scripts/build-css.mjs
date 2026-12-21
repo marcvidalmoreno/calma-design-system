@@ -13,6 +13,7 @@ import * as f from '../tokens/foundations.mjs';
 import { pairings, scale, stack, fontFaces, fontFiles, faces } from '../tokens/type.mjs';
 import { copyFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
+import { chartDecls } from '../tokens/chart.mjs';
 import { space, variants as shapeVariants, shapeDecls } from '../tokens/shape.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -59,16 +60,21 @@ ${shapeDecls(shapeVariants[config.shapeVariant ?? 'B'])}
   /* semantic: light (default) */
   color-scheme: light;
 ${semanticDecls('light')}
+
+  /* chart: series 1–6, sequential 1–5, diverging 1–7 (see tokens/chart.mjs) */
+${chartDecls('light')}
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
 ${semanticDecls('dark', '    ')}
+${chartDecls('dark', '    ')}
   }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
 ${semanticDecls('dark')}
+${chartDecls('dark')}
 }
 @media (prefers-reduced-motion: reduce) {
   :root {

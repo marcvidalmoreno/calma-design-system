@@ -141,6 +141,26 @@
   --ds-color-danger-hover: var(--ds-red-800);
   --ds-color-on-danger: #ffffff;
   --ds-color-danger-soft: var(--ds-red-100);
+
+  /* chart: series 1–6, sequential 1–5, diverging 1–7 (see tokens/chart.mjs) */
+  --ds-chart-1: #0056a4;
+  --ds-chart-2: #973200;
+  --ds-chart-3: #2b87d9;
+  --ds-chart-4: #cd632d;
+  --ds-chart-5: #5fb6ff;
+  --ds-chart-6: #ff925e;
+  --ds-chart-seq-1: #b6d5f8;
+  --ds-chart-seq-2: #84b9f3;
+  --ds-chart-seq-3: #519ced;
+  --ds-chart-seq-4: #2370cd;
+  --ds-chart-seq-5: #1757ac;
+  --ds-chart-div-1: #c13c3b;
+  --ds-chart-div-2: #f66d67;
+  --ds-chart-div-3: #ff9a91;
+  --ds-chart-div-4: #e4e0da;
+  --ds-chart-div-5: #85ceff;
+  --ds-chart-div-6: #59a0f9;
+  --ds-chart-div-7: #2971c6;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
@@ -166,6 +186,24 @@
     --ds-color-danger-hover: var(--ds-red-200);
     --ds-color-on-danger: var(--ds-neutral-950);
     --ds-color-danger-soft: var(--ds-red-900);
+    --ds-chart-1: #217fd0;
+    --ds-chart-2: #c15920;
+    --ds-chart-3: #358ee1;
+    --ds-chart-4: #d26832;
+    --ds-chart-5: #48a0f4;
+    --ds-chart-6: #e57945;
+    --ds-chart-seq-1: #1757ac;
+    --ds-chart-seq-2: #2370cd;
+    --ds-chart-seq-3: #338ced;
+    --ds-chart-seq-4: #6aabf1;
+    --ds-chart-seq-5: #9dc8f7;
+    --ds-chart-div-1: #fd736d;
+    --ds-chart-div-2: #d24c49;
+    --ds-chart-div-3: #a92227;
+    --ds-chart-div-4: #4a463f;
+    --ds-chart-div-5: #0e5caf;
+    --ds-chart-div-6: #3a81d7;
+    --ds-chart-div-7: #5fa7ff;
   }
 }
 :root[data-theme='dark'] {
@@ -191,6 +229,24 @@
   --ds-color-danger-hover: var(--ds-red-200);
   --ds-color-on-danger: var(--ds-neutral-950);
   --ds-color-danger-soft: var(--ds-red-900);
+  --ds-chart-1: #217fd0;
+  --ds-chart-2: #c15920;
+  --ds-chart-3: #358ee1;
+  --ds-chart-4: #d26832;
+  --ds-chart-5: #48a0f4;
+  --ds-chart-6: #e57945;
+  --ds-chart-seq-1: #1757ac;
+  --ds-chart-seq-2: #2370cd;
+  --ds-chart-seq-3: #338ced;
+  --ds-chart-seq-4: #6aabf1;
+  --ds-chart-seq-5: #9dc8f7;
+  --ds-chart-div-1: #fd736d;
+  --ds-chart-div-2: #d24c49;
+  --ds-chart-div-3: #a92227;
+  --ds-chart-div-4: #4a463f;
+  --ds-chart-div-5: #0e5caf;
+  --ds-chart-div-6: #3a81d7;
+  --ds-chart-div-7: #5fa7ff;
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
