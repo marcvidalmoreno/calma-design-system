@@ -1,28 +1,51 @@
 ---
 // One do/don't pair. Both examples are real Calma markup in named slots ("do", "dont").
-// The verdict is written out (✓ Do / ✕ Don't), so it never relies on the green/red edge alone.
+// Card pattern: coloured top bar + round verdict icon + written verdict, then the rule, then the live example.
+// The verdict is written out (Do / Don't) and the icon shape differs (check vs cross), so it never relies on colour alone.
 import '../../styles/demo.css';
 interface Props { yes: string; no: string }
 const { yes, no } = Astro.props;
 ---
 <div class="dd not-content docs-wide">
 	<figure class="dd-item dd-item--do">
+		<figcaption class="dd-head">
+			<span class="dd-icon" aria-hidden="true">
+				<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7.25" /><path d="M6.75 10.25l2.25 2.25 4.25-4.5" /></svg>
+			</span>
+			<span class="dd-verdict">Do</span>
+		</figcaption>
+		<p class="dd-rule">{yes}</p>
 		<div class="ds r4-stage dd-stage"><slot name="do" /></div>
-		<figcaption><strong>✓ Do</strong> {yes}</figcaption>
 	</figure>
 	<figure class="dd-item dd-item--dont">
+		<figcaption class="dd-head">
+			<span class="dd-icon" aria-hidden="true">
+				<svg viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="7.25" /><path d="M7.5 7.5l5 5M12.5 7.5l-5 5" /></svg>
+			</span>
+			<span class="dd-verdict">Don’t</span>
+		</figcaption>
+		<p class="dd-rule">{no}</p>
 		<div class="ds r4-stage dd-stage"><slot name="dont" /></div>
-		<figcaption><strong>✕ Don’t</strong> {no}</figcaption>
 	</figure>
 </div>
 
 <style is:global>
 	.dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin-block: 1.5rem 2rem; }
-	.dd-item { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
-	.dd-stage { flex: 1; border-block-start-width: 3px !important; }
-	.dd-item--do .dd-stage { border-block-start-color: var(--ds-color-success) !important; }
-	.dd-item--dont .dd-stage { border-block-start-color: var(--ds-color-danger) !important; }
-	.dd-item figcaption { font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); line-height: 1.5; }
-	.dd-item figcaption strong { color: var(--sl-color-white); margin-inline-end: 0.35rem; }
+	.dd-item {
+		--dd-bar: var(--ds-green-500); --dd-ink: var(--ds-color-success); --dd-tint: var(--ds-color-success-soft);
+		margin: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem;
+		background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle);
+		border-block-start: 4px solid var(--dd-bar); border-radius: var(--ds-radius-lg);
+	}
+	.dd-item--dont { --dd-bar: var(--ds-red-500); --dd-ink: var(--ds-color-danger); --dd-tint: var(--ds-color-danger-soft); }
+	.dd-head { display: flex; align-items: center; gap: 0.75rem; }
+	.dd-icon {
+		display: inline-grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%;
+		background: var(--dd-tint); color: var(--dd-ink); flex: none;
+	}
+	.dd-icon svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+	.dd-verdict { font-size: var(--sl-text-base); font-weight: 600; color: var(--sl-color-white); }
+	.dd-rule { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); line-height: 1.5; }
+	.dd-stage { flex: 1; background: var(--ds-color-surface) !important; }
 	.dd-stage .dd-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
 </style>
