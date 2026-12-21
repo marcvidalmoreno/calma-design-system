@@ -1,0 +1,206 @@
+# Showcase findings – what broke and what was missing (2026-12-21)
+
+The showcase app (`templates/showcase/`, served at `/showcase/`) is a 4-page demo of "Calma Research":
+Studies (`index.html`), Study detail (`study.html`), Participants (`participants.html`), Reports (`reports.html`).
+It uses every `ds-` class and pushes each part to its edges. This file lists what broke and what was missing,
+ranked, so Marc can choose which become decision rounds. Calma itself was not changed.
+
+How the showcase handles a problem:
+
+- **Prototype** (`sc-` class in `templates/showcase/showcase.css`): a part Calma does not have. It carries a visible
+  "Not in Calma yet · <name>" label on its page. 13 prototypes, 14 labels (the description list is labelled on both
+  pages that use it). Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 4 + 4 + 1 + 5 = 14.
+- **Break** (B entries): an existing Calma part that fails under stress. Logged here. If it blocked a check, the
+  showcase patches it with an `sc-fix-` class or a few lines in `showcase.js`, marked "Workaround".
+
+Checks: `node scripts/showcase-coverage.mjs` (all classes used), `npm run verify` (build, lint, axe and reflow on
+the 4 pages at 1920/1280/768/375, light and dark).
+
+## Top 5
+
+1. **B1 – Chart text scales with the chart.** Labels are about 17px at 1280 and about 7px at 375. Every chart is
+   unreadable on a phone. High.
+2. **B2 – A hidden label inside a scrolling table makes the whole page scroll sideways.** One line of CSS fixes it
+   (`position: relative` on `.ds-table-wrap`). High, failed the reflow check until patched.
+3. **B4 – Printing in dark mode gives dark cards on white paper.** Reports are the pages people print. High.
+4. **P1 + P2 – Confirm dialog and toast.** Every destructive or slow action needs them; the showcase had to build
+   both on its first page. High.
+5. **B6 + P5 – "Where am I" on a detail page.** The nav cannot mark a section (only the exact page), and there are
+   no breadcrumbs. Medium, but it touches every app with detail pages.
+
+## Candidate rounds
+
+| Round | Theme | Entries |
+| --- | --- | --- |
+| Fix pass | Bugs with one obvious fix, no design choice (Marc approves the batch) | B2, B3, B5, B7, B13 |
+| 5 | Overlays and feedback | P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
+| 6 | Wayfinding | B6 nav section state, P5 breadcrumbs, P4 pagination |
+| 7 | Data display | P3 sticky table header, P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment |
+| 8 | Charts | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
+| 9 | Layout and theming | P11 sidebar layout, B4 print theme, B9 project CSS and layers, B15 header at 375, B16 inline select |
+
+## Breaks in existing parts
+
+| # | Page | What broke | Severity | Proposed fix | Round |
+| --- | --- | --- | --- | --- | --- |
+| B1 | study, reports | `.ds-figure svg` scales to its box (`inline-size: 100%`, max 40rem), so `ds-chart-text` (xs) scales with it: about 17px at 1280, about 7px at 375. Axis labels become unreadable on phones. | High | Draw labels in HTML around the SVG (bar rows as a CSS grid with an SVG bar per row), or a documented rule: keep the viewBox at the rendered width and give `.ds-figure` a minimum width with sideways scroll. Decide in a round. | 8 |
+| B2 | participants | `.ds-table-wrap` scrolls (`overflow-x: auto`) but is not positioned. A `.ds-visually-hidden` label in a header cell (`position: absolute`) escapes the scroll box and widened the page by 294px at 375 (axe reflow failure). Workaround: `sc-fix-contain`. | High | Add `position: relative` to `.ds-table-wrap`. | Fix pass |
+| B3 | participants (RTL sample) | The callout bar is a physical `box-shadow: inset 4px 0 0`, so in `dir="rtl"` the bar stays on the left while the icon and padding mirror to the right. `.ds-callout-close` also uses a physical right margin. | Medium | Draw the bar with `border-inline-start` (or flip the shadow under `:dir(rtl)`); use `margin-inline-end` on the close button. | Fix pass |
+| B4 | reports | Print sets a white page (`.ds { background: Canvas }`) but keeps dark-theme tokens, so with `data-theme="dark"` (or a dark system) cards, tiles and figures print dark on white. Measured: tile background `rgb(40, 38, 34)` in print. Workaround: `showcase.js` switches to light on `beforeprint`. | High | Emit the light semantic tokens inside `@media print` (build-css already has them). | 9 |
+| B5 | study, reports | A chart's data table lives in a closed `<details>`; print hides it, so the printout has the chart but no numbers. Workaround: `showcase.js` opens every `<details>` on `beforeprint`. | Medium | In `@media print`: `details::details-content { content-visibility: visible; }` plus a note in CLAUDE-USAGE (older browsers need the script). | Fix pass |
+| B6 | study | The nav styles only `aria-current="page"`. On a detail page the right value is `aria-current="true"` on Studies, which Calma does not style: the header shows no location at all. | Medium | Style `.ds-nav-link[aria-current="true"]` like the page state (or with the line only), and document when to use it. | 6 |
+| B7 | reports | `.ds-stat-value` has `overflow-wrap: anywhere`. At the minimum tile width (12rem) "1,204,388" breaks onto two lines in the middle of the number. | Medium | Never break inside a number (`overflow-wrap: normal`) and step the size down in a narrow tile (container query on `.ds-stat`). | Fix pass |
+| B8 | index | No sticky table header is possible inside `.ds-table-wrap`: its `overflow-x: auto` makes it the scroll box, so `position: sticky` sticks to the wrap, not to the window. See P3. | Medium | See P3. | 7 |
+| B9 | study | Project CSS is unlayered and so beats every Calma rule, whatever the specificity. A showcase class that set `color` on a legend item recoloured the legend text, and axe failed it on contrast. Fixed in `showcase.css`. | Medium | One line in CLAUDE-USAGE: "Your CSS always wins over Calma. Do not set colour or size on Calma elements; add your own element inside." Or give the step classes (P13) to Calma so projects do not need to. | 9 |
+| B10 | reports | The sequential palette flips in dark mode (light = more, for contrast on dark). Caption copy such as "darker is more" is false in one theme; the showcase first had it wrong. | Low | CLAUDE-USAGE rule: describe magnitude as "stronger colour = more" and always show a Fewer–More scale (P13). | 8 |
+| B11 | participants | Calma's guided fieldset turns every checkbox into a full tile. A filters panel with 6 options is very tall, and on a phone the table starts two screens down. | Medium | A compact modifier, for example `ds-fieldset--list`, for filters and settings lists. | 7 |
+| B12 | participants | Table cells are top-aligned. With a 32px avatar in the name cell, the text in the other cells sits higher than the name. | Low | Align cell text to the first line's baseline, or `vertical-align: middle` for rows with an avatar. | 7 |
+| B13 | study | An indeterminate `ds-progress` (no value) looks like an empty track at rest and fully empty with reduced motion; it reads as 0%. The showcase pairs it with text ("Waiting for the first"). | Low | A static striped fill for the indeterminate state, so it never depends on motion. | Fix pass |
+| B14 | study | The diverging midpoint (`--ds-chart-div-4`) is close to the surface colour, more so in dark: the "Neither" segment and its legend swatch almost disappear. | Low | A 1px edge on legend swatches and on the midpoint mark, or a midpoint one step darker. | 8 |
+| B15 | all pages at 375 | When the header folds, the actions (theme switch, user) drop to a second row under the brand and Menu, so the header is two rows tall. | Low | Move header actions into the opened menu below 46rem, or allow icon-only actions there. | 9 |
+| B16 | all pages | `.ds-select` is block-level and fills its box; a select in the header or a toolbar needs a project width class (`sc-theme`). | Low | An inline modifier, for example `ds-select--inline` (width from content). | 9 |
+
+## Prototypes – parts Calma does not have yet
+
+Each one is in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on its page.
+
+| # | Prototype (`sc-` class) | Page | What was missing | Severity | Proposed fix | Round |
+| --- | --- | --- | --- | --- | --- | --- |
+| P1 | Confirm dialog (`sc-dialog`) | index | "Delete studies" needs a confirmation. Native `<dialog>` with `showModal()`: focus moves in, Esc closes, the page is inert, focus returns to the Delete button. Safe action has `autofocus`. | High | Promote as `ds-dialog` with the native element; document "the safe choice gets focus". | 5 |
+| P2 | Toast (`sc-toast`, `sc-toast-region`) | index | "Archive" finishes after a wait and needs a confirmation with Undo. Region is `role="status"`; the toast stays until closed (no timeout, WCAG 2.2.1). | High | Promote as `ds-toast`; decide placement and whether it ever times out. | 5 |
+| P3 | Sticky table header (`sc-table-scroll`) | index | 46 rows lose their column names. The wrap gets a max height and its own scroll; `thead th` sticks. Cost: a scroll box inside the page (B8). | Medium | Offer `ds-table-wrap--sticky` with this trade-off documented, or a header that sticks to the window (needs `overflow: clip` and no sideways scroll). | 7 |
+| P4 | Pagination (`sc-pagination`) | index | 132 studies in pages of 46. Links as ghost buttons; current page marked like the nav (dark line, grey fill), never cobalt. | Medium | Promote as `ds-pagination`. | 6 |
+| P5 | Breadcrumbs (`sc-breadcrumb`) | study | A detail page needs its path. Ordered list, "/" separators hidden from screen readers, last item `aria-current="page"`. | Medium | Promote as `ds-breadcrumb`, together with B6. | 6 |
+| P6 | Tooltip (`data-sc-tip`) | study | Icon-only buttons ("Copy link", "Export answers") have a name for screen readers but nothing for sighted mouse users. Shows on hover and keyboard focus, hoverable, Esc hides it (WCAG 1.4.13). | Medium | Promote as `ds-tooltip`, for icon-only buttons only. | 5 |
+| P7 | Description list (`sc-dl`) | study, participants | Study facts and a profile are label → value pairs. Two columns, one column in a narrow card (container query). | Medium | Promote as `ds-dl`. | 7 |
+| P8 | Timeline (`sc-timeline`) | study | Study activity, newest first, with times. | Low | Promote as `ds-timeline`, or keep as a pattern on the docs site. | 7 |
+| P9 | Avatar (`sc-avatar`, `sc-person`) | participants | 40 people in a table and a profile. Initials in a neutral circle, `aria-hidden` (the name is next to it). | Low | Promote as `ds-avatar` (2 sizes). | 7 |
+| P10 | Row menu (`sc-menu`, popover) | participants | Row actions (message, reschedule, remove). One popover serves all 40 rows; it sits in the top layer, so the scrolling table does not clip it. Focus moves in, arrows move, Esc returns focus to the row's button, scrolling closes it. | Medium | Promote as `ds-menu` on the popover API. | 5 |
+| P11 | Sidebar layout (`sc-layout-sidebar`) | participants | Calma has `ds-sidenav` but no layout to put it beside the content. 15rem column, one column below 56rem. | Medium | Promote as `ds-layout-sidebar`; decide whether filters fold into a disclosure on phones (B11). | 9 |
+| P12 | "Other" series colour (`sc-series-other`) | reports | CLAUDE-USAGE says "fold a 7th series into Other" but gives no colour for it. Muted ink here. | Low | Add `ds-series-other` (and a matching `--ds-chart-other` token). | 8 |
+| P13 | Step classes and scale legend (`sc-seq-1…5`, `sc-div-1…7`, `sc-scale`) | study, reports | Sequential and diverging steps exist as tokens only; series have classes. A heatmap also needs a Fewer–More scale, which `ds-legend` (categorical) cannot show. | Medium | Add `ds-seq-N`, `ds-div-N` (mark colour and legend swatch) and `ds-scale`. | 8 |
+
+## Not a problem (checked and fine)
+
+- Tabs: 8 tabs with badges overflow, scroll sideways with the edge fade; arrows, Home and End work.
+- Mixed select-all (`indeterminate`), sort states (`aria-sort` moves, names sort with the page's collation so "Ł" and "Ø" land right), filter chips, removable tags (focus moves to the next tag), empty filter result, loading skeletons, busy button.
+- Meters with `low`/`high`/`optimum` show good, fair and poor with words beside them.
+- Radio fieldset group error and the `lg` touch sizes.
+- Very long names and 7-digit numbers in cards, tables and tags wrap without overflow.
+- Light printout of Reports: header, buttons and labels hidden, figures not split, chart tables open (with the B5 workaround).
+
+## Coverage – every `ds-` class and where the showcase uses it
+
+Generated with `node scripts/showcase-coverage.mjs --map`.
+
+| Class | Pages |
+| --- | --- |
+| `ds-badge` | study |
+| `ds-badge--dot` | study |
+| `ds-btn` | index, participants, reports, study |
+| `ds-btn--danger` | index, participants |
+| `ds-btn--ghost` | index, participants, reports, study |
+| `ds-btn--icon` | participants, study |
+| `ds-btn--lg` | study |
+| `ds-btn--primary` | index, participants, study |
+| `ds-btn--secondary` | index, participants, reports, study |
+| `ds-callout` | index, participants, study |
+| `ds-callout--danger` | participants, study |
+| `ds-callout--success` | study |
+| `ds-callout--warning` | index, participants, study |
+| `ds-callout-actions` | index, participants, study |
+| `ds-callout-body` | index, participants, study |
+| `ds-callout-close` | participants, study |
+| `ds-callout-icon` | index, participants, study |
+| `ds-callout-title` | index, participants, study |
+| `ds-card` | index, participants, reports, study |
+| `ds-card--empty` | index |
+| `ds-card--link` | index |
+| `ds-card-body` | index, participants, reports, study |
+| `ds-card-footer` | index, participants, reports |
+| `ds-card-header` | index, participants, reports, study |
+| `ds-card-meta` | index, participants, reports, study |
+| `ds-card-title` | index, participants, reports, study |
+| `ds-chart-axis` | reports, study |
+| `ds-chart-grid` | reports, study |
+| `ds-chart-text` | reports, study |
+| `ds-check` | index, participants, study |
+| `ds-cluster` | index, participants, study |
+| `ds-cluster--between` | index, study |
+| `ds-cluster--end` | index, participants |
+| `ds-field` | index, participants, study |
+| `ds-field-error` | participants, study |
+| `ds-fieldset` | participants, study |
+| `ds-figure` | reports, study |
+| `ds-figure-caption` | reports, study |
+| `ds-form` | study |
+| `ds-grid` | index, participants, reports, study |
+| `ds-grid--cols-2` | study |
+| `ds-grid--cols-3` | reports |
+| `ds-grid--lg` | participants |
+| `ds-grid--sm` | participants, reports |
+| `ds-header` | index, participants, reports, study |
+| `ds-header-actions` | index, participants, reports, study |
+| `ds-header-brand` | index, participants, reports, study |
+| `ds-header-menu` | index, participants, reports, study |
+| `ds-hint` | index, study |
+| `ds-input` | index, participants, study |
+| `ds-input--lg` | study |
+| `ds-label` | index, participants, study |
+| `ds-label-note` | study |
+| `ds-legend` | reports, study |
+| `ds-link` | index, reports, study |
+| `ds-link--standalone` | index, study |
+| `ds-meter` | study |
+| `ds-nav` | index, participants, reports, study |
+| `ds-nav-link` | index, participants, reports, study |
+| `ds-num` | index, participants, reports, study |
+| `ds-page-head` | index, participants, reports, study |
+| `ds-page-head-lede` | index, participants, reports, study |
+| `ds-page-head-title` | index, participants, reports, study |
+| `ds-progress` | study |
+| `ds-select` | index, participants, reports, study |
+| `ds-select--lg` | study |
+| `ds-series-1` | reports, study |
+| `ds-series-2` | reports |
+| `ds-series-3` | reports |
+| `ds-series-4` | reports |
+| `ds-series-5` | reports |
+| `ds-series-6` | reports |
+| `ds-shell` | index, participants, reports, study |
+| `ds-shell--narrow` | reports |
+| `ds-shell--wide` | participants |
+| `ds-sidenav` | participants |
+| `ds-sidenav-heading` | participants |
+| `ds-skeleton` | index |
+| `ds-skeleton--short` | index |
+| `ds-skeleton--title` | index |
+| `ds-skip-link` | index, participants, reports, study |
+| `ds-stack` | index, participants, reports, study |
+| `ds-stack--loose` | participants, reports, study |
+| `ds-stack--tight` | study |
+| `ds-stat` | participants, reports |
+| `ds-stat-delta` | participants, reports |
+| `ds-stat-delta--down` | reports |
+| `ds-stat-delta--flat` | reports |
+| `ds-stat-delta--up` | participants, reports |
+| `ds-stat-label` | participants, reports |
+| `ds-stat-value` | participants, reports |
+| `ds-tab` | study |
+| `ds-table` | index, participants, reports, study |
+| `ds-table-empty` | index, participants |
+| `ds-table-select` | index |
+| `ds-table-sort` | index, participants |
+| `ds-table-wrap` | index, participants, reports, study |
+| `ds-tablist` | study |
+| `ds-tabpanel` | study |
+| `ds-tag` | index, participants, reports |
+| `ds-tag--accent` | index, participants |
+| `ds-tag--danger` | index, participants, reports |
+| `ds-tag--success` | index, participants, reports |
+| `ds-tag--warning` | index, participants, reports |
+| `ds-tag-list` | index, participants |
+| `ds-tag-remove` | index, participants |
+| `ds-visually-hidden` | index, participants, reports, study |
+
+107 classes, all used.
