@@ -57,7 +57,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-field > :not(.ds-label, .ds-hint, .ds-field-error) { order: 4; }
 .ds-field > .ds-input, .ds-field > .ds-select { margin-block-start: var(--ds-space-1); }
 /* The red bar sits outside the field's box, in the gutter, so the field does not move when the first error appears. */
-.ds-field:has([aria-invalid="true"])::before, .ds-fieldset:has(> .ds-field-error)::before {
+.ds-field:has([aria-invalid="true"])::before, .ds-fieldset:has(> .ds-field-error:not([hidden]))::before {
 	content: ""; position: absolute; inset-block: 0; inset-inline-start: calc(-1 * var(--ds-space-3));
 	border-inline-start: 3px solid var(--ds-color-danger);
 }

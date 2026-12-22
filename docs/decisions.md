@@ -210,5 +210,9 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   - B5: a chart's closed data table prints (`layout.css`; needs a browser with `::details-content`).
   - B7: the stat value steps down in a tile up to 12rem of inner width, so 7 digits stay on one line (`data.css`).
   - B13: unknown progress shows stripes over the whole track, with or without motion (`data.css`).
+- **Fixed after that (Marc: "Fix them"):**
+  - B17: `hidden` hides every Calma part (`layout.css`).
+  - B18: a hidden error no longer draws the fieldset's red bar (`field.css`).
+  - B19: the current-page line of the side and folded nav mirrors in right-to-left text (`nav.css`).
 - **Rounds, in Marc's order:** Charts, Overlays, Wayfinding, Data display, Layout, Sortable list.
-- **Undo:** revert the "Fix pass" commit.
+- **Undo:** revert the two "Fix pass" commits.
