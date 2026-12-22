@@ -2,7 +2,7 @@
 /* Round pages get a wider column so full-width components (header, table) show at their real size. */
 :root:has(.r4-page, .docs-wide) { --sl-content-width: 64rem; }
 .r4-page { display: flex; flex-direction: column; gap: 3rem; margin-top: 1.5rem; }
-.r4-head h2 { font-size: var(--sl-text-h3); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.6rem; }
+.r4-head :is(h2, h3) { font-size: var(--sl-text-h3); margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.6rem; }
 .r4-letter { display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: 50%; border: 1px solid var(--sl-color-gray-4); font-size: var(--sl-text-sm); }
 .r4-head p { margin: 0 0 0.75rem; color: var(--sl-color-gray-2); max-width: 65ch; }
 .r4-stage {

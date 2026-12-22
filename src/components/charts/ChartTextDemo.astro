@@ -1,0 +1,54 @@
+---
+// Decision 1: two charts (bar rows, a line) in one approach, on a phone and on a desktop screen.
+import { draw, labels, tasks, months, sessions, yMax, yTicks } from './draw.mjs';
+interface Props { approach: 'now' | 'A' | 'B' | 'C' }
+const { approach } = Astro.props;
+const screens = [
+	['phone', 'Phone, 375px screen'],
+	['desktop', 'Desktop, 1280px screen'],
+];
+const charts = [
+	['bars', 'Only 42% applied the promo code', 'Share of the 12 participants who finished each task without help.'],
+	['line', 'Sessions grew almost four times in a year', 'Completed sessions per month.'],
+];
+---
+{screens.map(([screen, name]) => (
+	<div class="cr-screen">
+		<p class="r4-label">{name}</p>
+		<div class={`cr-frame cr-frame--${screen}`}>
+			{charts.map(([kind, title, sub]) => (
+				<figure class="ds-figure">
+					<figcaption class="ds-figure-caption"><strong>{title}</strong>{sub}</figcaption>
+					{approach === 'now' && <Fragment set:html={draw[kind](460)} />}
+					{approach === 'B' && (
+						<div class="ds-chart-scroll" tabindex="0" role="region" aria-label={`Chart: ${title} (${screen})`} style="--ds-chart-width: 460px" set:html={draw[kind](460)} />
+					)}
+					{approach === 'C' && <div class="ds-chart-redraw" data-cr-redraw={kind} />}
+					{approach === 'A' && kind === 'bars' && (
+						<ul class="ds-bars">
+							{tasks.map(([n, v]) => (
+								<li>
+									<span class="ds-bars-name">{n}</span>
+									<span class="ds-bars-track"><span class="ds-bars-mark ds-series-1" style={`--ds-value: ${v}`} /><span class="ds-bars-value">{v}%</span></span>
+								</li>
+							))}
+						</ul>
+					)}
+					{approach === 'A' && kind === 'line' && (
+						<div class="ds-plot">
+							<div class="ds-plot-y" aria-hidden="true">{yTicks.map((t) => <span style={`--ds-at: ${(t / yMax) * 100}`}>{t}</span>)}</div>
+							<div class="ds-plot-area">
+								<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label={labels.line}>
+									{yTicks.map((t) => <path class={t ? 'ds-chart-grid' : 'ds-chart-axis'} d={`M0 ${100 - (t / yMax) * 100}H100`} />)}
+									<path class="ds-series-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d={`M${sessions.map((v, i) => `${(i / 11) * 100} ${100 - (v / yMax) * 100}`).join('L')}`} />
+								</svg>
+								<span class="ds-plot-end" aria-hidden="true" style={`--ds-at: ${(sessions[11] / yMax) * 100}`}>{sessions[11]}</span>
+							</div>
+							<div class="ds-plot-x" aria-hidden="true">{months.map((m, i) => <span class={i % 3 ? 'ds-plot-tick--minor' : undefined} style={`--ds-at: ${(i / 11) * 100}`}>{m}</span>)}</div>
+						</div>
+					)}
+				</figure>
+			))}
+		</div>
+	</div>
+))}

@@ -1,0 +1,59 @@
+---
+title: Charts round
+description: Four chart decisions – readable text on a phone, a scale legend, a colour for "Other", and a midpoint you can see.
+sidebar:
+  order: 12
+---
+import Round4 from '../../../components/Round4.astro';
+import ChartRoundKit from '../../../components/charts/ChartRoundKit.astro';
+import ChartTextDemo from '../../../components/charts/ChartTextDemo.astro';
+import ScaleDemo from '../../../components/charts/ScaleDemo.astro';
+import OtherDemo from '../../../components/charts/OtherDemo.astro';
+import MidDemo from '../../../components/charts/MidDemo.astro';
+
+The showcase found four gaps in Calma's charts. Each one is a separate pick, so the answers can be mixed (for example
+1A, 2B, 3B, 4A). Decision 1 follows the theme switch at the top; decisions 2–4 show light and dark together, because
+that is where they differ.
+
+<ChartRoundKit />
+
+<h2 class="cr-decision">1 – How does chart text stay readable on a phone?</h2>
+
+Today the words sit inside the drawing, so they shrink with it. Every option below keeps them at the same size on
+both screens. They differ in what gives way instead. A chart stops growing at 640px, so the desktop frame shows its
+full size.
+
+<Round4 group="chart-text" prefix="1" level={3}>
+	<Fragment slot="now"><ChartTextDemo approach="now" /></Fragment>
+	<Fragment slot="A"><ChartTextDemo approach="A" /></Fragment>
+	<Fragment slot="B"><ChartTextDemo approach="B" /></Fragment>
+	<Fragment slot="C"><ChartTextDemo approach="C" /></Fragment>
+</Round4>
+
+<h2 class="cr-decision">2 – What does the legend for "how much" look like?</h2>
+
+The colour steps get classes in every option: `ds-seq-1` to `-5` (how much) and `ds-div-1` to `-7` (two directions),
+used like `ds-series-1`. The pick is the legend.
+
+One writing rule comes with it: say "the stronger the colour, the more", never "darker is more". In dark mode the
+strongest step is the lightest one, as the pairs below show.
+
+<Round4 group="chart-scale" prefix="2" level={3} schemes>
+	<Fragment slot="A"><ScaleDemo style="A" /></Fragment>
+	<Fragment slot="B"><ScaleDemo style="B" /></Fragment>
+	<Fragment slot="C"><ScaleDemo style="C" /></Fragment>
+</Round4>
+
+<h2 class="cr-decision">3 – What colour is "Other"?</h2>
+
+Calma has six series colours and says "fold the 7th into Other", but gives Other no colour. It should be a grey, so it
+does not read as one more category. The pick is how strong a grey. Class: `ds-series-other`.
+
+<Round4 group="chart-other" prefix="3" level={3} schemes><OtherDemo /></Round4>
+
+<h2 class="cr-decision">4 – How do we make the midpoint visible?</h2>
+
+"Neither" is almost the colour of the card, more so in dark mode. But it should stay the weakest step: it is the one
+answer with no direction.
+
+<Round4 group="chart-mid" prefix="4" level={3} schemes><MidDemo /></Round4>

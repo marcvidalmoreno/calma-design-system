@@ -1,22 +1,33 @@
 ---
 // Round 4 pattern: the demo slot is rendered once and repeated inside each variant's scope.
+// Optional: a slot named after a variant key replaces the shared demo for that variant; `prefix` numbers the variants
+// (1A, 1B) when a page holds several decisions; `schemes` shows each variant in light and dark.
 import { groups } from '../data/round4.mjs';
 import '../styles/generated/round-components.css';
 import '../styles/demo.css';
-interface Props { group: string }
-const { group } = Astro.props;
+interface Props { group: string; prefix?: string; level?: 2 | 3; schemes?: boolean }
+const { group, prefix = '', level = 2, schemes = false } = Astro.props;
+const Heading = `h${level}` as 'h2' | 'h3';
 const variants = groups[group];
-const demo = await Astro.slots.render('default');
+const demos = Object.fromEntries(await Promise.all(Object.keys(variants).map(async (key) =>
+	[key, await Astro.slots.render(Astro.slots.has(key) ? key : 'default')])));
+const letter = (key) => (key === 'picked' ? '✓' : key === 'now' ? '–' : prefix + key);
 ---
 <div class="r4-page not-content">
 	{Object.entries(variants).map(([key, v]) => (
 		<section class="r4-variant" aria-labelledby={`r4-${group}-${key}`}>
 			<header class="r4-head">
-				<h2 id={`r4-${group}-${key}`}><span class="r4-letter">{key === 'picked' ? '✓' : key}</span> {v.name}</h2>
+				<Heading id={`r4-${group}-${key}`}><span class="r4-letter">{letter(key)}</span> {v.name}</Heading>
 				<p>{v.pitch}</p>
 			</header>
 			<div class="r4" data-v={`${group}-${key}`}>
-				<div class="ds r4-stage" set:html={demo.replaceAll('__v__', `${group}-${key}`)} />
+				{schemes
+					? (
+						<div class="r4-scheme">
+							{['light', 'dark'].map((t) => <div class="ds r4-stage" data-r4-scheme={t} set:html={demos[key].replaceAll('__v__', `${group}-${key}-${t}`)} />)}
+						</div>
+					)
+					: <div class="ds r4-stage" set:html={demos[key].replaceAll('__v__', `${group}-${key}`)} />}
 			</div>
 		</section>
 	))}

@@ -22,6 +22,7 @@ const pages = [
 	'/', '/inventory/',
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
 	...['button', 'field', 'card', 'table', 'tag', 'nav', 'tabs', 'layout', 'data'].map((p) => `/components/${p}/`),
+	'/rounds/charts/', // the open round
 	'/templates/starter.html',
 	...['index', 'study', 'participants', 'reports'].map((p) => `/templates/showcase/${p}.html`),
 ];

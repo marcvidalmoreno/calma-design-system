@@ -138,4 +138,36 @@ export const groups = {
 			pitch: 'A switch: a grey track with the current tab raised in white. Compact; best for two to five short views of the same data (table, chart, map), weaker for long labels.',
 		},
 	},
+	// Charts round (2026-12-22): four separate picks on one page, /rounds/charts/. 'now' = what Calma ships today.
+	'chart-text': {
+		now: { name: 'Today – text scales with the drawing', pitch: 'For comparison. 7 to 8px on a phone and about 18px on a desktop, from the same code.' },
+		A: {
+			name: 'Words outside the drawing',
+			pitch: 'Names, values and axis labels are normal page text around the marks; only the bars and lines stretch. Long names wrap, bar names move beside the bars when there is room, and no script is needed. Cost: Calma gains two chart layouts (bar rows and a plot), and a new kind of chart needs its own.',
+		},
+		B: {
+			name: 'Fixed size, scroll sideways',
+			pitch: 'The chart keeps one width and slides under your finger on a phone. The least new code, and any drawing works. Cost: on a phone the ends of the bars and the latest months are off screen, so you compare from memory; on a desktop it leaves room unused.',
+		},
+		C: {
+			name: 'Redraw at the real width',
+			pitch: 'A small script measures the space and draws the chart again for it, so even the number of axis labels adapts. The most freedom. Cost: every chart needs drawing code instead of markup, Calma stops being only CSS, and without the script the space is empty.',
+		},
+	},
+	'chart-scale': {
+		A: { name: 'Words at the ends', pitch: 'Fewer, five steps, More. The quietest; you see the pattern, but only the table says what a colour is worth.' },
+		B: { name: 'Words and values', pitch: 'The same bar, with the value where each step starts written under it. You see the pattern and can also read a rough amount from any cell. One extra line of small numbers.' },
+		C: { name: 'The normal legend', pitch: 'No new part: one swatch and one range per step. The most exact, but the steps wrap onto several lines and read as separate categories instead of one scale.' },
+	},
+	'chart-other': {
+		A: { name: 'Dark ink', pitch: 'The secondary text colour, as in the showcase. Easy to see, but in dark mode it is the brightest part of the chart, so the eye goes first to the least useful segment.' },
+		B: { name: 'Mid grey', pitch: 'The grey of input edges. Clearly visible in both themes (3.8:1 or more against the card) and quieter than the leading series.' },
+		C: { name: 'Pale grey', pitch: 'Steps back the furthest. Cost: under 3:1 against the card, so a thin segment can be missed.' },
+	},
+	'chart-mid': {
+		now: { name: 'Today – pale fill', pitch: 'For comparison: 1.3:1 against the card in light, 1.6:1 in dark.' },
+		A: { name: 'Thin edge', pitch: 'The same pale fill with a 1px grey edge, on the bar and in the legend. The edge is 3.8:1 or more in both themes, and the fill stays the weakest step.' },
+		B: { name: 'One step stronger', pitch: 'A deeper grey, no edge. Simplest to draw. Cost: still around 2:1, and as strong as its neighbours, so "no opinion" weighs as much as a mild one.' },
+		C: { name: 'Hollow', pitch: 'No fill, only the edge: colour means an opinion, empty means none. Clear idea, but an empty box can also read as missing data.' },
+	},
 };

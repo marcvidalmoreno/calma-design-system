@@ -1,4 +1,88 @@
 /* Round 4 comparison scopes – generated */
+[data-r4-scheme='light'] {
+  color-scheme: light;
+  --ds-color-bg: var(--ds-neutral-50);
+  --ds-color-surface: #ffffff;
+  --ds-color-surface-sunken: var(--ds-neutral-100);
+  --ds-color-text: var(--ds-neutral-950);
+  --ds-color-text-muted: var(--ds-neutral-700);
+  --ds-color-border-subtle: var(--ds-neutral-200);
+  --ds-color-border: var(--ds-neutral-500);
+  --ds-color-accent: var(--ds-accent-600);
+  --ds-color-accent-hover: var(--ds-accent-700);
+  --ds-color-on-accent: #ffffff;
+  --ds-color-accent-soft: var(--ds-accent-100);
+  --ds-color-accent-soft-text: var(--ds-accent-800);
+  --ds-color-focus: var(--ds-accent-600);
+  --ds-color-success: var(--ds-green-700);
+  --ds-color-success-soft: var(--ds-green-100);
+  --ds-color-warning: var(--ds-amber-700);
+  --ds-color-warning-soft: var(--ds-amber-100);
+  --ds-color-danger: var(--ds-red-700);
+  --ds-color-danger-hover: var(--ds-red-800);
+  --ds-color-on-danger: #ffffff;
+  --ds-color-danger-soft: var(--ds-red-100);
+  --ds-chart-1: #0056a4;
+  --ds-chart-2: #973200;
+  --ds-chart-3: #2b87d9;
+  --ds-chart-4: #cd632d;
+  --ds-chart-5: #5fb6ff;
+  --ds-chart-6: #ff925e;
+  --ds-chart-seq-1: #b6d5f8;
+  --ds-chart-seq-2: #84b9f3;
+  --ds-chart-seq-3: #519ced;
+  --ds-chart-seq-4: #2370cd;
+  --ds-chart-seq-5: #1757ac;
+  --ds-chart-div-1: #c13c3b;
+  --ds-chart-div-2: #f66d67;
+  --ds-chart-div-3: #ff9a91;
+  --ds-chart-div-4: #e4e0da;
+  --ds-chart-div-5: #85ceff;
+  --ds-chart-div-6: #59a0f9;
+  --ds-chart-div-7: #2971c6;
+}
+[data-r4-scheme='dark'] {
+  color-scheme: dark;
+  --ds-color-bg: var(--ds-neutral-950);
+  --ds-color-surface: var(--ds-neutral-900);
+  --ds-color-surface-sunken: var(--ds-neutral-975);
+  --ds-color-text: var(--ds-neutral-50);
+  --ds-color-text-muted: var(--ds-neutral-300);
+  --ds-color-border-subtle: var(--ds-neutral-800);
+  --ds-color-border: var(--ds-neutral-500);
+  --ds-color-accent: var(--ds-accent-300);
+  --ds-color-accent-hover: var(--ds-accent-200);
+  --ds-color-on-accent: var(--ds-neutral-950);
+  --ds-color-accent-soft: var(--ds-accent-900);
+  --ds-color-accent-soft-text: var(--ds-accent-200);
+  --ds-color-focus: var(--ds-accent-300);
+  --ds-color-success: var(--ds-green-300);
+  --ds-color-success-soft: var(--ds-green-900);
+  --ds-color-warning: var(--ds-amber-300);
+  --ds-color-warning-soft: var(--ds-amber-900);
+  --ds-color-danger: var(--ds-red-300);
+  --ds-color-danger-hover: var(--ds-red-200);
+  --ds-color-on-danger: var(--ds-neutral-950);
+  --ds-color-danger-soft: var(--ds-red-900);
+  --ds-chart-1: #217fd0;
+  --ds-chart-2: #c15920;
+  --ds-chart-3: #358ee1;
+  --ds-chart-4: #d26832;
+  --ds-chart-5: #48a0f4;
+  --ds-chart-6: #e57945;
+  --ds-chart-seq-1: #1757ac;
+  --ds-chart-seq-2: #2370cd;
+  --ds-chart-seq-3: #338ced;
+  --ds-chart-seq-4: #6aabf1;
+  --ds-chart-seq-5: #9dc8f7;
+  --ds-chart-div-1: #fd736d;
+  --ds-chart-div-2: #d24c49;
+  --ds-chart-div-3: #a92227;
+  --ds-chart-div-4: #4a463f;
+  --ds-chart-div-5: #0e5caf;
+  --ds-chart-div-6: #3a81d7;
+  --ds-chart-div-7: #5fa7ff;
+}
 .r4[data-v='button-picked'] {
 /* Button – layout shared by every variant */
 .ds-btn {
@@ -501,6 +585,198 @@
 .ds-card--empty { border-style: dashed; border-color: var(--ds-color-border); }
 .ds-callout { background: var(--ds-color-surface); border: 1px solid var(--_edge); }
 .ds-callout-icon, .ds-callout-title { color: var(--_edge); }
+
+}
+.r4[data-v='chart-mid-A'] {
+/* Midpoint A – same pale fill, plus a 1px edge on the mark and its swatch (box-shadow for HTML marks, stroke for SVG). */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-div-4:not(li) { box-shadow: inset 0 0 0 1px var(--ds-color-border); stroke: var(--ds-color-border); stroke-width: 1; }
+.ds-legend > .ds-div-4::before { box-shadow: inset 0 0 0 1px var(--ds-color-border); }
+
+}
+.r4[data-v='chart-mid-B'] {
+/* Midpoint B – one step stronger, no edge. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-div-4 { --ds-chart-div-4: light-dark(var(--ds-neutral-300), color-mix(in oklab, var(--ds-neutral-600), var(--ds-neutral-700))); }
+
+}
+.r4[data-v='chart-mid-C'] {
+/* Midpoint C – hollow: no fill, only the edge. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-div-4 { --ds-chart-div-4: var(--ds-color-surface); }
+.ds-div-4:not(li) { box-shadow: inset 0 0 0 1px var(--ds-color-border); stroke: var(--ds-color-border); stroke-width: 1; }
+.ds-legend > .ds-div-4::before { box-shadow: inset 0 0 0 1px var(--ds-color-border); }
+
+}
+.r4[data-v='chart-mid-now'] {
+/* Midpoint today: the token as it is. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+
+}
+.r4[data-v='chart-other-A'] {
+/* Other A – dark ink: the secondary text colour (the showcase prototype). */
+.ds-series-other { --ds-chart-other: var(--ds-color-text-muted); color: var(--ds-chart-other); --ds-series: var(--ds-chart-other); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+
+}
+.r4[data-v='chart-other-B'] {
+/* Other B – mid grey: the control-edge grey, 3:1 or more in both themes. */
+.ds-series-other { --ds-chart-other: var(--ds-color-border); color: var(--ds-chart-other); --ds-series: var(--ds-chart-other); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+
+}
+.r4[data-v='chart-other-C'] {
+/* Other C – pale grey: steps back furthest, under 3:1. */
+.ds-series-other { --ds-chart-other: light-dark(var(--ds-neutral-300), color-mix(in oklab, var(--ds-neutral-600), var(--ds-neutral-700))); color: var(--ds-chart-other); --ds-series: var(--ds-chart-other); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+
+}
+.r4[data-v='chart-scale-A'] {
+/* Scale legend A – words at the ends. Step classes work like .ds-series-N: mark colour and legend swatch. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-scale { display: flex; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-scale-steps { flex: 0 1 auto; display: flex; margin: 0; padding: 0; list-style: none; }
+.ds-scale-steps > li { inline-size: var(--ds-space-6); min-inline-size: 0; block-size: var(--ds-space-3); margin: 0; background: currentColor; print-color-adjust: exact; forced-color-adjust: none; }
+
+}
+.r4[data-v='chart-scale-B'] {
+/* Scale legend B – words above the ends, and under each step the value where it starts. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-scale { display: grid; grid-template-columns: auto auto; justify-content: space-between; inline-size: fit-content; max-inline-size: 100%; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); line-height: 1; color: var(--ds-color-text-muted); }
+.ds-scale > :last-child { text-align: end; }
+.ds-scale-steps { grid-column: 1 / -1; grid-row: 2; display: flex; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
+.ds-scale-steps > li { display: grid; gap: var(--ds-space-1); inline-size: 2.25rem; min-inline-size: 0; margin: 0; }
+.ds-scale-steps > li::before { content: ""; block-size: var(--ds-space-3); background: currentColor; print-color-adjust: exact; forced-color-adjust: none; }
+.ds-scale-value { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
+
+}
+.r4[data-v='chart-scale-C'] {
+/* Scale legend C – no new part: the normal legend, one swatch per range. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+
+}
+.r4[data-v='chart-text-A'] {
+/* Chart text A – words in HTML, only the marks scale. No script. */
+/* Bar rows: a list. Each row is name + track; --ds-value is the bar's share of the scale (0–100). */
+.ds-bars { display: grid; gap: var(--ds-space-3); max-inline-size: 40rem; margin: 0; padding: 0; list-style: none; container: ds-bars / inline-size; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-bars > li { display: grid; gap: var(--ds-space-1) var(--ds-space-3); align-items: center; margin: 0; }
+.ds-bars-name { overflow-wrap: anywhere; }
+.ds-bars-track { display: flex; align-items: center; min-inline-size: 0; }
+/* 3.5rem stays free after the longest bar, so its value always fits on the line. */
+.ds-bars-mark { flex: none; inline-size: calc(var(--ds-value) * (100% - 3.5rem) / 100); block-size: var(--ds-space-3); background: currentColor; border-start-end-radius: var(--ds-radius-sm); border-end-end-radius: var(--ds-radius-sm); print-color-adjust: exact; forced-color-adjust: none; }
+.ds-bars-value { padding-inline-start: var(--ds-space-2); color: var(--ds-color-text); font-variant-numeric: tabular-nums; }
+@container ds-bars (min-width: 30rem) { .ds-bars > li { grid-template-columns: 11rem minmax(0, 1fr); } }
+
+/* Plot: the SVG stretches to fill its box (viewBox 0 0 100 100, preserveAspectRatio="none"); ticks and labels are HTML,
+   placed by --ds-at (0–100 along the axis). Line widths stay even because strokes do not scale. */
+.ds-plot { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); max-inline-size: 40rem; padding-block-start: var(--ds-space-2); padding-inline-end: var(--ds-space-8); container: ds-plot / inline-size; font-size: var(--ds-text-xs); line-height: 1; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
+.ds-plot-y, .ds-plot-x, .ds-plot-area { position: relative; }
+.ds-plot-area { grid-column: 2; grid-row: 1; block-size: 12rem; }
+.ds-plot .ds-plot-area > svg { inline-size: 100%; max-inline-size: none; block-size: 100%; }
+.ds-plot-area > svg * { vector-effect: non-scaling-stroke; }
+.ds-plot-y { grid-column: 1; grid-row: 1; }
+.ds-plot-y > span { position: absolute; inset-inline-end: var(--ds-space-2); inset-block-end: calc(var(--ds-at) * 1%); translate: 0 50%; }
+.ds-plot-x { grid-column: 2; block-size: var(--ds-space-6); }
+.ds-plot-x > span { position: absolute; inset-block-start: var(--ds-space-2); left: calc(var(--ds-at) * 1%); translate: -50% 0; white-space: nowrap; }
+.ds-plot-end { position: absolute; left: 100%; bottom: calc(var(--ds-at) * 1%); translate: var(--ds-space-2) 50%; font-size: var(--ds-text-sm); color: var(--ds-color-text); }
+@container ds-plot (max-width: 26rem) { .ds-plot-tick--minor { display: none; } }
+
+}
+.r4[data-v='chart-text-B'] {
+/* Chart text B – the chart keeps one size and scrolls sideways when the screen is narrower. */
+.ds-chart-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+.ds-chart-scroll:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* --ds-chart-width repeats the viewBox width in px, so 1 unit = 1px and text keeps its size. */
+.ds-chart-scroll > svg { inline-size: var(--ds-chart-width); max-inline-size: none; }
+
+}
+.r4[data-v='chart-text-C'] {
+/* Chart text C – a script redraws the SVG at the width it has, so 1 unit = 1px. CSS only reserves the room. */
+.ds-chart-redraw { max-inline-size: 40rem; min-block-size: 12rem; }
 
 }
 .r4[data-v='field-picked'] {

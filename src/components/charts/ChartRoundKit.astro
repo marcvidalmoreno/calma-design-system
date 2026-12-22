@@ -1,0 +1,35 @@
+---
+// Page kit of the Charts round: demo-only layout (cr-*) and the script that approach 1C needs.
+---
+<script>
+	import { draw } from './draw.mjs';
+	// 1C: draw at the width the box has, and again whenever that width changes.
+	const seen = new WeakMap<Element, number>();
+	const observer = new ResizeObserver((entries) => {
+		for (const { target, contentRect } of entries) {
+			const width = Math.round(contentRect.width);
+			if (!width || seen.get(target) === width) continue;
+			seen.set(target, width);
+			target.innerHTML = draw[(target as HTMLElement).dataset.crRedraw as 'bars' | 'line'](width);
+		}
+	});
+	document.querySelectorAll('[data-cr-redraw]').forEach((el) => observer.observe(el));
+</script>
+<style is:global>
+	.cr-screen { display: grid; gap: var(--ds-space-4); }
+	.r4-stage .cr-screen > .r4-label { margin-bottom: 0 !important; }
+	.cr-frame { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4); min-inline-size: 0; }
+	/* A figure on a 375px screen is 327px wide: the page shell keeps 24px on each side. */
+	.cr-frame--phone { inline-size: min(100%, 327px); }
+	.cr-heat { display: grid; grid-template-columns: 2.5rem repeat(6, minmax(0, 1fr)); gap: 2px; max-inline-size: 40rem; }
+	.cr-tick { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); align-self: center; }
+	.cr-cell { block-size: 1.5rem; border-radius: 2px; background: currentColor; }
+	.cr-rows { display: grid; gap: var(--ds-space-3); max-inline-size: 40rem; font-size: var(--ds-text-sm); color: var(--ds-color-text-muted); }
+	.cr-rows > div { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 3rem; gap: var(--ds-space-3); align-items: center; }
+	.cr-rows--wide > div { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-1); }
+	.cr-track { display: flex; gap: 2px; min-inline-size: 0; max-inline-size: 40rem; }
+	.cr-seg { flex: 0 1 calc(var(--v) * 1%); block-size: 1rem; background: currentColor; }
+	.cr-cell, .cr-seg { forced-color-adjust: none; }
+	.r4-scheme { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4); }
+	.cr-decision { margin-block-start: 3rem !important; }
+</style>

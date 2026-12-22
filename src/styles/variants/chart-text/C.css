@@ -1,0 +1,2 @@
+/* Chart text C – a script redraws the SVG at the width it has, so 1 unit = 1px. CSS only reserves the room. */
+.ds-chart-redraw { max-inline-size: 40rem; min-block-size: 12rem; }

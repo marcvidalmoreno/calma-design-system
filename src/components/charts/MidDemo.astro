@@ -1,0 +1,17 @@
+---
+// Decision 4: the "Neither" segment in agreement bars, and all 7 steps in a row.
+const rows = { 'Checkout felt quick': [5, 10, 15, 40, 30], 'I trusted the payment page': [3, 7, 20, 45, 25], 'The promo code field was easy to find': [25, 35, 15, 15, 10] };
+const names = ['Strongly disagree', 'Disagree', 'Neither', 'Agree', 'Strongly agree'];
+const steps = [1, 2, 4, 6, 7];
+---
+<figure class="ds-figure">
+	<figcaption class="ds-figure-caption"><strong>The promo code field splits opinion most</strong>“How much do you agree?”, share of answers.</figcaption>
+	<div class="cr-rows cr-rows--wide">
+		{Object.entries(rows).map(([q, r]) => (
+			<div><span>{q}</span><span class="cr-track" role="img" aria-label={`${q}: ` + r.map((v, i) => `${names[i]} ${v}%`).join(', ')}>{r.map((v, i) => <span class={`cr-seg ds-div-${steps[i]}`} style={`--v: ${v}`} />)}</span></div>
+		))}
+	</div>
+	<ul class="ds-legend">{names.map((n, i) => <li class={`ds-div-${steps[i]}`}>{n}</li>)}</ul>
+	<p class="ds-figure-caption">All 7 steps in a row:</p>
+	<div class="cr-track" role="img" aria-label="The 7 diverging steps, from strongest red to strongest blue">{[1, 2, 3, 4, 5, 6, 7].map((n) => <span class={`cr-seg ds-div-${n}`} style="--v: 14.28" />)}</div>
+</figure>

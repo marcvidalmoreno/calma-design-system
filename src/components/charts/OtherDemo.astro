@@ -1,0 +1,16 @@
+---
+// Decision 3: six series plus "Other" in a stacked bar.
+const names = ['Customer panel', 'In-app intercept', 'Newsletter', 'Support follow-up', 'Social media', 'Partner agencies', 'Other (4 sources)'];
+const rows = { January: [140, 90, 60, 40, 30, 20, 20], February: [170, 120, 80, 50, 45, 30, 25], March: [190, 150, 90, 60, 50, 35, 35] };
+const cls = (i) => (i < 6 ? `ds-series-${i + 1}` : 'ds-series-other');
+const sum = (r) => r.reduce((a, b) => a + b, 0);
+---
+<figure class="ds-figure">
+	<figcaption class="ds-figure-caption"><strong>The in-app intercept grew fastest</strong>Answers per month by source, in thousands. Four small sources are folded into “Other”.</figcaption>
+	<div class="cr-rows">
+		{Object.entries(rows).map(([m, r]) => (
+			<div><span>{m}</span><span class="cr-track" role="img" aria-label={`${m}: ` + r.map((v, i) => `${names[i]} ${v}`).join(', ')}>{r.map((v, i) => <span class={`cr-seg ${cls(i)}`} style={`--v: ${v / 6.1}`} />)}</span><span>{sum(r)}k</span></div>
+		))}
+	</div>
+	<ul class="ds-legend">{names.map((n, i) => <li class={cls(i)}>{n}</li>)}</ul>
+</figure>

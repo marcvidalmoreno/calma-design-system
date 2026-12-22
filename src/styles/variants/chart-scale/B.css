@@ -1,0 +1,20 @@
+/* Scale legend B – words above the ends, and under each step the value where it starts. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-scale { display: grid; grid-template-columns: auto auto; justify-content: space-between; inline-size: fit-content; max-inline-size: 100%; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); line-height: 1; color: var(--ds-color-text-muted); }
+.ds-scale > :last-child { text-align: end; }
+.ds-scale-steps { grid-column: 1 / -1; grid-row: 2; display: flex; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
+.ds-scale-steps > li { display: grid; gap: var(--ds-space-1); inline-size: 2.25rem; min-inline-size: 0; margin: 0; }
+.ds-scale-steps > li::before { content: ""; block-size: var(--ds-space-3); background: currentColor; print-color-adjust: exact; forced-color-adjust: none; }
+.ds-scale-value { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }

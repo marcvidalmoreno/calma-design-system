@@ -1,0 +1,5 @@
+/* Chart text B – the chart keeps one size and scrolls sideways when the screen is narrower. */
+.ds-chart-scroll { overflow-x: auto; overscroll-behavior-inline: contain; }
+.ds-chart-scroll:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
+/* --ds-chart-width repeats the viewBox width in px, so 1 unit = 1px and text keeps its size. */
+.ds-chart-scroll > svg { inline-size: var(--ds-chart-width); max-inline-size: none; }

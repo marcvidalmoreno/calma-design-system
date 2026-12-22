@@ -1,0 +1,24 @@
+/* Chart text A – words in HTML, only the marks scale. No script. */
+/* Bar rows: a list. Each row is name + track; --ds-value is the bar's share of the scale (0–100). */
+.ds-bars { display: grid; gap: var(--ds-space-3); max-inline-size: 40rem; margin: 0; padding: 0; list-style: none; container: ds-bars / inline-size; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-bars > li { display: grid; gap: var(--ds-space-1) var(--ds-space-3); align-items: center; margin: 0; }
+.ds-bars-name { overflow-wrap: anywhere; }
+.ds-bars-track { display: flex; align-items: center; min-inline-size: 0; }
+/* 3.5rem stays free after the longest bar, so its value always fits on the line. */
+.ds-bars-mark { flex: none; inline-size: calc(var(--ds-value) * (100% - 3.5rem) / 100); block-size: var(--ds-space-3); background: currentColor; border-start-end-radius: var(--ds-radius-sm); border-end-end-radius: var(--ds-radius-sm); print-color-adjust: exact; forced-color-adjust: none; }
+.ds-bars-value { padding-inline-start: var(--ds-space-2); color: var(--ds-color-text); font-variant-numeric: tabular-nums; }
+@container ds-bars (min-width: 30rem) { .ds-bars > li { grid-template-columns: 11rem minmax(0, 1fr); } }
+
+/* Plot: the SVG stretches to fill its box (viewBox 0 0 100 100, preserveAspectRatio="none"); ticks and labels are HTML,
+   placed by --ds-at (0–100 along the axis). Line widths stay even because strokes do not scale. */
+.ds-plot { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); max-inline-size: 40rem; padding-block-start: var(--ds-space-2); padding-inline-end: var(--ds-space-8); container: ds-plot / inline-size; font-size: var(--ds-text-xs); line-height: 1; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
+.ds-plot-y, .ds-plot-x, .ds-plot-area { position: relative; }
+.ds-plot-area { grid-column: 2; grid-row: 1; block-size: 12rem; }
+.ds-plot .ds-plot-area > svg { inline-size: 100%; max-inline-size: none; block-size: 100%; }
+.ds-plot-area > svg * { vector-effect: non-scaling-stroke; }
+.ds-plot-y { grid-column: 1; grid-row: 1; }
+.ds-plot-y > span { position: absolute; inset-inline-end: var(--ds-space-2); inset-block-end: calc(var(--ds-at) * 1%); translate: 0 50%; }
+.ds-plot-x { grid-column: 2; block-size: var(--ds-space-6); }
+.ds-plot-x > span { position: absolute; inset-block-start: var(--ds-space-2); left: calc(var(--ds-at) * 1%); translate: -50% 0; white-space: nowrap; }
+.ds-plot-end { position: absolute; left: 100%; bottom: calc(var(--ds-at) * 1%); translate: var(--ds-space-2) 50%; font-size: var(--ds-text-sm); color: var(--ds-color-text); }
+@container ds-plot (max-width: 26rem) { .ds-plot-tick--minor { display: none; } }

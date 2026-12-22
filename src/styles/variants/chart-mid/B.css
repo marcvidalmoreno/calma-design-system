@@ -1,0 +1,15 @@
+/* Midpoint B – one step stronger, no edge. */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
+.ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-div-4 { --ds-chart-div-4: light-dark(var(--ds-neutral-300), color-mix(in oklab, var(--ds-neutral-600), var(--ds-neutral-700))); }

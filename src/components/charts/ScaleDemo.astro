@@ -1,0 +1,30 @@
+---
+// Decision 2: a heatmap and an agreement scale, each with the legend style under test.
+interface Props { style: 'A' | 'B' | 'C' }
+const { style } = Astro.props;
+const hours = ['06', '09', '12', '15', '18', '21'];
+const days = { Mon: [12, 30, 41, 28, 55, 20], Wed: [11, 27, 44, 29, 61, 25], Fri: [8, 20, 35, 26, 40, 18], Sun: [5, 14, 20, 27, 49, 31] };
+const from = [0, 15, 25, 35, 45];
+const step = (v) => from.filter((f) => v >= f).length;
+const ranges = ['0–14', '15–24', '25–34', '35–44', '45 or more'];
+const change = ['−30', '−20', '−10', '0', '+10', '+20', '+30'];
+const changeRanges = ['−30 or less', '−20', '−10', 'No change', '+10', '+20', '+30 or more'];
+---
+<figure class="ds-figure">
+	<figcaption class="ds-figure-caption"><strong>Weekday evenings bring the most answers</strong>Thousands of answers per 3-hour block. The stronger the colour, the more answers.</figcaption>
+	<div class="cr-heat" role="img" aria-label="Heatmap. Busiest block: Wednesday 18 to 21 h, 61 thousand. Quietest: Sunday 06 to 09 h, 5 thousand.">
+		<span />{hours.map((h) => <span class="cr-tick">{h} h</span>)}
+		{Object.entries(days).map(([d, row]) => <><span class="cr-tick">{d}</span>{row.map((v) => <span class={`cr-cell ds-seq-${step(v)}`} />)}</>)}
+	</div>
+	{style === 'C'
+		? <ul class="ds-legend">{ranges.map((r, i) => <li class={`ds-seq-${i + 1}`}>{r}</li>)}</ul>
+		: (
+			<div class="ds-scale"><span>Fewer</span><ol class="ds-scale-steps" aria-hidden="true">{from.map((f, i) => <li class={`ds-seq-${i + 1}`}>{style === 'B' && <span class="ds-scale-value">{f}</span>}</li>)}</ol><span>More</span></div>
+		)}
+	<p class="ds-figure-caption">The same legend for a scale with two directions (points gained or lost):</p>
+	{style === 'C'
+		? <ul class="ds-legend">{changeRanges.map((r, i) => <li class={`ds-div-${i + 1}`}>{r}</li>)}</ul>
+		: (
+			<div class="ds-scale"><span>Lost</span><ol class="ds-scale-steps" aria-hidden="true">{change.map((f, i) => <li class={`ds-div-${i + 1}`}>{style === 'B' && <span class="ds-scale-value">{f}</span>}</li>)}</ol><span>Gained</span></div>
+		)}
+</figure>

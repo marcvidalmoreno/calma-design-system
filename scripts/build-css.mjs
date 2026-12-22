@@ -134,6 +134,8 @@ function roundComponentsCss() {
 	const dir = join(root, 'src/styles/variants');
 	if (!existsSync(dir)) return '';
 	let s = '/* Round 4 comparison scopes – generated */\n';
+	// A stage can show one theme whatever the site theme is.
+	for (const t of ['light', 'dark']) s += `[data-r4-scheme='${t}'] {\n  color-scheme: ${t};\n${semanticDecls(t)}\n${chartDecls(t)}\n}\n`;
 	for (const group of readdirSync(dir).sort()) {
 		// The locked pick (src/styles/components/<group>.css) is shown too, as '<group>-picked'.
 		const files = readdirSync(join(dir, group)).filter((n) => n.endsWith('.css')).sort().map((n) => [n.replace('.css', ''), join(dir, group, n)]);
