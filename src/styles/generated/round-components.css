@@ -26,14 +26,17 @@
 }
 
 /* Picked: A – Solid & outline, with C's weighted primary C's outlined danger and an underline on ghost hover (round 4a, 2026-12-20).
-   One filled action with a pressable bottom edge; the rest outlined. */
+   One filled action with a pressable bottom edge; the rest outlined. Secondary has a softer edge (tweak 3, 2026-12-22). */
 .ds-btn--primary {
 	background: var(--ds-color-accent); color: var(--ds-color-on-accent);
 	box-shadow: var(--ds-shadow-edge), var(--ds-shadow-1);
 }
 @media (hover: hover) { .ds-btn--primary:is(:hover, [data-force~="hover"]) { background: var(--ds-color-accent-hover); } }
 .ds-btn--primary:is(:active, [data-force~="active"]) { background: var(--ds-color-accent-hover); box-shadow: var(--ds-shadow-pressed); }
-.ds-btn--secondary { background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text); }
+.ds-btn--secondary {
+	background: var(--ds-color-surface); border-color: var(--ds-color-border); color: var(--ds-color-text);
+	box-shadow: var(--ds-shadow-edge-soft);
+}
 @media (hover: hover) { .ds-btn--secondary:is(:hover, [data-force~="hover"]) { background: var(--ds-color-surface-sunken); } }
 .ds-btn--secondary:is(:active, [data-force~="active"]) { background: var(--ds-color-surface-sunken); box-shadow: var(--ds-shadow-pressed-soft); }
 .ds-btn--ghost {
