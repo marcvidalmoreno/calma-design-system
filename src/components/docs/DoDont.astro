@@ -1,6 +1,7 @@
 ---
 // One do/don't pair. Both examples are real Calma markup in named slots ("do", "dont").
-// Card pattern: coloured top bar + round verdict icon + written verdict, then the rule, then the live example.
+// Tinted verdict panel (icon, verdict, rule), a thin verdict bar, then the live example in a white card on beige.
+// Picked by Marc 2026-12-22, after Atlassian's do/don't.
 // The verdict is written out (Do / Don't) and the icon shape differs (check vs cross), so it never relies on colour alone.
 import '../../styles/demo.css';
 interface Props { yes: string; no: string }
@@ -15,7 +16,7 @@ const { yes, no } = Astro.props;
 			<span class="dd-verdict">Do</span>
 		</figcaption>
 		<p class="dd-rule">{yes}</p>
-		<div class="ds r4-stage dd-stage"><slot name="do" /></div>
+		<div class="dd-canvas"><div class="ds r4-stage dd-stage"><slot name="do" /></div></div>
 	</figure>
 	<figure class="dd-item dd-item--dont">
 		<figcaption class="dd-head">
@@ -25,27 +26,40 @@ const { yes, no } = Astro.props;
 			<span class="dd-verdict">Don’t</span>
 		</figcaption>
 		<p class="dd-rule">{no}</p>
-		<div class="ds r4-stage dd-stage"><slot name="dont" /></div>
+		<div class="dd-canvas"><div class="ds r4-stage dd-stage"><slot name="dont" /></div></div>
 	</figure>
 </div>
 
 <style is:global>
-	.dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.25rem; margin-block: 1.5rem 2rem; }
+	.dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; margin-block: 1.5rem 2rem; }
+	/* Three shared rows (verdict, rule, example), so both examples start at the same height even when one rule is longer. */
 	.dd-item {
 		--dd-bar: var(--ds-green-500); --dd-ink: var(--ds-color-success); --dd-tint: var(--ds-color-success-soft);
-		margin: 0; display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem;
-		background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle);
-		border-block-start: 4px solid var(--dd-bar); border-radius: var(--ds-radius-lg);
+		--dd-radius: calc(var(--ds-radius-lg) * 2);
+		margin: 0; display: grid; grid-row: span 3; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); gap: 0;
+		border-radius: var(--dd-radius); overflow: clip; background: var(--dd-tint);
 	}
 	.dd-item--dont { --dd-bar: var(--ds-red-500); --dd-ink: var(--ds-color-danger); --dd-tint: var(--ds-color-danger-soft); }
-	.dd-head { display: flex; align-items: center; gap: 0.75rem; }
-	.dd-icon {
-		display: inline-grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: 50%;
-		background: var(--dd-tint); color: var(--dd-ink); flex: none;
+	.dd-head { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.25rem 0; }
+	.dd-icon { display: inline-grid; inline-size: 1.75rem; block-size: 1.75rem; flex: none; color: var(--dd-ink); }
+	.dd-icon svg { inline-size: 100%; block-size: 100%; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+	.dd-icon circle { fill: currentColor; }
+	.dd-icon path { stroke: var(--dd-tint); }
+	.dd-verdict { font-size: var(--sl-text-xl); font-weight: 600; color: var(--ds-color-text); }
+	.dd-rule {
+		margin: 0; padding: 0.5rem 1.25rem 1rem; border-block-end: 3px solid var(--dd-bar);
+		font-size: var(--sl-text-base); line-height: 1.5; color: var(--ds-color-text);
 	}
-	.dd-icon svg { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-	.dd-verdict { font-size: var(--sl-text-base); font-weight: 600; color: var(--sl-color-white); }
-	.dd-rule { margin: 0; font-size: var(--sl-text-sm); color: var(--sl-color-gray-2); line-height: 1.5; }
-	.dd-stage { flex: 1; background: var(--ds-color-surface) !important; }
+	.dd-canvas {
+		display: flex; flex-direction: column; padding: 1rem;
+		background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle); border-block-start: 0;
+		border-end-start-radius: var(--dd-radius); border-end-end-radius: var(--dd-radius);
+	}
+	/* The example is centred as one group; its parts stay left-aligned with each other. */
+	.dd .dd-stage {
+		flex: 1; display: grid; grid-template-columns: fit-content(100%); justify-content: center; align-content: center;
+		padding: 1.25rem; gap: var(--ds-space-4); background: var(--ds-color-surface);
+	}
 	.dd-stage .dd-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+	@media (forced-colors: active) { .dd-item { border: 1px solid CanvasText; } }
 </style>
