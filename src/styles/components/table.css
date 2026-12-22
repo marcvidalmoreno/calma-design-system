@@ -1,5 +1,6 @@
 /* Table – layout shared by every variant */
-.ds-table-wrap { max-inline-size: 100%; overflow-x: auto; }
+/* position: relative keeps a .ds-visually-hidden label inside the scroll box; without it the whole page scrolls sideways. */
+.ds-table-wrap { position: relative; max-inline-size: 100%; overflow-x: auto; }
 .ds-table-wrap:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 .ds-table {
 	inline-size: 100%; border-collapse: separate; border-spacing: 0;

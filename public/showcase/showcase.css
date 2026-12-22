@@ -1,9 +1,8 @@
 /* Calma showcase – the project's own CSS (sc- namespace). Tokens only: no hex, no rgb(), sizes on the 4px grid.
    Calma itself is never edited from here: rule 10 of CLAUDE-USAGE.md, no new ds- classes in a project.
-   Three kinds of rule:
+   Two kinds of rule:
    1. Frame helpers: the showcase's own small needs (theme switch width, marker label). Not proposals.
-   2. Workarounds (sc-fix-…): patches for Calma parts that break here. Each one is a finding, not a new part.
-   3. Prototypes: parts Calma does not have yet. Each one carries a visible "Not in Calma yet" label on its page
+   2. Prototypes: parts Calma does not have yet. Each one carries a visible "Not in Calma yet" label on its page
       and an entry in docs/showcase-findings.md. Promoting one into Calma is a decision round, not an edit here. */
 
 /* ── 1. Frame helpers ── */
@@ -21,14 +20,7 @@
 .sc-section-head > * { margin: 0; }
 .sc-section-head p { color: var(--ds-color-text-muted); }
 
-/* ── 2. Workarounds ── */
-/* Workarounds (sc-fix-…): Calma parts that break under stress, patched here so the page passes. Each is a finding,
-   not a new part, so it has no "Not in Calma yet" label. */
-/* .ds-table-wrap scrolls but is not positioned: a .ds-visually-hidden label inside (position: absolute) escapes
-   the scroll box and makes the whole page scroll sideways at 375px. */
-.sc-fix-contain { position: relative; }
-
-/* ── 3. Prototypes ── */
+/* ── 2. Prototypes ── */
 
 /* Breadcrumbs: where a detail page sits. A list of links; the last item is the page (aria-current). */
 .sc-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-1) var(--ds-space-2); margin: 0; padding: 0; list-style: none; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }

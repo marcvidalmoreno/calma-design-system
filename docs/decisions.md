@@ -199,3 +199,16 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   their own, so cobalt stays the only saturated hue and keeps its "you can act" pop-out. B1 avoids B2's brown cast in
   dark mode. Contrast is unchanged in practice: lowest light text 5.02:1, UI 3.34:1; dark 8.07:1 / 3.84:1.
 - **Active in:** `tokens/config.mjs` → `colourVariant: 'B1'` (replaces round 1's `'B'`).
+
+## Showcase decisions – fixes and next rounds
+
+- **Date:** 2026-12-22. Source: `docs/showcase-findings.md`.
+- **Fixed without a round (Marc's pick, all six):**
+  - B2: `.ds-table-wrap` is positioned, so a hidden label no longer widens the page (`table.css`).
+  - B3: the callout bar and close button mirror in right-to-left text (`card.css`).
+  - B4: dark tokens apply to screens only, so print is always light (`scripts/build-css.mjs`).
+  - B5: a chart's closed data table prints (`layout.css`; needs a browser with `::details-content`).
+  - B7: the stat value steps down in a tile up to 12rem of inner width, so 7 digits stay on one line (`data.css`).
+  - B13: unknown progress shows stripes over the whole track, with or without motion (`data.css`).
+- **Rounds, in Marc's order:** Charts, Overlays, Wayfinding, Data display, Layout, Sortable list.
+- **Undo:** revert the "Fix pass" commit.

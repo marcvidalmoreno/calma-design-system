@@ -7,9 +7,13 @@
 	padding: var(--ds-card-pad); border-radius: var(--ds-radius-lg);
 	background: var(--ds-color-surface); color: var(--ds-color-text);
 	border: 1px solid var(--ds-color-border-subtle);
+	/* The value steps down in a narrow tile. The intrinsic size keeps a tile outside a grid from collapsing. */
+	container: ds-stat / inline-size; contain-intrinsic-inline-size: 12rem;
 }
 .ds-stat-label { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); overflow-wrap: anywhere; }
 .ds-stat-value { margin: 0; font-family: var(--ds-font-heading); font-size: var(--ds-text-3xl); line-height: var(--ds-leading-3xl); font-weight: var(--ds-weight-semibold); overflow-wrap: anywhere; }
+/* A 7-digit number stays on one line at the narrowest grid tile (12rem). */
+@container ds-stat (max-width: 12rem) { .ds-stat-value { font-size: var(--ds-text-2xl); line-height: var(--ds-leading-2xl); } }
 .ds-stat-delta { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
 .ds-stat-delta--up { color: var(--ds-color-success); }
 .ds-stat-delta--down { color: var(--ds-color-danger); }
@@ -40,7 +44,23 @@
 .ds-meter:-moz-meter-optimum::-moz-meter-bar { background: var(--ds-color-success); }
 .ds-meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--ds-color-warning); }
 .ds-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--ds-color-danger); }
-.ds-progress:indeterminate { background: linear-gradient(90deg, var(--ds-color-surface-sunken) 30%, var(--ds-color-border) 50%, var(--ds-color-surface-sunken) 70%); background-size: 200% 100%; animation: ds-shimmer 1.4s linear infinite; }
+/* No value yet: stripes over the whole track, so it never reads as 0%, also when motion is off. A light band moves over them. */
+.ds-progress:indeterminate {
+	background:
+		repeating-linear-gradient(135deg, var(--ds-color-text-muted) 0 var(--ds-space-1), var(--ds-color-surface-sunken) var(--ds-space-1) var(--ds-space-2));
+}
+/* The band exists only with motion: frozen, it would blank out part of the stripes. */
+@media (prefers-reduced-motion: no-preference) {
+	.ds-progress:indeterminate {
+		background:
+			linear-gradient(90deg, transparent 30%, var(--ds-color-surface-sunken) 50%, transparent 70%) 100% 0 / 200% 100%,
+			repeating-linear-gradient(135deg, var(--ds-color-text-muted) 0 var(--ds-space-1), var(--ds-color-surface-sunken) var(--ds-space-1) var(--ds-space-2));
+		animation: ds-shimmer 1.4s linear infinite;
+	}
+}
+/* The browser's own bar would cover the stripes. */
+.ds-progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.ds-progress:indeterminate::-moz-progress-bar { background: transparent; }
 @media (forced-colors: active) {
 	.ds-progress::-webkit-progress-value, .ds-meter::-webkit-meter-optimum-value, .ds-meter::-webkit-meter-suboptimum-value, .ds-meter::-webkit-meter-even-less-good-value { background: Highlight; }
 	.ds-progress::-moz-progress-bar, .ds-meter::-moz-meter-bar { background: Highlight; }

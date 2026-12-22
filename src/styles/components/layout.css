@@ -66,6 +66,8 @@
 	.ds-table thead { display: table-header-group; }
 	h1, h2, h3 { break-after: avoid; }
 	.ds-tabpanel[hidden] { display: block; }
+	/* A chart's data table sits in a closed <details>: paper cannot be opened, so print it. */
+	.ds-figure details::details-content { content-visibility: visible; block-size: auto; }
 	.ds-shell a[href^="http"]::after { content: " (" attr(href) ")"; font-size: var(--ds-text-sm); overflow-wrap: anywhere; }
 }
 

@@ -64,11 +64,11 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Page head | `ds-page-head` > `ds-page-head-title` (the h1), `ds-page-head-lede`; actions as a second child | One h1 per page. |
 | Stack, cluster | `ds-stack` (`--tight`, `--loose`); `ds-cluster` (`--between`, `--end`) | Stack: vertical gaps. Cluster: wrapping row of buttons or tags. |
 | Grid | `ds-grid` (`--sm`, `--lg`, `--cols-2`, `--cols-3`) | Auto-fill columns. Keep source order equal to reading order. |
-| Stat tile | `ds-stat` > `ds-stat-label`, `ds-stat-value`, `ds-stat-delta` (`--up` / `--down` / `--flat`) | Put tiles in `ds-grid ds-grid--sm`. The delta always has a sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" / "down" for screen readers. |
+| Stat tile | `ds-stat` > `ds-stat-label`, `ds-stat-value`, `ds-stat-delta` (`--up` / `--down` / `--flat`) | Put tiles in `ds-grid ds-grid--sm`. The value steps down in a narrow tile; shorten numbers past 7 digits ("1.2 bn"). The delta always has a sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" / "down" for screen readers. |
 | Progress, meter | `ds-progress` on `<progress>`; `ds-meter` on `<meter>` | A `<label>` and the value in visible text beside the bar. Meter: set `low`, `high`, `optimum`. Neutral fill: not cobalt. |
 | Chart frame | `ds-figure` > `ds-figure-caption`, an `<svg>`, `ds-legend`, a table in `<details>`; marks use `ds-series-1`…`6` with `currentColor`; SVG parts `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis` | Draw charts as inline SVG, no library. SVG: `role="img"` and `aria-label` with the headline. Name every series in the legend and show values or a table. One axis, never two. Colours in order: `--ds-chart-1`…`6`; magnitude `--ds-chart-seq-1`…`5`; diverging `--ds-chart-div-1`…`7`. 7th series: fold into "Other". |
 | Hidden text | `ds-visually-hidden` | Words only a screen reader hears. |
-| Form | `ds-form` | Caps the form at 32rem; put buttons in a `ds-cluster`. Printing is handled for you (`@media print`). |
+| Form | `ds-form` | Caps the form at 32rem; put buttons in a `ds-cluster`. Printing is handled for you (`@media print`): always light, and chart data tables in a closed `<details>` print too (older browsers: open them in a `beforeprint` script). |
 
 ## 5. Patterns
 

@@ -201,7 +201,8 @@
   --ds-chart-div-6: #59a0f9;
   --ds-chart-div-7: #2971c6;
 }
-@media (prefers-color-scheme: dark) {
+/* Dark is for screens only: paper always gets the light tokens. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
     --ds-color-bg: var(--ds-neutral-950);
@@ -245,47 +246,49 @@
     --ds-chart-div-7: #5fa7ff;
   }
 }
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --ds-color-bg: var(--ds-neutral-950);
-  --ds-color-surface: var(--ds-neutral-900);
-  --ds-color-surface-sunken: var(--ds-neutral-975);
-  --ds-color-text: var(--ds-neutral-50);
-  --ds-color-text-muted: var(--ds-neutral-300);
-  --ds-color-border-subtle: var(--ds-neutral-800);
-  --ds-color-border: var(--ds-neutral-500);
-  --ds-color-accent: var(--ds-accent-300);
-  --ds-color-accent-hover: var(--ds-accent-200);
-  --ds-color-on-accent: var(--ds-neutral-950);
-  --ds-color-accent-soft: var(--ds-accent-900);
-  --ds-color-accent-soft-text: var(--ds-accent-200);
-  --ds-color-focus: var(--ds-accent-300);
-  --ds-color-success: var(--ds-green-300);
-  --ds-color-success-soft: var(--ds-green-900);
-  --ds-color-warning: var(--ds-amber-300);
-  --ds-color-warning-soft: var(--ds-amber-900);
-  --ds-color-danger: var(--ds-red-300);
-  --ds-color-danger-hover: var(--ds-red-200);
-  --ds-color-on-danger: var(--ds-neutral-950);
-  --ds-color-danger-soft: var(--ds-red-900);
-  --ds-chart-1: #217fd0;
-  --ds-chart-2: #c15920;
-  --ds-chart-3: #358ee1;
-  --ds-chart-4: #d26832;
-  --ds-chart-5: #48a0f4;
-  --ds-chart-6: #e57945;
-  --ds-chart-seq-1: #1757ac;
-  --ds-chart-seq-2: #2370cd;
-  --ds-chart-seq-3: #338ced;
-  --ds-chart-seq-4: #6aabf1;
-  --ds-chart-seq-5: #9dc8f7;
-  --ds-chart-div-1: #fd736d;
-  --ds-chart-div-2: #d24c49;
-  --ds-chart-div-3: #a92227;
-  --ds-chart-div-4: #4a463f;
-  --ds-chart-div-5: #0e5caf;
-  --ds-chart-div-6: #3a81d7;
-  --ds-chart-div-7: #5fa7ff;
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --ds-color-bg: var(--ds-neutral-950);
+    --ds-color-surface: var(--ds-neutral-900);
+    --ds-color-surface-sunken: var(--ds-neutral-975);
+    --ds-color-text: var(--ds-neutral-50);
+    --ds-color-text-muted: var(--ds-neutral-300);
+    --ds-color-border-subtle: var(--ds-neutral-800);
+    --ds-color-border: var(--ds-neutral-500);
+    --ds-color-accent: var(--ds-accent-300);
+    --ds-color-accent-hover: var(--ds-accent-200);
+    --ds-color-on-accent: var(--ds-neutral-950);
+    --ds-color-accent-soft: var(--ds-accent-900);
+    --ds-color-accent-soft-text: var(--ds-accent-200);
+    --ds-color-focus: var(--ds-accent-300);
+    --ds-color-success: var(--ds-green-300);
+    --ds-color-success-soft: var(--ds-green-900);
+    --ds-color-warning: var(--ds-amber-300);
+    --ds-color-warning-soft: var(--ds-amber-900);
+    --ds-color-danger: var(--ds-red-300);
+    --ds-color-danger-hover: var(--ds-red-200);
+    --ds-color-on-danger: var(--ds-neutral-950);
+    --ds-color-danger-soft: var(--ds-red-900);
+    --ds-chart-1: #217fd0;
+    --ds-chart-2: #c15920;
+    --ds-chart-3: #358ee1;
+    --ds-chart-4: #d26832;
+    --ds-chart-5: #48a0f4;
+    --ds-chart-6: #e57945;
+    --ds-chart-seq-1: #1757ac;
+    --ds-chart-seq-2: #2370cd;
+    --ds-chart-seq-3: #338ced;
+    --ds-chart-seq-4: #6aabf1;
+    --ds-chart-seq-5: #9dc8f7;
+    --ds-chart-div-1: #fd736d;
+    --ds-chart-div-2: #d24c49;
+    --ds-chart-div-3: #a92227;
+    --ds-chart-div-4: #4a463f;
+    --ds-chart-div-5: #0e5caf;
+    --ds-chart-div-6: #3a81d7;
+    --ds-chart-div-7: #5fa7ff;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -456,7 +459,7 @@
 .ds-callout-body > * + * { margin-top: var(--ds-space-1); }
 .ds-callout-title { font-weight: var(--ds-weight-semibold); }
 .ds-callout-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3) !important; }
-.ds-callout-close { margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-2)) 0 0; }
+.ds-callout-close { margin-block: calc(-1 * var(--ds-space-1)) 0; margin-inline: 0 calc(-1 * var(--ds-space-2)); }
 
 /* Picked: A – Outlined & tinted, with a coloured bar on the callout's leading side (round 4c, 2026-12-20).
    Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */
@@ -469,6 +472,8 @@
 	background: var(--_soft); border-radius: var(--ds-radius-sm);
 	box-shadow: inset 4px 0 0 var(--_edge); padding-inline-start: calc(var(--ds-space-4) + 4px);
 }
+/* A shadow has no logical side: in right-to-left text the bar moves to the right. */
+.ds-callout:dir(rtl) { box-shadow: inset -4px 0 0 var(--_edge); }
 .ds-callout-icon { color: var(--_ink); }
 /* Windows high contrast drops box-shadows: draw the callout bar as a border instead. */
 @media (forced-colors: active) {
@@ -485,9 +490,13 @@
 	padding: var(--ds-card-pad); border-radius: var(--ds-radius-lg);
 	background: var(--ds-color-surface); color: var(--ds-color-text);
 	border: 1px solid var(--ds-color-border-subtle);
+	/* The value steps down in a narrow tile. The intrinsic size keeps a tile outside a grid from collapsing. */
+	container: ds-stat / inline-size; contain-intrinsic-inline-size: 12rem;
 }
 .ds-stat-label { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); overflow-wrap: anywhere; }
 .ds-stat-value { margin: 0; font-family: var(--ds-font-heading); font-size: var(--ds-text-3xl); line-height: var(--ds-leading-3xl); font-weight: var(--ds-weight-semibold); overflow-wrap: anywhere; }
+/* A 7-digit number stays on one line at the narrowest grid tile (12rem). */
+@container ds-stat (max-width: 12rem) { .ds-stat-value { font-size: var(--ds-text-2xl); line-height: var(--ds-leading-2xl); } }
 .ds-stat-delta { margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
 .ds-stat-delta--up { color: var(--ds-color-success); }
 .ds-stat-delta--down { color: var(--ds-color-danger); }
@@ -518,7 +527,23 @@
 .ds-meter:-moz-meter-optimum::-moz-meter-bar { background: var(--ds-color-success); }
 .ds-meter:-moz-meter-sub-optimum::-moz-meter-bar { background: var(--ds-color-warning); }
 .ds-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: var(--ds-color-danger); }
-.ds-progress:indeterminate { background: linear-gradient(90deg, var(--ds-color-surface-sunken) 30%, var(--ds-color-border) 50%, var(--ds-color-surface-sunken) 70%); background-size: 200% 100%; animation: ds-shimmer 1.4s linear infinite; }
+/* No value yet: stripes over the whole track, so it never reads as 0%, also when motion is off. A light band moves over them. */
+.ds-progress:indeterminate {
+	background:
+		repeating-linear-gradient(135deg, var(--ds-color-text-muted) 0 var(--ds-space-1), var(--ds-color-surface-sunken) var(--ds-space-1) var(--ds-space-2));
+}
+/* The band exists only with motion: frozen, it would blank out part of the stripes. */
+@media (prefers-reduced-motion: no-preference) {
+	.ds-progress:indeterminate {
+		background:
+			linear-gradient(90deg, transparent 30%, var(--ds-color-surface-sunken) 50%, transparent 70%) 100% 0 / 200% 100%,
+			repeating-linear-gradient(135deg, var(--ds-color-text-muted) 0 var(--ds-space-1), var(--ds-color-surface-sunken) var(--ds-space-1) var(--ds-space-2));
+		animation: ds-shimmer 1.4s linear infinite;
+	}
+}
+/* The browser's own bar would cover the stripes. */
+.ds-progress:indeterminate::-webkit-progress-bar { background: transparent; }
+.ds-progress:indeterminate::-moz-progress-bar { background: transparent; }
 @media (forced-colors: active) {
 	.ds-progress::-webkit-progress-value, .ds-meter::-webkit-meter-optimum-value, .ds-meter::-webkit-meter-suboptimum-value, .ds-meter::-webkit-meter-even-less-good-value { background: Highlight; }
 	.ds-progress::-moz-progress-bar, .ds-meter::-moz-meter-bar { background: Highlight; }
@@ -742,6 +767,8 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 	.ds-table thead { display: table-header-group; }
 	h1, h2, h3 { break-after: avoid; }
 	.ds-tabpanel[hidden] { display: block; }
+	/* A chart's data table sits in a closed <details>: paper cannot be opened, so print it. */
+	.ds-figure details::details-content { content-visibility: visible; block-size: auto; }
 	.ds-shell a[href^="http"]::after { content: " (" attr(href) ")"; font-size: var(--ds-text-sm); overflow-wrap: anywhere; }
 }
 
@@ -817,7 +844,8 @@ body.ds { margin: 0; min-block-size: 100vh; }
 
 /* ── components/table.css ── */
 /* Table – layout shared by every variant */
-.ds-table-wrap { max-inline-size: 100%; overflow-x: auto; }
+/* position: relative keeps a .ds-visually-hidden label inside the scroll box; without it the whole page scrolls sideways. */
+.ds-table-wrap { position: relative; max-inline-size: 100%; overflow-x: auto; }
 .ds-table-wrap:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 .ds-table {
 	inline-size: 100%; border-collapse: separate; border-spacing: 0;

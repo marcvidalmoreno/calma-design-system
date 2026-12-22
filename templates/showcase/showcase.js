@@ -336,23 +336,6 @@
 	// The menu is placed once, under its button: close it when the page scrolls, so it never floats away from the row.
 	window.addEventListener('scroll', function () { $$('.sc-menu:popover-open').forEach(function (m) { m.hidePopover(); }); }, { passive: true });
 
-	// Print: open every closed <details> (chart data tables) so the printout carries the numbers; restore after.
-	// Workaround: Calma's print styles set a white page but keep dark-theme tokens, so cards print dark on white.
-	// Print in the light theme, then restore the reader's choice.
-	var opened = [];
-	var themeBeforePrint = null;
-	window.addEventListener('beforeprint', function () {
-		opened = $$('details:not([open])');
-		opened.forEach(function (d) { d.open = true; });
-		themeBeforePrint = document.documentElement.getAttribute('data-theme');
-		document.documentElement.setAttribute('data-theme', 'light');
-	});
-	window.addEventListener('afterprint', function () {
-		opened.forEach(function (d) { d.open = false; });
-		opened = [];
-		if (themeBeforePrint) document.documentElement.setAttribute('data-theme', themeBeforePrint);
-		else document.documentElement.removeAttribute('data-theme');
-	});
 	$$('[data-sc-print]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
 
 	// Retry demo (error state): the busy state, then the error stays, as a real retry might.

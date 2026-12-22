@@ -65,17 +65,20 @@ ${semanticDecls('light')}
   /* chart: series 1–6, sequential 1–5, diverging 1–7 (see tokens/chart.mjs) */
 ${chartDecls('light')}
 }
-@media (prefers-color-scheme: dark) {
+/* Dark is for screens only: paper always gets the light tokens. */
+@media screen and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
 ${semanticDecls('dark', '    ')}
 ${chartDecls('dark', '    ')}
   }
 }
-:root[data-theme='dark'] {
-  color-scheme: dark;
-${semanticDecls('dark')}
-${chartDecls('dark')}
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+${semanticDecls('dark', '    ')}
+${chartDecls('dark', '    ')}
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {

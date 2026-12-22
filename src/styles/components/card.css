@@ -48,7 +48,7 @@
 .ds-callout-body > * + * { margin-top: var(--ds-space-1); }
 .ds-callout-title { font-weight: var(--ds-weight-semibold); }
 .ds-callout-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3) !important; }
-.ds-callout-close { margin: calc(-1 * var(--ds-space-1)) calc(-1 * var(--ds-space-2)) 0 0; }
+.ds-callout-close { margin-block: calc(-1 * var(--ds-space-1)) 0; margin-inline: 0 calc(-1 * var(--ds-space-2)); }
 
 /* Picked: A – Outlined & tinted, with a coloured bar on the callout's leading side (round 4c, 2026-12-20).
    Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */
@@ -61,6 +61,8 @@
 	background: var(--_soft); border-radius: var(--ds-radius-sm);
 	box-shadow: inset 4px 0 0 var(--_edge); padding-inline-start: calc(var(--ds-space-4) + 4px);
 }
+/* A shadow has no logical side: in right-to-left text the bar moves to the right. */
+.ds-callout:dir(rtl) { box-shadow: inset -4px 0 0 var(--_edge); }
 .ds-callout-icon { color: var(--_ink); }
 /* Windows high contrast drops box-shadows: draw the callout bar as a border instead. */
 @media (forced-colors: active) {
