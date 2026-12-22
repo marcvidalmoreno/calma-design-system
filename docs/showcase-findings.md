@@ -5,7 +5,7 @@ Studies (`index.html`), Study detail (`study.html`), Participants (`participants
 It uses every `ds-` class and pushes each part to its edges. This file lists what broke and what was missing,
 ranked, so Marc can choose which become decision rounds.
 
-**Marc's decisions (2026-12-22):** fix B2, B3, B4, B5, B7 and B13 without a round (done, see "Round" column);
+**Marc's decisions (2026-12-22):** fix B2, B3, B4, B5, B7 and B13 without a round, then also B17–B19 (done, see "Round" column);
 then the rounds in the order below.
 
 How the showcase handles a problem:
@@ -35,14 +35,13 @@ the 4 pages at 1920/1280/768/375, light and dark).
 
 | Order | Theme | Entries |
 | --- | --- | --- |
-| Done | Fix pass | B2, B3, B4, B5, B7, B13 |
+| Done | Fix pass | B2, B3, B4, B5, B7, B13, B17, B18, B19 |
 | 1 | Charts | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
 | 2 | Overlays | P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
 | 3 | Wayfinding | B6 nav section state, P5 breadcrumbs, P4 pagination |
 | 4 | Data display | P3 sticky table header (with B8), P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment |
 | 5 | Layout | P11 sidebar layout, B9 project CSS and layers, B15 header at 375, B16 inline select |
 | 6 | Sortable list | P14 |
-| Not decided | Found after Marc's list | B17 `hidden` attribute, B18 error bar, B19 nav line in right-to-left |
 
 ## Breaks in existing parts
 
@@ -64,9 +63,9 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | B14 | study | The diverging midpoint (`--ds-chart-div-4`) is close to the surface colour, more so in dark: the "Neither" segment and its legend swatch almost disappear. | Low | A 1px edge on legend swatches and on the midpoint mark, or a midpoint one step darker. | Charts |
 | B15 | all pages at 375 | When the header folds, the actions (theme switch, user) drop to a second row under the brand and Menu, so the header is two rows tall. | Low | Move header actions into the opened menu below 46rem, or allow icon-only actions there. | Layout |
 | B16 | all pages | `.ds-select` is block-level and fills its box; a select in the header or a toolbar needs a project width class (`sc-theme`). | Low | An inline modifier, for example `ds-select--inline` (width from content). | Layout |
-| B17 | decision page | The `hidden` attribute does not hide `.ds-fieldset`, `.ds-check` or `.ds-field`: Calma sets `display` on them, which beats the browser's `[hidden]` rule. A question meant to stay hidden showed at once. | Medium | One rule in base: `.ds [hidden] { display: none; }`, with the print exception for tab panels kept. | Not decided |
-| B18 | decision page | `.ds-fieldset` draws the red error bar when a `ds-field-error` exists, also when that error has `hidden`. The bar stays after the error is solved. Pages must add and remove the element. | Medium | Match `.ds-field-error:not([hidden])`. | Not decided |
-| B19 | participants (side nav), folded header | The current-page line in `ds-sidenav` and the folded nav is a physical `inset 2px 0 0` shadow, so in `dir="rtl"` it stays on the left. Same cause as B3; read from the code, not tested. | Low | Same `:dir(rtl)` flip as the callout. | Not decided |
+| B17 | decision page | The `hidden` attribute does not hide `.ds-fieldset`, `.ds-check` or `.ds-field`: Calma sets `display` on them, which beats the browser's `[hidden]` rule. A question meant to stay hidden showed at once. | Medium | One rule in base: `.ds [hidden] { display: none; }`, with the print exception for tab panels kept. | Fixed 2026-12-22 |
+| B18 | decision page | `.ds-fieldset` draws the red error bar when a `ds-field-error` exists, also when that error has `hidden`. The bar stays after the error is solved. Pages must add and remove the element. | Medium | Match `.ds-field-error:not([hidden])`. | Fixed 2026-12-22 |
+| B19 | participants (side nav), folded header | The current-page line in `ds-sidenav` and the folded nav is a physical `inset 2px 0 0` shadow, so in `dir="rtl"` it stays on the left. Same cause as B3. | Low | Same `:dir(rtl)` flip as the callout. | Fixed 2026-12-22 |
 
 ## Prototypes – parts Calma does not have yet
 

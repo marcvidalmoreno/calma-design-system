@@ -58,6 +58,10 @@
 }
 
 /* Print: reports leave the screen clean. */
+/* The hidden attribute always hides: component display rules would beat the browser's own [hidden] rule.
+   Left out: "until-found" (find-in-page needs it) and tab panels (already hidden, and print shows them all). */
+.ds [hidden]:not([hidden="until-found"], .ds-tabpanel) { display: none; }
+
 @media print {
 	.ds { color-scheme: light; background: Canvas; color: CanvasText; }
 	.ds-header, .ds-sidenav, .ds-tablist, .ds-callout-close, .ds-btn, .ds-table-sort { display: none !important; }

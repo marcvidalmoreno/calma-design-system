@@ -48,17 +48,20 @@
 /* Picked: A – Underline, tweaked to A1 (round 4f, 2026-12-20): the current page is marked by a dark line and a grey fill, no cobalt. */
 .ds-header { background: var(--ds-color-surface); border-block-end: 1px solid var(--ds-color-border-subtle); }
 @container ds-header (min-width: 46.01rem) { .ds-header > .ds-nav { align-self: stretch; display: flex; } }
+/* The upright line of the side nav and the folded nav sits at the reading start: right in right-to-left text. */
+.ds-nav-link { --_line: 2px; }
+.ds-nav-link:dir(rtl) { --_line: -2px; }
 .ds-header .ds-nav-link { min-block-size: 3.5rem; block-size: 100%; border-radius: 0; box-shadow: inset 0 -2px 0 transparent; }
 @media (hover: hover) { .ds-header .ds-nav-link:hover { box-shadow: inset 0 -2px 0 var(--ds-color-border); } }
 .ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
 @container ds-header (max-width: 46rem) {
-	.ds-header .ds-nav-link { min-block-size: var(--ds-control-height-lg); box-shadow: inset 2px 0 0 transparent; }
-	@media (hover: hover) { .ds-header .ds-nav-link:hover { box-shadow: inset 2px 0 0 var(--ds-color-border); } }
-	.ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); }
+	.ds-header .ds-nav-link { min-block-size: var(--ds-control-height-lg); box-shadow: inset var(--_line) 0 0 transparent; }
+	@media (hover: hover) { .ds-header .ds-nav-link:hover { box-shadow: inset var(--_line) 0 0 var(--ds-color-border); } }
+	.ds-header .ds-nav-link[aria-current="page"] { box-shadow: inset var(--_line) 0 0 var(--ds-color-text); }
 }
-.ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset 2px 0 0 var(--ds-color-border-subtle); }
-@media (hover: hover) { .ds-sidenav .ds-nav-link:hover { box-shadow: inset 2px 0 0 var(--ds-color-border); } }
-.ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset 2px 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+.ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset var(--_line) 0 0 var(--ds-color-border-subtle); }
+@media (hover: hover) { .ds-sidenav .ds-nav-link:hover { box-shadow: inset var(--_line) 0 0 var(--ds-color-border); } }
+.ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset var(--_line) 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
 /* Windows high contrast drops box-shadows and fills: mark the current page with an underline instead. */
 @media (forced-colors: active) {
 	.ds-nav-link[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
