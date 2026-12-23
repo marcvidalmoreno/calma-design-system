@@ -1,6 +1,6 @@
 ---
 title: Tag and badge
-description: Soft pills for status, filter chips that fill when on, count badges.
+description: Low status labels in a soft tint, filter chips that fill when on, count badges.
 sidebar:
   order: 5
 ---
@@ -8,9 +8,10 @@ import Live from '../../../components/docs/Live.astro';
 import DoDont from '../../../components/docs/DoDont.astro';
 import TagDemo from '../../../components/round4/TagDemo.astro';
 
-**Tags** label things. A soft tint is sorted by the eye before the word is read (pre-attentive colour), and the round
-pill shape keeps a tag apart from the 4px-cornered buttons, so a label is not mistaken for an action. **Filter chips**
-are the exception: they are buttons, and when on they fill solid cobalt – the strongest "this filter is active" signal,
+**Tags** label things. A soft tint is sorted by the eye before the word is read (pre-attentive colour). A tag
+you only read is a low rectangle (20px, 4px corners), so it fits in a line of text without pushing the lines apart.
+What you can click is taller. **Filter chips** are buttons: 24px with an edge and the button's corners, and when on they
+fill solid cobalt – the strongest "this filter is active" signal,
 the same fill as the one primary action. **Badges** count things on a button or tab.
 
 <Live group="tag"><TagDemo /></Live>
@@ -50,7 +51,7 @@ the same fill as the one primary action. **Badges** count things on a button or 
 
 ## Accessibility
 
-- Filter chips are 24px high, the WCAG 2.5.8 minimum target; on touch-first screens leave space between them.
-- The remove button (✕) is 24px square, the WCAG 2.5.8 minimum.
+- Filter chips are 24px high, the WCAG 2.5.8 minimum target; tags you only read are 20px, because they are not targets. On touch-first screens leave space between them.
+- The remove button (✕) is 24px square, the WCAG 2.5.8 minimum, so a removable tag is 24px high too.
 - In Windows high contrast every tag gets an edge, an "on" chip fills with the system highlight colour, and a dot badge stays visible.
 - A count read alone is ambiguous: if the button text does not explain it, add context ("3 unread").

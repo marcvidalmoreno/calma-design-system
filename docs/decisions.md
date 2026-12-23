@@ -146,7 +146,7 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   shape keeps tags apart from the 4px-cornered buttons, so a label is not mistaken for an action. A chip that fills solid
   cobalt when on gives the strongest possible "this filter is active" signal, the same fill as the one primary action.
   Trade-off: colour carries the sorting, so the tag text must always name the status (never colour alone).
-- **Active in:** `src/styles/components/tag.css`.
+- **Active in:** `src/styles/components/tag.css`. Shape changed on 2026-12-23: see "Compact tags".
 
 ## Round 4f – header and navigation
 
@@ -239,3 +239,22 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   print (they were missing on paper); steps keep their colour in forced-colours mode.
 - **Active in:** `src/scripts/calma-charts.js`, `src/styles/components/data.css`, `tokens/chart.mjs`.
 - **Undo:** revert the "Charts round" build commit.
+
+## Compact tags – lower, more rectangular tags
+
+- **Date:** 2026-12-23. Sample page: `~/Claude/pages/2026-12-23-calma-compact-tags.html` (outside the repo).
+- **Why:** Marc disliked the pills on a real page: "could they have less heigth and be more rectangular (not loosing the
+  border-radius)". Read-only tags measured 31px, not the intended 24px: padding and border were added on top of the
+  minimum height. In 16px text they pushed the lines from 25.6px to as much as 31px apart.
+- **Options (all with 4px corners):** A – Low (20px, regular weight; the recommendation), B – Lowest (18px, tighter sides,
+  regular weight), C – Low and firmer (20px, medium weight).
+- **Pick (Marc, 2026-12-23):** "C – Low and firmer" (no tweak and no reason given). It replaces the shape of 4e's
+  "A – Soft pills"; the colours stay.
+- **Came with it:** filter chips and removable tags are 24px (WCAG 2.5.8); filter chips take the button's 6px corners.
+- **Why it holds up:** the tag fits inside a line of text, so lines keep an even rhythm, and table rows with a tag drop from
+  48px to 38.5px. Medium weight keeps small coloured text firm, in dark mode too. Height and edge now say "you can click
+  this", instead of roundness. Trade-off: the highlight tag (`--accent`) also has an edge, so it sits closer to a filter
+  chip than before; only its height and corners tell them apart.
+- **Unchanged:** `.ds-badge` stays a round count bubble; next to rectangular tags it reads as a different thing.
+- **Active in:** `src/styles/components/tag.css`.
+- **Undo:** revert the "Compact tags" commit, then run `npm run tokens`.
