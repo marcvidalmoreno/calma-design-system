@@ -28,6 +28,7 @@
   --ds-chart-4: #cd632d;
   --ds-chart-5: #5fb6ff;
   --ds-chart-6: #ff925e;
+  --ds-chart-other: var(--ds-color-border);
   --ds-chart-seq-1: #b6d5f8;
   --ds-chart-seq-2: #84b9f3;
   --ds-chart-seq-3: #519ced;
@@ -36,7 +37,7 @@
   --ds-chart-div-1: #c13c3b;
   --ds-chart-div-2: #f66d67;
   --ds-chart-div-3: #ff9a91;
-  --ds-chart-div-4: #e4e0da;
+  --ds-chart-div-4: var(--ds-neutral-300);
   --ds-chart-div-5: #85ceff;
   --ds-chart-div-6: #59a0f9;
   --ds-chart-div-7: #2971c6;
@@ -70,6 +71,7 @@
   --ds-chart-4: #d26832;
   --ds-chart-5: #48a0f4;
   --ds-chart-6: #e57945;
+  --ds-chart-other: var(--ds-color-border);
   --ds-chart-seq-1: #1757ac;
   --ds-chart-seq-2: #2370cd;
   --ds-chart-seq-3: #338ced;
@@ -78,7 +80,7 @@
   --ds-chart-div-1: #fd736d;
   --ds-chart-div-2: #d24c49;
   --ds-chart-div-3: #a92227;
-  --ds-chart-div-4: #4a463f;
+  --ds-chart-div-4: color-mix(in oklab, var(--ds-neutral-600), var(--ds-neutral-700));
   --ds-chart-div-5: #0e5caf;
   --ds-chart-div-6: #3a81d7;
   --ds-chart-div-7: #5fa7ff;
@@ -604,6 +606,7 @@
 .ds-legend > li { color: var(--ds-color-text-muted); }
 .ds-div-4:not(li) { box-shadow: inset 0 0 0 1px var(--ds-color-border); stroke: var(--ds-color-border); stroke-width: 1; }
 .ds-legend > .ds-div-4::before { box-shadow: inset 0 0 0 1px var(--ds-color-border); }
+.ds-div-4 { --ds-chart-div-4: light-dark(#e4e0da, #4a463f); } /* the midpoint before the pick; the token is 4B now */
 
 }
 .r4[data-v='chart-mid-B'] {
@@ -659,6 +662,7 @@
 .ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
 .ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
 .ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-div-4 { --ds-chart-div-4: light-dark(#e4e0da, #4a463f); } /* the midpoint before the pick; the token is 4B now */
 
 }
 .r4[data-v='chart-other-A'] {

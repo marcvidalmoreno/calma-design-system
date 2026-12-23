@@ -1,6 +1,7 @@
 # Using Calma in another project
 
 Calma is one CSS file: `public/design-system.css`. It holds the tokens, the base styles and every component.
+Pages with charts also need one small script: `public/calma-charts.js`.
 This guide tells another project, or Claude working in it, how to use the file. Live docs: the `/foundations/` and
 `/components/` pages of this site. Working example: [`templates/starter.html`](templates/starter.html).
 
@@ -9,7 +10,8 @@ This guide tells another project, or Claude working in it, how to use the file. 
 1. Copy `public/design-system.css` and the `public/fonts/` folder into the project. Keep `fonts/` next to the CSS file.
 2. Link the file in the page `<head>`: `<link rel="stylesheet" href="design-system.css">`.
 3. Put `class="ds"` on `<body>`. Base styles apply only inside `.ds`.
-4. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
+4. If the page has charts, copy `public/calma-charts.js` next to the CSS and add `<script src="calma-charts.js"></script>` before your chart code.
+5. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
 
 The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.
 Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
@@ -38,7 +40,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Type | `--ds-font-sans`, `-heading`, `-mono`; `--ds-text-{xs,sm,base,lg,xl,2xl,3xl}` with `--ds-leading-*`; `--ds-weight-{regular,medium,semibold,bold}` |
 | Space | `--ds-space-{1,2,3,4,5,6,8,10,12,16}` (4px steps: `space-4` = 16px) |
 | Shape | `--ds-radius-{sm,md,lg,full}`, `--ds-shadow-{1,2,3}`, `--ds-control-height` (32px), `--ds-control-height-lg` (44px), `--ds-card-pad` |
-| Chart | `--ds-chart-{1..6}` (series, in order), `--ds-chart-seq-{1..5}` (magnitude), `--ds-chart-div-{1..7}` (diverging, 4 = midpoint). Data only, never actions. |
+| Chart | `--ds-chart-{1..6}` (series, in order), `--ds-chart-other`, `--ds-chart-seq-{1..5}` (magnitude), `--ds-chart-div-{1..7}` (diverging, 4 = midpoint). Data only, never actions. |
 | Motion | `--ds-duration-{fast,base,slow}`, `--ds-ease-{standard,enter,exit}`. Reduced motion sets durations to 0. |
 
 ## 4. Components
@@ -66,7 +68,8 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Grid | `ds-grid` (`--sm`, `--lg`, `--cols-2`, `--cols-3`) | Auto-fill columns. Keep source order equal to reading order. |
 | Stat tile | `ds-stat` > `ds-stat-label`, `ds-stat-value`, `ds-stat-delta` (`--up` / `--down` / `--flat`) | Put tiles in `ds-grid ds-grid--sm`. The value steps down in a narrow tile; shorten numbers past 7 digits ("1.2 bn"). The delta always has a sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" / "down" for screen readers. |
 | Progress, meter | `ds-progress` on `<progress>`; `ds-meter` on `<meter>` | A `<label>` and the value in visible text beside the bar. Meter: set `low`, `high`, `optimum`. Neutral fill: not cobalt. |
-| Chart frame | `ds-figure` > `ds-figure-caption`, an `<svg>`, `ds-legend`, a table in `<details>`; marks use `ds-series-1`…`6` with `currentColor`; SVG parts `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis` | Draw charts as inline SVG, no library. SVG: `role="img"` and `aria-label` with the headline. Name every series in the legend and show values or a table. One axis, never two. Colours in order: `--ds-chart-1`…`6`; magnitude `--ds-chart-seq-1`…`5`; diverging `--ds-chart-div-1`…`7`. 7th series: fold into "Other". |
+| Chart frame | `ds-figure` > `ds-figure-caption`, an empty `<div class="ds-chart" id="…">`, `ds-legend`, a table in `<details>`; marks use `ds-series-1`…`6`, `ds-series-other`, `ds-seq-1`…`5` or `ds-div-1`…`7` with `currentColor`; SVG parts `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis` | Draw with `calmaChart('#id', function (w, t) { return '<svg viewBox="0 0 ' + w + ' …">…</svg>'; })`, no library: `w` is the real width and `t` the text size, both in px, and it runs again at every new width. Build all sizes from `w` and `t`. SVG text does not wrap: put a long name on its own line above the bar. Escape names users typed. SVG: `role="img"` and `aria-label` with the headline. Name every series in the legend and show values or a table. One axis, never two. Colours in order: `--ds-chart-1`…`6`; magnitude `--ds-chart-seq-1`…`5`; diverging `--ds-chart-div-1`…`7`. 7th series: fold into "Other" (`ds-series-other`). |
+| Scale legend | `ds-scale` > a word, `<ol class="ds-scale-steps" aria-hidden="true">` with `<li class="ds-seq-N"><span class="ds-scale-value">15</span></li>` per step, a word | For steps of "how much" (heatmap, map) or gained and lost. The value is where the step starts. Write "the stronger the colour, the more", never "darker is more": in dark mode the strongest step is the lightest. |
 | Hidden text | `ds-visually-hidden` | Words only a screen reader hears. |
 | Form | `ds-form` | Caps the form at 32rem; put buttons in a `ds-cluster`. Printing is handled for you (`@media print`): always light, and chart data tables in a closed `<details>` print too (older browsers: open them in a `beforeprint` script). |
 

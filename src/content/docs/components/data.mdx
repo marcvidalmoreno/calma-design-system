@@ -7,8 +7,9 @@ sidebar:
 import DataDemo from '../../../components/docs/DataDemo.astro';
 
 Reports and dashboards kept re-inventing the same four things: a big number with a change, a bar that fills, chart
-colours and a frame around a chart. Calma names them. It draws **no charts**: Claude writes each chart as inline SVG, so a
-one-file page stays light, and Calma holds only the palette and the frame.
+colours and a frame around a chart. Calma names them. It draws **no charts**: Claude writes a small function per chart that
+returns an SVG, and Calma holds the palette, the frame and one script, `calma-charts.js`, that calls the function at the
+real width.
 
 <DataDemo />
 
@@ -20,9 +21,14 @@ one-file page stays light, and Calma holds only the palette and the frame.
 | `ds-stat-delta--up` / `--down` / `--flat` | Colour (success, danger, muted) plus a ▲ ▼ ● glyph. Always write the sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" or "down" for screen readers. |
 | `ds-progress` | On `<progress>`. Known task progress. Neutral ink fill, never cobalt: cobalt means "you can act". |
 | `ds-meter` | On `<meter>`. A value in a range (storage used). `low`, `high` and `optimum` set green, amber or red. |
-| `ds-figure` | A `<figure>` around one chart: `ds-figure-caption` (a `<strong>` title, then one line), the `<svg>`, a `ds-legend`, then a table in `<details>`. |
+| `ds-figure` | A `<figure>` around one chart: `ds-figure-caption` (a `<strong>` title, then one line), an empty `ds-chart`, a `ds-legend`, then a table in `<details>`. |
+| `ds-chart` | The empty box `calma-charts.js` draws in, and draws again when its width changes. 1 SVG unit is 1px, so text keeps its size on every screen. Not wider than 40rem. |
 | `ds-legend` | A list of series names with a colour swatch. Put `ds-series-N` on each `<li>`. |
 | `ds-series-1` … `-6` | On an SVG mark (with `fill="currentColor"` or `stroke="currentColor"`) or a legend item. |
+| `ds-series-other` | The 7th and later series, folded into one grey. |
+| `ds-seq-1` … `-5` | Steps for “how much” (5 = most). On an SVG mark or a legend item, like a series. |
+| `ds-div-1` … `-7` | Steps for two directions (4 = the midpoint). |
+| `ds-scale` | Legend for steps: a word, `ol.ds-scale-steps` with one `li.ds-seq-N` per step (`ds-scale-value` holds the value where the step starts), a word. |
 | `ds-chart-text`, `-grid`, `-axis` | SVG parts: tick and value labels, gridlines, the baseline. |
 | `ds-visually-hidden` | Text only a screen reader hears. |
 
@@ -31,6 +37,7 @@ one-file page stays light, and Calma holds only the palette and the frame.
 | Token | Use |
 | --- | --- |
 | `--ds-chart-1` … `-6` | Categorical series, in this order: deep blue, deep orange, mid blue, mid orange, light blue, light orange (two hues, three lightness levels, alternating). Never skip or cycle; a 7th series is folded into "Other" or faceted. |
+| `--ds-chart-other` | “Other”: a mid grey, 3:1 or more on every surface in both themes. |
 | `--ds-chart-seq-1` … `-5` | One-hue magnitude, least to most (heatmaps, maps). |
 | `--ds-chart-div-1` … `-7` | Diverging: 1 is the strongest negative (red), 4 the grey midpoint, 7 the strongest positive (blue). |
 
@@ -57,20 +64,50 @@ Chart colours name data, never actions. None of them is cobalt, and a chart mark
 
 <figure class="ds-figure" aria-labelledby="cap">
   <figcaption class="ds-figure-caption" id="cap"><strong>Sessions per quarter</strong>Interviews grew every quarter.</figcaption>
-  <svg viewBox="0 0 360 210" role="img" aria-label="Bars. Q1 40, Q2 55. Full values in the table.">
-    <line class="ds-chart-axis" x1="40" x2="350" y1="180" y2="180"></line>
-    <rect class="ds-series-1" fill="currentColor" x="52" y="116" width="22" height="64" rx="4"></rect>
-    <text class="ds-chart-text" x="63" y="196" text-anchor="middle">Q1</text>
-  </svg>
+  <div class="ds-chart" id="sessions"></div>
+  <noscript><p class="ds-figure-caption">The chart needs JavaScript. The numbers are in the table below.</p></noscript>
   <ul class="ds-legend"><li class="ds-series-1">Interviews</li></ul>
   <details><summary>View as table</summary> <!-- ds-table-wrap > table.ds-table --> </details>
 </figure>
+
+<div class="ds-scale">
+  <span>Fewer</span>
+  <ol class="ds-scale-steps" aria-hidden="true">
+    <li class="ds-seq-1"><span class="ds-scale-value">0</span></li>
+    <li class="ds-seq-2"><span class="ds-scale-value">15</span></li>
+    <!-- … to ds-seq-5 -->
+  </ol>
+  <span>More</span>
+</div>
 ```
+
+## Script
+
+```html
+<script src="calma-charts.js"></script>
+<script>
+  // w = the box in px, t = the chart text size in px. Build every size from them.
+  calmaChart('#sessions', function (w, t) {
+    var k = (w - 3 * t) / 100;
+    return '<svg viewBox="0 0 ' + w + ' ' + 3 * t + '" role="img" aria-label="Q1: 40 sessions.">' +
+      '<text class="ds-chart-text" x="0" y="' + t + '">Q1</text>' +
+      '<rect class="ds-series-1" fill="currentColor" x="0" y="' + 1.5 * t + '" width="' + 40 * k + '" height="' + t + '"/>' +
+      '<text class="ds-chart-text" x="' + (40 * k + 0.5 * t) + '" y="' + 2.35 * t + '">40</text></svg>';
+  });
+</script>
+```
+
+The function runs again at every new width, so it can also choose: fewer axis labels or shorter names on a phone. SVG text
+does not wrap: give a long name its own line above the bar. The string goes in as HTML, so escape names that users typed.
+Before printing, every chart is drawn at full size, also in hidden tabs. Without the script the box stays empty; the
+`<noscript>` line and the table cover that.
 
 ## Usage
 
 - **Pick the form first.** One number: a stat tile. Magnitude: bars from zero. Change over time: a line. If a table says it faster, use a table.
 - **One axis.** Never two y-scales. Two measures of different scale are two charts.
+- **Say “the stronger the colour, the more”.** Never “darker is more”: in dark mode the strongest step is the lightest one.
+- **Steps get a scale legend, series get a legend.** An agreement scale has named answers, so it keeps `ds-legend` with `ds-div-N`.
 - **Keep the order.** A series keeps its colour when others are filtered out.
 - **Text wears text tokens.** Values and legend names are in muted or full text ink, never the series colour.
 - **Delta needs a word or sign.** Up is not always good: colour follows good or bad only when you write "up" or "down" too.
@@ -80,5 +117,5 @@ Chart colours name data, never actions. None of them is cobalt, and a chart mark
 
 - Each chart is a `<figure>` with a caption. The SVG has `role="img"` and an `aria-label` that states the headline; the full data is in a table in `<details>`.
 - `<progress>` and `<meter>` need a `<label>` and a visible value in text.
-- In forced colours the legend swatches use text colour and bars use `Highlight`; keep direct labels so identity survives.
+- In forced colours the legend swatches use text colour and bars use `Highlight`; keep direct labels so identity survives. Steps (`ds-seq-N`, `ds-div-N`) keep their colours there, because the colour is the data.
 - Charts with more than 4 series: fold the small ones into "Other" instead of adding colours.

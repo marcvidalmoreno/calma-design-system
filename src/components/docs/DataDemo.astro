@@ -4,7 +4,6 @@
 const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
 const a = [40, 55, 62, 78];
 const b = [30, 38, 52, 60];
-const x0 = 40, base = 180, scale = 1.6, groupW = 70;
 ---
 <div class="ds ds-stack ds-stack--loose not-content docs-data-demo">
 	<div class="ds-grid ds-grid--sm">
@@ -38,19 +37,7 @@ const x0 = 40, base = 180, scale = 1.6, groupW = 70;
 
 	<figure class="ds-figure" aria-labelledby="dd-cap">
 		<figcaption class="ds-figure-caption" id="dd-cap"><strong>Sessions per quarter, thousands</strong>Interviews grew every quarter; surveys followed.</figcaption>
-		<svg viewBox="0 0 360 210" role="img" aria-label="Clustered bars. Interviews: 40, 55, 62, 78. Surveys: 30, 38, 52, 60. Full values in the table below.">
-			<line class="ds-chart-grid" x1={x0} x2="350" y1={base - 80 * scale} y2={base - 80 * scale}></line>
-			<line class="ds-chart-axis" x1={x0} x2="350" y1={base} y2={base}></line>
-			{quarters.map((q, i) => (
-				<g>
-					<rect class="ds-series-1" fill="currentColor" x={x0 + 12 + i * groupW} y={base - a[i] * scale} width="22" height={a[i] * scale} rx="4"></rect>
-					<rect class="ds-series-2" fill="currentColor" x={x0 + 12 + i * groupW + 24} y={base - b[i] * scale} width="22" height={b[i] * scale} rx="4"></rect>
-					<text class="ds-chart-text" x={x0 + 12 + i * groupW + 23} y={base + 16} text-anchor="middle">{q}</text>
-					<text class="ds-chart-text" x={x0 + 12 + i * groupW + 11} y={base - a[i] * scale - 4} text-anchor="middle">{a[i]}</text>
-					<text class="ds-chart-text" x={x0 + 12 + i * groupW + 35} y={base - b[i] * scale - 4} text-anchor="middle">{b[i]}</text>
-				</g>
-			))}
-		</svg>
+		<div class="ds-chart" id="dd-chart"></div>
 		<ul class="ds-legend" aria-label="Legend">
 			<li class="ds-series-1">Interviews</li>
 			<li class="ds-series-2">Surveys</li>
@@ -66,7 +53,26 @@ const x0 = 40, base = 180, scale = 1.6, groupW = 70;
 			</div>
 		</details>
 	</figure>
+
+	<figure class="ds-figure" aria-labelledby="dd-scale-cap">
+		<figcaption class="ds-figure-caption" id="dd-scale-cap"><strong>Scale legend</strong>For steps instead of series. The stronger the colour, the more.</figcaption>
+		<div class="ds-scale"><span>Fewer</span><ol class="ds-scale-steps" aria-hidden="true">{[0, 15, 25, 35, 50].map((v, i) => <li class={`ds-seq-${i + 1}`}><span class="ds-scale-value">{v}</span></li>)}</ol><span>More</span></div>
+		<div class="ds-scale"><span>Lost</span><ol class="ds-scale-steps" aria-hidden="true">{['−30', '−20', '−10', '0', '+10', '+20', '+30'].map((v, i) => <li class={`ds-div-${i + 1}`}><span class="ds-scale-value">{v}</span></li>)}</ol><span>Gained</span></div>
+	</figure>
 </div>
+
+<script is:inline src="/calma-charts.js"></script>
+<script is:inline define:vars={{ quarters, a, b }}>
+	calmaChart('#dd-chart', (w, t) => {
+		const x0 = 2 * t, base = 13 * t, k = 0.13 * t, group = (w - x0) / 4, bar = Math.min(2 * t, group / 3);
+		const text = (x, y, s) => `<text class="ds-chart-text" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
+		const mark = (n, x, v) => `<rect class="ds-series-${n}" fill="currentColor" x="${x}" y="${base - v * k}" width="${bar}" height="${v * k}" rx="2"/>` + text(x + bar / 2, base - v * k - 0.4 * t, v);
+		return `<svg viewBox="0 0 ${w} ${base + 1.6 * t}" role="img" aria-label="Clustered bars. Interviews: ${a.join(', ')}. Surveys: ${b.join(', ')}. Full values in the table below.">` +
+			`<path class="ds-chart-grid" d="M${x0} ${base - 80 * k}H${w}"/>` +
+			quarters.map((q, i) => { const mid = x0 + (i + 0.5) * group; return mark(1, mid - bar - 1, a[i]) + mark(2, mid + 1, b[i]) + text(mid, base + 1.4 * t, q); }).join('') +
+			`<path class="ds-chart-axis" d="M${x0} ${base}H${w}"/></svg>`;
+	});
+</script>
 
 <style is:global>
 	.docs-data-demo { background: transparent; margin-block: 1.5rem 2rem; }

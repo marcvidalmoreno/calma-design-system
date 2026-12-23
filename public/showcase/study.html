@@ -8,6 +8,8 @@
 	<link rel="stylesheet" href="../design-system.css">
 	<link rel="stylesheet" href="showcase.css">
 	<script src="showcase.js" defer></script>
+	<script src="../calma-charts.js" defer></script>
+	<script src="charts.js" defer></script>
 </head>
 <body class="ds">
 	<a class="ds-skip-link" href="#main">Skip to content</a>
@@ -147,25 +149,8 @@
 
 					<figure class="ds-figure" aria-labelledby="tasks-cap">
 						<figcaption class="ds-figure-caption" id="tasks-cap"><strong>Only 42% applied the promo code</strong>Share of the 12 participants who finished each task without help.</figcaption>
-						<svg viewBox="0 0 460 204" role="img" aria-label="Task completion: Find a product 92%, Add to basket 83%, Choose delivery 75%, Pay as a guest 67%, Apply a promo code 42%.">
-							<g class="ds-chart-grid"><path d="M100 0V180M200 0V180M300 0V180M400 0V180"/></g>
-							<g class="ds-series-1" fill="currentColor">
-								<rect x="0" y="18" width="368" height="12" rx="2"/>
-								<rect x="0" y="54" width="332" height="12" rx="2"/>
-								<rect x="0" y="90" width="300" height="12" rx="2"/>
-								<rect x="0" y="126" width="268" height="12" rx="2"/>
-								<rect x="0" y="162" width="168" height="12" rx="2"/>
-							</g>
-							<g class="ds-chart-text">
-								<text x="0" y="12">Find a product</text><text x="374" y="28">92%</text>
-								<text x="0" y="48">Add to basket</text><text x="338" y="64">83%</text>
-								<text x="0" y="84">Choose delivery</text><text x="306" y="100">75%</text>
-								<text x="0" y="120">Pay as a guest</text><text x="274" y="136">67%</text>
-								<text x="0" y="156">Apply a promo code</text><text x="174" y="172">42%</text>
-								<text x="0" y="200">0%</text><text x="200" y="200" text-anchor="middle">50%</text><text x="400" y="200" text-anchor="end">100%</text>
-							</g>
-							<path class="ds-chart-axis" d="M0 0V180H400"/>
-						</svg>
+						<div class="ds-chart" id="tasks-chart"></div>
+						<noscript><p class="ds-figure-caption">The chart needs JavaScript. The numbers are in the table below.</p></noscript>
 						<ul class="ds-legend"><li class="ds-series-1">Finished without help</li></ul>
 						<details>
 							<summary>Show the numbers</summary>
@@ -186,24 +171,11 @@
 					</figure>
 
 					<figure class="ds-figure" aria-labelledby="likert-cap">
-						<figcaption class="ds-figure-caption" id="likert-cap"><strong>The promo code field splits opinion most</strong>“How much do you agree?” after the session, 9 answers, as a share of each statement. <span class="sc-proto">Not in Calma yet · Diverging and sequential step classes</span></figcaption>
-						<svg viewBox="0 0 450 164" role="img" aria-label="Agreement with four statements. Checkout felt quick: 70% agree. I trusted the payment page: 70% agree. The promo code field was easy to find: 60% disagree. I would buy as a guest again: 60% agree.">
-							<g class="ds-chart-text">
-								<text x="0" y="12">Checkout felt quick</text>
-								<text x="0" y="52">I trusted the payment page</text>
-								<text x="0" y="92">The promo code field was easy to find</text>
-								<text x="0" y="132">I would buy as a guest again</text>
-							</g>
-							<path class="ds-chart-axis" d="M205 16V34M205 56V74M205 96V114M205 136V154"/>
-							<g fill="currentColor">
-								<rect class="sc-div-1" x="137.5" y="18" width="15" height="14"/><rect class="sc-div-2" x="152.5" y="18" width="30" height="14"/><rect class="sc-div-4" x="182.5" y="18" width="45" height="14"/><rect class="sc-div-6" x="227.5" y="18" width="120" height="14"/><rect class="sc-div-7" x="347.5" y="18" width="90" height="14"/>
-								<rect class="sc-div-1" x="145" y="58" width="9" height="14"/><rect class="sc-div-2" x="154" y="58" width="21" height="14"/><rect class="sc-div-4" x="175" y="58" width="60" height="14"/><rect class="sc-div-6" x="235" y="58" width="135" height="14"/><rect class="sc-div-7" x="370" y="58" width="75" height="14"/>
-								<rect class="sc-div-1" x="2.5" y="98" width="75" height="14"/><rect class="sc-div-2" x="77.5" y="98" width="105" height="14"/><rect class="sc-div-4" x="182.5" y="98" width="45" height="14"/><rect class="sc-div-6" x="227.5" y="98" width="45" height="14"/><rect class="sc-div-7" x="272.5" y="98" width="30" height="14"/>
-								<rect class="sc-div-1" x="115" y="138" width="24" height="14"/><rect class="sc-div-2" x="139" y="138" width="36" height="14"/><rect class="sc-div-4" x="175" y="138" width="60" height="14"/><rect class="sc-div-6" x="235" y="138" width="105" height="14"/><rect class="sc-div-7" x="340" y="138" width="75" height="14"/>
-							</g>
-						</svg>
+						<figcaption class="ds-figure-caption" id="likert-cap"><strong>The promo code field splits opinion most</strong>“How much do you agree?” after the session, 9 answers, as a share of each statement.</figcaption>
+						<div class="ds-chart" id="likert-chart"></div>
+						<noscript><p class="ds-figure-caption">The chart needs JavaScript. The numbers are in the table below.</p></noscript>
 						<ul class="ds-legend">
-							<li class="sc-div-1">Strongly disagree</li><li class="sc-div-2">Disagree</li><li class="sc-div-4">Neither</li><li class="sc-div-6">Agree</li><li class="sc-div-7">Strongly agree</li>
+							<li class="ds-div-1">Strongly disagree</li><li class="ds-div-2">Disagree</li><li class="ds-div-4">Neither</li><li class="ds-div-6">Agree</li><li class="ds-div-7">Strongly agree</li>
 						</ul>
 						<details>
 							<summary>Show the numbers</summary>

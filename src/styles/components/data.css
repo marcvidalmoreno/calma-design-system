@@ -1,5 +1,6 @@
 /* Data display: stat tile, progress, meter, chart frame, legend. Tokens only.
-   Calma holds the palette and the frame; Claude draws the chart as inline SVG with currentColor. */
+   Calma holds the palette and the frame; Claude draws the chart as SVG with currentColor,
+   at the width calma-charts.js gives it. */
 
 /* Stat tile: label, big value, optional delta. Put tiles in .ds-grid.ds-grid--sm. */
 .ds-stat {
@@ -28,6 +29,7 @@
 	-webkit-appearance: none; appearance: none; display: block; inline-size: 100%; block-size: var(--ds-space-2);
 	border: 1px solid var(--ds-color-border); border-radius: var(--ds-radius-full); overflow: hidden;
 	background: var(--ds-color-surface-sunken); color: var(--ds-color-text); box-sizing: content-box;
+	print-color-adjust: exact; /* the fill is a background: without this it is missing on paper */
 }
 .ds-progress::-webkit-progress-bar { background: var(--ds-color-surface-sunken); }
 .ds-progress::-webkit-progress-value { background: var(--ds-color-text); border-radius: var(--ds-radius-full); transition: inline-size var(--ds-duration-base) var(--ds-ease-standard); }
@@ -70,6 +72,10 @@
 .ds-figure { display: flex; flex-direction: column; gap: var(--ds-space-3); min-inline-size: 0; margin: 0; padding: var(--ds-card-pad); border-radius: var(--ds-radius-lg); background: var(--ds-color-surface); color: var(--ds-color-text); border: 1px solid var(--ds-color-border-subtle); }
 .ds-figure > * { margin: 0; min-inline-size: 0; }
 .ds-figure svg { display: block; inline-size: 100%; max-inline-size: 40rem; block-size: auto; overflow: visible; }
+/* The box calma-charts.js draws in, again at every new width: 1 SVG unit = 1px, so text keeps its size. */
+.ds-chart { max-inline-size: 40rem; }
+/* Keep the room until the first drawing, so the page does not jump. */
+@media (scripting: enabled) { .ds-chart:empty { min-block-size: 12rem; } }
 .ds-figure-caption { font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
 .ds-figure-caption strong { display: block; color: var(--ds-color-text); font-size: var(--ds-text-base); font-weight: var(--ds-weight-semibold); }
 .ds-figure details { font-size: var(--ds-text-sm); }
@@ -85,13 +91,40 @@
 .ds-series-4 { color: var(--ds-chart-4); --ds-series: var(--ds-chart-4); }
 .ds-series-5 { color: var(--ds-chart-5); --ds-series: var(--ds-chart-5); }
 .ds-series-6 { color: var(--ds-chart-6); --ds-series: var(--ds-chart-6); }
+/* The small series folded into one. */
+.ds-series-other { color: var(--ds-chart-other); --ds-series: var(--ds-chart-other); }
+/* Steps, used the same way: seq = how much (5 = most), div = two directions (4 = the midpoint). */
+.ds-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
+.ds-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
+.ds-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
+.ds-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
+.ds-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
+.ds-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
+.ds-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
+.ds-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
+.ds-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
+.ds-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
+.ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
+.ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
 
 /* Legend: swatch + name, in text ink. The swatch repeats the series colour; the name carries identity. */
 .ds-legend { display: flex; flex-wrap: wrap; gap: var(--ds-space-2) var(--ds-space-4); margin: 0; padding: 0; list-style: none; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
 .ds-legend > li { color: var(--ds-color-text-muted); display: inline-flex; align-items: center; gap: var(--ds-space-2); }
-.ds-legend > li::before { content: ""; flex: none; inline-size: var(--ds-space-3); block-size: var(--ds-space-3); border-radius: var(--ds-radius-sm); background: var(--ds-series, var(--ds-color-text-muted)); }
+.ds-legend > li::before { content: ""; flex: none; inline-size: var(--ds-space-3); block-size: var(--ds-space-3); border-radius: var(--ds-radius-sm); background: var(--ds-series, var(--ds-color-text-muted)); print-color-adjust: exact; }
+
+/* Scale legend for ds-seq-N or ds-div-N: a word at each end, the steps as one bar, under each step the value where it starts. */
+.ds-scale { display: grid; grid-template-columns: auto auto; justify-content: space-between; inline-size: fit-content; max-inline-size: 100%; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); line-height: 1; color: var(--ds-color-text-muted); }
+.ds-scale > :last-child { text-align: end; }
+.ds-scale-steps { grid-column: 1 / -1; grid-row: 2; display: flex; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
+.ds-scale-steps > li { display: grid; gap: var(--ds-space-1); inline-size: 2.25rem; min-inline-size: 0; margin: 0; }
+.ds-scale-steps > li::before { content: ""; block-size: var(--ds-space-3); background: var(--ds-series); print-color-adjust: exact; forced-color-adjust: none; }
+.ds-scale-value { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
+
 @media (forced-colors: active) {
 	.ds-legend > li::before { background: ButtonText; }
+	/* A step's colour is the data itself, so marks and swatches keep it. */
+	:is([class*="ds-seq-"], [class*="ds-div-"]):not(li) { forced-color-adjust: none; }
+	.ds-legend > li:is([class*="ds-seq-"], [class*="ds-div-"])::before { background: var(--ds-series); forced-color-adjust: none; }
 }
 
 /* Words for screen readers that the eye gets from a glyph or position ("up", "down"). */

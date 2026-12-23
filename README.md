@@ -15,13 +15,15 @@ means something.
 ## How it works
 
 The whole system is one CSS file: [`public/design-system.css`](public/design-system.css). It holds the tokens, the
-base styles and every component. This repo also holds the docs site (Astro + Starlight) that shows and explains it.
+base styles and every component. Pages with charts add one small script,
+[`public/calma-charts.js`](public/calma-charts.js). This repo also holds the docs site (Astro + Starlight) that shows and explains it.
 
 ## Use it in a project
 
 1. Copy `public/design-system.css` and the `public/fonts/` folder into the project, keeping them side by side.
 2. Link the CSS file in the `<head>`, then put `class="ds"` on `<body>`.
 3. For the Menu button or tabs, copy the small script at the end of [`templates/starter.html`](templates/starter.html).
+4. For charts, add `public/calma-charts.js` too.
 
 Dark mode follows the system. You can force a theme with `data-theme="light"` or `"dark"` on `<html>`.
 Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Working example page:

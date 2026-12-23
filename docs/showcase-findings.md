@@ -11,8 +11,8 @@ then the rounds in the order below.
 How the showcase handles a problem:
 
 - **Prototype** (`sc-` class in `templates/showcase/showcase.css`): a part Calma does not have. It carries a visible
-  "Not in Calma yet · <name>" label on its page. 13 prototypes, 14 labels (the description list is labelled on both
-  pages that use it). Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 4 + 4 + 1 + 5 = 14.
+  "Not in Calma yet · <name>" label on its page. 11 prototypes left, 12 labels (the description list is labelled on both
+  pages that use it). Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 4 + 4 + 0 + 4 = 12.
 - **Break** (B entries): an existing Calma part that fails under stress. Logged here. The workarounds the showcase
   carried for B2, B4 and B5 were removed when Calma was fixed.
 
@@ -36,7 +36,7 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | Order | Theme | Entries |
 | --- | --- | --- |
 | Done | Fix pass | B2, B3, B4, B5, B7, B13, B17, B18, B19 |
-| 1 | Charts | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
+| Done | Charts (2026-12-23) | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
 | 2 | Overlays | P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
 | 3 | Wayfinding | B6 nav section state, P5 breadcrumbs, P4 pagination |
 | 4 | Data display | P3 sticky table header (with B8), P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment |
@@ -47,7 +47,7 @@ the 4 pages at 1920/1280/768/375, light and dark).
 
 | # | Page | What broke | Severity | Proposed fix | Round |
 | --- | --- | --- | --- | --- | --- |
-| B1 | study, reports | `.ds-figure svg` scales to its box (`inline-size: 100%`, max 40rem), so `ds-chart-text` (xs) scales with it: about 17px at 1280, about 7px at 375. Axis labels become unreadable on phones. | High | Draw labels in HTML around the SVG (bar rows as a CSS grid with an SVG bar per row), or a documented rule: keep the viewBox at the rendered width and give `.ds-figure` a minimum width with sideways scroll. Decide in a round. | Charts |
+| B1 | study, reports | `.ds-figure svg` scales to its box (`inline-size: 100%`, max 40rem), so `ds-chart-text` (xs) scales with it: about 17px at 1280, about 7px at 375. Axis labels become unreadable on phones. | High | Draw labels in HTML around the SVG (bar rows as a CSS grid with an SVG bar per row), or a documented rule: keep the viewBox at the rendered width and give `.ds-figure` a minimum width with sideways scroll. Decide in a round. | Done 2026-12-23: `calma-charts.js` redraws each chart at its real width (1C) |
 | B2 | participants | `.ds-table-wrap` scrolls (`overflow-x: auto`) but is not positioned. A `.ds-visually-hidden` label in a header cell (`position: absolute`) escapes the scroll box and widened the page by 294px at 375 (axe reflow failure). Workaround: `sc-fix-contain`. | High | Add `position: relative` to `.ds-table-wrap`. | Fixed 2026-12-22 |
 | B3 | participants (RTL sample) | The callout bar is a physical `box-shadow: inset 4px 0 0`, so in `dir="rtl"` the bar stays on the left while the icon and padding mirror to the right. `.ds-callout-close` also uses a physical right margin. | Medium | Draw the bar with `border-inline-start` (or flip the shadow under `:dir(rtl)`); use `margin-inline-end` on the close button. | Fixed 2026-12-22 |
 | B4 | reports | Print sets a white page (`.ds { background: Canvas }`) but keeps dark-theme tokens, so with `data-theme="dark"` (or a dark system) cards, tiles and figures print dark on white. Measured: tile background `rgb(40, 38, 34)` in print. Workaround: `showcase.js` switches to light on `beforeprint`. | High | Emit the light semantic tokens inside `@media print` (build-css already has them). | Fixed 2026-12-22 |
@@ -56,11 +56,11 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | B7 | reports | `.ds-stat-value` has `overflow-wrap: anywhere`. At the minimum tile width (12rem) "1,204,388" breaks onto two lines in the middle of the number. | Medium | Never break inside a number (`overflow-wrap: normal`) and step the size down in a narrow tile (container query on `.ds-stat`). | Fixed 2026-12-22 |
 | B8 | index | No sticky table header is possible inside `.ds-table-wrap`: its `overflow-x: auto` makes it the scroll box, so `position: sticky` sticks to the wrap, not to the window. See P3. | Medium | See P3. | Data display |
 | B9 | study | Project CSS is unlayered and so beats every Calma rule, whatever the specificity. A showcase class that set `color` on a legend item recoloured the legend text, and axe failed it on contrast. Fixed in `showcase.css`. | Medium | One line in CLAUDE-USAGE: "Your CSS always wins over Calma. Do not set colour or size on Calma elements; add your own element inside." Or give the step classes (P13) to Calma so projects do not need to. | Layout |
-| B10 | reports | The sequential palette flips in dark mode (light = more, for contrast on dark). Caption copy such as "darker is more" is false in one theme; the showcase first had it wrong. | Low | CLAUDE-USAGE rule: describe magnitude as "stronger colour = more" and always show a Fewer–More scale (P13). | Charts |
+| B10 | reports | The sequential palette flips in dark mode (light = more, for contrast on dark). Caption copy such as "darker is more" is false in one theme; the showcase first had it wrong. | Low | CLAUDE-USAGE rule: describe magnitude as "stronger colour = more" and always show a Fewer–More scale (P13). | Done 2026-12-23: rule in CLAUDE-USAGE, `ds-scale` (2B) |
 | B11 | participants | Calma's guided fieldset turns every checkbox into a full tile. A filters panel with 6 options is very tall, and on a phone the table starts two screens down. | Medium | A compact modifier, for example `ds-fieldset--list`, for filters and settings lists. | Data display |
 | B12 | participants | Table cells are top-aligned. With a 32px avatar in the name cell, the text in the other cells sits higher than the name. | Low | Align cell text to the first line's baseline, or `vertical-align: middle` for rows with an avatar. | Data display |
 | B13 | study | An indeterminate `ds-progress` (no value) looks like an empty track at rest and fully empty with reduced motion; it reads as 0%. The showcase pairs it with text ("Waiting for the first"). | Low | A static striped fill for the indeterminate state, so it never depends on motion. | Fixed 2026-12-22 |
-| B14 | study | The diverging midpoint (`--ds-chart-div-4`) is close to the surface colour, more so in dark: the "Neither" segment and its legend swatch almost disappear. | Low | A 1px edge on legend swatches and on the midpoint mark, or a midpoint one step darker. | Charts |
+| B14 | study | The diverging midpoint (`--ds-chart-div-4`) is close to the surface colour, more so in dark: the "Neither" segment and its legend swatch almost disappear. | Low | A 1px edge on legend swatches and on the midpoint mark, or a midpoint one step darker. | Done 2026-12-23: one step stronger (4B) |
 | B15 | all pages at 375 | When the header folds, the actions (theme switch, user) drop to a second row under the brand and Menu, so the header is two rows tall. | Low | Move header actions into the opened menu below 46rem, or allow icon-only actions there. | Layout |
 | B16 | all pages | `.ds-select` is block-level and fills its box; a select in the header or a toolbar needs a project width class (`sc-theme`). | Low | An inline modifier, for example `ds-select--inline` (width from content). | Layout |
 | B17 | decision page | The `hidden` attribute does not hide `.ds-fieldset`, `.ds-check` or `.ds-field`: Calma sets `display` on them, which beats the browser's `[hidden]` rule. A question meant to stay hidden showed at once. | Medium | One rule in base: `.ds [hidden] { display: none; }`, with the print exception for tab panels kept. | Fixed 2026-12-22 |
@@ -69,7 +69,7 @@ the 4 pages at 1920/1280/768/375, light and dark).
 
 ## Prototypes – parts Calma does not have yet
 
-P1–P13 are in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on their page. P14 came later, from the decision page.
+P1–P11 are in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on their page. P12 and P13 are in Calma now. P14 came later, from the decision page.
 
 | # | Prototype (`sc-` class) | Page | What was missing | Severity | Proposed fix | Round |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -84,8 +84,8 @@ P1–P13 are in `templates/showcase/showcase.css` (tokens only) and labelled "No
 | P9 | Avatar (`sc-avatar`, `sc-person`) | participants | 40 people in a table and a profile. Initials in a neutral circle, `aria-hidden` (the name is next to it). | Low | Promote as `ds-avatar` (2 sizes). | Data display |
 | P10 | Row menu (`sc-menu`, popover) | participants | Row actions (message, reschedule, remove). One popover serves all 40 rows; it sits in the top layer, so the scrolling table does not clip it. Focus moves in, arrows move, Esc returns focus to the row's button, scrolling closes it. | Medium | Promote as `ds-menu` on the popover API. | Overlays |
 | P11 | Sidebar layout (`sc-layout-sidebar`) | participants | Calma has `ds-sidenav` but no layout to put it beside the content. 15rem column, one column below 56rem. | Medium | Promote as `ds-layout-sidebar`; decide whether filters fold into a disclosure on phones (B11). | Layout |
-| P12 | "Other" series colour (`sc-series-other`) | reports | CLAUDE-USAGE says "fold a 7th series into Other" but gives no colour for it. Muted ink here. | Low | Add `ds-series-other` (and a matching `--ds-chart-other` token). | Charts |
-| P13 | Step classes and scale legend (`sc-seq-1…5`, `sc-div-1…7`, `sc-scale`) | study, reports | Sequential and diverging steps exist as tokens only; series have classes. A heatmap also needs a Fewer–More scale, which `ds-legend` (categorical) cannot show. | Medium | Add `ds-seq-N`, `ds-div-N` (mark colour and legend swatch) and `ds-scale`. | Charts |
+| P12 | "Other" series colour (`sc-series-other`) | reports | CLAUDE-USAGE says "fold a 7th series into Other" but gives no colour for it. Muted ink here. | Low | Add `ds-series-other` (and a matching `--ds-chart-other` token). | Done 2026-12-23: mid grey (3B) |
+| P13 | Step classes and scale legend (`sc-seq-1…5`, `sc-div-1…7`, `sc-scale`) | study, reports | Sequential and diverging steps exist as tokens only; series have classes. A heatmap also needs a Fewer–More scale, which `ds-legend` (categorical) cannot show. | Medium | Add `ds-seq-N`, `ds-div-N` (mark colour and legend swatch) and `ds-scale`. | Done 2026-12-23: with values (2B) |
 | P14 | Sortable list (`dec-rank`, not in the showcase) | decision page (`~/Claude/pages/2026-12-22-calma-round-decisions.html`) | Ranking had no control. Numbered rows, drag anywhere on the row (by the grip on touch), up and down buttons for the same result without dragging (WCAG 2.5.7), Esc cancels, new position announced. | Medium | Promote as `ds-sortable`: Calma owns look, markup and buttons; dragging is a small optional script, no library. | Sortable list |
 
 ## Not a problem (checked and fine)
@@ -129,13 +129,21 @@ Generated with `node scripts/showcase-coverage.mjs --map`.
 | `ds-card-header` | index, participants, reports, study |
 | `ds-card-meta` | index, participants, reports, study |
 | `ds-card-title` | index, participants, reports, study |
-| `ds-chart-axis` | reports, study |
-| `ds-chart-grid` | reports, study |
-| `ds-chart-text` | reports, study |
+| `ds-chart` | reports, study |
+| `ds-chart-axis` | charts.js |
+| `ds-chart-grid` | charts.js |
+| `ds-chart-text` | charts.js |
 | `ds-check` | index, participants, study |
 | `ds-cluster` | index, participants, study |
 | `ds-cluster--between` | index, study |
 | `ds-cluster--end` | index, participants |
+| `ds-div-1` | study, charts.js |
+| `ds-div-2` | study, charts.js |
+| `ds-div-3` | – |
+| `ds-div-4` | study, charts.js |
+| `ds-div-5` | – |
+| `ds-div-6` | study, charts.js |
+| `ds-div-7` | study, charts.js |
 | `ds-field` | index, participants, study |
 | `ds-field-error` | participants, study |
 | `ds-fieldset` | participants, study |
@@ -167,14 +175,23 @@ Generated with `node scripts/showcase-coverage.mjs --map`.
 | `ds-page-head-lede` | index, participants, reports, study |
 | `ds-page-head-title` | index, participants, reports, study |
 | `ds-progress` | study |
+| `ds-scale` | reports |
+| `ds-scale-steps` | reports |
+| `ds-scale-value` | reports |
 | `ds-select` | index, participants, reports, study |
 | `ds-select--lg` | study |
-| `ds-series-1` | reports, study |
-| `ds-series-2` | reports |
-| `ds-series-3` | reports |
-| `ds-series-4` | reports |
-| `ds-series-5` | reports |
-| `ds-series-6` | reports |
+| `ds-seq-1` | reports |
+| `ds-seq-2` | reports |
+| `ds-seq-3` | reports |
+| `ds-seq-4` | reports |
+| `ds-seq-5` | reports |
+| `ds-series-1` | reports, study, charts.js |
+| `ds-series-2` | reports, charts.js |
+| `ds-series-3` | reports, charts.js |
+| `ds-series-4` | reports, charts.js |
+| `ds-series-5` | reports, charts.js |
+| `ds-series-6` | reports, charts.js |
+| `ds-series-other` | reports, charts.js |
 | `ds-shell` | index, participants, reports, study |
 | `ds-shell--narrow` | reports |
 | `ds-shell--wide` | participants |

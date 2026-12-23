@@ -4,6 +4,7 @@
 //   src/styles/generated/round-colour.css  round-1 variant scopes for the comparison page
 //   src/styles/generated/design-system.css tokens + base + components (what the docs site loads)
 //   public/design-system.css               the same file, served at /design-system.css and copied to dist/
+//   public/calma-charts.js               src/scripts/calma-charts.js, the script that redraws charts at their real width
 //   public/starter.html                    templates/starter.html rendered on the docs site at /starter.html
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -62,7 +63,7 @@ ${shapeDecls(shapeVariants[config.shapeVariant ?? 'B'])}
   color-scheme: light;
 ${semanticDecls('light')}
 
-  /* chart: series 1–6, sequential 1–5, diverging 1–7 (see tokens/chart.mjs) */
+  /* chart: series 1–6, other, sequential 1–5, diverging 1–7 (see tokens/chart.mjs) */
 ${chartDecls('light')}
 }
 /* Dark is for screens only: paper always gets the light tokens. */
@@ -184,14 +185,15 @@ out('src/styles/generated/round-shape.css', roundShapeCss());
 out('src/styles/generated/round-components.css', roundComponentsCss());
 out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 out('public/design-system.css', bundle);
+out('public/calma-charts.js', readFileSync(join(root, 'src/scripts/calma-charts.js'), 'utf8'));
 // The starter, served as a live showcase. The template links ../public/design-system.css (so it opens from the
 // repo); on the site that file sits next to it.
 const starter = readFileSync(join(root, 'templates/starter.html'), 'utf8');
 if (!starter.includes('href="../public/design-system.css"')) throw new Error('starter.html: CSS link changed, update build-css.mjs');
 const starterServed = starter.replace('href="../public/design-system.css"', 'href="design-system.css"');
 out('public/starter.html', starterServed);
-// The showcase app (templates/showcase/), served at /showcase/. Its pages link ../../public/design-system.css;
-// on the site the file sits one folder up. showcase.css and showcase.js are copied as they are.
+// The showcase app (templates/showcase/), served at /showcase/. Its pages link ../../public/design-system.css and calma-charts.js;
+// on the site those files sit one folder up. showcase.css and showcase.js are copied as they are.
 const showcaseDir = join(root, 'templates/showcase');
 if (existsSync(showcaseDir)) {
 	mkdirSync(join(root, 'public/showcase'), { recursive: true });
@@ -199,18 +201,19 @@ if (existsSync(showcaseDir)) {
 		if (name.endsWith('.html')) {
 			const page = readFileSync(join(showcaseDir, name), 'utf8');
 			if (!page.includes('href="../../public/design-system.css"')) throw new Error(`showcase/${name}: CSS link changed, update build-css.mjs`);
-			out(`public/showcase/${name}`, page.replace('href="../../public/design-system.css"', 'href="../design-system.css"'));
+			out(`public/showcase/${name}`, page.replace('href="../../public/design-system.css"', 'href="../design-system.css"').replace('src="../../public/calma-charts.js"', 'src="../calma-charts.js"'));
 		} else if (/\.(css|js)$/.test(name)) copyFileSync(join(showcaseDir, name), join(root, 'public/showcase', name));
 	}
 }
 console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);
 
-// Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, fonts, page checker, starter, usage guide).
+// Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, chart script, fonts, page checker, starter, usage guide).
 // Pages link `calma/design-system.css` relatively, so a double-click works from ~/Claude/pages/.
 const stable = join(homedir(), 'Claude', 'pages', 'calma');
 rmSync(join(stable, 'fonts'), { recursive: true, force: true });
 mkdirSync(join(stable, 'fonts'), { recursive: true });
 copyFileSync(join(root, 'public/design-system.css'), join(stable, 'design-system.css'));
+copyFileSync(join(root, 'public/calma-charts.js'), join(stable, 'calma-charts.js'));
 for (const { name } of fontFiles(Object.keys(faces))) copyFileSync(join(root, 'public/fonts', name), join(stable, 'fonts', name));
 copyFileSync(join(root, 'scripts/check-page.mjs'), join(stable, 'check-page.mjs'));
 copyFileSync(join(root, 'CLAUDE-USAGE.md'), join(stable, 'CLAUDE-USAGE.md'));

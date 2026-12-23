@@ -216,3 +216,26 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   - B19: the current-page line of the side and folded nav mirrors in right-to-left text (`nav.css`).
 - **Rounds, in Marc's order:** Charts, Overlays, Wayfinding, Data display, Layout, Sortable list.
 - **Undo:** revert the two "Fix pass" commits.
+
+## Charts round – chart text, scale legend, "Other", midpoint
+
+- **Date offered:** 2026-12-23. Page: `/rounds/charts/`, source: `src/styles/variants/chart-*/`.
+- **Why a round:** the showcase found chart text at about 7px on a phone (B1), no legend for "how much" (P13, B10), no
+  colour for "Other" (P12) and a midpoint that almost disappears (B14).
+- **Picks (Marc, 2026-12-23, chosen from the options, no tweak and no reason given):**
+  1. Chart text: "1C Redraw by script" (the recommendation was 1A, words outside the drawing).
+  2. Scale legend: "2B Words and values".
+  3. "Other" colour: "3B Mid grey".
+  4. Midpoint: "4B One step stronger" (the recommendation was 4A, a thin edge).
+- **Why it holds up:**
+  - 1C: text keeps one size on every screen, and the chart can also adapt what it says (fewer labels, shorter names). Any
+    kind of chart works, so a new kind needs no new Calma layout. Trade-off: Calma is no longer only CSS, each chart is a
+    small function instead of markup, and without the script the box is empty; the table and a `<noscript>` line cover that.
+  - 2B: the joined bar reads as one scale, and the values let you read a rough amount from any cell.
+  - 3B: 3:1 or more in both themes, and quieter than the leading series, so the eye does not start at the leftovers.
+  - 4B: nothing extra to draw, and the segment is visible in both themes. Trade-off: about 2:1 on the card, under 3:1, and
+    as strong as its neighbours, so "Neither" weighs as much as a mild answer. The legend and the table carry the value.
+- **Came with it:** step classes `ds-seq-1..5` and `ds-div-1..7`; legend swatches, the scale legend, progress and meter now
+  print (they were missing on paper); steps keep their colour in forced-colours mode.
+- **Active in:** `src/scripts/calma-charts.js`, `src/styles/components/data.css`, `tokens/chart.mjs`.
+- **Undo:** revert the "Charts round" build commit.

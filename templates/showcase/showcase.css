@@ -128,30 +128,6 @@
 .sc-layout-sidebar > * { min-inline-size: 0; }
 @media (max-width: 56rem) { .sc-layout-sidebar { grid-template-columns: minmax(0, 1fr); } }
 
-/* "Other" series: the 7th-and-later series folded into one neutral mark (CLAUDE-USAGE says fold, but gives no colour). */
-.sc-series-other { color: var(--ds-color-text-muted); --ds-series: var(--ds-color-text-muted); }
-
-/* Sequential and diverging steps as classes, like .ds-series-N: they set the mark colour and the legend swatch. */
-.sc-seq-1 { color: var(--ds-chart-seq-1); --ds-series: var(--ds-chart-seq-1); }
-.sc-seq-2 { color: var(--ds-chart-seq-2); --ds-series: var(--ds-chart-seq-2); }
-.sc-seq-3 { color: var(--ds-chart-seq-3); --ds-series: var(--ds-chart-seq-3); }
-.sc-seq-4 { color: var(--ds-chart-seq-4); --ds-series: var(--ds-chart-seq-4); }
-.sc-seq-5 { color: var(--ds-chart-seq-5); --ds-series: var(--ds-chart-seq-5); }
-.sc-div-1 { color: var(--ds-chart-div-1); --ds-series: var(--ds-chart-div-1); }
-.sc-div-2 { color: var(--ds-chart-div-2); --ds-series: var(--ds-chart-div-2); }
-.sc-div-3 { color: var(--ds-chart-div-3); --ds-series: var(--ds-chart-div-3); }
-.sc-div-4 { color: var(--ds-chart-div-4); --ds-series: var(--ds-chart-div-4); }
-.sc-div-5 { color: var(--ds-chart-div-5); --ds-series: var(--ds-chart-div-5); }
-.sc-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
-.sc-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
-/* In a legend these classes only set the swatch: the name keeps the legend's ink (unlayered CSS beats Calma's layers). */
-.ds-legend > li:is([class*="sc-seq-"], [class*="sc-div-"], .sc-series-other) { color: var(--ds-color-text-muted); }
-/* Scale legend: for magnitude, the steps in a row with "low" and "high" words at the ends. */
-.sc-scale { display: flex; align-items: center; gap: var(--ds-space-2); margin: 0; font-size: var(--ds-text-sm); color: var(--ds-color-text-muted); }
-.sc-scale ol { display: flex; margin: 0; padding: 0; list-style: none; }
-.sc-scale li { inline-size: var(--ds-space-6); block-size: var(--ds-space-3); background: currentColor; }
-@media (forced-colors: active) { .sc-scale li { forced-color-adjust: none; } }
-
 /* Print: a chart's data table hides in a closed <details>; the script opens them before printing. */
 @media print {
 	.sc-proto, .sc-toast-region, .sc-pagination ul, .sc-theme { display: none !important; }

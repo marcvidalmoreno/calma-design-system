@@ -12,3 +12,4 @@
 .ds-div-6 { color: var(--ds-chart-div-6); --ds-series: var(--ds-chart-div-6); }
 .ds-div-7 { color: var(--ds-chart-div-7); --ds-series: var(--ds-chart-div-7); }
 .ds-legend > li { color: var(--ds-color-text-muted); }
+.ds-div-4 { --ds-chart-div-4: light-dark(#e4e0da, #4a463f); } /* the midpoint before the pick; the token is 4B now */
