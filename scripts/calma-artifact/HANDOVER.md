@@ -1,7 +1,7 @@
 # Calma as a Design System artifact (2026-12-22)
 
 - Artifact: https://claude.ai/artifact/Q2CEX5Z6WNFzYsc6nruySj (slug ba6cdb07-57b2-4f28-bfbc-6b582a69edc4), private (owner only), 58 files.
-- Published on 2026-12-22 from commit 46a519a. Later CSS changes are not in the artifact until someone republishes.
+- Last published on 2026-12-23 from commit 1dcb69a, plus the Button guide line about the secondary edge (first copy: 2026-12-22, 46a519a). Later CSS changes are not in the artifact until someone republishes.
 - The commit and date of each build are written into `out/project/tokens.json`.
 - Removing CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC worked: the publishing tools appear in new sessions.
 

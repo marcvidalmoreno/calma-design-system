@@ -2,7 +2,7 @@
 A button does something on this page; its weight says how important the action is.
 
 - `ds-btn ds-btn--primary`: the one filled cobalt action, with a raised bottom edge. One per view.
-- `ds-btn ds-btn--secondary`: outlined, for the other actions.
+- `ds-btn ds-btn--secondary`: outlined, with a softer, thinner bottom edge. For the other actions.
 - `ds-btn ds-btn--ghost`: text only, for low-stakes moves such as Skip or Cancel.
 - `ds-btn ds-btn--danger`: a red outline. Recognised before the click, never the most inviting thing on screen.
 - Add `ds-btn--lg` (44px) on touch-first screens, `ds-btn--icon` for an icon alone.
