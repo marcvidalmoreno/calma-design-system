@@ -208,7 +208,7 @@ if (existsSync(showcaseDir)) {
 console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${components.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);
 
 // Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, chart script, fonts, page checker, starter, usage guide).
-// Pages link `calma/design-system.css` relatively, so a double-click works from ~/Claude/pages/.
+// New pages link the hosted file (GitHub Pages, published from master), so this copy is for the page checker, older pages and offline use.
 const stable = join(homedir(), 'Claude', 'pages', 'calma');
 rmSync(join(stable, 'fonts'), { recursive: true, force: true });
 mkdirSync(join(stable, 'fonts'), { recursive: true });
@@ -217,6 +217,6 @@ copyFileSync(join(root, 'public/calma-charts.js'), join(stable, 'calma-charts.js
 for (const { name } of fontFiles(Object.keys(faces))) copyFileSync(join(root, 'public/fonts', name), join(stable, 'fonts', name));
 copyFileSync(join(root, 'scripts/check-page.mjs'), join(stable, 'check-page.mjs'));
 copyFileSync(join(root, 'CLAUDE-USAGE.md'), join(stable, 'CLAUDE-USAGE.md'));
-// Same link as the served copy: the stable starter sits next to design-system.css, so it opens styled.
-writeFileSync(join(stable, 'starter.html'), starterServed);
+const hosted = 'https://marcvidalmoreno.github.io/calma-design-system/design-system.css';
+writeFileSync(join(stable, 'starter.html'), starter.replace('href="../public/design-system.css"', `href="${hosted}"`));
 console.log(`stable copy → ${stable}`);

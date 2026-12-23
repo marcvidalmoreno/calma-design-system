@@ -7,10 +7,12 @@ This guide tells another project, or Claude working in it, how to use the file. 
 
 ## 1. Add the file
 
-1. Copy `public/design-system.css` and the `public/fonts/` folder into the project. Keep `fonts/` next to the CSS file.
-2. Link the file in the page `<head>`: `<link rel="stylesheet" href="design-system.css">`.
+1. Link the hosted file in the page `<head>`: `<link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">`.
+   The fonts load from the same place. It also works in a page opened with a double-click. It needs internet.
+2. Do not copy the file. A change on `master` reaches every linked page by itself, about 15 minutes after the push.
+   Only a page that must work offline or must never change keeps its own copy: `public/design-system.css` with `public/fonts/` next to it.
 3. Put `class="ds"` on `<body>`. Base styles apply only inside `.ds`.
-4. If the page has charts, copy `public/calma-charts.js` next to the CSS and add `<script src="calma-charts.js"></script>` before your chart code.
+4. If the page has charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` before your chart code.
 5. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
 
 The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.

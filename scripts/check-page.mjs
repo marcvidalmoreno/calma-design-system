@@ -14,7 +14,7 @@ const known = new Set([...readFileSync(cssPath, 'utf8').matchAll(/\.(ds-[a-z0-9_
 
 function checkHtml(html) {
 	const problems = [];
-	if (!/<link[^>]+href=["'][^"']*design-system\.css["']/i.test(html)) problems.push('Calma is not linked (add <link rel="stylesheet" href="calma/design-system.css">).');
+	if (!/<link[^>]+href=["'][^"']*design-system\.css["']/i.test(html)) problems.push('Calma is not linked (add <link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">).');
 	if (!/<body[^>]*class=["'][^"']*\bds\b/i.test(html)) problems.push('<body> needs class="ds".');
 	// Colours only matter in <style> blocks and style="" attributes (SVG fill="#…" icons are not checked).
 	const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).concat([...html.matchAll(/\sstyle=["']([^"']*)["']/gi)].map((m) => m[1]));

@@ -20,10 +20,14 @@ base styles and every component. Pages with charts add one small script,
 
 ## Use it in a project
 
-1. Copy `public/design-system.css` and the `public/fonts/` folder into the project, keeping them side by side.
-2. Link the CSS file in the `<head>`, then put `class="ds"` on `<body>`.
+1. Link the hosted file in the `<head>`; the fonts come with it:
+   `<link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">`
+2. Put `class="ds"` on `<body>`.
 3. For the Menu button or tabs, copy the small script at the end of [`templates/starter.html`](templates/starter.html).
-4. For charts, add `public/calma-charts.js` too.
+4. For charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` too.
+
+The hosted file is the single source of truth: every push to `master` that passes the checks replaces it, and every linked
+page follows. A page that must work offline or must never change can keep its own copy of the CSS with `fonts/` next to it.
 
 Dark mode follows the system. You can force a theme with `data-theme="light"` or `"dark"` on `<html>`.
 Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Working example page:
@@ -47,7 +51,7 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 
 ## Keep projects up to date
 
-Pages in `~/Claude/pages/` read one shared copy, so every build updates them. A project with its own copy is updated when
+Pages that link the hosted file need nothing. Until the last copies are gone, a project with its own copy is updated when
 `master` is pushed: a pre-push hook runs `scripts/sync-projects.mjs`, which replaces the file, commits only that file and pushes it.
 It leaves a copy alone, and says so, if the copy was edited by hand, has uncommitted changes, or the project is on another branch.
 
@@ -65,7 +69,7 @@ npm run preview
 
 `npm run build` regenerates `public/design-system.css` from `tokens/`, checks contrast, runs the lint, then builds the site.
 The preview serves the built site at http://localhost:4321 (add `-- --port 4322` to run it next to `npm run dev`).
-Run `npm run build` again after each change, or the preview shows stale CSS. The docs aren't hosted anywhere yet.
+Run `npm run build` again after each change, or the preview shows stale CSS. The docs site isn't hosted yet; only the CSS, fonts, chart script and [starter](https://marcvidalmoreno.github.io/calma-design-system/starter.html) are.
 
 ## Checks
 

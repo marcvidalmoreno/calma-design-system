@@ -266,3 +266,13 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Choice:** pushing `master` updates every listed project (`scripts/sync-projects.mjs`, `scripts/hooks/pre-push`). Only
   released versions spread, never a work branch, and a hand-edited copy is never overwritten.
 - **Undo:** `git config --unset core.hooksPath` stops it; in a project, revert the "Calma updated to …" commit.
+
+## One hosted file instead of copies
+
+- **Date:** 2026-12-23. **Why:** Marc wants GitHub to be the source of truth, so a change spreads without copies.
+- **Choice:** the repo is public and GitHub Pages serves `design-system.css`, `fonts/`, `calma-charts.js` and `starter.html` at
+  `https://marcvidalmoreno.github.io/calma-design-system/`. `.github/workflows/verify.yml` publishes them only when `master` passes every check.
+- **Trade-off (accepted):** a change reaches every page at once, and pages need internet. A page that must not change keeps a copy.
+- **Not hosted:** the docs site. Its links start with `/` and would break under `/calma-design-system/`.
+- **Next:** when no project uses a copy, remove `sync-projects.mjs`, the pre-push hook and `npm run sync`.
+- **Undo:** turn Pages off in the repo settings and revert the two commits; pages then need their local link back.
