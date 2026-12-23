@@ -1,10 +1,20 @@
 # Runs every Calma check on each push and pull request: token build, contrast, lint, docs build,
 # then axe accessibility and reflow at 4 widths in light and dark (npm run verify).
+# When master passes, the CSS, fonts, chart script and starter go live on GitHub Pages:
+# https://marcvidalmoreno.github.io/calma-design-system/design-system.css
 name: Verify
 
 on:
   push:
   pull_request:
+
+# A newer push stops the older run, so an old version can never go live after a new one.
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
 
 jobs:
   verify:
@@ -19,3 +29,27 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      - name: Collect the public files
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          mkdir _site
+          cp -r public/design-system.css public/calma-charts.js public/starter.html public/fonts _site/
+      - uses: actions/upload-pages-artifact@v5
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        with:
+          path: _site
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
