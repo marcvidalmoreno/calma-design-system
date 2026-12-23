@@ -1,0 +1,58 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calma</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--ds-color-bg); color: var(--ds-color-text); font-family: var(--font-heading, var(--ds-font-heading)); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .art { position: absolute; inset: 0 auto auto 480px; width: 480px; height: 288px; }
+  .accent { fill: var(--ds-color-accent); }
+  .edge { fill: var(--ds-color-accent-hover); }
+  .ink { fill: var(--ds-color-text); }
+  .soft { fill: var(--ds-color-accent-soft); }
+  .quiet { fill: var(--ds-color-border-subtle); }
+  .block { rx: var(--ds-radius-lg); }
+  .tile { rx: var(--ds-radius-md); }
+  .words { position: absolute; left: var(--ds-space-6); bottom: var(--ds-space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 120px; line-height: .95; font-weight: 700; letter-spacing: -.01em; }
+  .tag { margin: var(--ds-space-2) 0 0 6px; font-size: 14px; line-height: 1.5; color: var(--ds-color-text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<svg class="art" viewBox="0 0 480 288" aria-hidden="true">
+<!--
+  blocks       ds-color-accent 192x192, the only saturated field, on a ds-color-accent-hover edge (the pressable primary button, enlarged) · ds-color-text 152 tall, bleeding right · ds-color-accent-soft bleeding off the top
+  arrangement  one large action held in a grid of quiet controls: "quiet surfaces, one clear action per view"
+  pattern      tiles cut by the radius tokens, some merged wide like the 32px controls: "crisp and compact, a 4px grid"
+  scales       tiles 32 tall (ds-control-height) at a 40 pitch (32 + ds-space-2); blocks are whole pitches; corners ds-radius-lg on blocks, ds-radius-md on tiles
+-->
+<rect class="quiet tile" x="96" y="8" width="72" height="32" rx="6"/>
+<rect class="quiet tile" x="176" y="8" width="112" height="32" rx="6"/>
+<rect class="quiet tile" x="416" y="8" width="80" height="32" rx="6"/>
+<rect class="quiet tile" x="56" y="48" width="32" height="32" rx="6"/>
+<rect class="quiet tile" x="416" y="48" width="32" height="32" rx="6"/>
+<rect class="quiet tile" x="16" y="88" width="72" height="32" rx="6"/>
+<rect class="quiet tile" x="56" y="128" width="32" height="32" rx="6"/>
+<rect class="quiet tile" x="16" y="168" width="72" height="32" rx="6"/>
+<rect class="quiet tile" x="16" y="208" width="32" height="32" rx="6"/>
+<rect class="quiet tile" x="56" y="208" width="32" height="32" rx="6"/>
+<rect class="quiet tile" x="96" y="248" width="112" height="32" rx="6"/>
+<rect class="quiet tile" x="216" y="248" width="72" height="32" rx="6"/>
+<rect class="quiet tile" x="296" y="248" width="32" height="32" rx="6"/>
+<rect class="quiet tile" x="336" y="248" width="160" height="32" rx="6"/>
+<rect class="soft block" x="296" y="-16" width="112" height="96" rx="8"/>
+<rect class="ink block" x="296" y="88" width="200" height="152" rx="8"/>
+<rect class="edge block" x="96" y="48" width="192" height="192" rx="8"/>
+<rect class="accent block" x="96" y="48" width="192" height="180" rx="8"/>
+</svg>
+<div class="words">
+<h1 class="name">Calma</h1>
+<p class="tag">Quiet surfaces, one clear action per view.</p>
+</div>
+</div>
+</body>
+</html>

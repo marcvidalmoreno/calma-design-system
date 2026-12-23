@@ -1,0 +1,145 @@
+=== Button | Actions | Variants, states and sizes
+<div class="pv-row">
+@@each primary:Save changes,secondary:Cancel,ghost:Skip,danger:Delete@@<button type="button" class="ds-btn ds-btn--$1">$2</button>
+@@end@@</div>
+@@states@@
+<div class="pv-row">
+<div class="pv-cell"><button type="button" class="ds-btn ds-btn--primary">Save</button><span class="pv-cap">Default, 32px</span></div>
+<div class="pv-cell"><button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Save</button><span class="pv-cap">Large, 44px</span></div>
+<div class="pv-cell"><button type="button" class="ds-btn ds-btn--secondary ds-btn--icon" aria-label="Add item">@plus@</button><span class="pv-cap">Icon</span></div>
+<div class="pv-cell"><button type="button" class="ds-btn ds-btn--secondary ds-btn--icon ds-btn--lg" aria-label="Add item">@plus@</button><span class="pv-cap">Icon, large</span></div>
+<div class="pv-cell"><button type="button" class="ds-btn ds-btn--secondary">@plus@Add item</button><span class="pv-cap">With icon</span></div>
+</div>
+=== Link | Actions | In text, standalone, hover and focus
+<p class="pv-0">The survey closes on 14 March. Read <a href="#">how we handle answers</a> before you share it.</p>
+<div class="pv-row">
+<div class="pv-cell"><a href="#" class="ds-link ds-link--standalone">View all decisions</a><span class="pv-cap">Standalone</span></div>
+<div class="pv-cell"><a href="#" class="ds-link ds-link--standalone" data-force="hover">View all decisions</a><span class="pv-cap">Hover</span></div>
+<div class="pv-cell"><a href="#" class="ds-link ds-link--standalone" data-force="focus">View all decisions</a><span class="pv-cap">Focus</span></div>
+</div>
+=== Field | Forms | Hint and error above the input, all states
+<div class="pv-grid">
+<div class="ds-field"><label class="ds-label" for="e1">Email <span class="ds-label-note">(work address)</span></label><input class="ds-input" id="e1" type="email" aria-describedby="e1h"><p class="ds-hint" id="e1h">We only use it to send the weekly summary.</p></div>
+<div class="ds-field"><label class="ds-label" for="e2">Email <span class="ds-label-note">(work address)</span></label><input class="ds-input" id="e2" type="email" value="marta.puig@" aria-invalid="true" aria-describedby="e2h e2e"><p class="ds-hint" id="e2h">We only use it to send the weekly summary.</p><p class="ds-field-error" id="e2e">Add the part after @, for example marta.puig@studio.cat</p></div>
+<div class="ds-field"><label class="ds-label" for="n1">Notes <span class="ds-label-note">(optional)</span></label><textarea class="ds-input" id="n1" placeholder="Anything the team should know"></textarea></div>
+</div>
+<div class="pv-grid pv-grid--sm">
+<div class="ds-field"><label class="ds-label" for="s1">Empty</label><input class="ds-input" id="s1" placeholder="e.g. Marta Puig"></div>
+<div class="ds-field"><label class="ds-label" for="s2">Hover</label><input class="ds-input" id="s2" placeholder="e.g. Marta Puig" data-force="hover"></div>
+<div class="ds-field"><label class="ds-label" for="s3">Focus</label><input class="ds-input" id="s3" placeholder="e.g. Marta Puig" data-force="focus"></div>
+<div class="ds-field"><label class="ds-label" for="s4">Filled</label><input class="ds-input" id="s4" value="Marta Puig"></div>
+<div class="ds-field"><label class="ds-label" for="s5">Disabled</label><input class="ds-input" id="s5" value="Marta Puig" disabled></div>
+<div class="ds-field"><label class="ds-label" for="s6">Read-only</label><input class="ds-input" id="s6" value="Marta Puig" readonly></div>
+<div class="ds-field"><label class="ds-label" for="s7">Large, 44px</label><input class="ds-input ds-input--lg" id="s7" placeholder="e.g. Marta Puig"></div>
+</div>
+=== Select | Forms | States and the large size
+<div class="pv-grid pv-grid--sm">
+@@each a:Default:,b:Hover:data-force="hover",c:Focus:data-force="focus",d:Disabled:disabled,e:Error:aria-invalid="true"@@<div class="ds-field"><label class="ds-label" for="$1">$2</label><span class="ds-select"><select id="$1" $3><option>Design</option><option>Research</option><option>Engineering</option></select></span></div>
+@@end@@<div class="ds-field"><label class="ds-label" for="lg">Large, 44px</label><span class="ds-select ds-select--lg"><select id="lg"><option>Design</option><option>Research</option></select></span></div>
+</div>
+=== CheckboxRadio | Forms | Groups as tiles, a group error, single states
+<div class="pv-grid">
+<fieldset class="ds-fieldset"><legend>Send me</legend><label class="ds-check"><input type="checkbox" checked> Weekly summary</label><label class="ds-check"><input type="checkbox"> Decision log updates</label><label class="ds-check"><input type="checkbox" disabled> Release notes (coming soon)</label></fieldset>
+<fieldset class="ds-fieldset"><legend>Density</legend><label class="ds-check"><input type="radio" name="d" checked> Compact – more rows per screen</label><label class="ds-check"><input type="radio" name="d"> Comfortable – more space between rows</label></fieldset>
+<fieldset class="ds-fieldset" aria-describedby="terr"><legend>Topics to follow</legend><p class="ds-field-error" id="terr">Pick at least one topic, so the summary has something in it</p><label class="ds-check"><input type="checkbox"> Research</label><label class="ds-check"><input type="checkbox"> Design system</label></fieldset>
+</div>
+<div class="pv-row">
+@@each Off:,Hover:data-force="hover",Focus:data-force="focus",On:checked,Mixed:data-mixed,Disabled:disabled,Disabled on:disabled checked,Error:aria-invalid="true"@@<label class="ds-check"><input type="checkbox" $2> $1</label>
+@@end@@</div>
+<div class="pv-row">
+@@each Off:,Hover:data-force="hover",Focus:data-force="focus",On:checked,Disabled:disabled,Disabled on:disabled checked,Error:aria-invalid="true"@@<label class="ds-check"><input type="radio" $2> $1</label>
+@@end@@</div>
+=== Form | Forms | Fields in a 32rem column, buttons in a cluster
+<form class="ds-form" novalidate>
+<div class="ds-field"><label class="ds-label" for="f1">Study name</label><input class="ds-input" id="f1" placeholder="e.g. Checkout usability test" aria-describedby="f1h"><p class="ds-hint" id="f1h">Participants see this name.</p></div>
+<div class="ds-field"><label class="ds-label" for="f2">Type</label><span class="ds-select"><select id="f2"><option>Survey</option><option>Usability test</option><option>Interview</option></select></span></div>
+<fieldset class="ds-fieldset"><legend>Send me</legend><label class="ds-check"><input type="checkbox" checked> A daily summary of new answers</label><label class="ds-check"><input type="checkbox"> An email when the study closes</label></fieldset>
+<div class="ds-cluster"><button class="ds-btn ds-btn--primary" type="button">Create study</button><button class="ds-btn ds-btn--ghost" type="reset">Cancel</button></div>
+</form>
+=== Card | Content | Card, and a card that is a link
+<div class="pv-grid">
+<article class="ds-card"><header class="ds-card-header"><h3 class="ds-card-title">Spring onboarding survey</h3><p class="ds-card-meta">42 answers · closes 14 March</p></header><div class="ds-card-body"><p>New starters rate their first week. Two questions changed since the last round.</p></div><footer class="ds-card-footer"><button class="ds-btn ds-btn--primary" type="button">Open results</button><button class="ds-btn ds-btn--secondary" type="button">Edit</button></footer></article>
+@@each Link card:: ,Hover:data-force="hover":,Focus::data-force="focus"@@<article class="ds-card ds-card--link" $2><header class="ds-card-header"><h3 class="ds-card-title"><a href="#" $3>Checkout usability test</a></h3><p class="ds-card-meta">$1 · 6 participants</p></header><div class="ds-card-body"><p>Three people missed the promo-code field.</p></div></article>
+@@end@@</div>
+=== EmptyLoading | Content | Say what is missing, or hold the shape
+<div class="pv-grid">
+<section class="ds-card ds-card--empty" aria-labelledby="emp"><div class="ds-card-body"><h3 class="ds-card-title" id="emp">No studies yet</h3><p>Studies you start or join show up here.</p></div><footer class="ds-card-footer"><button class="ds-btn ds-btn--secondary" type="button">Start a study</button></footer></section>
+<article class="ds-card" aria-busy="true" aria-label="Loading study"><header class="ds-card-header"><span class="ds-skeleton ds-skeleton--title"></span><span class="ds-skeleton ds-skeleton--short"></span></header><div class="ds-card-body ds-stack ds-stack--tight"><span class="ds-skeleton"></span><span class="ds-skeleton"></span><span class="ds-skeleton ds-skeleton--short"></span></div></article>
+</div>
+=== Callout | Content | Info, success, warning, danger
+<div class="ds-callout" role="note">@info@<div class="ds-callout-body"><p class="ds-callout-title">Answers are anonymous</p><p>Names are removed before the team sees the results. <a href="#">How we handle answers</a></p></div></div>
+<div class="ds-callout ds-callout--success" role="note">@success@<div class="ds-callout-body"><p>Survey published. People with the link can answer now.</p></div><button class="ds-btn ds-btn--ghost ds-btn--icon ds-callout-close" type="button" aria-label="Dismiss">@close@</button></div>
+<div class="ds-callout ds-callout--warning" role="note">@warning@<div class="ds-callout-body"><p class="ds-callout-title">The survey closes in 2 days</p><p>Only 42 of 60 people have answered. A reminder usually brings in a third of the rest.</p><div class="ds-callout-actions"><button class="ds-btn ds-btn--secondary" type="button">Send a reminder</button><button class="ds-btn ds-btn--ghost" type="button">Extend by a week</button></div></div></div>
+<div class="ds-callout ds-callout--danger" role="note">@danger@<div class="ds-callout-body"><p class="ds-callout-title">The export failed</p><p>The file was bigger than 25 MB. Export one month at a time, or <a href="#">ask for a full export</a>.</p></div></div>
+=== Tag | Content | Status tags, removable tags, filter chips
+<div class="pv-row"><span class="ds-tag">Draft</span><span class="ds-tag ds-tag--accent">In review</span><span class="ds-tag ds-tag--success">Running</span><span class="ds-tag ds-tag--warning">Closes in 2 days</span><span class="ds-tag ds-tag--danger">Export failed</span></div>
+<ul class="ds-tag-list" aria-label="Applied filters"><li><span class="ds-tag">Research <button class="ds-tag-remove" type="button" aria-label="Remove Research">@close@</button></span></li><li><span class="ds-tag">This quarter <button class="ds-tag-remove" type="button" aria-label="Remove This quarter">@close@</button></span></li></ul>
+<div class="pv-row">
+@@each Default:aria-pressed="false",Hover:aria-pressed="false" data-force="hover",Focus:aria-pressed="false" data-force="focus",On:aria-pressed="true",On and hover:aria-pressed="true" data-force="hover",Disabled:aria-pressed="false" disabled@@<div class="pv-cell"><button class="ds-tag" type="button" $2>Surveys</button><span class="pv-cap">$1</span></div>
+@@end@@</div>
+=== Badge | Content | Counts and a dot
+<div class="pv-row"><button class="ds-btn ds-btn--secondary" type="button">Inbox <span class="ds-badge">3</span></button><button class="ds-btn ds-btn--primary" type="button">Review answers <span class="ds-badge">12</span></button><button class="ds-btn ds-btn--ghost" type="button">Comments <span class="ds-badge">99+</span></button><button class="ds-btn ds-btn--ghost" type="button">Updates <span class="ds-badge ds-badge--dot" role="img" aria-label="new"></span></button></div>
+=== Table | Data | Sort, hover, selection, empty and loading
+<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="cap"><table class="ds-table"><caption id="cap">Studies this quarter</caption>
+<thead><tr><th class="ds-table-select" scope="col"><label class="ds-check"><input type="checkbox" aria-label="Select all studies"></label></th><th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Study</button></th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col" class="ds-num"><button class="ds-table-sort" type="button" data-force="focus">Answers</button></th><th scope="col" class="ds-num">Updated</th></tr></thead><tbody>
+@@each Checkout usability test:Marta P.:<span class="ds-tag ds-tag--success">Running</span>:42:18 Mar::,Spring onboarding survey (hover):Jordi R.:<span class="ds-tag">Draft</span>:0:17 Mar:data-force="hover":,Night-shift interviews (selected):Ana L.:<span class="ds-tag ds-tag--accent">Analysing</span>:8:12 Mar::checked,Pricing page first-click test:Marta P.:<span class="ds-tag">Closed</span>:1204:2 Mar::@@<tr $6><td class="ds-table-select"><label class="ds-check"><input type="checkbox" aria-label="Select $1" $7></label></td><th scope="row">$1</th><td>$2</td><td>$3</td><td class="ds-num">$4</td><td class="ds-num">$5</td></tr>
+@@end@@</tbody></table></div>
+<div class="pv-grid">
+<div class="ds-table-wrap"><table class="ds-table"><caption>Archived studies</caption><thead><tr><th scope="col">Study</th><th scope="col">Owner</th><th scope="col" class="ds-num">Answers</th></tr></thead><tbody><tr><td class="ds-table-empty" colspan="3"><p>No archived studies.</p><p>Closed studies move here after 90 days.</p></td></tr></tbody></table></div>
+<div class="ds-table-wrap" aria-busy="true"><table class="ds-table"><caption>Recent answers</caption><thead><tr><th scope="col">Study</th><th scope="col">Owner</th><th scope="col" class="ds-num">Answers</th></tr></thead><tbody>
+@@each 1,2,3@@<tr><td><span class="ds-skeleton"></span></td><td><span class="ds-skeleton ds-skeleton--short"></span></td><td><span class="ds-skeleton ds-skeleton--short" style="margin-inline-start:auto"></span></td></tr>
+@@end@@</tbody></table></div>
+</div>
+=== StatTile | Data | A number, its label and its change
+<div class="ds-grid ds-grid--sm">
+<div class="ds-stat"><p class="ds-stat-label">Completed sessions</p><p class="ds-stat-value">1,284</p><p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p></div>
+<div class="ds-stat"><p class="ds-stat-label">Finished the survey</p><p class="ds-stat-value">82%</p><p class="ds-stat-delta ds-stat-delta--down">-3 pts <span class="ds-visually-hidden">down </span>vs last month</p></div>
+<div class="ds-stat"><p class="ds-stat-label">Median time</p><p class="ds-stat-value">4m 20s</p><p class="ds-stat-delta ds-stat-delta--flat">No change</p></div>
+</div>
+=== ProgressMeter | Data | Task progress, unknown progress, a value in a range
+<div class="pv-grid">
+<div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="p1">Upload</label><span>60%</span></div><progress id="p1" class="ds-progress" max="100" value="60">60%</progress></div>
+<div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="p2">Export</label><span>Starting…</span></div><progress id="p2" class="ds-progress">Starting</progress></div>
+<div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="m1">Storage used</label><span>40%</span></div><meter id="m1" class="ds-meter" min="0" max="100" low="60" high="80" optimum="20" value="40">40%</meter></div>
+<div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="m2">Storage used</label><span>72% · filling up</span></div><meter id="m2" class="ds-meter" min="0" max="100" low="60" high="80" optimum="20" value="72">72%</meter></div>
+<div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="m3">Storage used</label><span>92% · almost full</span></div><meter id="m3" class="ds-meter" min="0" max="100" low="60" high="80" optimum="20" value="92">92%</meter></div>
+</div>
+=== ChartFrame | Data | Caption, inline SVG, legend, data table
+@chart@
+=== Header | Navigation | Wide, and folded behind a Menu button | 960
+<header class="ds-header"><a class="ds-header-brand" href="#">Calma <span>Research</span></a><button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="n1">Menu</button><nav class="ds-nav" id="n1" aria-label="Main"><ul><li><a class="ds-nav-link" href="#" aria-current="page">Studies</a></li><li><a class="ds-nav-link" href="#">Participants</a></li><li><a class="ds-nav-link" href="#" data-force="hover">Reports</a></li><li><a class="ds-nav-link" href="#" data-force="focus">Settings</a></li></ul></nav><div class="ds-header-actions"><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search">@search@</button><button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button></div></header>
+<div class="pv-row">
+@@each n2:false,n3:true@@<header class="ds-header" style="inline-size:22rem;box-sizing:border-box"><a class="ds-header-brand" href="#">Calma</a><button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="$2" aria-controls="$1">Menu</button><nav class="ds-nav" id="$1" aria-label="Main, narrow"><ul><li><a class="ds-nav-link" href="#" aria-current="page">Studies</a></li><li><a class="ds-nav-link" href="#">Participants</a></li><li><a class="ds-nav-link" href="#">Reports</a></li></ul></nav><div class="ds-header-actions"><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search">@search@</button></div></header>
+@@end@@</div>
+=== Navigation | Navigation | Current page, hover and focus in a side navigation
+<nav class="ds-sidenav" aria-labelledby="side"><p class="ds-sidenav-heading" id="side">Checkout usability test</p><ul><li><a class="ds-nav-link" href="#">Overview</a></li><li><a class="ds-nav-link" href="#" aria-current="page">Answers</a></li><li><a class="ds-nav-link" href="#" data-force="hover">Highlights</a></li><li><a class="ds-nav-link" href="#" data-force="focus">Participants</a></li></ul></nav>
+=== Tabs | Navigation | Working tabs, frozen states, a row that scrolls
+<div><div class="ds-tablist" role="tablist" aria-label="Study views"><button class="ds-tab" role="tab" type="button" id="t1" aria-selected="true" aria-controls="p1">Answers <span class="ds-badge">42</span></button><button class="ds-tab" role="tab" type="button" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Highlights</button><button class="ds-tab" role="tab" type="button" id="t3" aria-selected="false" aria-controls="p3" tabindex="-1">Participants</button><button class="ds-tab" role="tab" type="button" aria-selected="false" tabindex="-1" disabled>Exports</button></div>
+<div class="ds-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0"><p>42 people answered. Most finished in under four minutes.</p></div><div class="ds-tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden><p>No highlights yet. Select text in an answer and choose “Highlight”.</p></div><div class="ds-tabpanel" role="tabpanel" id="p3" aria-labelledby="t3" tabindex="0" hidden><p>Six people took part.</p></div></div>
+<div class="pv-row">
+@@each Default:aria-selected="false",Hover:aria-selected="false" data-force="hover",Focus:aria-selected="false" data-force="focus",Selected:aria-selected="true",Disabled:aria-selected="false" disabled@@<div class="ds-tablist" role="tablist" aria-label="$1 state"><button class="ds-tab" role="tab" type="button" $2>$1</button></div>
+@@end@@</div>
+<div style="max-inline-size:22rem"><div class="ds-tablist" role="tablist" aria-label="All study views">
+@@each Overview,Answers,Highlights,Participants,Recruitment,Exports,Settings@@<button class="ds-tab" role="tab" type="button" aria-selected="$isAnswers">$1</button>
+@@end@@</div></div>
+=== SkipLink | Navigation | How it looks with keyboard focus
+<div style="position:relative;min-block-size:3.5rem"><a class="ds-skip-link" href="#" data-force="focus">Skip to content</a></div>
+=== PageShell | Layout | A whole page built only from Calma classes | 960
+<div class="ds-shell">
+<div class="ds-page-head"><div><h1 class="ds-page-head-title">Studies</h1><p class="ds-page-head-lede">Everything your team is running this quarter.</p></div><button class="ds-btn ds-btn--primary" type="button">New study</button></div>
+<div class="ds-grid">
+@@each Checkout usability test:6 participants · updated 18 March:Three people missed the promo-code field.:<span class="ds-tag ds-tag--success">Running</span>,Spring onboarding survey:42 answers · closes 14 March:Most answers came in the first two days.:<span class="ds-tag ds-tag--warning">Closes in 2 days</span>,Search diary study:8 participants · draft:Recruiting starts after the brief is signed off.:<span class="ds-tag">Draft</span>@@<article class="ds-card ds-card--link"><header class="ds-card-header"><h2 class="ds-card-title"><a href="#">$1</a></h2><p class="ds-card-meta">$2</p></header><div class="ds-card-body"><p>$3</p></div><footer class="ds-card-footer">$4</footer></article>
+@@end@@</div>
+</div>
+=== PageHead | Layout | Title and lede left, actions right
+<div class="ds-page-head"><div><h1 class="ds-page-head-title">Studies</h1><p class="ds-page-head-lede">Everything your team is running this quarter. Open a study to see its answers.</p></div><button class="ds-btn ds-btn--primary" type="button">New study</button></div>
+=== StackCluster | Layout | Vertical gaps and wrapping rows
+<div class="pv-grid pv-grid--sm">
+@@each Tight, space-2:ds-stack--tight;Default, space-4:;Loose, space-8:ds-stack--loose@@<div class="pv-cell pv-fill"><span class="pv-cap">$1</span><div class="ds-stack $2 pv-out"><div class="pv-box">Block</div><div class="pv-box">Block</div><div class="pv-box">Block</div></div></div>
+@@end@@</div>
+<div class="ds-cluster ds-cluster--between pv-out"><span class="ds-tag">Interviews</span><div class="ds-cluster"><button class="ds-btn ds-btn--secondary" type="button">Export</button><button class="ds-btn ds-btn--primary" type="button">Share</button></div></div>
+=== Grid | Layout | Auto-fill columns, or a fixed count
+<div class="ds-stack ds-stack--tight"><span class="pv-cap">ds-grid--sm, 12rem at least</span><div class="ds-grid ds-grid--sm pv-out"><div class="pv-box">1</div><div class="pv-box">2</div><div class="pv-box">3</div><div class="pv-box">4</div></div></div>
+<div class="ds-stack ds-stack--tight"><span class="pv-cap">ds-grid--cols-3, one column below 46rem</span><div class="ds-grid ds-grid--cols-3 pv-out"><div class="pv-box">1</div><div class="pv-box">2</div><div class="pv-box">3</div></div></div>
+=== HiddenText | Layout | The word "up" is there for screen readers only
+<p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p>
