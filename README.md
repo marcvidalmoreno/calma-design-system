@@ -45,6 +45,16 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 - **Colour never carries meaning alone.** Every status colour comes with a word or an icon.
 - **Tokens only.** Components use no raw hex or off-grid values.
 
+## Keep projects up to date
+
+Pages in `~/Claude/pages/` read one shared copy, so every build updates them. A project with its own copy is updated when
+`master` is pushed: a pre-push hook runs `scripts/sync-projects.mjs`, which replaces the file, commits only that file and pushes it.
+It leaves a copy alone, and says so, if the copy was edited by hand, has uncommitted changes, or the project is on another branch.
+
+- **Turn it on (once per computer):** `git config core.hooksPath scripts/hooks`
+- **Add a project:** one line in `~/Claude/pages/calma/projects.json` (format at the top of the script).
+- **See what is old:** `npm run sync -- --check`. **Update now:** `npm run sync`.
+
 ## Run the docs locally
 
 ```

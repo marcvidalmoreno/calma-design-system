@@ -258,3 +258,11 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Unchanged:** `.ds-badge` stays a round count bubble; next to rectangular tags it reads as a different thing.
 - **Active in:** `src/styles/components/tag.css`.
 - **Undo:** revert the "Compact tags" commit, then run `npm run tokens`.
+
+## Projects update themselves
+
+- **Date:** 2026-12-23. **Why:** a page kept showing the old tags because its project has its own copy of the CSS. Marc: "it
+  shouldn't be done by hand".
+- **Choice:** pushing `master` updates every listed project (`scripts/sync-projects.mjs`, `scripts/hooks/pre-push`). Only
+  released versions spread, never a work branch, and a hand-edited copy is never overwritten.
+- **Undo:** `git config --unset core.hooksPath` stops it; in a project, revert the "Calma updated to …" commit.
