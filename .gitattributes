@@ -1,0 +1,2 @@
+# Hooks run in sh: keep LF endings on Windows too.
+scripts/hooks/* text eol=lf

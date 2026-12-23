@@ -1,0 +1,11 @@
+#!/bin/sh
+# When master is pushed, bring the new design-system.css to the projects that keep a copy (scripts/sync-projects.mjs).
+# Turned on once per computer with: git config core.hooksPath scripts/hooks
+# It never stops the push: a project that cannot be updated is only reported.
+while read -r local_ref local_sha remote_ref remote_sha; do
+	case "$local_sha" in *[!0]*) ;; *) continue ;; esac # all zeros: the branch is being deleted
+	if [ "$remote_ref" = "refs/heads/master" ]; then
+		node "$(git rev-parse --show-toplevel)/scripts/sync-projects.mjs" --ref "$local_sha" || echo "sync: failed, run npm run sync"
+	fi
+done
+exit 0
