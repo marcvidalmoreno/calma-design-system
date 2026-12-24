@@ -18,7 +18,8 @@ so it starts with the row's name and that row stays tinted. A line sets the risk
 - **Most used first, risky last,** after the line and in red.
 - **An icon on every item or on none.** A mix breaks the edge the eye runs down.
 - **A risky action that can be undone** happens at once, with a [toast](/components/toast/) and Undo. One that cannot opens
-  a [dialog](/components/dialog/): add `data-ds-dialog` to the item.
+  a [dialog](/components/dialog/): add `data-ds-dialog` to the item. The dialog then shows the row's name, and you act on its
+  `ds-confirm` event; the menu fires no `ds-pick` for that item.
 
 <DoDont yes="Start each item with a verb that says what happens." no="Use bare nouns: “Session” could open it, move it or cancel it.">
 	<Fragment slot="do">

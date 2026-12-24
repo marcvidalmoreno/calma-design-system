@@ -7,9 +7,11 @@ export async function checkOverlays(page, origin, add, scan = async () => {}) {
 		for (let i = 0; i < 30; i++) { if (await page.evaluate(fn, arg)) return; await pause(50); }
 		add(`overlay: ${what}`);
 	};
-	const centre = (selector) => page.evaluate((s) => {
+	const centre = (selector) => page.evaluate(async (s) => {
 		const el = document.querySelector(s);
 		el.scrollIntoView({ block: 'center', behavior: 'instant' });
+		// An anchored menu follows a scroll one frame later: measure after that.
+		await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 		const r = el.getBoundingClientRect();
 		return [r.left + r.width / 2, r.top + r.height / 2];
 	}, selector);
@@ -43,6 +45,11 @@ export async function checkOverlays(page, origin, add, scan = async () => {}) {
 	await page.evaluate(() => { const d = document.querySelector('#dialog-demo'); d.showModal(); d.close(); }); // a page may do this itself
 	await pause(200);
 	await expect('closing without an answer, after an earlier confirm, counts as confirm', () => window.confirmed === 1);
+
+	await page.evaluate(() => { document.querySelector('[data-ds-dialog="dialog-demo"]').click(); window.calmaToast('Late news'); });
+	await expect('a toast shows over an open dialog, where its buttons are dead', () => !/Late news/.test(document.querySelector('.ds-toasts').textContent));
+	await key('Escape');
+	await expect('a toast that waited for the dialog does not show after it', () => /Late news/.test(document.querySelector('.ds-toasts').textContent));
 
 	// Toast
 	await open('toast');
@@ -84,6 +91,41 @@ export async function checkOverlays(page, origin, add, scan = async () => {}) {
 	await key('End');
 	await key('Enter');
 	await expect('a pick does not close the menu and say what happened', (s) => !document.querySelector('#menu-demo').matches(':popover-open') && document.activeElement === document.querySelector(s) && /Removed from study/.test(document.querySelector('.ds-toasts').textContent) && /Jordi Roca/.test(document.querySelector('.ds-toasts').textContent), row);
+
+	// Another row's button while a menu is open: one click moves the menu there.
+	const other = 'tbody tr:nth-child(1) [popovertarget]';
+	await click(row);
+	await expect('menu does not open again', () => document.querySelector('#menu-demo').matches(':popover-open'));
+	await click(other);
+	await pause(200);
+	await expect('clicking another row does not move the menu to it', (q) => document.querySelector('#menu-demo').matches(':popover-open') && document.querySelector('.ds-menu-title').textContent === 'Marta Puig'
+		&& document.querySelector(q[0]).getAttribute('aria-expanded') === 'true' && document.querySelector(q[1]).getAttribute('aria-expanded') === 'false', [other, row]);
+	await key('Escape');
+	// A page whose rows are clickable stops the click from bubbling; and an item that does not apply is disabled.
+	await page.evaluate((q) => {
+		document.querySelector(q).addEventListener('click', (e) => e.stopPropagation());
+		document.querySelector('#menu-demo [role="menuitem"]').disabled = true;
+	}, row);
+	await click(row);
+	await expect('a row button that stops its click gives the wrong row', () => document.querySelector('.ds-menu-title').textContent === 'Jordi Roca');
+	await expect('focus does not skip a disabled first item', () => document.activeElement.textContent.trim() === 'Reschedule a session');
+	await key('Escape');
+	// An item that opens a dialog must not count as picked before the answer.
+	await page.evaluate(() => {
+		window.picked = 0; window.answered = '';
+		document.addEventListener('ds-pick', () => window.picked++);
+		document.addEventListener('ds-confirm', (e) => { window.answered = e.detail.opener.dataset.dsRow; });
+		document.body.insertAdjacentHTML('beforeend', '<dialog class="ds-dialog" id="ask"><form method="dialog"><h2 class="ds-dialog-title">Delete?</h2><div class="ds-dialog-body"><p class="ds-dialog-item"><strong>–</strong></p></div><div class="ds-dialog-actions"><button class="ds-btn ds-btn--secondary" value="cancel" autofocus>Keep</button><button class="ds-btn ds-btn--danger" value="confirm">Delete</button></div></form></dialog>');
+		document.querySelector('#menu-demo .ds-menu-item--danger').setAttribute('data-ds-dialog', 'ask');
+	});
+	await click(other);
+	await click('#menu-demo .ds-menu-item--danger');
+	await expect('an item with a dialog does not open it with the row name, or counts as picked', () => document.querySelector('#ask:modal') && document.querySelector('#ask strong').textContent === 'Marta Puig' && window.picked === 0);
+	await click('#ask [value="confirm"]');
+	await expect('confirming from a menu does not name the row and return focus to it', (q) => window.answered === 'Marta Puig' && document.activeElement === document.querySelector(q), other);
+	// A page that draws itself again loses the message region: the next message brings it back.
+	await page.evaluate(() => { document.querySelectorAll('.ds-toasts').forEach((e) => e.remove()); window.calmaToast('After a redraw'); });
+	await expect('no toast after the page was redrawn', () => /After a redraw/.test(document.querySelector('.ds-toasts:popover-open')?.textContent));
 
 	// Tooltip
 	await open('tooltip');

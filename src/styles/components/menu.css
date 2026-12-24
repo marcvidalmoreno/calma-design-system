@@ -21,10 +21,12 @@
 }
 .ds-menu-item svg { flex: none; inline-size: 1rem; block-size: 1rem; }
 .ds-menu-item:not(.ds-menu-item--danger) svg { color: var(--ds-color-text-muted); }
-@media (hover: hover) { .ds-menu-item:hover { background: var(--ds-color-surface-sunken); } }
+.ds-menu-item:disabled { color: var(--ds-color-text-muted); cursor: not-allowed; }
+@media (hover: hover) { .ds-menu-item:not(:disabled):hover { background: var(--ds-color-surface-sunken); } }
 .ds-menu-item:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; background: var(--ds-color-surface-sunken); }
 .ds-menu-item--danger { color: var(--ds-color-danger); }
 .ds-menu-sep { block-size: 1px; margin: var(--ds-space-1) 0; background: var(--ds-color-border-overlay); }
 /* The row you are acting on stays marked while its menu is open. */
 .ds-table tbody tr:has([aria-haspopup="menu"][aria-expanded="true"]) { background: var(--ds-color-surface-sunken); }
 @media (forced-colors: active) { .ds-menu-sep { background: CanvasText; } }
+@media print { .ds-menu { display: none !important; } }

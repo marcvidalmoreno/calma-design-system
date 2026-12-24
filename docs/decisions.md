@@ -309,7 +309,8 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   one look for "this happened". The menu covers the rows below, so it says who you act on. Half a step lighter, not a full one: a full
   step puts control edges at 2.88:1, under 3:1. Trade-offs: the dialog is loud and tall, the toast is quieter than an inverted bar,
   and every menu item needs an icon before Calma has icon rules.
-- **Rules that come with it:** order on screen is menu, dialog, toast, tooltip; a dialog never opens a dialog; exits are faster than
+- **Rules that come with it:** order on screen is menu, dialog, toast, tooltip (a toast waits until an open dialog closes,
+  because the browser makes everything outside a dialog dead); a dialog never opens a dialog; exits are faster than
   entrances; toasts stay until closed; no tooltip on a disabled button; the safe button has the first focus.
 - **Known limit:** on the phone sheet, Tab goes from the safe button up to the red one, because the markup order fits the desktop.
 - **Active in:** `tokens/colour.mjs`, `src/styles/components/{dialog,toast,menu,tooltip}.css`, `src/scripts/calma-overlays.js`.

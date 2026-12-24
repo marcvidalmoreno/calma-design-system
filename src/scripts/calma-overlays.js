@@ -7,10 +7,12 @@
    Toast    calmaToast('Study archived', { detail: 'It stays in Archive for 30 days.', undo: function () { … } });
    Menu     <button popovertarget="row-menu" aria-haspopup="menu" aria-expanded="false" data-ds-row="Marta Puig"> opens
             <div class="ds-menu" id="row-menu" popover>. A pick fires "ds-pick" on the menu: event.detail is { item, opener }.
-            An item with data-ds-dialog="…" opens that dialog; its opener is then the row's button.
+            An item with data-ds-dialog="…" opens that dialog instead and fires no "ds-pick": act on "ds-confirm", where the
+            opener is the row's button. The row's name also goes into the dialog's ds-dialog-item.
    Tooltip  <button data-ds-tip aria-label="Copy link">. An optional second line: aria-describedby="<id of a hidden element>". */
 (function () {
 	'use strict';
+	if (window.calmaToast) return; // loaded twice: a second set of listeners would run every action twice
 	function find(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
 	function closest(e, selector) { return e.target && e.target.closest ? e.target.closest(selector) : null; }
 	function fire(el, name, detail) { el.dispatchEvent(new CustomEvent(name, { bubbles: true, detail: detail })); }
@@ -32,7 +34,7 @@
 	// ── Toast. Stays until closed. Closing one with the keyboard moves focus to the next toast, else back to where it was.
 	var region, live;
 	function makeRegion() {
-		if (region) return;
+		if (region && region.isConnected) return; // a page that redraws its <body> loses it
 		region = document.createElement('div');
 		region.className = 'ds-toasts';
 		region.popover = 'manual';
@@ -58,10 +60,11 @@
 		Promise.race([done, new Promise(function (r) { setTimeout(r, 300); })]).then(function () { toast.remove(); });
 	}
 	window.calmaToast = function (text, options) {
+		// Behind an open dialog everything is inert: a toast there has dead buttons and is not read out. It waits for the dialog.
+		var dialog = document.querySelector('dialog:modal');
+		if (dialog) { dialog.addEventListener('close', function () { window.calmaToast(text, options); }, { once: true }); return; }
 		makeRegion();
 		var o = options || {};
-		// Raise the region above anything opened since.
-		if (document.querySelector('dialog:modal')) { region.hidePopover(); region.showPopover(); }
 		var toast = document.createElement('div');
 		toast.className = 'ds-toast';
 		toast.innerHTML = '<svg class="ds-toast-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.8 10.3 2.2 2.2 4.3-4.6"/></svg>'
@@ -92,30 +95,35 @@
 
 	// ── Row menu. One popover, many buttons. Esc and click outside come from the browser.
 	function openers(menu) { return find('[popovertarget="' + CSS.escape(menu.id) + '"]'); }
+	function itemsOf(menu) { return find('[role="menuitem"]:not(:disabled, [hidden])', menu); }
+	// Runs first (capture), so it also works in rows that stop the click from bubbling.
 	document.addEventListener('click', function (e) {
 		var button = closest(e, '[popovertarget]');
 		var menu = button && document.getElementById(button.getAttribute('popovertarget'));
-		if (menu && menu.matches('.ds-menu')) {
-			menu.dsOpener = button;
-			var title = menu.querySelector('.ds-menu-title');
-			if (title && button.hasAttribute('data-ds-row')) title.textContent = button.getAttribute('data-ds-row');
-			return;
-		}
+		if (!menu || !menu.matches('.ds-menu')) return;
+		// Another row's button while the menu is open: close it here, and the browser's own click opens it on this row.
+		if (menu.matches(':popover-open') && menu.dsOpener !== button) { menu.hidePopover(); button.focus(); }
+		menu.dsOpener = button;
+		var title = menu.querySelector('.ds-menu-title');
+		if (title && button.hasAttribute('data-ds-row')) title.textContent = button.getAttribute('data-ds-row');
+	}, true);
+	document.addEventListener('click', function (e) {
 		var item = closest(e, '.ds-menu [role="menuitem"]');
 		if (!item) return;
-		menu = item.closest('.ds-menu');
+		var menu = item.closest('.ds-menu');
 		menu.hidePopover();
 		if (menu.dsOpener) menu.dsOpener.focus();
-		fire(menu, 'ds-pick', { item: item, opener: menu.dsOpener });
+		// An item with a dialog is not picked until the dialog says so ("ds-confirm").
+		if (!item.hasAttribute('data-ds-dialog')) fire(menu, 'ds-pick', { item: item, opener: menu.dsOpener });
 	});
 	document.addEventListener('toggle', function (e) {
 		var menu = e.target;
 		if (!menu.matches || !menu.matches('.ds-menu[popover]')) return;
 		var open = e.newState === 'open';
 		openers(menu).forEach(function (b) { b.setAttribute('aria-expanded', String(open && b === menu.dsOpener)); });
-		if (!open) return;
+		if (!open) { menu.dsOpener = null; return; }
 		if (menu.dsOpener) place(menu, menu.dsOpener);
-		var first = menu.querySelector('[role="menuitem"]');
+		var first = itemsOf(menu)[0];
 		if (first) first.focus({ preventScroll: true });
 	}, true);
 	document.addEventListener('keydown', function (e) {
@@ -128,7 +136,7 @@
 			if (menu.dsOpener) menu.dsOpener.focus();
 			return;
 		}
-		var items = find('[role="menuitem"]', menu);
+		var items = itemsOf(menu);
 		var i = items.indexOf(document.activeElement);
 		var next = { ArrowDown: i + 1, ArrowUp: i < 0 ? -1 : i - 1, Home: 0, End: items.length - 1 }[e.key];
 		if (next === undefined && /^\p{L}$/u.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
@@ -150,6 +158,9 @@
 		if (!dialog || document.querySelector('dialog:modal')) return; // a dialog never opens another dialog
 		var menu = button.closest('.ds-menu');
 		dialog.dsOpener = menu ? menu.dsOpener : button;
+		var row = dialog.dsOpener && dialog.dsOpener.getAttribute('data-ds-row');
+		var name = dialog.querySelector('.ds-dialog-item strong');
+		if (row && name) name.textContent = row;
 		dialog.returnValue = '';
 		dialog.showModal();
 	});
@@ -168,7 +179,7 @@
 		aim = button;
 		if (current === button) return;
 		if (!button.isConnected || button.disabled || button.getAttribute('aria-disabled') === 'true') { aim = current; return; }
-		if (!tip) {
+		if (!tip || !tip.isConnected) {
 			tip = document.createElement('div');
 			tip.className = 'ds-tooltip';
 			tip.popover = 'manual';

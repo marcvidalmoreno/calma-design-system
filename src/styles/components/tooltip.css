@@ -14,3 +14,4 @@
 .ds-tooltip > * { display: block; }
 .ds-tooltip > strong { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); }
 @media (forced-colors: active) { .ds-tooltip { border: 1px solid CanvasText; } }
+@media print { .ds-tooltip { display: none !important; } }
