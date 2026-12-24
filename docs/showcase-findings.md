@@ -88,6 +88,33 @@ P1–P11 are in `templates/showcase/showcase.css` (tokens only) and labelled "No
 | P13 | Step classes and scale legend (`sc-seq-1…5`, `sc-div-1…7`, `sc-scale`) | study, reports | Sequential and diverging steps exist as tokens only; series have classes. A heatmap also needs a Fewer–More scale, which `ds-legend` (categorical) cannot show. | Medium | Add `ds-seq-N`, `ds-div-N` (mark colour and legend swatch) and `ds-scale`. | Done 2026-12-23: with values (2B) |
 | P14 | Sortable list (`dec-rank`, not in the showcase) | decision page (`~/Claude/pages/2026-12-22-calma-round-decisions.html`) | Ranking had no control. Numbered rows, drag anywhere on the row (by the grip on touch), up and down buttons for the same result without dragging (WCAG 2.5.7), Esc cancels, new position announced. | Medium | Promote as `ds-sortable`: Calma owns look, markup and buttons; dragging is a small optional script, no library. | Sortable list |
 
+## From the Atlassian comparison (2026-12-22)
+
+Marc asked for these to join the rounds. Source: Atlassian's public docs, mainly its
+[DESIGN.md](https://atlassian.design/DESIGN.md), compared with Calma's code. Only rules are borrowed, no assets or code.
+The position of each entry is a proposal; Marc's order of rounds above does not change.
+
+| # | What | Severity | Proposed fix | Round |
+| --- | --- | --- | --- | --- |
+| B20 | The info callout uses cobalt for its bar, icon and tint (`card.css`), but rule 3 in CLAUDE-USAGE says cobalt is only for things the user can act on. | Medium | Neutral grey tint and bar, keep the icon. If cobalt was on purpose, write it down as an exception to rule 3. | Before Overlays |
+| B21 | The dialog and row menu prototypes use `--ds-color-surface`, the same as cards, and shadows are black at 8–12%. In dark mode little separates them from a card below. Read from the code, not checked on screen. | Medium | A `--ds-color-surface-overlay` role: same as `surface` in light, one step lighter in dark. Check its contrast pairs. | Before Overlays |
+| B22 | No icon rules. The starter and showcase draw icons on 12, 16 and 20 unit grids. | Low | One grid, one stroke width, `currentColor`, and when an icon needs a name. | Writing and icons (new, 7) |
+| B23 | Little writing guidance: labels only (CLAUDE-USAGE rule 8). | Medium | Rules for errors (reason, then fix), link text, empty states, confirmations and dates. | Writing and icons (new, 7) |
+| P15 | Date label: a due or overdue date with an icon and a real `<time datetime>`. No prototype yet. | Low | Try a `ds-tag` with an icon first; add a part only if that is not enough. | Data display |
+
+Rules to settle inside the planned rounds:
+
+- **Charts:** leave a gap between touching segments; put labels beside marks, not on them; give line charts a second cue
+  besides colour (dash or direct label). "Other" colour and the midpoint are already options on the Charts round page.
+- **Overlays:** one stacking order (menu, dialog, toast, tooltip); a dialog never opens another dialog; exits are faster
+  than entrances; no tooltip on a disabled button; toasts stay until closed (keep Calma's rule, Atlassian lets some expire).
+- **Wayfinding:** breadcrumbs sit above the page title; the middle items collapse when the path is long.
+- **Layout:** primary button at the right end in dialogs, at the left end in full-page forms.
+- **Any round:** prefer a button that stays pressable and explains what is missing over a disabled one.
+
+Looked at and skipped: decorative accent hues, a "new feature" colour role, hover and pressed tokens per colour,
+inline edit, date picker, product tours, table tree.
+
 ## Not a problem (checked and fine)
 
 - Tabs: 8 tabs with badges overflow, scroll sideways with the edge fade; arrows, Home and End work.
