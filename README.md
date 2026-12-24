@@ -51,13 +51,7 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 
 ## Keep projects up to date
 
-Pages that link the hosted file need nothing. Until the last copies are gone, a project with its own copy is updated when
-`master` is pushed: a pre-push hook runs `scripts/sync-projects.mjs`, which replaces the file, commits only that file and pushes it.
-It leaves a copy alone, and says so, if the copy was edited by hand, has uncommitted changes, or the project is on another branch.
-
-- **Turn it on (once per computer):** `git config core.hooksPath scripts/hooks`
-- **Add a project:** one line in `~/Claude/pages/calma/projects.json` (format at the top of the script).
-- **See what is old:** `npm run sync -- --check`. **Update now:** `npm run sync`.
+Pages that link the hosted file need nothing: they follow `master`. A page with its own copy is updated by hand.
 
 ## Run the docs locally
 

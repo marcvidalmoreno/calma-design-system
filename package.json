@@ -10,7 +10,6 @@
     "a11y": "node scripts/a11y.mjs",
     "verify": "npm run build && npm run a11y",
     "preview": "astro preview",
-    "sync": "node scripts/sync-projects.mjs",
     "lint": "node scripts/lint.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
     "astro": "astro"

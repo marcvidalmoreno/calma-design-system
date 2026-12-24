@@ -279,7 +279,7 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   `https://marcvidalmoreno.github.io/calma-design-system/`. `.github/workflows/verify.yml` publishes them only when `master` passes every check.
 - **Trade-off (accepted):** a change reaches every page at once, and pages need internet. A page that must not change keeps a copy.
 - **Not hosted:** the docs site. Its links start with `/` and would break under `/calma-design-system/`.
-- **Next:** when no project uses a copy, remove `sync-projects.mjs`, the pre-push hook and `npm run sync`.
+- **Done 2026-12-24:** resume and taste moved to the hosted file, so `sync-projects.mjs`, the pre-push hook and `npm run sync` are gone.
 - **Undo:** turn Pages off in the repo settings and revert the two commits; pages then need their local link back.
 
 ## Next steps – callout colour, Overlays, Atlassian ideas
