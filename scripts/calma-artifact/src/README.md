@@ -1,4 +1,4 @@
-Calma is a design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that means something. It is plain HTML classes and one stylesheet. The only script is a small one for charts, `components/calma-charts.js`, and there are no React components: write the markup shown in each component's guidelines.
+Calma is a design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that means something. It is plain HTML classes and one stylesheet. The only script is a small one for charts, `templates/calma-charts.js`, and there are no React components: write the markup shown in each component's guidelines.
 
 ## Start a page
 
@@ -102,7 +102,7 @@ The few icons in its own examples (search, add, close, info, success, warning, e
 
 ## Charts
 
-- Draw charts inside ChartFrame with `calmaChart` from `components/calma-charts.js`. It gives your function the real width and text size and runs it again at every new width, so text keeps its size on a phone.
+- Draw charts inside ChartFrame with `calmaChart` from `templates/calma-charts.js`. It gives your function the real width and text size and runs it again at every new width, so text keeps its size on a phone.
 - Take series colours in order, `ds-chart-1` to `ds-chart-6`; never skip or cycle. Fold a 7th series into "Other" (`ds-chart-other`).
 - Use `ds-chart-seq-1` to `ds-chart-seq-5` for one-hue magnitude, least to most, and `ds-chart-div-1` to `ds-chart-div-7` for diverging values, where 4 is the midpoint. Give steps a scale legend (`ds-scale`) and write "the stronger the colour, the more", never "darker is more".
 - Always show value labels or a table, and name every series in the legend. In light mode `ds-chart-5` and `ds-chart-6` are below 3:1 on white.

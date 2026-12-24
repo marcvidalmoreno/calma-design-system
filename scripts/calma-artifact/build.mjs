@@ -15,7 +15,7 @@ const css = R(repo + 'public/design-system.css', 'utf8').replaceAll('\r\n', '\n'
 // 1. stylesheet: only the four font paths change
 const bundle = css.replaceAll("url('fonts/", "url('../fonts/").replace('(fonts/ must sit next to this file)', '(fonts/ must sit one level above this file)');
 put('components/bundle.css', bundle);
-put('components/calma-charts.js', R(repo + 'public/calma-charts.js', 'utf8').replaceAll('\r\n', '\n'));
+put('templates/calma-charts.js', R(repo + 'public/calma-charts.js', 'utf8').replaceAll('\r\n', '\n'));
 // 2. tokens, parsed from the CSS
 const root = postcss.parse(css);
 const light = {}, dark = {}, measures = {}, fonts = [];

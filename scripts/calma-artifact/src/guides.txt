@@ -293,7 +293,7 @@ Progress shows how far a task is, and a meter shows a value in a range.
 A chart frame holds one chart you draw as SVG at its real width, with its caption, legend and data table.
 
 - `ds-figure` holds `ds-figure-caption` (a `<strong>` title, then one line), an empty `ds-chart` box, a `ds-legend` and a table in `<details>`.
-- `calmaChart('#id', function (w, t) { … })` from `components/calma-charts.js` fills the box: `w` is its width and `t` the text size, both in px. It draws again at every new width. Build all sizes from them, and escape names users typed.
+- `calmaChart('#id', function (w, t) { … })` from `templates/calma-charts.js` fills the box: `w` is its width and `t` the text size, both in px. It draws again at every new width. Build all sizes from them, and escape names users typed.
 - Steps instead of series: `ds-seq-1` to `-5` (how much) and `ds-div-1` to `-7` (two directions), with a scale legend: `ds-scale` around a word, `ol.ds-scale-steps` and a word.
 - Marks: `ds-series-1` to `ds-series-6`, and `ds-series-other` for the rest, with `fill="currentColor"` or `stroke="currentColor"`. The same class goes on the legend item.
 - SVG parts: `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis`.
