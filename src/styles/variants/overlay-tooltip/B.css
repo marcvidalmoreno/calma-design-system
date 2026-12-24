@@ -1,0 +1,15 @@
+/* Tooltip B – quiet label, above.
+   For icon-only buttons. One element serves the whole page. Shows on hover and keyboard focus, stays while the pointer
+   is on it, Esc hides it (WCAG 1.4.13). Never on a disabled button. */
+[data-ds-tip-open] { anchor-name: --ds-tip; }
+.ds-tooltip {
+	position: fixed; inset: auto; position-anchor: --ds-tip; position-area: block-start; position-try-fallbacks: flip-block;
+	box-sizing: border-box; inline-size: max-content; max-inline-size: min(16rem, 100vw); margin: var(--ds-space-2); overflow: visible;
+	padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-sm); border: 1px solid var(--ds-color-border-overlay); background: var(--ds-color-surface-overlay); color: var(--ds-color-text); box-shadow: var(--ds-shadow-2);
+	font-size: var(--ds-text-xs); font-weight: var(--ds-weight-medium); line-height: 1.4; overflow-wrap: anywhere;
+	opacity: 0; transition: opacity calc(var(--ds-duration-fast) / 2) var(--ds-ease-exit), display calc(var(--ds-duration-fast) / 2) allow-discrete, overlay calc(var(--ds-duration-fast) / 2) allow-discrete;
+}
+.ds-tooltip:popover-open { opacity: 1; transition-duration: var(--ds-duration-fast); transition-timing-function: var(--ds-ease-enter); }
+@starting-style { .ds-tooltip:popover-open { opacity: 0; } }
+.ds-tooltip > * { display: block; }
+@media (forced-colors: active) { .ds-tooltip { border: 1px solid CanvasText; } }

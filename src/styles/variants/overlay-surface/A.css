@@ -1,0 +1,5 @@
+/* Overlay surface A – what a menu and a dialog are made of. */
+.ds-menu, .ds-dialog { background: var(--ds-color-surface-overlay); border: 1px solid var(--ds-color-border-overlay); color: var(--ds-color-text); }
+.ds-menu { border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-2); padding: var(--ds-space-1); }
+.ds-dialog { border-radius: var(--ds-radius-lg); box-shadow: var(--ds-shadow-3); }
+.of-scrim { background: var(--ds-color-scrim); }

@@ -1,0 +1,8 @@
+---
+interface Props { part: string; what: string }
+const { part, what } = Astro.props;
+---
+<div class="ds ov-all not-content">
+	<button class="ds-btn ds-btn--secondary" type="button" data-ov-all={part} data-ov-do="open">{`Open every ${what}`}</button>
+	<button class="ds-btn ds-btn--ghost" type="button" data-ov-all={part} data-ov-do="close">Close them</button>
+</div>

@@ -1,0 +1,6 @@
+---
+// One demo frame. Round4.astro replaces __v__ with <group>-<key>-<theme>, which is also the frame page's address.
+interface Props { label: string; height: string }
+const { label, height } = Astro.props;
+---
+<iframe class="ov-frame" src="/frames/__v__/" title={`${label} demo, __v__`} style={`block-size: ${height}`}></iframe>

@@ -1,0 +1,29 @@
+/* Toast C – one at a time, bottom centre.
+   The region is role="status" and a manual popover, so it sits above the page and stays open. Toasts stay until closed. */
+.ds-toasts {
+	position: fixed; inset: auto; margin: 0; padding: var(--ds-space-4); border: 0; background: none; color: inherit; overflow: auto;
+	box-sizing: border-box; max-block-size: 100dvh; pointer-events: none; inset-block-end: 0; inset-inline: 0; margin-inline: auto; inline-size: min(32rem, 100%);
+}
+.ds-toasts:popover-open { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+.ds-toast {
+	pointer-events: auto; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: var(--ds-space-3);
+	border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-3); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm);
+	transition: opacity var(--ds-duration-base) var(--ds-ease-enter), transform var(--ds-duration-base) var(--ds-ease-enter);
+}
+@starting-style { .ds-toast { opacity: 0; transform: translateY(var(--ds-space-2)); } }
+.ds-toast[data-leaving] { opacity: 0; transition-duration: var(--ds-duration-fast); transition-timing-function: var(--ds-ease-exit); }
+.ds-toast-text { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.ds-toast-text > * { display: block; }
+.ds-toast .ds-btn { flex: none; }
+@media (forced-colors: active) { .ds-toast { border: 1px solid CanvasText; } }
+@media print { .ds-toasts { display: none !important; } }
+.ds-toast { padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4); background: var(--ds-color-text); color: var(--ds-color-bg); }
+.ds-toast .ds-btn { color: inherit; }
+.ds-toast .ds-btn--ghost:not(.ds-btn--icon) { text-decoration-color: currentColor; }
+.ds-toast .ds-btn:focus-visible { outline-color: currentColor; outline-offset: -2px; }
+@media (hover: hover) { .ds-toast .ds-btn:hover { background: color-mix(in oklab, currentColor 18%, transparent); } }
+.ds-toast .ds-btn:active { background: color-mix(in oklab, currentColor 26%, transparent); }
+.ds-toast-icon, .ds-toast-detail { display: none; }
+/* Older toasts wait behind the newest one; the script writes how many. */
+.ds-toast:not(:last-child) { display: none; }
+.ds-toast-count { flex: none; padding-inline-end: var(--ds-space-1); font-size: var(--ds-text-xs); }

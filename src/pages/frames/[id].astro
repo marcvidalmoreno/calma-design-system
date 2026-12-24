@@ -1,0 +1,189 @@
+---
+// One small page per overlay variant and theme, shown in a frame on /rounds/overlays/. A frame has its own top layer and
+// viewport, so real dialogs, toasts and anchors behave as on a site, in light and dark at the same time.
+// Loads what a real page loads (design-system.css) plus the variant's CSS and the proposed overlay tokens.
+import '../../styles/generated/design-system.css';
+import { groups } from '../../data/round4.mjs';
+import { proposed } from '../../../tokens/colour.mjs';
+
+export function getStaticPaths() {
+	return Object.entries(groups).filter(([g]) => g.startsWith('overlay-')).flatMap(([group, variants]) =>
+		Object.keys(variants).flatMap((key) => ['light', 'dark'].map((theme) => ({
+			params: { id: `${group}-${key}-${theme}` }, props: { part: group.replace('overlay-', ''), key_: key, theme },
+		}))));
+}
+const { part, key_: key, theme } = Astro.props;
+const files = import.meta.glob('../../styles/variants/overlay-*/*.css', { query: '?raw', import: 'default', eager: true });
+const css = files[`../../styles/variants/overlay-${part}/${key}.css`];
+const tokens = Object.entries(proposed[theme]).map(([r, v]) => `--ds-color-${r}: ${typeof v === 'string' ? v : `var(--ds-${v[0]}-${v[1]})`};`).join(' ');
+const style = `<style>@layer ds.tokens, ds.base, ds.components;\n:root { ${tokens} }\n@layer ds.components {\n${css}\n}</style>`;
+const people = [['Marta Puig', 'Shop assistant', 'Given'], ['Jordi Roca', 'Baker', 'Pending'], ['Ana López', 'Teacher', 'Given'], ['Zoë Ålund', 'Merchant', 'Given'], ['Núria Fàbregas-Castellví i Puigdomènech', 'Support agent', 'Pending']];
+const tips = [
+	['Copy link', 'Anyone in your team can open it.', 'M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1'],
+	['Export answers', 'Downloads one CSV file.', 'M8 2.5v7M5 6.8l3 3 3-3M3 12.5h10'],
+	['Print', 'Charts print with their tables.', 'M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z'],
+];
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width">
+	<meta name="robots" content="noindex">
+	<title>{`${part} ${key}, ${theme} – Overlays round demo`}</title>
+</head>
+<body class="ds" data-part={part}>
+{/* After the linked file, so the variant wins in the same layer, as it will once it is a component file. */}
+<Fragment set:html={style} />
+<main class="of-main">
+	<h1 class="ds-visually-hidden">{`Demo: ${part} ${key}, ${theme}`}</h1>
+
+	{part === 'surface' && (
+		<div class="of-pair">
+			<div class="of-spot">
+				<article class="ds-card"><h2 class="ds-card-title">Checkout usability test</h2><p class="ds-card-meta">12 participants</p><p>Three people missed the promo-code field.</p><p>Two asked for help.</p></article>
+				<div class="ds-menu of-float"><p>Send a message</p><p>Reschedule a session</p><p>Remove from study</p></div>
+			</div>
+			<div class="of-spot">
+				<article class="ds-card"><h2 class="ds-card-title">Guest payment flow</h2><p class="ds-card-meta">8 participants</p><p>Everyone finished, but slowly.</p><p>Gift cards were not tested.</p></article>
+				<div class="of-scrim" />
+				<div class="ds-dialog of-float"><p><strong>Delete this study?</strong></p><p>You can't undo this.</p></div>
+			</div>
+		</div>
+	)}
+
+	{part === 'dialog' && (
+		<div class="of-cards">
+			<article class="ds-card" id="study">
+				<header class="ds-card-header"><h2 class="ds-card-title">Checkout usability test</h2><p class="ds-card-meta">12 participants · 1,204 answers</p></header>
+				<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+				<footer class="ds-card-footer"><button class="ds-btn ds-btn--danger" type="button" data-ds-dialog="confirm">Delete study</button></footer>
+			</article>
+			<article class="ds-card">
+				<header class="ds-card-header"><h2 class="ds-card-title">Guest payment flow</h2><p class="ds-card-meta">8 participants · 640 answers</p></header>
+				<div class="ds-card-body"><p>Everyone finished, but the card form took two minutes. Nobody tried a gift card, and two people asked if they needed an account.</p></div>
+			</article>
+		</div>
+		<p id="done" tabindex="-1" hidden>Study deleted. <button class="ds-btn ds-btn--secondary" type="button" id="reset">Bring it back for the demo</button></p>
+		<dialog class="ds-dialog" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+			<form method="dialog">
+				{key === 'C' && <span class="ds-dialog-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 14.5 13.5h-13zM8 6.5v3M8 11.6v.1" /></svg></span>}
+				<h2 class="ds-dialog-title" id="confirm-title">{key === 'B' ? 'Delete this study?' : 'Delete “Checkout usability test”?'}</h2>
+				<div class="ds-dialog-body" id="confirm-text">
+					{key === 'B' && <p class="ds-dialog-item"><strong>Checkout usability test</strong><span>12 participants · 1,204 answers · 9 recordings</span></p>}
+					<p>{key === 'B' ? "All of it is deleted for everyone in your team. You can't undo this." : "Its 1,204 answers and 9 recordings are deleted too. You can't undo this."}</p>
+				</div>
+				<div class="ds-dialog-actions">
+					<button class="ds-btn ds-btn--secondary" value="cancel" autofocus>Keep study</button>
+					<button class="ds-btn ds-btn--danger" value="confirm">Delete study</button>
+				</div>
+			</form>
+		</dialog>
+	)}
+
+	{part === 'toast' && (
+		<article class="ds-card">
+			<header class="ds-card-header"><h2 class="ds-card-title">Checkout usability test</h2><p class="ds-card-meta" id="state">Running · 12 participants</p></header>
+			<div class="ds-card-body"><p>Three people missed the promo-code field. Press both buttons, or one of them twice, to see several messages.</p></div>
+			<footer class="ds-card-footer"><button class="ds-btn ds-btn--secondary" type="button" id="archive">Archive study</button><button class="ds-btn ds-btn--secondary" type="button" id="invite">Send invitations</button></footer>
+		</article>
+		<template id="toast-template"><div class="ds-toast">
+			<svg class="ds-toast-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5" /><path d="m6.8 10.3 2.2 2.2 4.3-4.6" /></svg>
+			<div class="ds-toast-text"><strong /><span class="ds-toast-detail" /></div>
+			{key === 'C' && <span class="ds-toast-count" />}
+			<button class="ds-btn ds-btn--ghost" type="button">Undo</button>
+			<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Close message"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" /></svg></button>
+		</div></template>
+	)}
+
+	{part === 'menu' && (
+		<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="cap">
+			<table class="ds-table">
+				<caption id="cap">Participants</caption>
+				<thead><tr><th scope="col">Name</th><th scope="col">Job</th><th scope="col">Consent</th><th scope="col"><span class="ds-visually-hidden">Actions</span></th></tr></thead>
+				<tbody>{people.map(([who, job, ok]) => (
+					<tr><th scope="row">{who}</th><td>{job}</td><td><span class={`ds-tag ds-tag--${ok === 'Given' ? 'success' : 'warning'}`}>{ok}</span></td>
+						<td><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-haspopup="menu" aria-expanded="false" aria-label={`Actions for ${who}`} data-who={who}><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="3" cy="8" r="1.4" /><circle cx="8" cy="8" r="1.4" /><circle cx="13" cy="8" r="1.4" /></svg></button></td></tr>
+				))}</tbody>
+			</table>
+		</div>
+		<p id="said" class="of-said" role="status"></p>
+		<div class="ds-menu" id="row-menu" popover>
+			{key === 'C' && <p class="ds-menu-title" id="row-title">Marta Puig</p>}
+			<div role="menu" aria-label={key === 'C' ? undefined : 'Row actions'} aria-labelledby={key === 'C' ? 'row-title' : undefined}>
+				{[['Send a message', 'M2.5 3.5h11v8h-6l-3 2.5v-2.5h-2z'], ['Reschedule a session', 'M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2v3M10.5 2v3']].map(([label, d]) => (
+					<button class="ds-menu-item" role="menuitem" type="button" tabindex="-1">{key === 'B' && <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={d} /></svg>}{label}</button>
+				))}
+				{key !== 'A' && <div class="ds-menu-sep" role="separator" />}
+				<button class="ds-menu-item ds-menu-item--danger" role="menuitem" type="button" tabindex="-1">{key === 'B' && <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4" /></svg>}Remove from study</button>
+			</div>
+		</div>
+	)}
+
+	{part === 'tooltip' && (
+		<article class="ds-card of-tools">
+			<header class="ds-card-header"><h2 class="ds-card-title">Checkout usability test</h2><p class="ds-card-meta">12 participants</p></header>
+			<div class="ds-cluster">
+				{tips.map(([name, more, d], i) => (
+					<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" data-ds-tip aria-label={name} aria-describedby={key === 'C' ? `tip-${i}` : undefined}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg></button>
+				))}
+				{key === 'C' && tips.map(([, more], i) => <span id={`tip-${i}`} hidden>{more}</span>)}
+			</div>
+		</article>
+	)}
+</main>
+{part === 'toast' && <div class="ds-toasts" id="toasts" popover="manual" role="status" aria-label="Messages"></div>}
+
+<script>
+	import { dialogs, menus, toasts, tooltips } from '../../components/overlays/overlays.js';
+	const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+	const part = document.body.dataset.part;
+	// What "Open all" on the round page does in this frame.
+	let demo = { open: () => {}, close: () => {} };
+
+	if (part === 'dialog') {
+		const dialog = $<HTMLDialogElement>('confirm');
+		const swap = (gone: boolean) => { $('study').hidden = gone; $('done').hidden = !gone; };
+		dialogs(() => { swap(true); $('done').focus(); }); // the Delete button is gone, so focus goes to the result
+		$('reset').addEventListener('click', () => { swap(false); $('study').querySelector('button')!.focus(); });
+		demo = { open: () => { if (!dialog.open) { swap(false); dialog.showModal(); } }, close: () => dialog.close() };
+	}
+	if (part === 'toast') {
+		const t = toasts($('toasts'));
+		const state = (s: string) => { $('state').textContent = `${s} · 12 participants`; };
+		const archive = () => { state('Archived'); t.show({ text: 'Study archived', detail: 'It stays in Archive for 30 days.', undo: () => state('Running') }); };
+		const invite = () => t.show({ text: '12 invitations sent', detail: 'Answers show up here as they arrive.' });
+		$('archive').addEventListener('click', archive);
+		$('invite').addEventListener('click', invite);
+		demo = { open: () => { invite(); archive(); }, close: t.closeAll };
+	}
+	if (part === 'menu') {
+		menus((item: HTMLElement, opener: HTMLElement) => {
+			$('said').textContent = `${item.textContent!.trim()}: ${opener.dataset.who}` + (item.matches('.ds-menu-item--danger') ? ' (on a real page, the confirm dialog asks first)' : '');
+		});
+		const menu = $('row-menu');
+		demo = { open: () => { if (!menu.matches(':popover-open')) document.querySelector<HTMLElement>('[popovertarget]')!.click(); }, close: () => menu.hidePopover() };
+	}
+	if (part === 'tooltip') {
+		const tip = tooltips();
+		demo = { open: () => tip.show(document.querySelectorAll('[data-ds-tip]')[1]), close: tip.hide };
+	}
+	addEventListener('message', (e) => { if (e.origin === location.origin && (e.data === 'open' || e.data === 'close')) demo[e.data as 'open' | 'close'](); });
+</script>
+<style is:global>
+	/* Demo layout only (of-*). */
+	body.ds { margin: 0; }
+	.of-main { padding: var(--ds-space-6); }
+	.of-cards, .of-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--ds-space-4); }
+	.of-spot { position: relative; padding: var(--ds-space-4); }
+	.of-float { position: absolute; inset-block-start: 45%; inset-inline: 30% 0; font-size: var(--ds-text-sm); }
+	.of-float p { margin: 0; padding: var(--ds-space-1) var(--ds-space-3); }
+	.of-float.ds-dialog { inset-inline: 15% 15%; inset-block-start: 30%; padding: var(--ds-space-3); }
+	.of-scrim { position: absolute; inset: 0; }
+	.of-tools { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+	.of-said { margin: var(--ds-space-3) 0 0; min-block-size: 1.6em; font-size: var(--ds-text-sm); }
+	[data-part="tooltip"] .of-main { padding-block: var(--ds-space-10); }
+	#done:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3); margin-block-start: var(--ds-space-4); }
+</style>
+</body>
+</html>

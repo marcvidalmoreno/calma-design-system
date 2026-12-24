@@ -1,0 +1,20 @@
+/* Row menu A – plain words.
+   One popover serves every row. It sits in the top layer, so a scrolling table does not clip it, and it is anchored
+   to the button that opened it: it follows the scroll and flips above when there is no room below. */
+.ds-menu {
+	position: fixed; inset: auto; position-area: block-end span-inline-start; position-try-fallbacks: flip-block; position-visibility: anchors-visible;
+	box-sizing: border-box; min-inline-size: 13rem; max-inline-size: min(20rem, 100vw); margin: var(--ds-space-1) 0; padding: var(--ds-space-1);
+	border: 1px solid var(--ds-color-border-overlay); border-radius: var(--ds-radius-md);
+	background: var(--ds-color-surface-overlay); color: var(--ds-color-text); box-shadow: var(--ds-shadow-2);
+	opacity: 0; transition: opacity var(--ds-duration-fast) var(--ds-ease-exit), display var(--ds-duration-fast) allow-discrete, overlay var(--ds-duration-fast) allow-discrete;
+}
+.ds-menu:popover-open { opacity: 1; transition-duration: var(--ds-duration-base); transition-timing-function: var(--ds-ease-enter); }
+@starting-style { .ds-menu:popover-open { opacity: 0; } }
+.ds-menu-item {
+	display: flex; align-items: center; gap: var(--ds-space-3); inline-size: 100%; min-block-size: var(--ds-control-height); padding: var(--ds-space-1) var(--ds-space-3);
+	font: inherit; font-size: var(--ds-text-sm); line-height: 1.2; text-align: start; color: inherit; background: none; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer;
+}
+.ds-menu-item svg { flex: none; inline-size: 1rem; block-size: 1rem; }
+@media (hover: hover) { .ds-menu-item:hover { background: var(--ds-color-surface-sunken); } }
+.ds-menu-item:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; background: var(--ds-color-surface-sunken); }
+.ds-menu-item--danger { color: var(--ds-color-danger); }

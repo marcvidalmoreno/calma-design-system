@@ -138,6 +138,7 @@ function roundComponentsCss() {
 	// A stage can show one theme whatever the site theme is.
 	for (const t of ['light', 'dark']) s += `[data-r4-scheme='${t}'] {\n  color-scheme: ${t};\n${semanticDecls(t)}\n${chartDecls(t)}\n}\n`;
 	for (const group of readdirSync(dir).sort()) {
+		if (group.startsWith('overlay-')) continue; // shown in frames, each a page of its own (src/pages/frames/)
 		// The locked pick (src/styles/components/<group>.css) is shown too, as '<group>-picked'.
 		const files = readdirSync(join(dir, group)).filter((n) => n.endsWith('.css')).sort().map((n) => [n.replace('.css', ''), join(dir, group, n)]);
 		const picked = join(root, 'src/styles/components', `${group}.css`);

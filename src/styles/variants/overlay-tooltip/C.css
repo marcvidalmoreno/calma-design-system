@@ -1,0 +1,18 @@
+/* Tooltip C – name and one line.
+   For icon-only buttons. One element serves the whole page. Shows on hover and keyboard focus, stays while the pointer
+   is on it, Esc hides it (WCAG 1.4.13). Never on a disabled button. */
+[data-ds-tip-open] { anchor-name: --ds-tip; }
+.ds-tooltip {
+	position: fixed; inset: auto; position-anchor: --ds-tip; position-area: block-end; position-try-fallbacks: flip-block;
+	box-sizing: border-box; inline-size: max-content; max-inline-size: min(16rem, 100vw); margin: var(--ds-space-2); overflow: visible;
+	padding: var(--ds-space-1) var(--ds-space-2); border-radius: var(--ds-radius-sm); border: 0; background: var(--ds-color-text); color: var(--ds-color-bg);
+	font-size: var(--ds-text-xs); font-weight: var(--ds-weight-medium); line-height: 1.4; overflow-wrap: anywhere;
+	opacity: 0; transition: opacity calc(var(--ds-duration-fast) / 2) var(--ds-ease-exit), display calc(var(--ds-duration-fast) / 2) allow-discrete, overlay calc(var(--ds-duration-fast) / 2) allow-discrete;
+}
+.ds-tooltip:popover-open { opacity: 1; transition-duration: var(--ds-duration-fast); transition-timing-function: var(--ds-ease-enter); }
+@starting-style { .ds-tooltip:popover-open { opacity: 0; } }
+.ds-tooltip > * { display: block; }
+.ds-tooltip { padding: var(--ds-space-2) var(--ds-space-3); }
+.ds-tooltip > strong { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); }
+.ds-tooltip > span { font-weight: var(--ds-weight-regular); }
+@media (forced-colors: active) { .ds-tooltip { border: 1px solid CanvasText; } }

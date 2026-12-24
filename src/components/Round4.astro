@@ -1,11 +1,11 @@
 ---
 // Round 4 pattern: the demo slot is rendered once and repeated inside each variant's scope.
 // Optional: a slot named after a variant key replaces the shared demo for that variant; `prefix` numbers the variants
-// (1A, 1B) when a page holds several decisions; `schemes` shows each variant in light and dark.
+// (1A, 1B) when a page holds several decisions; `schemes` shows each variant in light and dark (or only in the themes listed).
 import { groups } from '../data/round4.mjs';
 import '../styles/generated/round-components.css';
 import '../styles/demo.css';
-interface Props { group: string; prefix?: string; level?: 2 | 3; schemes?: boolean }
+interface Props { group: string; prefix?: string; level?: 2 | 3; schemes?: boolean | ('light' | 'dark')[] }
 const { group, prefix = '', level = 2, schemes = false } = Astro.props;
 const Heading = `h${level}` as 'h2' | 'h3';
 const variants = groups[group];
@@ -24,7 +24,7 @@ const letter = (key) => (key === 'picked' ? '✓' : key === 'now' ? '–' : pref
 				{schemes
 					? (
 						<div class="r4-scheme">
-							{['light', 'dark'].map((t) => <div class="ds r4-stage" data-r4-scheme={t} set:html={demos[key].replaceAll('__v__', `${group}-${key}-${t}`)} />)}
+							{(schemes === true ? ['light', 'dark'] : schemes).map((t) => <div class="ds r4-stage" data-r4-scheme={t} set:html={demos[key].replaceAll('__v__', `${group}-${key}-${t}`)} />)}
 						</div>
 					)
 					: <div class="ds r4-stage" set:html={demos[key].replaceAll('__v__', `${group}-${key}`)} />}

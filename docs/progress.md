@@ -26,5 +26,8 @@ Brief: the side-session brief "Marc's design system" (9 parts). Checklist state:
 - [x] 17 High contrast (2026-12-24, emulated in Chrome, not on a real Windows theme): both legend swatches turned white while the bars kept their colours. Fixed in `data.css`; chart text and lines now take the user's text colour.
 - [x] 14 (done 2026-12-24, `ChartPalette.astro`) Data page: show the full chart palette. `/components/data/` lists `--ds-chart-1` to `-6` in words, but its demo draws only series 1 and 2; add a six-swatch row (light and dark). All six are drawn today only in the Showcase report (`templates/showcase/reports.html`).
 - [x] 15 (done 2026-12-24: Firefox draws it full height and rounded, no change needed) Meter in Firefox: check that the `ds-meter` fill has full height and rounded ends, like `ds-progress`. Commit 32c52f4 fixed and checked this in Chrome only; Firefox uses `::-moz-meter-bar` in `src/styles/components/data.css`.
+- [ ] 18 Overlays round (offered 2026-12-24, waiting for Marc's picks): `/rounds/overlays/`. Variants in `src/styles/variants/overlay-*/`, behaviour in
+  `src/components/overlays/overlays.js`, each demo a page of its own in `src/pages/frames/[id].astro` shown in a frame, proposed tokens in `tokens/colour.mjs` (`proposed`).
+  After the picks: move the tokens into `semantic`, promote the CSS and script, replace the `sc-` prototypes, add docs pages, usage rows and a decision log entry.
 
 Marc's preferences: variants stacked one per line, not side by side; scoped class names (`ds-` prefix).

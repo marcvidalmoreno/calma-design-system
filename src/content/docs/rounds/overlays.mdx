@@ -1,0 +1,52 @@
+---
+title: Overlays round
+description: Four parts that float over the page – confirm dialog, toast, row menu and tooltip – and the surface they share.
+sidebar:
+  order: 13
+---
+import Round4 from '../../../components/Round4.astro';
+import Kit from '../../../components/overlays/OverlayRoundKit.astro';
+import Frame from '../../../components/overlays/Frame.astro';
+import OpenAll from '../../../components/overlays/OpenAll.astro';
+
+Four picks, one per part, and one surface to confirm first. The answers can be mixed (for example 1B, 2A, 3C, 4A), and so
+can details ("1B with C's red button"). Every demo works: click it, or use Tab, the arrow keys and Esc.
+
+<Kit />
+
+<h2 class="ov-decision">First – what are floating things made of?</h2>
+
+Checked in dark mode, a menu cannot be told from the card under it. The four parts below already use the proposal.
+
+<Round4 group="overlay-surface" prefix="0" level={3} schemes={['dark']}><Frame label="Overlay surface" height="17rem" /></Round4>
+
+<h2 class="ov-decision">1 – How does a confirm dialog ask?</h2>
+
+The same in every option: focus starts on the safe button, Esc means "keep", clicking outside does nothing, focus goes
+back where it was, and a dialog never opens another dialog.
+
+<OpenAll part="dialog" what="dialog" />
+<Round4 group="overlay-dialog" prefix="1" level={3} schemes><Frame label="Confirm dialog" height="24rem" /></Round4>
+
+<h2 class="ov-decision">2 – How does a toast say "done"?</h2>
+
+The same in every option: it stays until you close it, screen readers hear it, and it leaves faster than it arrives.
+
+<OpenAll part="toast" what="toast" />
+<Round4 group="overlay-toast" prefix="2" level={3} schemes><Frame label="Toast" height="22rem" /></Round4>
+
+<h2 class="ov-decision">3 – What does a row menu look like?</h2>
+
+The same in every option: arrow keys, Home, End and first letters move; Esc goes back to the row's button; the menu
+follows its row when you scroll and opens upwards near the bottom.
+
+<OpenAll part="menu" what="menu" />
+<Round4 group="overlay-menu" prefix="3" level={3} schemes><Frame label="Row menu" height="25rem" /></Round4>
+
+<h2 class="ov-decision">4 – How does an icon button say its name?</h2>
+
+The same in every option: it shows on hover after a short wait and at once on keyboard focus, you can move the pointer
+onto it, Esc hides it, and a disabled button never has one.
+
+<OpenAll part="tooltip" what="tooltip" />
+<Round4 group="overlay-tooltip" prefix="4" level={3} schemes><Frame label="Tooltip" height="13rem" /></Round4>

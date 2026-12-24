@@ -1,0 +1,29 @@
+/* Toast B – the callout, floating.
+   The region is role="status" and a manual popover, so it sits above the page and stays open. Toasts stay until closed. */
+.ds-toasts {
+	position: fixed; inset: auto; margin: 0; padding: var(--ds-space-4); border: 0; background: none; color: inherit; overflow: auto;
+	box-sizing: border-box; max-block-size: 100dvh; pointer-events: none; inset-block-end: 0; inset-inline-end: 0; inline-size: min(26rem, 100%);
+}
+.ds-toasts:popover-open { display: flex; flex-direction: column; gap: var(--ds-space-2); }
+.ds-toast {
+	pointer-events: auto; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: var(--ds-space-3);
+	border-radius: var(--ds-radius-md); box-shadow: var(--ds-shadow-3); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm);
+	transition: opacity var(--ds-duration-base) var(--ds-ease-enter), transform var(--ds-duration-base) var(--ds-ease-enter);
+}
+@starting-style { .ds-toast { opacity: 0; transform: translateY(var(--ds-space-2)); } }
+.ds-toast[data-leaving] { opacity: 0; transition-duration: var(--ds-duration-fast); transition-timing-function: var(--ds-ease-exit); }
+.ds-toast-text { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.ds-toast-text > * { display: block; }
+.ds-toast .ds-btn { flex: none; }
+@media (forced-colors: active) { .ds-toast { border: 1px solid CanvasText; } }
+@media print { .ds-toasts { display: none !important; } }
+.ds-toast {
+	align-items: flex-start; padding: var(--ds-space-3) var(--ds-space-2) var(--ds-space-3) var(--ds-space-4);
+	border: 1px solid var(--ds-color-border-overlay); border-inline-start: 4px solid var(--ds-color-success);
+	background: var(--ds-color-surface-overlay); color: var(--ds-color-text);
+}
+.ds-toast-icon { flex: none; inline-size: 1.25rem; block-size: 1.25rem; color: var(--ds-color-success); }
+.ds-toast-text strong { font-weight: var(--ds-weight-semibold); }
+.ds-toast-detail { color: var(--ds-color-text-muted); }
+.ds-toast .ds-btn { margin-block: calc(-1 * var(--ds-space-1)); }
+.ds-toast .ds-btn--ghost:not(.ds-btn--icon) { text-decoration-color: currentColor; }

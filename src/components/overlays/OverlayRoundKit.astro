@@ -1,0 +1,28 @@
+---
+// Page kit of the Overlays round: the width switch, "Open all" per decision, and frame styling (ov-*).
+---
+<div class="ds ov-bar not-content" role="group" aria-label="Width of the demos">
+	<span>Demo width</span>
+	<button class="ds-tag" type="button" aria-pressed="true" data-ov-width="">Full</button>
+	<button class="ds-tag" type="button" aria-pressed="false" data-ov-width="375px">Phone (375px)</button>
+</div>
+<script>
+	const all = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
+	all('[data-ov-width]').forEach((b) => b.addEventListener('click', () => {
+		all('[data-ov-width]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+		document.documentElement.style.setProperty('--ov-width', b.dataset.ovWidth || '100%');
+	}));
+	// Each frame has its own top layer, so every variant can be open at once. Opening moves focus into a frame: take it back.
+	all('[data-ov-all]').forEach((b) => b.addEventListener('click', () => {
+		const y = scrollY;
+		all<HTMLIFrameElement>(`.r4[data-v^="overlay-${b.dataset.ovAll}-"] iframe`).forEach((f) => f.contentWindow?.postMessage(b.dataset.ovDo, location.origin));
+		setTimeout(() => { b.focus({ preventScroll: true }); scrollTo({ top: y, behavior: 'instant' }); }, 250);
+	}));
+</script>
+<style is:global>
+	.ov-bar, .ov-all { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin-block: var(--ds-space-4); background: none; font-size: var(--ds-text-sm); }
+	.r4-scheme { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4); }
+	.r4-stage:has(> .ov-frame) { padding: 0; overflow: hidden; inline-size: min(100%, var(--ov-width, 100%)); box-sizing: border-box; }
+	.ov-frame { display: block; inline-size: 100%; border: 0; }
+	.ov-decision { margin-block-start: 3rem !important; }
+</style>
