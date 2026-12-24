@@ -281,3 +281,14 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Not hosted:** the docs site. Its links start with `/` and would break under `/calma-design-system/`.
 - **Next:** when no project uses a copy, remove `sync-projects.mjs`, the pre-push hook and `npm run sync`.
 - **Undo:** turn Pages off in the repo settings and revert the two commits; pages then need their local link back.
+
+## Next steps – callout colour, Overlays, Atlassian ideas
+
+- **Date:** 2026-12-24. Source: `~/Claude/pages/2026-12-24-calma-status-decisions.html` (outside the repo).
+- **Info callout:** Marc keeps cobalt (the recommendation was grey, so that cobalt only means "you can act"). It is now
+  written down as the one exception to rule 3 in `CLAUDE-USAGE.md`. No CSS changed.
+- **Overlays round:** all four parts in one round: confirm dialog, toast, row menu, tooltip (the recommendation was dialog
+  and toast first).
+- **Atlassian comparison:** all ideas join the plan. The overlay surface for dark mode comes first in the Overlays round, the
+  date label joins Data display, and icon and writing rules become a new last round. See `docs/showcase-findings.md`.
+- **Undo:** each is a text change; revert the commit "Log the decisions of 24 December".

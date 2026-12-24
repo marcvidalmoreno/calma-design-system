@@ -22,7 +22,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 
 1. Use tokens only. Do not write hex, `rgb()` or pixel values that are not on the 4px grid.
 2. Use colour roles (`--ds-color-*`). Do not use ramp steps (`--ds-neutral-700`) in components.
-3. Use cobalt (`accent`) only for things the user can act on: the primary button, links, the focus ring, an active filter chip.
+3. Use cobalt (`accent`) only for things the user can act on: the primary button, links, the focus ring, an active filter chip. One exception: the info callout (`ds-callout` with no modifier) has a cobalt bar, icon and tint. Do not add others.
 4. Show one primary button per view. Make the other actions secondary or ghost.
 5. Keep links underlined. Nav links (`.ds-nav-link`) are the only exception.
 6. Mark "you are here" with `aria-current="page"` (nav) or `aria-selected="true"` (tabs). Do not mark it with cobalt.

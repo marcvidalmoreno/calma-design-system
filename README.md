@@ -42,7 +42,7 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 
 ## Principles
 
-- **Cobalt means "you can act."** It goes on primary buttons, links and the focus ring, nothing else. "You are here"
+- **Cobalt means "you can act."** It goes on primary buttons, links and the focus ring. The info callout is the one exception. "You are here"
   marks in nav and tabs stay neutral.
 - **One primary button per view.** Everything else is secondary or ghost.
 - **Links are always underlined,** except nav links.

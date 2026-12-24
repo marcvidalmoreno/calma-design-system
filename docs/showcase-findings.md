@@ -37,11 +37,12 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | --- | --- | --- |
 | Done | Fix pass | B2, B3, B4, B5, B7, B13, B17, B18, B19 |
 | Done | Charts (2026-12-23) | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
-| 2 | Overlays | P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
+| 2 | Overlays (all four in one round) | B21 overlay surface first, then P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
 | 3 | Wayfinding | B6 nav section state, P5 breadcrumbs, P4 pagination |
-| 4 | Data display | P3 sticky table header (with B8), P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment |
+| 4 | Data display | P3 sticky table header (with B8), P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment, P15 date label |
 | 5 | Layout | P11 sidebar layout, B9 project CSS and layers, B15 header at 375, B16 inline select |
 | 6 | Sortable list | P14 |
+| 7 | Writing and icons | B22 icon rules, B23 writing rules |
 
 ## Breaks in existing parts
 
@@ -92,11 +93,11 @@ P1–P11 are in `templates/showcase/showcase.css` (tokens only) and labelled "No
 
 Marc asked for these to join the rounds. Source: Atlassian's public docs, mainly its
 [DESIGN.md](https://atlassian.design/DESIGN.md), compared with Calma's code. Only rules are borrowed, no assets or code.
-The position of each entry is a proposal; Marc's order of rounds above does not change.
+Marc added them all on 2026-12-24, in the places below. His order of rounds above does not change; "Writing and icons" is a new last round.
 
 | # | What | Severity | Proposed fix | Round |
 | --- | --- | --- | --- | --- |
-| B20 | The info callout uses cobalt for its bar, icon and tint (`card.css`), but rule 3 in CLAUDE-USAGE says cobalt is only for things the user can act on. | Medium | Neutral grey tint and bar, keep the icon. If cobalt was on purpose, write it down as an exception to rule 3. | Before Overlays |
+| B20 | The info callout uses cobalt for its bar, icon and tint (`card.css`), but rule 3 in CLAUDE-USAGE says cobalt is only for things the user can act on. | Medium | Neutral grey tint and bar, keep the icon. If cobalt was on purpose, write it down as an exception to rule 3. | Decided 2026-12-24: keep cobalt, the one exception |
 | B21 | The dialog and row menu prototypes use `--ds-color-surface`, the same as cards, and shadows are black at 8–12%. In dark mode little separates them from a card below. Read from the code, not checked on screen. | Medium | A `--ds-color-surface-overlay` role: same as `surface` in light, one step lighter in dark. Check its contrast pairs. | Before Overlays |
 | B22 | No icon rules. The starter and showcase draw icons on 12, 16 and 20 unit grids. | Low | One grid, one stroke width, `currentColor`, and when an icon needs a name. | Writing and icons (new, 7) |
 | B23 | Little writing guidance: labels only (CLAUDE-USAGE rule 8). | Medium | Rules for errors (reason, then fix), link text, empty states, confirmations and dates. | Writing and icons (new, 7) |
