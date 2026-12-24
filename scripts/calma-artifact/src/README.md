@@ -1,4 +1,4 @@
-Calma is a design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that means something. It is plain HTML classes and one stylesheet. There is no JavaScript bundle and there are no React components: write the markup shown in each component's guidelines.
+Calma is a design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that means something. It is plain HTML classes and one stylesheet. The only script is a small one for charts, `components/calma-charts.js`, and there are no React components: write the markup shown in each component's guidelines.
 
 ## Start a page
 
@@ -15,7 +15,7 @@ The stylesheet uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`), so
 
 1. Use tokens only. No hex, no `rgb()`, no pixel values off the 4px grid.
 2. Use colour roles (`ds-color-*`), never ramp steps (`ds-neutral-700`) in a design. Roles switch for dark mode; ramps do not.
-3. Use cobalt (`ds-color-accent`) only for things people can act on: the primary button, links, the focus ring, an active filter chip, a checked box.
+3. Use cobalt (`ds-color-accent`) only for things people can act on: the primary button, links, the focus ring, an active filter chip, a checked box. The info callout is the one exception; do not add others.
 4. Show one primary button per view. Everything else is secondary or ghost.
 5. Keep links underlined. Navigation links are the only exception.
 6. Mark "you are here" with a dark line and a grey fill (`aria-current="page"` or `aria-selected="true"`), never with cobalt.
@@ -64,7 +64,7 @@ Everything is set in Atkinson Hyperlegible Next, with Atkinson Hyperlegible Mono
 Calma is crisp and compact, so dense screens stay easy to scan.
 
 - Space only with `ds-space-*`, a 4px grid. Related things sit closer than unrelated ones: label to field `ds-space-1` or `ds-space-2`, fields in a form `ds-space-4` or `ds-space-5`, cards in a grid `ds-space-4`, sections `ds-space-8` or more. The gaps alone should show the grouping.
-- Corners are small: `ds-radius-sm` (4px) for checkboxes, callouts and tabs, `ds-radius-md` (6px) for buttons and inputs, `ds-radius-lg` (8px) for cards. `ds-radius-full` is for tags, badges and progress bars only, so a label is not mistaken for a button.
+- Corners are small: `ds-radius-sm` (4px) for checkboxes, callouts, tabs and read-only tags, `ds-radius-md` (6px) for buttons, inputs and filter chips, `ds-radius-lg` (8px) for cards. `ds-radius-full` is for badges and progress bars only. A read-only tag is told from a button by its height: 20px, with no edge.
 - Controls are 32px high (`ds-control-height`), 44px for touch (`ds-control-height-lg`).
 - Borders first, shadows rarely. Hold a surface with a 1px border. `ds-shadow-1` lifts the primary button, `ds-shadow-2` a link card on hover, `ds-shadow-3` is for overlays.
 - Build pages from PageShell, PageHead, StackCluster, Grid and Form instead of your own widths and gaps.
@@ -102,8 +102,9 @@ The few icons in its own examples (search, add, close, info, success, warning, e
 
 ## Charts
 
-- Draw charts as inline SVG inside ChartFrame. Take series colours in order, `ds-chart-1` to `ds-chart-6`; never skip or cycle. Fold a 7th series into "Other".
-- Use `ds-chart-seq-1` to `ds-chart-seq-5` for one-hue magnitude, least to most, and `ds-chart-div-1` to `ds-chart-div-7` for diverging values, where 4 is the midpoint.
+- Draw charts inside ChartFrame with `calmaChart` from `components/calma-charts.js`. It gives your function the real width and text size and runs it again at every new width, so text keeps its size on a phone.
+- Take series colours in order, `ds-chart-1` to `ds-chart-6`; never skip or cycle. Fold a 7th series into "Other" (`ds-chart-other`).
+- Use `ds-chart-seq-1` to `ds-chart-seq-5` for one-hue magnitude, least to most, and `ds-chart-div-1` to `ds-chart-div-7` for diverging values, where 4 is the midpoint. Give steps a scale legend (`ds-scale`) and write "the stronger the colour, the more", never "darker is more".
 - Always show value labels or a table, and name every series in the legend. In light mode `ds-chart-5` and `ds-chart-6` are below 3:1 on white.
 - One axis, never two. Chart colours name data, never actions.
 

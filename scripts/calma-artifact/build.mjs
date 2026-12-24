@@ -15,6 +15,7 @@ const css = R(repo + 'public/design-system.css', 'utf8').replaceAll('\r\n', '\n'
 // 1. stylesheet: only the four font paths change
 const bundle = css.replaceAll("url('fonts/", "url('../fonts/").replace('(fonts/ must sit next to this file)', '(fonts/ must sit one level above this file)');
 put('components/bundle.css', bundle);
+put('components/calma-charts.js', R(repo + 'public/calma-charts.js', 'utf8').replaceAll('\r\n', '\n'));
 // 2. tokens, parsed from the CSS
 const root = postcss.parse(css);
 const light = {}, dark = {}, measures = {}, fonts = [];
@@ -92,7 +93,8 @@ icons.chart = `<figure class="ds-figure" aria-labelledby="ccap"><figcaption clas
 ${Q.map((q, i) => { const x = 52 + i * 70; return `<rect class="ds-series-1" fill="currentColor" x="${x}" y="${180 - A[i] * 1.6}" width="22" height="${A[i] * 1.6}" rx="4"/><rect class="ds-series-2" fill="currentColor" x="${x + 24}" y="${180 - B[i] * 1.6}" width="22" height="${B[i] * 1.6}" rx="4"/><text class="ds-chart-text" x="${x + 23}" y="196" text-anchor="middle">${q}</text><text class="ds-chart-text" x="${x + 11}" y="${176 - A[i] * 1.6}" text-anchor="middle">${A[i]}</text><text class="ds-chart-text" x="${x + 35}" y="${176 - B[i] * 1.6}" text-anchor="middle">${B[i]}</text>`; }).join('\n')}
 </svg><ul class="ds-legend" aria-label="Legend"><li class="ds-series-1">Interviews</li><li class="ds-series-2">Surveys</li></ul>
 <details><summary>View as table</summary><div class="ds-table-wrap"><table class="ds-table"><caption class="ds-visually-hidden">Sessions per quarter, thousands</caption><thead><tr><th scope="col">Quarter</th><th scope="col" class="ds-num">Interviews</th><th scope="col" class="ds-num">Surveys</th></tr></thead><tbody>${Q.map((q, i) => `<tr><th scope="row">${q}</th><td class="ds-num">${A[i]}</td><td class="ds-num">${B[i]}</td></tr>`).join('')}</tbody></table></div></details></figure>
-<ul class="ds-legend" aria-label="Series colours in order">${[1, 2, 3, 4, 5, 6].map(i => `<li class="ds-series-${i}">ds-chart-${i}</li>`).join('')}</ul>`;
+<ul class="ds-legend" aria-label="Series colours in order">${[1, 2, 3, 4, 5, 6].map(i => `<li class="ds-series-${i}">ds-chart-${i}</li>`).join('')}<li class="ds-series-other">ds-chart-other</li></ul>
+${[['Fewer', 'More', 'seq', ['0', '15', '25', '35', '50']], ['Lost', 'Gained', 'div', ['−30', '−20', '−10', '0', '+10', '+20', '+30']]].map(([a, b, k, v]) => `<div class="ds-scale"><span>${a}</span><ol class="ds-scale-steps" aria-hidden="true">${v.map((x, i) => `<li class="ds-${k}-${i + 1}"><span class="ds-scale-value">${x}</span></li>`).join('')}</ol><span>${b}</span></div>`).join('\n')}`;
 const expand = s => s
   .replace('@@states@@', ['primary:Save changes', 'secondary:Cancel', 'ghost:Skip', 'danger:Delete'].map(x => { const [k, t] = x.split(':'); return `<div class="pv-row">\n${[['Default', ''], ['Hover', 'data-force="hover"'], ['Pressed', 'data-force="active"'], ['Focus', 'data-force="focus"'], ['Disabled', 'disabled'], ['Loading', 'aria-busy="true"']].map(([c, a]) => `<div class="pv-cell"><button type="button" class="ds-btn ds-btn--${k}" ${a}>${c === 'Loading' ? 'Saving…' : t}</button><span class="pv-cap">${c}</span></div>`).join('\n')}\n</div>`; }).join('\n'))
   .replace(/@@each (.*?)@@([\s\S]*?)@@end@@/g, (_, items, tpl) => items.split(items.includes(';') ? ';' : ',').map(it => { const f = it.split(':'); return tpl.replace(/\$isAnswers/g, String(f[0] === 'Answers')).replace(/\$(\d)/g, (_, i) => (f[i - 1] ?? '').trim()); }).join(''))

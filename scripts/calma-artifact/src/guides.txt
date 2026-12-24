@@ -163,7 +163,7 @@ Empty and loading states keep the shape of the content, so nothing jumps when it
 === Callout
 A callout is one message with a soft tint and a coloured bar on its leading edge, the same bar a field in error carries.
 
-- `ds-callout` is info. Add `ds-callout--success`, `ds-callout--warning` or `ds-callout--danger`.
+- `ds-callout` is info. Its cobalt bar, icon and tint are the one exception to "cobalt means you can act". Add `ds-callout--success`, `ds-callout--warning` or `ds-callout--danger`.
 - Parts: `ds-callout-icon`, `ds-callout-body`, `ds-callout-title`, `ds-callout-actions`, `ds-callout-close`.
 
 ## Use
@@ -188,7 +188,9 @@ A callout is one message with a soft tint and a coloured bar on its leading edge
 </div>
 ```
 === Tag
-A tag is a short status or category label in a soft pill; as a button it is a filter chip.
+A tag is a short status or category label in a small tinted rectangle; as a button it is a filter chip.
+
+- Read-only tags are 20px high with 4px corners and fit inside a line of text. Filter chips and removable tags are 24px.
 
 - `ds-tag` is neutral. Tones: `ds-tag--success`, `ds-tag--warning`, `ds-tag--danger`. `ds-tag--accent` is a neutral highlight with an edge, not cobalt.
 - Filter chip: `<button class="ds-tag" aria-pressed="false">`. It fills cobalt when on.
@@ -288,10 +290,12 @@ Progress shows how far a task is, and a meter shows a value in a range.
 <progress id="up" class="ds-progress" max="100" value="60">60%</progress>
 ```
 === ChartFrame
-A chart frame holds one chart you draw as inline SVG, with its caption, legend and data table.
+A chart frame holds one chart you draw as SVG at its real width, with its caption, legend and data table.
 
-- `ds-figure` holds `ds-figure-caption` (a `<strong>` title, then one line), the `<svg>`, a `ds-legend` and a table in `<details>`.
-- Marks: `ds-series-1` to `ds-series-6` with `fill="currentColor"` or `stroke="currentColor"`. The same class goes on the legend item.
+- `ds-figure` holds `ds-figure-caption` (a `<strong>` title, then one line), an empty `ds-chart` box, a `ds-legend` and a table in `<details>`.
+- `calmaChart('#id', function (w, t) { … })` from `components/calma-charts.js` fills the box: `w` is its width and `t` the text size, both in px. It draws again at every new width. Build all sizes from them, and escape names users typed.
+- Steps instead of series: `ds-seq-1` to `-5` (how much) and `ds-div-1` to `-7` (two directions), with a scale legend: `ds-scale` around a word, `ol.ds-scale-steps` and a word.
+- Marks: `ds-series-1` to `ds-series-6`, and `ds-series-other` for the rest, with `fill="currentColor"` or `stroke="currentColor"`. The same class goes on the legend item.
 - SVG parts: `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis`.
 
 ## Use
@@ -309,7 +313,7 @@ A chart frame holds one chart you draw as inline SVG, with its caption, legend a
 ```html
 <figure class="ds-figure" aria-labelledby="cap">
   <figcaption class="ds-figure-caption" id="cap"><strong>Sessions per quarter</strong>Interviews grew every quarter.</figcaption>
-  <svg viewBox="0 0 360 210" role="img" aria-label="Bars. Q1 40, Q2 55. Full values in the table.">…</svg>
+  <div class="ds-chart" id="sessions"></div>
   <ul class="ds-legend"><li class="ds-series-1">Interviews</li></ul>
   <details><summary>View as table</summary>…</details>
 </figure>

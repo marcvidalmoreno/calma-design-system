@@ -104,7 +104,7 @@
 <div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="m2">Storage used</label><span>72% · filling up</span></div><meter id="m2" class="ds-meter" min="0" max="100" low="60" high="80" optimum="20" value="72">72%</meter></div>
 <div class="ds-stack ds-stack--tight"><div class="ds-cluster ds-cluster--between"><label for="m3">Storage used</label><span>92% · almost full</span></div><meter id="m3" class="ds-meter" min="0" max="100" low="60" high="80" optimum="20" value="92">92%</meter></div>
 </div>
-=== ChartFrame | Data | Caption, inline SVG, legend, data table
+=== ChartFrame | Data | Caption, chart, legend, data table, scale legends
 @chart@
 === Header | Navigation | Wide, and folded behind a Menu button | 960
 <header class="ds-header"><a class="ds-header-brand" href="#">Calma <span>Research</span></a><button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="n1">Menu</button><nav class="ds-nav" id="n1" aria-label="Main"><ul><li><a class="ds-nav-link" href="#" aria-current="page">Studies</a></li><li><a class="ds-nav-link" href="#">Participants</a></li><li><a class="ds-nav-link" href="#" data-force="hover">Reports</a></li><li><a class="ds-nav-link" href="#" data-force="focus">Settings</a></li></ul></nav><div class="ds-header-actions"><button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Search">@search@</button><button class="ds-btn ds-btn--secondary" type="button">Marta&nbsp;P.</button></div></header>
