@@ -1,0 +1,48 @@
+---
+title: Tooltip
+description: Shows the name of an icon-only button, and one short line if it helps.
+sidebar:
+  order: 13
+---
+import TooltipDemo from '../../../components/docs/TooltipDemo.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+An icon alone is a guess. The tooltip gives an icon-only button its name, plus one short line when the name does not say
+enough. Hover the buttons below, or reach them with Tab. "Print" needs no second line.
+
+<TooltipDemo />
+
+## Usage
+
+- **Only on icon-only buttons.** A button with a visible label already says its name.
+- **The name always shows; the line is optional.** Add it when people would ask "and then what?".
+- **Nothing vital goes in it.** Touch users never see it.
+- **Never on a disabled button.** Say next to the button what is missing.
+
+<DoDont yes="Show the label when there is room: it beats any tooltip." no="Hide a common action behind an unusual icon and trust the tooltip to explain it.">
+	<Fragment slot="do">
+		<div class="dd-row"><button class="ds-btn ds-btn--secondary" type="button">Export answers</button></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div class="dd-row"><button class="ds-btn ds-btn--secondary ds-btn--icon" type="button" aria-label="Export answers"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2.5v7M5 6.8l3 3 3-3M3 12.5h10" /></svg></button></div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<script src="calma-overlays.js" defer></script>
+
+<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" data-ds-tip aria-label="Copy link" aria-describedby="tip-copy">
+  <svg aria-hidden="true">…</svg>
+</button>
+<span id="tip-copy" hidden>Anyone in your team can open it.</span>   <!-- optional second line -->
+```
+
+The script makes one tooltip for the whole page and fills it from the button's `aria-label` and `aria-describedby`.
+
+## Accessibility
+
+- It shows after a short wait on hover, and at once on keyboard focus.
+- The pointer can move onto it, and Esc hides it (WCAG 1.4.13).
+- Screen readers get the name and the line from the button itself, so the tooltip is hidden from them and nothing is read twice.

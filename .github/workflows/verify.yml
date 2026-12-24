@@ -1,6 +1,6 @@
 # Runs every Calma check on each push and pull request: token build, contrast, lint, docs build,
 # then axe accessibility and reflow at 4 widths in light and dark (npm run verify).
-# When master passes, the CSS, fonts, chart script and starter go live on GitHub Pages:
+# When master passes, the CSS, fonts, scripts and starter go live on GitHub Pages:
 # https://marcvidalmoreno.github.io/calma-design-system/design-system.css
 name: Verify
 
@@ -33,7 +33,7 @@ jobs:
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: |
           mkdir _site
-          cp -r public/design-system.css public/calma-charts.js public/starter.html public/fonts _site/
+          cp -r public/design-system.css public/calma-charts.js public/calma-overlays.js public/starter.html public/fonts _site/
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         with:

@@ -7,6 +7,7 @@
 	<script>try { var t = localStorage.getItem('sc-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 	<link rel="stylesheet" href="../design-system.css">
 	<link rel="stylesheet" href="showcase.css">
+	<script src="../calma-overlays.js" defer></script>
 	<script src="showcase.js" defer></script>
 </head>
 <body class="ds">
@@ -111,10 +112,8 @@
 			<div class="ds-cluster ds-cluster--between" id="studies-bulk">
 				<p data-sc-count>0 studies selected</p>
 				<div class="ds-cluster">
-					<span class="sc-proto">Not in Calma yet · Toast</span>
 					<button class="ds-btn ds-btn--secondary" type="button" data-sc-busy="Selected studies archived">Archive</button>
-					<span class="sc-proto">Not in Calma yet · Confirm dialog</span>
-					<button class="ds-btn ds-btn--danger" type="button" data-sc-dialog="confirm-delete" data-sc-table="studies">Delete</button>
+					<button class="ds-btn ds-btn--danger" type="button" data-ds-dialog="confirm-delete" data-sc-table="studies">Delete</button>
 				</div>
 			</div>
 
@@ -357,16 +356,19 @@
 		</section>
 	</main>
 
-	<dialog class="sc-dialog" id="confirm-delete" aria-labelledby="confirm-title" aria-describedby="confirm-text" data-sc-done="Selected studies deleted">
+	<dialog class="ds-dialog" id="confirm-delete" aria-labelledby="confirm-title" aria-describedby="confirm-text" data-sc-done="Selected studies deleted">
 		<form method="dialog">
-			<h2 id="confirm-title">Delete the selected studies?</h2>
-			<p id="confirm-text">Their answers and recordings are deleted too. You can't undo this.</p>
-			<div class="ds-cluster ds-cluster--end">
-				<button class="ds-btn ds-btn--ghost" value="cancel" autofocus>Keep them</button>
+			<span class="ds-dialog-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 14.5 13.5h-13zM8 6.5v3M8 11.6v.1"/></svg></span>
+			<h2 class="ds-dialog-title" id="confirm-title">Delete the selected studies?</h2>
+			<div class="ds-dialog-body" id="confirm-text">
+				<p class="ds-dialog-item"><strong>The selected studies</strong><span>With all their answers and recordings</span></p>
+				<p>They are deleted for everyone in your team. You can't undo this.</p>
+			</div>
+			<div class="ds-dialog-actions">
+				<button class="ds-btn ds-btn--secondary" value="cancel" autofocus>Keep them</button>
 				<button class="ds-btn ds-btn--danger" value="confirm">Delete studies</button>
 			</div>
 		</form>
 	</dialog>
-	<div class="sc-toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>

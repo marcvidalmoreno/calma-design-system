@@ -1,0 +1,63 @@
+---
+title: Row menu
+description: A short list of actions for one row, opened from its button. Says which row it acts on.
+sidebar:
+  order: 12
+---
+import MenuDemo from '../../../components/docs/MenuDemo.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+A row menu keeps a table calm: the actions of every row sit behind one small button. The open menu covers the rows below,
+so it starts with the row's name and that row stays tinted. A line sets the risky action apart. One menu serves all rows.
+
+<MenuDemo />
+
+## Usage
+
+- **Three to seven actions.** With one or two, show buttons in the row instead: a menu hides them behind a click.
+- **Most used first, risky last,** after the line and in red.
+- **An icon on every item or on none.** A mix breaks the edge the eye runs down.
+- **A risky action that can be undone** happens at once, with a [toast](/components/toast/) and Undo. One that cannot opens
+  a [dialog](/components/dialog/): add `data-ds-dialog` to the item.
+
+<DoDont yes="Start each item with a verb that says what happens." no="Use bare nouns: “Session” could open it, move it or cancel it.">
+	<Fragment slot="do">
+		<div><button class="ds-menu-item" type="button">Send a message</button><button class="ds-menu-item" type="button">Reschedule a session</button></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div><button class="ds-menu-item" type="button">Message</button><button class="ds-menu-item" type="button">Session</button></div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<script src="calma-overlays.js" defer></script>
+
+<!-- one button per row -->
+<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-haspopup="menu"
+  aria-expanded="false" aria-label="Actions for Marta Puig" data-ds-row="Marta Puig"><svg aria-hidden="true">…</svg></button>
+
+<!-- one menu per page, outside the table -->
+<div class="ds-menu" id="row-menu" popover>
+  <p class="ds-menu-title" id="row-menu-title">Participant</p>   <!-- the script writes data-ds-row here -->
+  <div role="menu" aria-labelledby="row-menu-title">
+    <button class="ds-menu-item" role="menuitem" type="button" tabindex="-1"><svg aria-hidden="true">…</svg>Send a message</button>
+    <div class="ds-menu-sep" role="separator"></div>
+    <button class="ds-menu-item ds-menu-item--danger" role="menuitem" type="button" tabindex="-1"><svg aria-hidden="true">…</svg>Remove from study</button>
+  </div>
+</div>
+
+<script>
+  document.getElementById('row-menu').addEventListener('ds-pick', function (event) {
+    // event.detail.item is the menu item, event.detail.opener the row's button
+  });
+</script>
+```
+
+## Accessibility
+
+- Arrow keys, Home, End and first letters move between items; Esc goes back to the row's button; Tab closes the menu.
+- The menu is named after the row, so a screen reader says "Marta Puig, menu".
+- It sits above everything, so a scrolling table does not cut it. It follows its row, and opens upwards near the bottom. A
+  browser without CSS anchor positioning gets the same place from the script, and the menu closes when the page scrolls.

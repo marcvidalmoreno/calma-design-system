@@ -173,26 +173,26 @@ export const groups = {
 	// Overlays round (2026-12-24): B21 plus four picks on one page, /rounds/overlays/. Each demo is a frame (src/pages/frames/).
 	'overlay-surface': {
 		now: { name: 'Before – same colour as a card', pitch: 'In dark mode the menu has exactly the colour of the card under it, and the page behind a dialog gets lighter instead of darker.' },
-		A: { name: 'Proposed – half a step lighter', pitch: 'In dark mode, things that float are half a step lighter than a card, with a clearer edge, and the page behind a dialog gets darker. Light mode does not change. All text and control edges on it pass the contrast check.' },
+		A: { name: 'Picked – half a step lighter', pitch: 'In dark mode, things that float are half a step lighter than a card, with a clearer edge, and the page behind a dialog gets darker. Light mode does not change. All text and control edges on it pass the contrast check.' },
 	},
 	'overlay-dialog': {
 		A: { name: 'Words only', pitch: 'A question, one sentence on what happens, two buttons. The least to read, so it suits small, common confirmations. Cost: you check what you are deleting from memory.' },
-		B: { name: 'Shows what goes', pitch: 'The item sits in a box between the question and the buttons, and the buttons get their own band. You recognise the item instead of recalling it, which catches a wrong click. Cost: taller, and every dialog needs that content.' },
-		C: { name: 'Weighted warning', pitch: 'A warning icon and a solid red button; on a phone it becomes a sheet at the bottom with full-width 44px buttons. The danger is clear before you read. Cost: loud if used often, and red pulls the eye to the risky button.' },
+		B: { name: 'Picked, with C – Shows what goes', pitch: 'The item sits in a box between the question and the buttons, and the buttons get their own band. You recognise the item instead of recalling it, which catches a wrong click. Cost: taller, and every dialog needs that content.' },
+		C: { name: 'Picked, with B – Weighted warning', pitch: 'A warning icon and a solid red button; on a phone it becomes a sheet at the bottom with full-width 44px buttons. The danger is clear before you read. Cost: loud if used often, and red pulls the eye to the risky button.' },
 	},
 	'overlay-toast': {
 		A: { name: 'Inverted bar, corner', pitch: 'Dark on a light page, light on a dark one, at the bottom right. The strongest contrast, so it is noticed at the edge of sight. Several stack up. Cost: the heaviest block on a calm page.' },
-		B: { name: 'Callout card, corner', pitch: 'The callout you already have, floating: a coloured bar, an icon and room for a second line. One visual language for "this happened". Cost: quieter, so easier to miss on a wide screen.' },
+		B: { name: 'Picked – Callout card, corner', pitch: 'The callout you already have, floating: a coloured bar, an icon and room for a second line. One visual language for "this happened". Cost: quieter, so easier to miss on a wide screen.' },
 		C: { name: 'One at a time, centre', pitch: 'An inverted bar at the bottom centre, closer to where you look. Older messages wait behind it with a count, so none is lost. Covers the least. Cost: an older Undo is one or more clicks away.' },
 	},
 	'overlay-menu': {
 		A: { name: 'Plain words', pitch: 'A short list with the risky action last, in red. The quietest and the least to build. Cost: only colour and position set the risky action apart.' },
-		B: { name: 'Icons and a divider', pitch: 'An icon before each action and a line before the risky one. Faster to find once you know the icons. Cost: every action needs an icon, and Calma has no icon rules yet.' },
-		C: { name: 'Names the row', pitch: 'The menu starts with the name of the row, that row stays tinted, and a line separates the risky action. The menu covers the rows below, so this shows who you are acting on. Cost: one line taller.' },
+		B: { name: 'Picked, with C – Icons and a divider', pitch: 'An icon before each action and a line before the risky one. Faster to find once you know the icons. Cost: every action needs an icon, and Calma has no icon rules yet.' },
+		C: { name: 'Picked, with B – Names the row', pitch: 'The menu starts with the name of the row, that row stays tinted, and a line separates the risky action. The menu covers the rows below, so this shows who you are acting on. Cost: one line taller.' },
 	},
 	'overlay-tooltip': {
 		A: { name: 'Inverted label, below', pitch: 'A small dark label (light in dark mode) under the button. The familiar look; its contrast makes a tiny text easy to find. Cost: the pointer can cover part of it.' },
 		B: { name: 'Quiet label, above', pitch: 'The same surface and edge as the menu, above the button, where the pointer never covers it. Calmest. Cost: it stands out less.' },
-		C: { name: 'Name and one line', pitch: 'The inverted label, plus one short line on what the button does. Helps the first time. Cost: more to read every time, and touch users never see that line, so nothing vital can go there.' },
+		C: { name: 'Picked – Name and one line', pitch: 'The inverted label, plus one short line on what the button does. Helps the first time. Cost: more to read every time, and touch users never see that line, so nothing vital can go there.' },
 	},
 };

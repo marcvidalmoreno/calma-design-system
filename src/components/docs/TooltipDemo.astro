@@ -1,0 +1,19 @@
+---
+// Live demo for the tooltip docs page: two buttons with a second line, one with the name only.
+const tips = [
+	['Copy link', 'Anyone in your team can open it.', 'M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1'],
+	['Export answers', 'Downloads one CSV file.', 'M8 2.5v7M5 6.8l3 3 3-3M3 12.5h10'],
+	['Print', '', 'M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z'],
+];
+---
+<div class="ds not-content docs-overlay-demo">
+	<div class="ds-cluster">
+		{tips.map(([name, more, d], i) => (
+			<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" data-ds-tip aria-label={name} aria-describedby={more ? `tip-demo-${i}` : undefined}><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg></button>
+		))}
+		{tips.map(([, more], i) => more && <span id={`tip-demo-${i}`} hidden>{more}</span>)}
+	</div>
+</div>
+<script>
+	import '../../scripts/calma-overlays.js';
+</script>

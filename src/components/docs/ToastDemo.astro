@@ -1,0 +1,19 @@
+---
+// Live demo for the toast docs page: one toast with Undo, one without.
+---
+<div class="ds not-content docs-overlay-demo">
+	<article class="ds-card">
+		<header class="ds-card-header"><h3 class="ds-card-title">Checkout usability test</h3><p class="ds-card-meta" id="toast-demo-state">Running · 12 participants</p></header>
+		<footer class="ds-card-footer"><button class="ds-btn ds-btn--secondary" type="button" id="toast-demo-archive">Archive study</button><button class="ds-btn ds-btn--secondary" type="button" id="toast-demo-invite">Send invitations</button></footer>
+	</article>
+</div>
+<script>
+	import '../../scripts/calma-overlays.js';
+	const toast = (window as any).calmaToast;
+	const state = (s: string) => { document.getElementById('toast-demo-state')!.textContent = `${s} · 12 participants`; };
+	document.getElementById('toast-demo-archive')!.addEventListener('click', () => {
+		state('Archived');
+		toast('Study archived', { detail: 'It stays in Archive for 30 days.', undo: () => state('Running') });
+	});
+	document.getElementById('toast-demo-invite')!.addEventListener('click', () => toast('12 invitations sent', { detail: 'Answers show up here as they arrive.' }));
+</script>

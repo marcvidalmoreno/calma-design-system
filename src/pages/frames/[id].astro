@@ -1,10 +1,9 @@
 ---
 // One small page per overlay variant and theme, shown in a frame on /rounds/overlays/. A frame has its own top layer and
 // viewport, so real dialogs, toasts and anchors behave as on a site, in light and dark at the same time.
-// Loads what a real page loads (design-system.css) plus the variant's CSS and the proposed overlay tokens.
-import '../../styles/generated/design-system.css';
+// Loads what a real page loads, without the four picked overlay parts (round-frames.css), plus the variant's CSS.
+import '../../styles/generated/round-frames.css';
 import { groups } from '../../data/round4.mjs';
-import { proposed } from '../../../tokens/colour.mjs';
 
 export function getStaticPaths() {
 	return Object.entries(groups).filter(([g]) => g.startsWith('overlay-')).flatMap(([group, variants]) =>
@@ -15,8 +14,7 @@ export function getStaticPaths() {
 const { part, key_: key, theme } = Astro.props;
 const files = import.meta.glob('../../styles/variants/overlay-*/*.css', { query: '?raw', import: 'default', eager: true });
 const css = files[`../../styles/variants/overlay-${part}/${key}.css`];
-const tokens = Object.entries(proposed[theme]).map(([r, v]) => `--ds-color-${r}: ${typeof v === 'string' ? v : `var(--ds-${v[0]}-${v[1]})`};`).join(' ');
-const style = `<style>@layer ds.tokens, ds.base, ds.components;\n:root { ${tokens} }\n@layer ds.components {\n${css}\n}</style>`;
+const style = `<style>@layer ds.tokens, ds.base, ds.components;\n@layer ds.components {\n${css}\n}</style>`;
 const people = [['Marta Puig', 'Shop assistant', 'Given'], ['Jordi Roca', 'Baker', 'Pending'], ['Ana López', 'Teacher', 'Given'], ['Zoë Ålund', 'Merchant', 'Given'], ['Núria Fàbregas-Castellví i Puigdomènech', 'Support agent', 'Pending']];
 const tips = [
 	['Copy link', 'Anyone in your team can open it.', 'M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1'],

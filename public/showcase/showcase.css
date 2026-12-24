@@ -64,64 +64,10 @@
 .sc-pagination [aria-current="page"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); text-decoration: none; }
 @media (forced-colors: active) { .sc-pagination [aria-current="page"] { text-decoration: underline 2px; } }
 
-/* Confirm dialog: native <dialog> with showModal() (focus trap, Esc, inert page for free). */
-.sc-dialog {
-	box-sizing: border-box; inline-size: min(28rem, calc(100% - var(--ds-space-8))); margin: auto; padding: 0;
-	border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg);
-	background: var(--ds-color-surface); color: var(--ds-color-text); box-shadow: var(--ds-shadow-3);
-}
-.sc-dialog[open] { animation: sc-enter var(--ds-duration-base) var(--ds-ease-enter); }
-.sc-dialog::backdrop { background: color-mix(in oklab, var(--ds-color-text) 40%, transparent); }
-.sc-dialog form { display: flex; flex-direction: column; gap: var(--ds-space-4); padding: var(--ds-space-6); }
-.sc-dialog h2 { margin: 0; font-size: var(--ds-text-xl); line-height: var(--ds-leading-xl); }
-.sc-dialog p { margin: 0; }
-@keyframes sc-enter { from { opacity: 0; transform: translateY(var(--ds-space-2)); } }
-
-/* Toast: a short confirmation after an action, bottom corner, with an optional Undo. Stays until closed. */
-.sc-toast-region { position: fixed; inset-block-end: var(--ds-space-4); inset-inline-end: var(--ds-space-4); z-index: 20; display: flex; flex-direction: column; gap: var(--ds-space-2); max-inline-size: min(24rem, calc(100% - var(--ds-space-8))); }
-.sc-toast {
-	display: flex; align-items: center; gap: var(--ds-space-3); padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-2) var(--ds-space-4);
-	border-radius: var(--ds-radius-md); background: var(--ds-color-text); color: var(--ds-color-bg); box-shadow: var(--ds-shadow-3);
-	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); animation: sc-enter var(--ds-duration-base) var(--ds-ease-enter);
-}
-.sc-toast p { margin: 0; flex: 1; }
-.sc-toast .ds-btn { color: inherit; }
-.sc-toast .ds-btn:focus-visible { outline-color: var(--ds-color-bg); }
-@media (forced-colors: active) { .sc-toast { border: 1px solid CanvasText; } }
-
 /* Sticky table header: the header row stays in view while a long table scrolls. Needs its own scroll box,
    because .ds-table-wrap scrolls sideways and so already traps position: sticky. */
 .sc-table-scroll { max-block-size: 36rem; overflow: auto; scroll-padding-block-start: var(--ds-space-12); }
 .sc-table-scroll thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--ds-color-bg); }
-
-/* Tooltip for an icon-only button: shows its name on hover and keyboard focus; Esc hides it (WCAG 1.4.13). */
-[data-sc-tip] { position: relative; }
-[data-sc-tip]::after {
-	content: attr(data-sc-tip); position: absolute; inset-block-start: 100%; inset-inline-end: 0; z-index: 5;
-	padding: var(--ds-space-1) var(--ds-space-2); border-block-start: var(--ds-space-1) solid transparent; background-clip: padding-box;
-	border-radius: var(--ds-radius-sm); background-color: var(--ds-color-text); color: var(--ds-color-bg);
-	font-size: var(--ds-text-xs); font-weight: var(--ds-weight-medium); line-height: 1.4; white-space: nowrap;
-	opacity: 0; visibility: hidden; transition: opacity var(--ds-duration-fast) var(--ds-ease-standard);
-}
-@media (hover: hover) { [data-sc-tip]:hover::after { opacity: 1; visibility: visible; } }
-[data-sc-tip]:focus-visible::after { opacity: 1; visibility: visible; }
-[data-sc-tip].sc-tip-off::after { opacity: 0; visibility: hidden; }
-
-/* Row menu: a button that opens a short list of actions in the top layer (popover), so a scrolling
-   table does not clip it. The script places it under its button. */
-.sc-menu {
-	margin: 0; padding: var(--ds-space-1); min-inline-size: 12rem; inset: auto;
-	border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md);
-	background: var(--ds-color-surface); color: var(--ds-color-text); box-shadow: var(--ds-shadow-2);
-}
-.sc-menu ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
-.sc-menu button {
-	display: flex; inline-size: 100%; min-block-size: var(--ds-control-height); align-items: center; padding: 0 var(--ds-space-3);
-	font: inherit; font-size: var(--ds-text-sm); text-align: start; color: inherit; background: none; border: 0; border-radius: var(--ds-radius-sm); cursor: pointer;
-}
-@media (hover: hover) { .sc-menu button:hover { background: var(--ds-color-surface-sunken); } }
-.sc-menu button:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; }
-.sc-menu .sc-menu-danger { color: var(--ds-color-danger); }
 
 /* Sidebar layout: a filters column beside the main content; one column below 56rem. */
 .sc-layout-sidebar { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--ds-space-8); align-items: start; }
@@ -130,6 +76,6 @@
 
 /* Print: a chart's data table hides in a closed <details>; the script opens them before printing. */
 @media print {
-	.sc-proto, .sc-toast-region, .sc-pagination ul, .sc-theme { display: none !important; }
+	.sc-proto, .sc-pagination ul, .sc-theme { display: none !important; }
 	.sc-table-scroll { max-block-size: none; overflow: visible; }
 }

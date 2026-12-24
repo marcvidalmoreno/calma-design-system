@@ -2,7 +2,7 @@
 // WCAG 2.x AA: text pairs ≥ 4.5:1, UI/border pairs ≥ 3:1, in light and dark.
 // Default: the active palette. --variants: every round-1 variant too.
 import { contrast } from '../tokens/oklch.mjs';
-import { variants, resolve, pairs, exempt, proposed, proposedPairs } from '../tokens/colour.mjs';
+import { variants, resolve, pairs, exempt } from '../tokens/colour.mjs';
 import { series, sequential } from '../tokens/chart.mjs';
 import { config } from '../tokens/config.mjs';
 
@@ -45,15 +45,6 @@ for (const theme of ['light', 'dark']) {
 		}
 		console.log(`\nchart – ${theme}: ${low.length ? (theme === 'dark' ? 'FAIL ' : 'relief needed (labels or table): ') + low.join(', ') : 'all series ≥ 3:1'}`);
 	}
-}
-// Proposed overlay surface (Overlays round): checked before anyone picks it.
-for (const theme of ['light', 'dark']) {
-	const roles = resolve(config.colourVariant, theme);
-	const overlay = proposed[theme]['surface-overlay'];
-	const rows = proposedPairs.map(([fg, , kind]) => [fg, kind, contrast(roles[fg].hex, overlay)]);
-	const low = rows.filter(([, kind, r]) => r < MIN[kind]);
-	failures += low.length;
-	console.log(`\nproposed surface-overlay – ${theme} (${overlay}): ${low.length ? 'FAIL ' : 'all pass, '}${rows.map(([fg, , r]) => `${fg} ${r.toFixed(2)}`).join(', ')}`);
 }
 for (const [role, why] of exempt) console.log(`\nexempt: ${role} – ${why}`);
 if (failures) {

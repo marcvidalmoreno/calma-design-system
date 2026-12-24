@@ -1,0 +1,53 @@
+---
+title: Toast
+description: Says "done" in the corner, with an optional Undo. Stays until closed.
+sidebar:
+  order: 11
+---
+import ToastDemo from '../../../components/docs/ToastDemo.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+A toast confirms something that already happened, without stopping the work. It is the [callout](/components/card/) people
+know, floating in the corner: a bar, an icon and room for a second line. Press a button below, more than once if you like:
+messages stack, the newest at the bottom.
+
+<ToastDemo />
+
+## Usage
+
+- **Say what happened, in the past tense:** "Study archived". The second line is for what comes next.
+- **Offer Undo when you can.** It is kinder than asking first, because it costs nothing when the click was right.
+- **It stays until closed.** No timer: people read at different speeds, and an Undo that disappears is a trap.
+- **Never for problems.** An error needs a place on the page: use a callout or a field error.
+
+<DoDont yes="Confirm what is done, in one short line." no="Report a problem in a toast: once it is closed, nothing on the page says what to fix.">
+	<Fragment slot="do">
+		<div class="ds-toast"><div class="ds-toast-text"><strong>Study archived</strong><span class="ds-toast-detail">It stays in Archive for 30 days.</span></div></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div class="ds-toast"><div class="ds-toast-text"><strong>3 fields have errors</strong></div></div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+There is none to write. The script builds the region and the toast.
+
+```html
+<script src="calma-overlays.js"></script>
+<script>
+  calmaToast('Study archived', {
+    detail: 'It stays in Archive for 30 days.',   // optional second line
+    undo: function () { /* put it back */ }       // optional: adds the Undo button
+  });
+</script>
+```
+
+Both texts are shown as plain text, so names people typed are safe.
+
+## Accessibility
+
+- The region is `role="status"`: screen readers hear a new toast without losing their place, and "Undone" after Undo.
+- A toast never takes focus. Its buttons are last in the Tab order; Esc closes the toast that has focus.
+- Closing one with the keyboard moves focus to the next toast, or back to where it was.
+- Toasts do not print.

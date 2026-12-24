@@ -4,6 +4,9 @@
   --ds-color-bg: var(--ds-neutral-50);
   --ds-color-surface: #ffffff;
   --ds-color-surface-sunken: var(--ds-neutral-100);
+  --ds-color-surface-overlay: #ffffff;
+  --ds-color-border-overlay: var(--ds-neutral-200);
+  --ds-color-scrim: rgb(26 24 20 / 0.4);
   --ds-color-text: var(--ds-neutral-950);
   --ds-color-text-muted: var(--ds-neutral-700);
   --ds-color-border-subtle: var(--ds-neutral-200);
@@ -47,6 +50,9 @@
   --ds-color-bg: var(--ds-neutral-950);
   --ds-color-surface: var(--ds-neutral-900);
   --ds-color-surface-sunken: var(--ds-neutral-975);
+  --ds-color-surface-overlay: #32302c;
+  --ds-color-border-overlay: var(--ds-neutral-600);
+  --ds-color-scrim: rgb(0 0 0 / 0.6);
   --ds-color-text: var(--ds-neutral-50);
   --ds-color-text-muted: var(--ds-neutral-300);
   --ds-color-border-subtle: var(--ds-neutral-800);

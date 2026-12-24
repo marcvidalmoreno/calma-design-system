@@ -1,0 +1,68 @@
+---
+title: Confirm dialog
+description: Asks once before something nobody can undo. Shows what goes, and starts on the safe button.
+sidebar:
+  order: 10
+---
+import DialogDemo from '../../../components/docs/DialogDemo.astro';
+import DoDont from '../../../components/docs/DoDont.astro';
+
+A confirm dialog stops the page for one question. It names the item in a box, because recognising is easier than
+recalling: that is what catches a wrong click. The warning icon and the solid red button say "this is final" before a
+word is read. On a phone it becomes a sheet at the bottom.
+
+<DialogDemo />
+
+## Usage
+
+- **Only for what nobody can undo.** If it can be undone, do it at once and show a [toast](/components/toast/) with Undo.
+  A dialog for everything teaches people to click it away without reading.
+- **Name the item and what goes with it.** "12 participants · 1,204 answers", not "this item".
+- **Buttons say what they do:** "Keep study" and "Delete study", never "Cancel" and "OK".
+- **One dialog at a time.** A dialog never opens another dialog, and clicking outside does nothing.
+
+<DoDont yes="Repeat the action on the button, so the answer is clear without the question." no="Use OK and Cancel: people who skip the question cannot tell which one deletes.">
+	<Fragment slot="do">
+		<div class="dd-row"><button class="ds-btn ds-btn--secondary" type="button">Keep study</button><button class="ds-btn ds-btn--danger" type="button">Delete study</button></div>
+	</Fragment>
+	<Fragment slot="dont">
+		<div class="dd-row"><button class="ds-btn ds-btn--secondary" type="button">Cancel</button><button class="ds-btn ds-btn--danger" type="button">OK</button></div>
+	</Fragment>
+</DoDont>
+
+## Markup
+
+```html
+<script src="calma-overlays.js" defer></script>
+
+<button class="ds-btn ds-btn--danger" type="button" data-ds-dialog="confirm">Delete study</button>
+
+<dialog class="ds-dialog" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <form method="dialog">
+    <span class="ds-dialog-icon"><svg aria-hidden="true">…</svg></span>
+    <h2 class="ds-dialog-title" id="confirm-title">Delete this study?</h2>
+    <div class="ds-dialog-body" id="confirm-text">
+      <p class="ds-dialog-item"><strong>Checkout usability test</strong><span>12 participants · 1,204 answers</span></p>
+      <p>All of it is deleted for everyone in your team. You can't undo this.</p>
+    </div>
+    <div class="ds-dialog-actions">
+      <button class="ds-btn ds-btn--secondary" value="cancel" autofocus>Keep study</button>
+      <button class="ds-btn ds-btn--danger" value="confirm">Delete study</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+  document.getElementById('confirm').addEventListener('ds-confirm', function (event) {
+    // event.detail.opener is the button that opened the dialog
+  });
+</script>
+```
+
+## Accessibility
+
+- It is a native `<dialog>`: focus stays inside, the page behind is inert, and focus goes back to the button that opened it.
+- Focus starts on the safe button (`autofocus`), and Esc means "keep".
+- If the button that opened it is gone after the action (a deleted card), move focus yourself, for example to the heading above.
+- On a phone the buttons are 44px high. The safe one comes first in the markup and sits lowest, under the thumb.
+- With reduced motion it appears without moving.

@@ -1,7 +1,7 @@
 // Calma showcase – page behaviour.
 // Part 1 is the starter script, copied as is (templates/starter.html). Part 2 is the showcase's own behaviour:
-// theme switch, table select-all, sort and filter, removable tags, busy button, confirm dialog, toast,
-// callout close, tooltip, row menu, opening chart tables before print.
+// theme switch, table select-all, sort and filter, removable tags, busy button, callout close,
+// and what a confirmed dialog or a picked menu item does (calma-overlays.js runs the parts themselves).
 (function () {
 	'use strict';
 
@@ -76,34 +76,6 @@
 	live.setAttribute('role', 'status');
 	document.body.appendChild(live);
 	function announce(text) { live.textContent = ''; setTimeout(function () { live.textContent = text; }, 50); }
-
-	// Toast prototype: one region per page (role="status"), a message with an optional action, stays until closed.
-	var toastRegion = $('.sc-toast-region');
-	function toast(text, actionLabel) {
-		if (!toastRegion) return;
-		toastRegion.textContent = '';
-		var t = document.createElement('div');
-		t.className = 'sc-toast';
-		var p = document.createElement('p');
-		p.textContent = text;
-		t.appendChild(p);
-		if (actionLabel) {
-			var undo = document.createElement('button');
-			undo.type = 'button';
-			undo.className = 'ds-btn ds-btn--ghost';
-			undo.textContent = actionLabel;
-			undo.addEventListener('click', function () { t.remove(); announce('Undone'); });
-			t.appendChild(undo);
-		}
-		var close = document.createElement('button');
-		close.type = 'button';
-		close.className = 'ds-btn ds-btn--ghost ds-btn--icon';
-		close.setAttribute('aria-label', 'Dismiss');
-		close.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke-linecap="round"/></svg>';
-		close.addEventListener('click', function () { t.remove(); });
-		t.appendChild(close);
-		toastRegion.appendChild(t);
-	}
 
 	// Table selection: the select-all box checks the visible rows; it shows "mixed" when only some are checked.
 	$$('.ds-table').forEach(function (table) {
@@ -248,31 +220,29 @@
 			btn.setAttribute('aria-busy', 'true');
 			setTimeout(function () {
 				btn.removeAttribute('aria-busy');
-				toast(btn.getAttribute('data-sc-busy'), 'Undo');
+				calmaToast(btn.getAttribute('data-sc-busy'), { detail: 'They stay in Archive for 30 days.', undo: function () {} });
 			}, 1600);
 		});
 	});
 
-	// Confirm dialog prototype: <dialog>.showModal(); the danger button closes it with a result.
-	$$('[data-sc-dialog]').forEach(function (btn) {
-		var dialog = document.getElementById(btn.getAttribute('data-sc-dialog'));
-		if (!dialog || typeof dialog.showModal !== 'function') return;
+	// Delete dialog: names what goes. The user confirms what they chose, not "the selected" in general.
+	$$('[data-sc-table][data-ds-dialog]').forEach(function (btn) {
 		btn.addEventListener('click', function () {
-			// Say how many: the user confirms what they chose, not "the selected" in general.
-			var table = document.getElementById(btn.getAttribute('data-sc-table') || '');
-			var title = $('h2', dialog);
-			if (table && title) {
-				var n = $$('tbody .ds-table-select input:checked', table).length;
-				title.textContent = 'Delete ' + n + (n === 1 ? ' study?' : ' studies?');
-			}
-			dialog.returnValue = '';
-			dialog.showModal();
-		});
-		dialog.addEventListener('close', function () {
-			if (dialog.returnValue === 'confirm') toast(dialog.getAttribute('data-sc-done') || 'Done');
-			btn.focus();
+			var dialog = document.getElementById(btn.getAttribute('data-ds-dialog'));
+			var names = $$('tbody .ds-table-select input:checked', document.getElementById(btn.getAttribute('data-sc-table'))).map(function (i) {
+				return $('th[scope="row"]', i.closest('tr')).textContent.trim();
+			});
+			var n = names.length;
+			$('.ds-dialog-title', dialog).textContent = n === 1 ? 'Delete this study?' : 'Delete ' + n + ' studies?';
+			var item = $('.ds-dialog-item', dialog);
+			item.replaceChildren.apply(item, names.slice(0, 3).map(function (name) { var s = document.createElement('strong'); s.textContent = name; return s; }));
+			var more = document.createElement('span');
+			more.textContent = (n > 3 ? 'and ' + (n - 3) + ' more, with' : 'With') + ' all answers and recordings';
+			item.append(more);
+			$('[value="confirm"]', dialog).textContent = n === 1 ? 'Delete study' : 'Delete ' + n + ' studies';
 		});
 	});
+	document.addEventListener('ds-confirm', function (e) { calmaToast(e.target.getAttribute('data-sc-done')); });
 
 	// Callout close: hide the callout and put focus on the section heading, so keyboard users are not dropped at the top.
 	$$('.ds-callout-close').forEach(function (btn) {
@@ -287,54 +257,11 @@
 		});
 	});
 
-	// Tooltip prototype: Esc hides an open tooltip without moving focus (WCAG 1.4.13 dismissible).
-	document.addEventListener('keydown', function (e) {
-		if (e.key === 'Escape') $$('[data-sc-tip]').forEach(function (b) { b.classList.add('sc-tip-off'); });
+	// Row menu: every pick says what happened. Removing can be undone, so it gets Undo and no dialog.
+	document.addEventListener('ds-pick', function (e) {
+		var item = e.detail.item;
+		calmaToast(item.getAttribute('data-sc-says'), { detail: e.detail.opener.getAttribute('data-ds-row'), undo: item.matches('.ds-menu-item--danger') ? function () {} : null });
 	});
-	$$('[data-sc-tip]').forEach(function (b) {
-		b.addEventListener('blur', function () { b.classList.remove('sc-tip-off'); });
-		b.addEventListener('mouseleave', function () { b.classList.remove('sc-tip-off'); });
-	});
-
-	// Row menu prototype: a popover under its button (top layer, so a scrolling table does not clip it).
-	$$('.sc-menu[popover]').forEach(function (menu) {
-		// One menu serves many rows: remember which button opened it.
-		$$('[popovertarget="' + menu.id + '"]').forEach(function (b) { b.addEventListener('click', function () { menu.scInvoker = b; }); });
-		menu.addEventListener('toggle', function (e) {
-			var btn = menu.scInvoker;
-			if (!btn) return;
-			btn.setAttribute('aria-expanded', String(e.newState === 'open'));
-			if (e.newState !== 'open') return;
-			var r = btn.getBoundingClientRect();
-			var w = menu.offsetWidth;
-			var rtl = getComputedStyle(btn).direction === 'rtl';
-			var left = rtl ? r.left : r.right - w;
-			menu.style.left = Math.max(8, Math.min(left, document.documentElement.clientWidth - w - 8)) + 'px';
-			menu.style.top = (r.bottom + 4) + 'px';
-			var first = $('button', menu);
-			if (first) first.focus();
-		});
-		menu.addEventListener('keydown', function (e) {
-			var items = $$('button', menu);
-			var i = items.indexOf(document.activeElement);
-			var next = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
-			if (next === undefined) return;
-			e.preventDefault();
-			items[(next + items.length) % items.length].focus();
-		});
-		menu.addEventListener('click', function (e) {
-			var item = e.target.closest('button');
-			if (!item) return;
-			var btn = menu.scInvoker;
-			menu.hidePopover();
-			if (btn) btn.focus();
-			var who = btn ? btn.getAttribute('data-sc-who') : '';
-			toast((item.getAttribute('data-sc-says') || item.textContent.trim()) + (who ? ': ' + who : ''));
-		});
-	});
-
-	// The menu is placed once, under its button: close it when the page scrolls, so it never floats away from the row.
-	window.addEventListener('scroll', function () { $$('.sc-menu:popover-open').forEach(function (m) { m.hidePopover(); }); }, { passive: true });
 
 	$$('[data-sc-print]').forEach(function (b) { b.addEventListener('click', function () { window.print(); }); });
 

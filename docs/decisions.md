@@ -292,3 +292,25 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Atlassian comparison:** all ideas join the plan. The overlay surface for dark mode comes first in the Overlays round, the
   date label joins Data display, and icon and writing rules become a new last round. See `docs/showcase-findings.md`.
 - **Undo:** each is a text change; revert the commit "Log the decisions of 24 December".
+
+## Overlays round – confirm dialog, toast, row menu, tooltip
+
+- **Date:** 2026-12-24. Options: `/rounds/overlays/`; Marc picked on `~/Claude/pages/2026-12-24-overlays-picks.html` (outside the repo).
+- **Options:** surface – as a card, or half a step lighter in dark mode. Dialog – 1A words only, 1B shows what goes, 1C weighted
+  warning. Toast – 2A inverted bar, 2B callout card, 2C one at a time. Row menu – 3A plain words, 3B icons and a divider, 3C names
+  the row. Tooltip – 4A inverted label, 4B quiet label, 4C name and one line.
+- **Picks (Marc, 2026-12-24):** surface OK; 1B + 1C; 2B; 3B + 3C (no option ticked, his note said "3b and 3c", read as "combine"); 4C.
+- **How they were combined:** dialog – item box and button band from B; warning icon, solid red button and phone sheet from C.
+  Row menu – icons and divider from B; row name on top and tinted row from C.
+- **Three adjustments from Claude, not confirmed by Marc yet:** (a) the solid red dialog is only for what nobody can undo; what can be
+  undone happens at once, with a toast and Undo. (b) On the phone sheet the safe button is lowest; in 1C the red one was under the
+  thumb. (c) The tooltip's second line is optional; the name always shows.
+- **Why it holds up:** recognising the item beats recalling it, which catches a wrong click. The toast reuses the callout, so there is
+  one look for "this happened". The menu covers the rows below, so it says who you act on. Half a step lighter, not a full one: a full
+  step puts control edges at 2.88:1, under 3:1. Trade-offs: the dialog is loud and tall, the toast is quieter than an inverted bar,
+  and every menu item needs an icon before Calma has icon rules.
+- **Rules that come with it:** order on screen is menu, dialog, toast, tooltip; a dialog never opens a dialog; exits are faster than
+  entrances; toasts stay until closed; no tooltip on a disabled button; the safe button has the first focus.
+- **Known limit:** on the phone sheet, Tab goes from the safe button up to the red one, because the markup order fits the desktop.
+- **Active in:** `tokens/colour.mjs`, `src/styles/components/{dialog,toast,menu,tooltip}.css`, `src/scripts/calma-overlays.js`.
+- **Undo:** revert the "Overlays round built" commit, then run `npm run tokens`.

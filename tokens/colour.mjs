@@ -56,6 +56,9 @@ export const semantic = {
 		bg: ['neutral', 50],
 		surface: '#ffffff',
 		'surface-sunken': ['neutral', 100],
+		'surface-overlay': '#ffffff', // things that float over the page: dialog, toast, menu
+		'border-overlay': ['neutral', 200],
+		scrim: 'rgb(26 24 20 / 0.4)', // over the page, behind a dialog
 		text: ['neutral', 950],
 		'text-muted': ['neutral', 700],
 		'border-subtle': ['neutral', 200], // decorative divider: exempt from 3:1 (WCAG 1.4.11 covers only meaning-bearing parts)
@@ -79,6 +82,10 @@ export const semantic = {
 		bg: ['neutral', 950],
 		surface: ['neutral', 900],
 		'surface-sunken': ['neutral', 975],
+		// Half a step (850) lighter than a card, so a menu over a card shows. A full step (800) puts control edges at 2.88:1, under 3:1.
+		'surface-overlay': oklchToHex(0.31, 0.008, 80),
+		'border-overlay': ['neutral', 600],
+		scrim: 'rgb(0 0 0 / 0.6)',
 		text: ['neutral', 50],
 		'text-muted': ['neutral', 300],
 		'border-subtle': ['neutral', 800],
@@ -98,16 +105,6 @@ export const semantic = {
 		'on-danger': ['neutral', 950],
 		'danger-soft': ['red', 900],
 	},
-};
-
-/**
- * Proposed roles for things that float over the page (finding B21, Overlays round). NOT in design-system.css:
- * only the frames of /rounds/overlays/ use them until Marc picks. Dark surface = a half step (850) between card and 800:
- * a full step puts control edges at 2.88:1, under 3:1.
- */
-export const proposed = {
-	light: { 'surface-overlay': '#ffffff', 'border-overlay': ['neutral', 200], scrim: 'rgb(26 24 20 / 0.4)' },
-	dark: { 'surface-overlay': oklchToHex(0.31, 0.008, 80), 'border-overlay': ['neutral', 600], scrim: 'rgb(0 0 0 / 0.6)' },
 };
 
 export function primitivesFor(variantKey) {
@@ -131,7 +128,7 @@ export function resolve(variantKey, theme) {
  * Every foreground role that can sit on a background role is listed.
  */
 export const pairs = [
-	...['bg', 'surface', 'surface-sunken'].flatMap((bg) => [
+	...['bg', 'surface', 'surface-sunken', 'surface-overlay'].flatMap((bg) => [
 		['text', bg, 'text'],
 		['text-muted', bg, 'text'],
 		['accent', bg, 'text'], // links
@@ -155,11 +152,8 @@ export const pairs = [
 	['text', 'danger-soft', 'text'],
 ];
 
-/** What can sit on the proposed overlay surface. */
-export const proposedPairs = [
-	...['text', 'text-muted', 'accent', 'success', 'warning', 'danger'].map((fg) => [fg, 'surface-overlay', 'text']),
-	...['border', 'focus'].map((fg) => [fg, 'surface-overlay', 'ui']),
+export const exempt = [
+	['border-subtle', 'decorative divider; never the only cue (WCAG 1.4.11 exempt)'],
+	['border-overlay', 'edge of a floating part; the surface, the shadow and the scrim say it too (WCAG 1.4.11 exempt)'],
 ];
-
-export const exempt = [['border-subtle', 'decorative divider; never the only cue (WCAG 1.4.11 exempt)']];
 export { STEPS };

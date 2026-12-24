@@ -20,3 +20,5 @@
 .r4-inline { inline-size: min(100%, 24rem); }
 .r4-with-btn { display: flex; gap: var(--ds-space-2); }
 .r4-prose { max-width: 60ch; font-size: var(--ds-text-base); }
+/* Box around the live demo of a floating part (dialog, toast, menu, tooltip). */
+.docs-overlay-demo { margin-block: 1.5rem 2rem; padding: var(--ds-space-6); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg); }

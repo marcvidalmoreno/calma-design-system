@@ -1,6 +1,6 @@
 // `npm run a11y`: automated accessibility and reflow check of the built docs site, the starter page and the 4 showcase pages.
 // Runs axe-core (WCAG 2.0–2.2 A and AA rules) at four widths, in light and dark, and fails when a page
-// scrolls sideways (WCAG 1.4.10 reflow). Needs `npm run build` first (it reads dist/).
+// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs). Needs `npm run build` first (it reads dist/).
 // Browser: Playwright's own Chromium if installed (CI), else the Chrome on this computer.
 // Usage: node scripts/a11y.mjs [--quick]   (--quick: one width, light only)
 import { createServer } from 'node:http';
@@ -10,6 +10,7 @@ import { join, dirname, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
+import { checkOverlays } from './overlay-states.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -21,9 +22,9 @@ const schemes = quick ? ['light'] : ['light', 'dark'];
 const pages = [
 	'/', '/inventory/',
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
-	...['button', 'field', 'card', 'table', 'tag', 'nav', 'tabs', 'layout', 'data'].map((p) => `/components/${p}/`),
+	...['button', 'field', 'card', 'table', 'tag', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip'].map((p) => `/components/${p}/`),
 	'/rounds/charts/',
-	'/rounds/overlays/', // the open round
+	'/rounds/overlays/',
 	'/templates/starter.html',
 	...['index', 'study', 'participants', 'reports'].map((p) => `/templates/showcase/${p}.html`),
 ];
@@ -55,17 +56,24 @@ const add = (text, where) => found.set(text, [...(found.get(text) ?? []), where]
 const jobs = schemes.flatMap((scheme) => widths.map((width) => async () => {
 	const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme: scheme, reducedMotion: 'reduce' });
 	const page = await context.newPage();
-	for (const path of pages) {
-		const where = `${path} @${width} ${scheme}`;
-		const res = await page.goto(origin + path, { waitUntil: 'load', timeout: 90_000 });
-		if (!res || !res.ok()) { add(`HTTP ${res?.status()}`, where); continue; }
+	const scan = async (where) => {
 		const result = await new AxeBuilder({ page }).withTags(tags).analyze();
 		for (const v of result.violations) {
 			const targets = v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' | ');
 			add(`[${v.impact}] ${v.id} – ${v.help} (${targets})`, where);
 		}
+	};
+	for (const path of pages) {
+		const where = `${path} @${width} ${scheme}`;
+		const res = await page.goto(origin + path, { waitUntil: 'load', timeout: 90_000 });
+		if (!res || !res.ok()) { add(`HTTP ${res?.status()}`, where); continue; }
+		await scan(where);
 		const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 		if (overflow > 1) add('page scrolls sideways (WCAG 1.4.10)', `${where} +${overflow}px`);
+	}
+	if (width === 1280 || width === 375) {
+		const where = (what) => `${what} @${width} ${scheme}`;
+		await checkOverlays(page, origin, (text) => add(text, where('floating parts')), (what) => scan(where(what)));
 	}
 	await context.close();
 }));
@@ -82,4 +90,4 @@ if (found.size) {
 	}
 	process.exit(1);
 }
-console.log(`a11y: ok – ${runs} page runs (${pages.length} pages × ${widths.length} widths × ${schemes.length} themes), 0 violations, no sideways scroll`);
+console.log(`a11y: ok – ${runs} page runs (${pages.length} pages × ${widths.length} widths × ${schemes.length} themes), 0 violations, no sideways scroll; floating parts open and close as they should`);

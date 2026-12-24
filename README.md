@@ -16,7 +16,8 @@ means something.
 
 The whole system is one CSS file: [`public/design-system.css`](public/design-system.css). It holds the tokens, the
 base styles and every component. Pages with charts add one small script,
-[`public/calma-charts.js`](public/calma-charts.js). This repo also holds the docs site (Astro + Starlight) that shows and explains it.
+[`public/calma-charts.js`](public/calma-charts.js); pages with a confirm dialog, toast, row menu or tooltip add
+[`public/calma-overlays.js`](public/calma-overlays.js). This repo also holds the docs site (Astro + Starlight) that shows and explains it.
 
 ## Use it in a project
 
@@ -24,7 +25,7 @@ base styles and every component. Pages with charts add one small script,
    `<link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">`
 2. Put `class="ds"` on `<body>`.
 3. For the Menu button or tabs, copy the small script at the end of [`templates/starter.html`](templates/starter.html).
-4. For charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` too.
+4. For charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` too; for a confirm dialog, toast, row menu or tooltip, the same with `calma-overlays.js`.
 
 The hosted file is the single source of truth: every push to `master` that passes the checks replaces it, and every linked
 page follows. A page that must work offline or must never change can keep its own copy of the CSS with `fonts/` next to it.
@@ -38,7 +39,7 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 - **Foundations:** colour (stone neutrals, cobalt accent, status colours), type (Atkinson Hyperlegible, ×1.25 scale),
   shape (4px grid, 32px controls with a 44px touch size, radii, shadows) and motion tokens.
 - **Components:** button, link, field (input, select, checkbox, radio), card, callout, table, tag and badge,
-  header and navigation, tabs. Each one has hover, focus, disabled, error, empty and loading states where they apply.
+  header and navigation, tabs, confirm dialog, toast, row menu, tooltip. Each one has hover, focus, disabled, error, empty and loading states where they apply.
 
 ## Principles
 
@@ -63,7 +64,7 @@ npm run preview
 
 `npm run build` regenerates `public/design-system.css` from `tokens/`, checks contrast, runs the lint, then builds the site.
 The preview serves the built site at http://localhost:4321 (add `-- --port 4322` to run it next to `npm run dev`).
-Run `npm run build` again after each change, or the preview shows stale CSS. The docs site isn't hosted yet; only the CSS, fonts, chart script and [starter](https://marcvidalmoreno.github.io/calma-design-system/starter.html) are.
+Run `npm run build` again after each change, or the preview shows stale CSS. The docs site isn't hosted yet; only the CSS, fonts, scripts and [starter](https://marcvidalmoreno.github.io/calma-design-system/starter.html) are.
 
 ## Checks
 
@@ -71,7 +72,7 @@ Run `npm run build` again after each change, or the preview shows stale CSS. The
 | --- | --- |
 | `npm run lint` | No raw colours in component CSS; the starter page passes the page check; every class CLAUDE-USAGE.md names exists |
 | `npm run check:contrast` | Every text and UI colour pair meets WCAG AA, light and dark |
-| `npm run a11y` | axe (WCAG 2.2 A/AA) and no sideways scroll on every docs page and the starter, at 1920, 1280, 768 and 375px, light and dark. Needs a build first; `-- --quick` runs one width |
+| `npm run a11y` | axe (WCAG 2.2 A/AA) and no sideways scroll on every docs page and the starter, at 1920, 1280, 768 and 375px, light and dark. Also opens the dialog, toast, row menu and tooltip and checks how they behave. Needs a build first; `-- --quick` runs one width |
 | `npm run verify` | All of the above, in order. GitHub Actions runs it on every push ([`.github/workflows/verify.yml`](.github/workflows/verify.yml)) |
 
 ## Layout
@@ -79,7 +80,7 @@ Run `npm run build` again after each change, or the preview shows stale CSS. The
 | Path | What it holds |
 | --- | --- |
 | `tokens/` | Token sources (colour, type, shape); `config.mjs` picks the active set |
-| `scripts/` | `build-css.mjs` (writes the CSS file), `check-contrast.mjs`, `lint.mjs`, `check-page.mjs` (checks one HTML page), `a11y.mjs` (axe and reflow) |
+| `scripts/` | `build-css.mjs` (writes the CSS file), `check-contrast.mjs`, `lint.mjs`, `check-page.mjs` (checks one HTML page), `a11y.mjs` (axe and reflow), `overlay-states.mjs` (the floating parts, open) |
 | `src/styles/components/` | Component CSS |
 | `src/content/docs/` | Docs pages: `/foundations/`, `/components/` |
 | `templates/starter.html` | A starter page using the system |

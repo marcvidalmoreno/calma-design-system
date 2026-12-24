@@ -7,6 +7,7 @@
 	<script>try { var t = localStorage.getItem('sc-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
 	<link rel="stylesheet" href="../../public/design-system.css">
 	<link rel="stylesheet" href="showcase.css">
+	<script src="../../public/calma-overlays.js" defer></script>
 	<script src="showcase.js" defer></script>
 	<script src="../../public/calma-charts.js" defer></script>
 	<script src="charts.js" defer></script>
@@ -49,13 +50,14 @@
 				<p class="ds-page-head-lede">Twelve shoppers try the new guest checkout on their own phones. Owner: Marta&nbsp;P. Runs until 28 March.</p>
 			</div>
 			<div class="ds-cluster">
-				<span class="sc-proto">Not in Calma yet · Tooltip</span>
-				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Copy link" data-sc-tip="Copy link">
+				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Copy link" data-ds-tip aria-describedby="tip-copy">
 					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1-1a2.5 2.5 0 0 1 3.5 3.5l-1 1M9 11.5l-1 1A2.5 2.5 0 0 1 4.5 9l1-1" stroke-linecap="round"/></svg>
 				</button>
-				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Export answers" data-sc-tip="Export answers">
+				<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" aria-label="Export answers" data-ds-tip aria-describedby="tip-export">
 					<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2.5v8M5 7.5l3 3 3-3M3 13.5h10" stroke-linecap="round" stroke-linejoin="round"/></svg>
 				</button>
+				<span id="tip-copy" hidden>Anyone in your team can open it.</span>
+				<span id="tip-export" hidden>Downloads one CSV file.</span>
 				<button class="ds-btn ds-btn--secondary" type="button">Share report</button>
 			</div>
 		</div>
@@ -287,6 +289,5 @@
 			</div>
 		</section>
 	</main>
-	<div class="sc-toast-region" role="status" aria-live="polite"></div>
 </body>
 </html>

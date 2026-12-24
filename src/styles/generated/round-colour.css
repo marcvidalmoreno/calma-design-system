@@ -4,6 +4,9 @@
   --ds-color-bg: #faf6f1;
   --ds-color-surface: #ffffff;
   --ds-color-surface-sunken: #f0ece7;
+  --ds-color-surface-overlay: #ffffff;
+  --ds-color-border-overlay: #dddad5;
+  --ds-color-scrim: rgb(26 24 20 / 0.4);
   --ds-color-text: #1a1814;
   --ds-color-text-muted: #524f4b;
   --ds-color-border-subtle: #dddad5;
@@ -28,6 +31,9 @@
   --ds-color-bg: #1a1814;
   --ds-color-surface: #282622;
   --ds-color-surface-sunken: #110f0c;
+  --ds-color-surface-overlay: #32302c;
+  --ds-color-border-overlay: #686661;
+  --ds-color-scrim: rgb(0 0 0 / 0.6);
   --ds-color-text: #faf6f1;
   --ds-color-text-muted: #c4c0bb;
   --ds-color-border-subtle: #3d3a36;
@@ -52,6 +58,9 @@
   --ds-color-bg: #f8f7f3;
   --ds-color-surface: #ffffff;
   --ds-color-surface-sunken: #eeede9;
+  --ds-color-surface-overlay: #ffffff;
+  --ds-color-border-overlay: #dcdad7;
+  --ds-color-scrim: rgb(26 24 20 / 0.4);
   --ds-color-text: #191816;
   --ds-color-text-muted: #51504d;
   --ds-color-border-subtle: #dcdad7;
@@ -76,6 +85,9 @@
   --ds-color-bg: #191816;
   --ds-color-surface: #272624;
   --ds-color-surface-sunken: #100f0d;
+  --ds-color-surface-overlay: #32302c;
+  --ds-color-border-overlay: #676663;
+  --ds-color-scrim: rgb(0 0 0 / 0.6);
   --ds-color-text: #f8f7f3;
   --ds-color-text-muted: #c2c1bd;
   --ds-color-border-subtle: #3c3a38;
@@ -100,6 +112,9 @@
   --ds-color-bg: #fdf5ee;
   --ds-color-surface: #ffffff;
   --ds-color-surface-sunken: #f3ebe4;
+  --ds-color-surface-overlay: #ffffff;
+  --ds-color-border-overlay: #e0d9d2;
+  --ds-color-scrim: rgb(26 24 20 / 0.4);
   --ds-color-text: #1c1712;
   --ds-color-text-muted: #554f48;
   --ds-color-border-subtle: #e0d9d2;
@@ -124,6 +139,9 @@
   --ds-color-bg: #1c1712;
   --ds-color-surface: #2b2520;
   --ds-color-surface-sunken: #130f0a;
+  --ds-color-surface-overlay: #32302c;
+  --ds-color-border-overlay: #6b655e;
+  --ds-color-scrim: rgb(0 0 0 / 0.6);
   --ds-color-text: #fdf5ee;
   --ds-color-text-muted: #c6c0b8;
   --ds-color-border-subtle: #3f3933;
@@ -148,6 +166,9 @@
   --ds-color-bg: #faf6f1;
   --ds-color-surface: #ffffff;
   --ds-color-surface-sunken: #f0ece7;
+  --ds-color-surface-overlay: #ffffff;
+  --ds-color-border-overlay: #dddad5;
+  --ds-color-scrim: rgb(26 24 20 / 0.4);
   --ds-color-text: #1a1814;
   --ds-color-text-muted: #524f4b;
   --ds-color-border-subtle: #dddad5;
@@ -172,6 +193,9 @@
   --ds-color-bg: #1a1814;
   --ds-color-surface: #282622;
   --ds-color-surface-sunken: #110f0c;
+  --ds-color-surface-overlay: #32302c;
+  --ds-color-border-overlay: #686661;
+  --ds-color-scrim: rgb(0 0 0 / 0.6);
   --ds-color-text: #faf6f1;
   --ds-color-text-muted: #c4c0bb;
   --ds-color-border-subtle: #3d3a36;
@@ -196,6 +220,9 @@
   --ds-color-bg: #fcf6ee;
   --ds-color-surface: #ffffff;
   --ds-color-surface-sunken: #f2ece4;
+  --ds-color-surface-overlay: #ffffff;
+  --ds-color-border-overlay: #dfdad2;
+  --ds-color-scrim: rgb(26 24 20 / 0.4);
   --ds-color-text: #1c1812;
   --ds-color-text-muted: #544f49;
   --ds-color-border-subtle: #dfdad2;
@@ -220,6 +247,9 @@
   --ds-color-bg: #1c1812;
   --ds-color-surface: #2a2620;
   --ds-color-surface-sunken: #120f0a;
+  --ds-color-surface-overlay: #32302c;
+  --ds-color-border-overlay: #6a655f;
+  --ds-color-scrim: rgb(0 0 0 / 0.6);
   --ds-color-text: #fcf6ee;
   --ds-color-text-muted: #c6c0b9;
   --ds-color-border-subtle: #3e3a34;

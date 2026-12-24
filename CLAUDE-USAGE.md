@@ -1,7 +1,7 @@
 # Using Calma in another project
 
 Calma is one CSS file: `public/design-system.css`. It holds the tokens, the base styles and every component.
-Pages with charts also need one small script: `public/calma-charts.js`.
+Two small scripts go with it: `public/calma-charts.js` for charts, and `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip.
 This guide tells another project, or Claude working in it, how to use the file. Live docs: the `/foundations/` and
 `/components/` pages of this site. Working example: [`templates/starter.html`](templates/starter.html).
 
@@ -13,7 +13,8 @@ This guide tells another project, or Claude working in it, how to use the file. 
    Only a page that must work offline or must never change keeps its own copy: `public/design-system.css` with `public/fonts/` next to it.
 3. Put `class="ds"` on `<body>`. Base styles apply only inside `.ds`.
 4. If the page has charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` before your chart code.
-5. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
+5. If the page has a confirm dialog, toast, row menu or tooltip, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-overlays.js"></script>` before your own script. It also works for rows and buttons you add later.
+6. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
 
 The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.
 Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
@@ -35,7 +36,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 
 | Group | Tokens |
 | --- | --- |
-| Surfaces | `--ds-color-bg`, `-surface`, `-surface-sunken`, `-border-subtle` (dividers), `-border` (control edges) |
+| Surfaces | `--ds-color-bg`, `-surface`, `-surface-sunken`, `-border-subtle` (dividers), `-border` (control edges). Floating parts: `-surface-overlay`, `-border-overlay`, `-scrim` (behind a dialog) |
 | Text | `--ds-color-text`, `-text-muted` |
 | Action | `--ds-color-accent`, `-accent-hover`, `-on-accent`, `-accent-soft`, `-accent-soft-text`, `-focus` |
 | Status | `--ds-color-success`, `-warning`, `-danger`, each with `-soft`; `-danger-hover`, `-on-danger` |
@@ -57,6 +58,10 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Card | `ds-card` > `ds-card-header` (`ds-card-title`, `ds-card-meta`), `ds-card-body`, `ds-card-footer` | Link card: add `ds-card--link` and put one `<a>` in the title. Do not wrap the card in `<a>`. |
 | Empty, loading | `ds-card--empty`; `ds-skeleton` (`--title`, `--short`) | Empty: say what is missing and give the next step. Loading: `aria-busy="true"` on the container. |
 | Callout | `ds-callout` (info) or `--success` / `--warning` / `--danger`; `ds-callout-icon`, `-body`, `-title`, `-actions`, `-close` | `role="note"` by default, `role="status"` for confirmations, `role="alert"` only for new urgent problems. |
+| Confirm dialog | `<dialog class="ds-dialog" id="…">` > `<form method="dialog">` > `ds-dialog-icon`, `ds-dialog-title` (h2), `ds-dialog-body` (with `ds-dialog-item`: `<strong>` name, `<span>` what goes with it), `ds-dialog-actions` | Only for what nobody can undo; else a toast with Undo. Open it with `data-ds-dialog="<id>"` on a button. `aria-labelledby` (title), `aria-describedby` (body). Buttons in this order: safe (`ds-btn--secondary`, `value="cancel"`, `autofocus`), then `ds-btn--danger` with `value="confirm"`. Labels repeat the action ("Keep study", "Delete study"). Act on it with `dialog.addEventListener('ds-confirm', …)` (`event.detail.opener`). Never open a dialog from a dialog. |
+| Toast | `calmaToast('Study archived', { detail: '…', undo: function () { … } })`; the script writes the markup (`ds-toasts`, `ds-toast`) | Says what is done, never a problem (use a callout). `detail` and `undo` are optional. It stays until closed: do not add a timer. |
+| Row menu | `<div class="ds-menu" id="…" popover>` > `ds-menu-title`, `<div role="menu" aria-labelledby="<title id>">` > `ds-menu-item` (`--danger`), `ds-menu-sep` | One menu for all rows, outside the table. Row button: `popovertarget="<id>" aria-haspopup="menu" aria-expanded="false" data-ds-row="<row name>"` and an `aria-label`. Items: `<button role="menuitem" type="button" tabindex="-1">`, an icon on all or none; the risky one last, after `<div class="ds-menu-sep" role="separator">`. Act on it with `menu.addEventListener('ds-pick', …)` (`event.detail.item`, `.opener`). An item with `data-ds-dialog` opens a dialog. |
+| Tooltip | `data-ds-tip` on an icon-only button; the script writes `ds-tooltip` | Shows the `aria-label`. Optional second line: `aria-describedby` to a `hidden` element. Nothing vital in it: touch users never see it. Not on a disabled button. |
 | Table | `ds-table-wrap` > `table.ds-table`; `ds-num`, `ds-table-select`, `ds-table-sort`, `ds-table-empty` | `<caption>`. First cell of a row: `<th scope="row">`. If the wrap can scroll: `tabindex="0" role="region" aria-labelledby="<caption id>"`. Sort: `aria-sort` on the `th`, a `<button class="ds-table-sort">` inside. |
 | Tag | `ds-tag` + `--accent` (neutral highlight with an edge) / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Read-only tags are 20px high and fit inside running text; filter chips and removable tags are 24px. Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"` (24px target). |
 | Badge | `ds-badge`, `ds-badge--dot` (neutral: counts are not actions) | A dot needs `role="img"` and `aria-label`. |
@@ -100,7 +105,8 @@ Link card:
 </article>
 ```
 
-Header, tabs and table: copy them from `templates/starter.html`.
+Header, tabs and table: copy them from `templates/starter.html`. Confirm dialog, toast, row menu and tooltip: copy them from
+`templates/showcase/` (`index.html`, `participants.html`, `study.html`).
 
 ## 6. Check your page
 

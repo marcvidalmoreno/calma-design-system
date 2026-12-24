@@ -1,5 +1,5 @@
-// Behaviour of the four overlay parts in the Overlays round. The browser does most of it (<dialog>, popover, anchors);
-// this adds what it does not: arrow keys in the menu, toasts, tooltip timing. A pick moves this to src/scripts/.
+// Behaviour of the options in the Overlays round, kept as it was offered. Only the frames of /rounds/overlays/ use it.
+// The picked parts run on src/scripts/calma-overlays.js: change behaviour there.
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // ── Confirm dialog: opens from [data-ds-dialog="id"]. The browser traps focus, closes on Esc and returns focus.

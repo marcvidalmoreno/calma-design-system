@@ -11,8 +11,8 @@ then the rounds in the order below.
 How the showcase handles a problem:
 
 - **Prototype** (`sc-` class in `templates/showcase/showcase.css`): a part Calma does not have. It carries a visible
-  "Not in Calma yet · <name>" label on its page. 11 prototypes left, 12 labels (the description list is labelled on both
-  pages that use it). Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 4 + 4 + 0 + 4 = 12.
+  "Not in Calma yet · <name>" label on its page. 7 prototypes left, 8 labels (the description list is labelled on both
+  pages that use it). Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 2 + 3 + 0 + 3 = 8.
 - **Break** (B entries): an existing Calma part that fails under stress. Logged here. The workarounds the showcase
   carried for B2, B4 and B5 were removed when Calma was fixed.
 
@@ -37,7 +37,7 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | --- | --- | --- |
 | Done | Fix pass | B2, B3, B4, B5, B7, B13, B17, B18, B19 |
 | Done | Charts (2026-12-23) | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
-| 2 | Overlays (all four in one round) | B21 overlay surface first, then P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
+| Done | Overlays (2026-12-24, all four in one round) | B21 overlay surface first, then P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
 | 3 | Wayfinding | B6 nav section state, P5 breadcrumbs, P4 pagination |
 | 4 | Data display | P3 sticky table header (with B8), P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment, P15 date label |
 | 5 | Layout | P11 sidebar layout, B9 project CSS and layers, B15 header at 375, B16 inline select |
@@ -70,20 +70,20 @@ the 4 pages at 1920/1280/768/375, light and dark).
 
 ## Prototypes – parts Calma does not have yet
 
-P1–P11 are in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on their page. P12 and P13 are in Calma now. P14 came later, from the decision page.
+P3–P5, P7–P9 and P11 are in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on their page. P1, P2, P6, P10, P12 and P13 are in Calma now. P14 came later, from the decision page.
 
 | # | Prototype (`sc-` class) | Page | What was missing | Severity | Proposed fix | Round |
 | --- | --- | --- | --- | --- | --- | --- |
-| P1 | Confirm dialog (`sc-dialog`) | index | "Delete studies" needs a confirmation. Native `<dialog>` with `showModal()`: focus moves in, Esc closes, the page is inert, focus returns to the Delete button. Safe action has `autofocus`. | High | Promote as `ds-dialog` with the native element; document "the safe choice gets focus". | Overlays |
-| P2 | Toast (`sc-toast`, `sc-toast-region`) | index | "Archive" finishes after a wait and needs a confirmation with Undo. Region is `role="status"`; the toast stays until closed (no timeout, WCAG 2.2.1). | High | Promote as `ds-toast`; decide placement and whether it ever times out. | Overlays |
+| P1 | Confirm dialog (`sc-dialog`) | index | "Delete studies" needs a confirmation. Native `<dialog>` with `showModal()`: focus moves in, Esc closes, the page is inert, focus returns to the Delete button. Safe action has `autofocus`. | High | Promote as `ds-dialog` with the native element; document "the safe choice gets focus". | Done 2026-12-24: `ds-dialog` (1B + 1C) |
+| P2 | Toast (`sc-toast`, `sc-toast-region`) | index | "Archive" finishes after a wait and needs a confirmation with Undo. Region is `role="status"`; the toast stays until closed (no timeout, WCAG 2.2.1). | High | Promote as `ds-toast`; decide placement and whether it ever times out. | Done 2026-12-24: `ds-toast` (2B), never times out |
 | P3 | Sticky table header (`sc-table-scroll`) | index | 46 rows lose their column names. The wrap gets a max height and its own scroll; `thead th` sticks. Cost: a scroll box inside the page (B8). | Medium | Offer `ds-table-wrap--sticky` with this trade-off documented, or a header that sticks to the window (needs `overflow: clip` and no sideways scroll). | Data display |
 | P4 | Pagination (`sc-pagination`) | index | 132 studies in pages of 46. Links as ghost buttons; current page marked like the nav (dark line, grey fill), never cobalt. | Medium | Promote as `ds-pagination`. | Wayfinding |
 | P5 | Breadcrumbs (`sc-breadcrumb`) | study | A detail page needs its path. Ordered list, "/" separators hidden from screen readers, last item `aria-current="page"`. | Medium | Promote as `ds-breadcrumb`, together with B6. | Wayfinding |
-| P6 | Tooltip (`data-sc-tip`) | study | Icon-only buttons ("Copy link", "Export answers") have a name for screen readers but nothing for sighted mouse users. Shows on hover and keyboard focus, hoverable, Esc hides it (WCAG 1.4.13). | Medium | Promote as `ds-tooltip`, for icon-only buttons only. | Overlays |
+| P6 | Tooltip (`data-sc-tip`) | study | Icon-only buttons ("Copy link", "Export answers") have a name for screen readers but nothing for sighted mouse users. Shows on hover and keyboard focus, hoverable, Esc hides it (WCAG 1.4.13). | Medium | Promote as `ds-tooltip`, for icon-only buttons only. | Done 2026-12-24: `ds-tooltip` (4C) |
 | P7 | Description list (`sc-dl`) | study, participants | Study facts and a profile are label → value pairs. Two columns, one column in a narrow card (container query). | Medium | Promote as `ds-dl`. | Data display |
 | P8 | Timeline (`sc-timeline`) | study | Study activity, newest first, with times. | Low | Promote as `ds-timeline`, or keep as a pattern on the docs site. | Data display |
 | P9 | Avatar (`sc-avatar`, `sc-person`) | participants | 40 people in a table and a profile. Initials in a neutral circle, `aria-hidden` (the name is next to it). | Low | Promote as `ds-avatar` (2 sizes). | Data display |
-| P10 | Row menu (`sc-menu`, popover) | participants | Row actions (message, reschedule, remove). One popover serves all 40 rows; it sits in the top layer, so the scrolling table does not clip it. Focus moves in, arrows move, Esc returns focus to the row's button, scrolling closes it. | Medium | Promote as `ds-menu` on the popover API. | Overlays |
+| P10 | Row menu (`sc-menu`, popover) | participants | Row actions (message, reschedule, remove). One popover serves all 40 rows; it sits in the top layer, so the scrolling table does not clip it. Focus moves in, arrows move, Esc returns focus to the row's button, scrolling closes it. | Medium | Promote as `ds-menu` on the popover API. | Done 2026-12-24: `ds-menu` (3B + 3C), follows its row |
 | P11 | Sidebar layout (`sc-layout-sidebar`) | participants | Calma has `ds-sidenav` but no layout to put it beside the content. 15rem column, one column below 56rem. | Medium | Promote as `ds-layout-sidebar`; decide whether filters fold into a disclosure on phones (B11). | Layout |
 | P12 | "Other" series colour (`sc-series-other`) | reports | CLAUDE-USAGE says "fold a 7th series into Other" but gives no colour for it. Muted ink here. | Low | Add `ds-series-other` (and a matching `--ds-chart-other` token). | Done 2026-12-23: mid grey (3B) |
 | P13 | Step classes and scale legend (`sc-seq-1…5`, `sc-div-1…7`, `sc-scale`) | study, reports | Sequential and diverging steps exist as tokens only; series have classes. A heatmap also needs a Fewer–More scale, which `ds-legend` (categorical) cannot show. | Medium | Add `ds-seq-N`, `ds-div-N` (mark colour and legend swatch) and `ds-scale`. | Done 2026-12-23: with values (2B) |
@@ -98,7 +98,7 @@ Marc added them all on 2026-12-24, in the places below. His order of rounds abov
 | # | What | Severity | Proposed fix | Round |
 | --- | --- | --- | --- | --- |
 | B20 | The info callout uses cobalt for its bar, icon and tint (`card.css`), but rule 3 in CLAUDE-USAGE says cobalt is only for things the user can act on. | Medium | Neutral grey tint and bar, keep the icon. If cobalt was on purpose, write it down as an exception to rule 3. | Decided 2026-12-24: keep cobalt, the one exception |
-| B21 | The dialog and row menu prototypes use `--ds-color-surface`, the same as cards, and shadows are black at 8–12%. In dark mode little separates them from a card below. Checked on screen 2026-12-24: a menu over a card has the same colour (`#282622`), its edge is 1.34:1, and the dialog backdrop makes a dark page lighter. | Medium | A `--ds-color-surface-overlay` role: same as `surface` in light, half a step lighter in dark (`#32302c`; a full step puts control edges at 2.88:1), plus `border-overlay` and `scrim`. All pairs pass. Offered on `/rounds/overlays/`, not in Calma yet. | Before Overlays |
+| B21 | The dialog and row menu prototypes use `--ds-color-surface`, the same as cards, and shadows are black at 8–12%. In dark mode little separates them from a card below. Checked on screen 2026-12-24: a menu over a card has the same colour (`#282622`), its edge is 1.34:1, and the dialog backdrop makes a dark page lighter. | Medium | A `--ds-color-surface-overlay` role: same as `surface` in light, half a step lighter in dark (`#32302c`; a full step puts control edges at 2.88:1), plus `border-overlay` and `scrim`. All pairs pass. | Done 2026-12-24: in Calma, with the Overlays round |
 | B22 | No icon rules. The starter and showcase draw icons on 12, 16 and 20 unit grids. | Low | One grid, one stroke width, `currentColor`, and when an icon needs a name. | Writing and icons (new, 7) |
 | B23 | Little writing guidance: labels only (CLAUDE-USAGE rule 8). | Medium | Rules for errors (reason, then fix), link text, empty states, confirmations and dates. | Writing and icons (new, 7) |
 | P15 | Date label: a due or overdue date with an icon and a real `<time datetime>`. No prototype yet. | Low | Try a `ds-tag` with an icon first; add a part only if that is not enough. | Data display |
@@ -164,7 +164,13 @@ Generated with `node scripts/showcase-coverage.mjs --map`.
 | `ds-check` | index, participants, study |
 | `ds-cluster` | index, participants, study |
 | `ds-cluster--between` | index, study |
-| `ds-cluster--end` | index, participants |
+| `ds-cluster--end` | participants |
+| `ds-dialog` | index |
+| `ds-dialog-actions` | index |
+| `ds-dialog-body` | index |
+| `ds-dialog-icon` | index |
+| `ds-dialog-item` | index |
+| `ds-dialog-title` | index |
 | `ds-div-1` | study, charts.js |
 | `ds-div-2` | study, charts.js |
 | `ds-div-3` | – |
@@ -195,6 +201,11 @@ Generated with `node scripts/showcase-coverage.mjs --map`.
 | `ds-legend` | reports, study |
 | `ds-link` | index, reports, study |
 | `ds-link--standalone` | index, study |
+| `ds-menu` | participants |
+| `ds-menu-item` | participants |
+| `ds-menu-item--danger` | participants |
+| `ds-menu-sep` | participants |
+| `ds-menu-title` | participants |
 | `ds-meter` | study |
 | `ds-nav` | index, participants, reports, study |
 | `ds-nav-link` | index, participants, reports, study |
@@ -254,9 +265,15 @@ Generated with `node scripts/showcase-coverage.mjs --map`.
 | `ds-tag--warning` | index, participants, reports |
 | `ds-tag-list` | index, participants |
 | `ds-tag-remove` | index, participants |
+| `ds-toast` | calma-overlays.js |
+| `ds-toast-detail` | calma-overlays.js |
+| `ds-toast-icon` | calma-overlays.js |
+| `ds-toast-text` | calma-overlays.js |
+| `ds-toasts` | calma-overlays.js |
+| `ds-tooltip` | calma-overlays.js |
 | `ds-visually-hidden` | index, participants, reports, study |
 
-107 classes, all used.
+141 classes, all used.
 
 ## UX review (ux-reviewer agent, read from the code, 2026-12-21)
 

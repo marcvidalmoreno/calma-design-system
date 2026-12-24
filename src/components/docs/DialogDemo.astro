@@ -1,0 +1,28 @@
+---
+// Live demo for the dialog docs page. Plain Calma markup; the site already loads design-system.css globally.
+---
+<div class="ds not-content docs-overlay-demo">
+	<article class="ds-card" id="dialog-demo-study">
+		<header class="ds-card-header"><h3 class="ds-card-title">Checkout usability test</h3><p class="ds-card-meta">12 participants · 1,204 answers</p></header>
+		<div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+		<footer class="ds-card-footer"><button class="ds-btn ds-btn--danger" type="button" data-ds-dialog="dialog-demo">Delete study</button></footer>
+	</article>
+	<dialog class="ds-dialog" id="dialog-demo" aria-labelledby="dialog-demo-title" aria-describedby="dialog-demo-text">
+		<form method="dialog">
+			<span class="ds-dialog-icon"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2 14.5 13.5h-13zM8 6.5v3M8 11.6v.1" /></svg></span>
+			<h2 class="ds-dialog-title" id="dialog-demo-title">Delete this study?</h2>
+			<div class="ds-dialog-body" id="dialog-demo-text">
+				<p class="ds-dialog-item"><strong>Checkout usability test</strong><span>12 participants · 1,204 answers · 9 recordings</span></p>
+				<p>All of it is deleted for everyone in your team. You can't undo this.</p>
+			</div>
+			<div class="ds-dialog-actions">
+				<button class="ds-btn ds-btn--secondary" value="cancel" autofocus>Keep study</button>
+				<button class="ds-btn ds-btn--danger" value="confirm">Delete study</button>
+			</div>
+		</form>
+	</dialog>
+</div>
+<script>
+	import '../../scripts/calma-overlays.js';
+	document.getElementById('dialog-demo')!.addEventListener('ds-confirm', () => (window as any).calmaToast('Study deleted', { detail: 'Only in this demo: the card is still here.' }));
+</script>
