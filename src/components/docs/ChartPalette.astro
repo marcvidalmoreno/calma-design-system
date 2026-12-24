@@ -1,0 +1,39 @@
+---
+// The six series colours and "Other", in order. Each colour is drawn on both card surfaces, so light and dark show side by
+// side whatever the theme is. Values come from the tokens.
+import { series } from '../../../tokens/chart.mjs';
+import { resolve } from '../../../tokens/colour.mjs';
+import { config } from '../../../tokens/config.mjs';
+import '../../styles/demo.css';
+const themes = (['light', 'dark'] as const).map((theme, i) => {
+	const roles = resolve(config.colourVariant, theme);
+	return { theme, surface: roles.surface.hex, colours: [...Object.values(series).map((s) => s[i + 1]), roles.border.hex] };
+});
+const rows = [...Object.entries(series).map(([n, s]) => [`--ds-chart-${n}`, s[0]]), ['--ds-chart-other', '“Other”, mid grey']];
+---
+<div class="ds ds-table-wrap sw-wrap not-content" tabindex="0" role="region" aria-labelledby="cp-cap">
+	<table class="ds-table">
+		<caption id="cp-cap">Series colours, in order</caption>
+		<thead><tr><th scope="col">Token</th><th scope="col">Colour</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+		<tbody>
+			{rows.map(([token, name], r) => (
+				<tr>
+					<th scope="row"><code>{token}</code></th>
+					<td>{name}</td>
+					{themes.map((t) => (
+						<td><span class="cp-cell"><span class="cp-chip" style={`background:${t.surface}`}><span style={`background:${t.colours[r]}`} /></span><code>{t.colours[r]}</code></span></td>
+					))}
+				</tr>
+			))}
+		</tbody>
+	</table>
+</div>
+
+<style is:global>
+	.sw-wrap { background: var(--ds-color-bg); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg); padding: var(--ds-space-2) var(--ds-space-4); }
+	.sw-wrap caption { text-align: start; }
+	.sw-wrap th code { white-space: nowrap; }
+	.cp-cell { display: inline-flex; align-items: center; gap: var(--ds-space-3); white-space: nowrap; }
+	.cp-chip { display: block; flex: none; padding: var(--ds-space-2); border-radius: var(--ds-radius-sm); box-shadow: inset 0 0 0 1px var(--ds-color-border); forced-color-adjust: none; }
+	.cp-chip > span { display: block; inline-size: var(--ds-space-16); block-size: var(--ds-space-5); }
+</style>

@@ -5,6 +5,7 @@ sidebar:
   order: 9
 ---
 import DataDemo from '../../../components/docs/DataDemo.astro';
+import ChartPalette from '../../../components/docs/ChartPalette.astro';
 
 Reports and dashboards kept re-inventing the same four things: a big number with a change, a bar that fills, chart
 colours and a frame around a chart. Calma names them. It draws **no charts**: Claude writes a small function per chart that
@@ -33,6 +34,8 @@ real width.
 | `ds-visually-hidden` | Text only a screen reader hears. |
 
 ## Chart tokens
+
+<ChartPalette />
 
 | Token | Use |
 | --- | --- |
@@ -117,5 +120,5 @@ Before printing, every chart is drawn at full size, also in hidden tabs. Without
 
 - Each chart is a `<figure>` with a caption. The SVG has `role="img"` and an `aria-label` that states the headline; the full data is in a table in `<details>`.
 - `<progress>` and `<meter>` need a `<label>` and a visible value in text.
-- In forced colours the legend swatches use text colour and bars use `Highlight`; keep direct labels so identity survives. Steps (`ds-seq-N`, `ds-div-N`) keep their colours there, because the colour is the data.
+- In forced colours the chart marks and their legend swatches keep their colours, because the colour is the data; chart text and lines take the user's text colour. Progress and meter fill with `Highlight`. Keep direct labels.
 - Charts with more than 4 series: fold the small ones into "Other" instead of adding colours.

@@ -121,10 +121,13 @@
 .ds-scale-value { font-size: var(--ds-text-xs); color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
 
 @media (forced-colors: active) {
-	.ds-legend > li::before { background: ButtonText; }
-	/* A step's colour is the data itself, so marks and swatches keep it. */
-	:is([class*="ds-seq-"], [class*="ds-div-"]):not(li) { forced-color-adjust: none; }
-	.ds-legend > li:is([class*="ds-seq-"], [class*="ds-div-"])::before { background: var(--ds-series); forced-color-adjust: none; }
+	/* The colour is the data itself: marks keep it, so the swatches must too, or the legend names nothing. */
+	:is([class*="ds-series-"], [class*="ds-seq-"], [class*="ds-div-"]):not(li) { forced-color-adjust: none; }
+	.ds-legend > li::before { background: var(--ds-series, CanvasText); forced-color-adjust: none; }
+	/* Browsers do not force SVG fill and stroke, so the chart's words and lines take the user's text colour here. */
+	.ds-chart-text { fill: CanvasText; }
+	.ds-chart-grid, .ds-chart-axis { stroke: CanvasText; }
+	.ds-chart-grid { stroke-opacity: 0.4; }
 }
 
 /* Words for screen readers that the eye gets from a glyph or position ("up", "down"). */
