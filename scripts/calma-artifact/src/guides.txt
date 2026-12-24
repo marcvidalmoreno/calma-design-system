@@ -1,0 +1,458 @@
+=== Button
+A button does something on this page; its weight says how important the action is.
+
+- `ds-btn ds-btn--primary`: the one filled cobalt action, with a raised bottom edge. One per view.
+- `ds-btn ds-btn--secondary`: outlined, with a softer, thinner bottom edge. For the other actions.
+- `ds-btn ds-btn--ghost`: text only, for low-stakes moves such as Skip or Cancel.
+- `ds-btn ds-btn--danger`: a red outline. Recognised before the click, never the most inviting thing on screen.
+- Add `ds-btn--lg` (44px) on touch-first screens, `ds-btn--icon` for an icon alone.
+
+## Use
+
+- Label with a verb and its object: "Save changes", "Delete survey".
+- Put the primary last in a row of actions. Keep danger apart from it.
+- Use `disabled` only when the reason is visible nearby.
+- **Do** give the view one filled primary and let the rest step back.
+- **Don't** fill every action: nothing stands out and people must read every label.
+
+## You provide
+
+- `type="button"` (or `submit` in a form) and the label.
+- Icon only: `aria-label` on the button, `aria-hidden="true"` on the SVG.
+- Loading: `aria-busy="true"`, and keep a label. The style blocks the mouse; the script in `templates/starter.html` also stops Enter and Space. Announce the result in a `role="status"` region.
+
+```html
+<button type="button" class="ds-btn ds-btn--primary">Save changes</button>
+<button type="button" class="ds-btn ds-btn--primary" aria-busy="true">Saving…</button>
+<button type="button" class="ds-btn ds-btn--secondary ds-btn--icon" aria-label="Add item"><svg aria-hidden="true">…</svg></button>
+```
+=== Link
+A link goes somewhere, and it is always underlined so it never depends on colour alone.
+
+- A plain `<a>` with no class inside `.ds` is styled already.
+- `ds-link` is the same style for an `<a>` that carries other classes.
+- `ds-link ds-link--standalone` is semibold, for a link on its own line.
+
+## Use
+
+- **Do** use a link to go to a page and a button to do something here.
+- **Don't** style one as the other, and don't remove the underline. Only navigation links go without it.
+
+```html
+<a href="/decisions/" class="ds-link ds-link--standalone">View all decisions</a>
+```
+=== Field
+A field is a label, an input and, above the input, the hint and any error, so they are read before typing.
+
+- `ds-field` wraps `ds-label` (with an optional `ds-label-note`), `ds-input`, `ds-hint` and `ds-field-error`.
+- `ds-input` works on `<input>` and `<textarea>`. Add `ds-input--lg` (44px) on touch-first screens.
+- States: hover, focus, filled, disabled, `readonly`, and error through `aria-invalid="true"`.
+
+## Use
+
+- Always show the label. A placeholder is an example ("e.g. Marta Puig"), never the label.
+- Put the rule in the hint. Make the error say how to fix it, with an example.
+- Mark the exception: "(optional)" on the few optional fields.
+- **Do** say what went wrong and how to fix it, next to the field.
+- **Don't** show "Invalid input." far from the field.
+
+## You provide
+
+- Source order label, input, hint, error. The stylesheet moves hint and error above the input.
+- `for` and `id`, and `aria-describedby` naming the hint and the error.
+- 12px of free space at the leading side: the red error bar sits just outside the field.
+
+```html
+<div class="ds-field">
+  <label class="ds-label" for="email">Email <span class="ds-label-note">(work address)</span></label>
+  <input class="ds-input" id="email" type="email" aria-invalid="true" aria-describedby="email-hint email-err">
+  <p class="ds-hint" id="email-hint">We only use it to send the weekly summary.</p>
+  <p class="ds-field-error" id="email-err">Add the part after @, for example marta.puig@studio.cat</p>
+</div>
+```
+=== Select
+A select is the browser's own list in Calma's input style, for one choice out of a known set.
+
+- Wrap `<select>` in `<span class="ds-select">`. Add `ds-select--lg` to the wrapper for 44px.
+- Label it, and give hint and error, exactly like a Field.
+- States: hover, focus, disabled, and error through `aria-invalid="true"` on the `<select>`.
+
+```html
+<div class="ds-field">
+  <label class="ds-label" for="team">Team</label>
+  <span class="ds-select"><select id="team"><option>Design</option><option>Research</option></select></span>
+</div>
+```
+=== CheckboxRadio
+Checkboxes pick any number of options and radios pick one; inside a group each becomes a full-width tile, so the whole row is the target.
+
+- `<label class="ds-check">` around the input and its text.
+- `<fieldset class="ds-fieldset">` with a `<legend>` makes the group and the tiles.
+
+## Use
+
+- Always put radios in a fieldset.
+- An error about the whole group goes once, under the legend, not on each box.
+
+## You provide
+
+- A shared `name` for the radios of one group.
+- Group error: a `ds-field-error` right after the `<legend>`, its id in the fieldset's `aria-describedby`.
+- Mixed state ("some selected"): set `input.indeterminate = true` in script.
+
+```html
+<fieldset class="ds-fieldset">
+  <legend>Send me</legend>
+  <label class="ds-check"><input type="checkbox" checked> Weekly summary</label>
+  <label class="ds-check"><input type="checkbox"> Decision log updates</label>
+</fieldset>
+```
+=== Form
+A form stacks fields with an even gap and stops at a comfortable width of 32rem.
+
+- `ds-form` on the `<form>`. Put the buttons in a `ds-cluster`.
+- **Do** group related fields in a `ds-fieldset` with a legend.
+
+```html
+<form class="ds-form">
+  <div class="ds-field">…</div>
+  <div class="ds-cluster">
+    <button class="ds-btn ds-btn--primary" type="submit">Create study</button>
+    <button class="ds-btn ds-btn--ghost" type="reset">Cancel</button>
+  </div>
+</form>
+```
+=== Card
+A card groups one item's content inside a thin grey edge, without adding visual weight.
+
+- `ds-card` holds `ds-card-header` (`ds-card-title`, `ds-card-meta`), `ds-card-body` and `ds-card-footer`.
+- `ds-card--link` makes the whole card the target of the one link in its title.
+
+## Use
+
+- Use cards for items of the same kind (studies, reports). For one-off content, plain sections read calmer.
+- **Do** make the title the one link in a link card. Buttons in the footer stay clickable above it.
+- **Don't** wrap the card in an `<a>`: screen readers read every word as one long link name.
+
+```html
+<article class="ds-card ds-card--link">
+  <header class="ds-card-header">
+    <h3 class="ds-card-title"><a href="/studies/checkout/">Checkout usability test</a></h3>
+    <p class="ds-card-meta">6 participants</p>
+  </header>
+  <div class="ds-card-body"><p>Three people missed the promo-code field.</p></div>
+</article>
+```
+=== EmptyLoading
+Empty and loading states keep the shape of the content, so nothing jumps when it arrives.
+
+- `ds-card ds-card--empty`: a dashed card that says what is missing and offers the next step.
+- `ds-skeleton`: a grey bar for a line of text. `ds-skeleton--title` is taller, `ds-skeleton--short` is 40% wide.
+
+## You provide
+
+- Empty: a title ("No studies yet"), one sentence, and usually a secondary button.
+- Loading: `aria-busy="true"` on the container and a label such as `aria-label="Loading study"`.
+
+```html
+<article class="ds-card" aria-busy="true" aria-label="Loading study">
+  <header class="ds-card-header"><span class="ds-skeleton ds-skeleton--title"></span></header>
+  <div class="ds-card-body ds-stack ds-stack--tight"><span class="ds-skeleton"></span><span class="ds-skeleton ds-skeleton--short"></span></div>
+</article>
+```
+=== Callout
+A callout is one message with a soft tint and a coloured bar on its leading edge, the same bar a field in error carries.
+
+- `ds-callout` is info. Add `ds-callout--success`, `ds-callout--warning` or `ds-callout--danger`.
+- Parts: `ds-callout-icon`, `ds-callout-body`, `ds-callout-title`, `ds-callout-actions`, `ds-callout-close`.
+
+## Use
+
+- The tone is the consequence: info (good to know), success (done), warning (act soon), danger (something failed).
+- One callout per message. Merge stacked callouts or move the less urgent one into the content.
+
+## You provide
+
+- `role="note"` by default, `role="status"` for confirmations, `role="alert"` only for new, urgent problems.
+- An icon with `aria-hidden="true"`; the words carry the meaning.
+- Dismiss button: `aria-label="Dismiss"`, a script to remove the callout, and a sensible place for the focus to go.
+
+```html
+<div class="ds-callout ds-callout--warning" role="note">
+  <svg class="ds-callout-icon" aria-hidden="true">…</svg>
+  <div class="ds-callout-body">
+    <p class="ds-callout-title">The survey closes in 2 days</p>
+    <p>Only 42 of 60 people have answered.</p>
+    <div class="ds-callout-actions"><button type="button" class="ds-btn ds-btn--secondary">Send a reminder</button></div>
+  </div>
+</div>
+```
+=== Tag
+A tag is a short status or category label in a soft pill; as a button it is a filter chip.
+
+- `ds-tag` is neutral. Tones: `ds-tag--success`, `ds-tag--warning`, `ds-tag--danger`. `ds-tag--accent` is a neutral highlight with an edge, not cobalt.
+- Filter chip: `<button class="ds-tag" aria-pressed="false">`. It fills cobalt when on.
+- `ds-tag-list` is a wrapping row. `ds-tag-remove` is the 24px remove button inside a tag.
+
+## Use
+
+- Few tones per screen: neutral for most states, a colour only where it changes what someone does next.
+- **Do** name the status in the tag ("Export failed"); colour backs it up.
+- **Don't** use colour alone.
+
+## You provide
+
+- Filter chip: a script that flips `aria-pressed`.
+- Remove button: `aria-label="Remove Research"`.
+
+```html
+<span class="ds-tag ds-tag--success">Running</span>
+<button class="ds-tag" type="button" aria-pressed="false">Surveys</button>
+```
+=== Badge
+A badge is a small count or dot on a button or tab.
+
+- `ds-badge` is dark and neutral: a count informs, it is not an action. It inverts on a primary button.
+- `ds-badge ds-badge--dot` only says "something new".
+
+## Use
+
+- Show a number up to 99, then "99+".
+- If the button text does not explain the count, add words ("3 unread").
+- A dot needs `role="img"` and an `aria-label`.
+
+```html
+<button class="ds-btn ds-btn--secondary" type="button">Inbox <span class="ds-badge">3</span></button>
+```
+=== Table
+A table guides the eye with the fewest marks: one thin line per row and a firmer line under the header.
+
+- `ds-table-wrap` around `<table class="ds-table">` scrolls a wide table inside its own frame.
+- `ds-num` aligns numbers right in fixed-width digits. `ds-table-select` is the checkbox column. `ds-table-sort` is the button in a sortable header. `ds-table-empty` is the one cell of an empty table.
+- A selected row takes its tint from its checked checkbox, with no extra class.
+
+## Use
+
+- **Do** align numbers right so their digits stack.
+- **Don't** centre or left-align numbers.
+- Empty: one row that says why and what happens next. Loading: `ds-skeleton` bars in the cells.
+
+## You provide
+
+- A `<caption>`, and `<th scope="row">` for the first cell of each row.
+- Sorting: `aria-sort` on the sorted `<th>` only, and the script that sorts.
+- If the wrap can scroll: `tabindex="0" role="region" aria-labelledby="<caption id>"`.
+- An `aria-label` on every row checkbox.
+
+```html
+<div class="ds-table-wrap" tabindex="0" role="region" aria-labelledby="cap">
+  <table class="ds-table">
+    <caption id="cap">Studies this quarter</caption>
+    <thead><tr><th scope="col" aria-sort="ascending"><button class="ds-table-sort" type="button">Study</button></th><th scope="col" class="ds-num">Answers</th></tr></thead>
+    <tbody><tr><th scope="row">Checkout usability test</th><td class="ds-num">42</td></tr></tbody>
+  </table>
+</div>
+```
+=== StatTile
+A stat tile shows one number with its label and an optional change.
+
+- `ds-stat` holds `ds-stat-label`, `ds-stat-value` and `ds-stat-delta`.
+- Delta: `ds-stat-delta--up` (green ▲), `ds-stat-delta--down` (red ▼), `ds-stat-delta--flat` (grey ●).
+
+## Use
+
+- Put tiles in `ds-grid ds-grid--sm`. The number steps down in a narrow tile.
+- Always write the sign or a word on the change ("+12%", "No change"), with a hidden "up" or "down" for screen readers.
+- Up is not always good: say what the change means.
+- Shorten numbers past 7 digits ("1.2 bn").
+
+```html
+<div class="ds-stat">
+  <p class="ds-stat-label">Completed sessions</p>
+  <p class="ds-stat-value">1,284</p>
+  <p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p>
+</div>
+```
+=== ProgressMeter
+Progress shows how far a task is, and a meter shows a value in a range.
+
+- `ds-progress` on `<progress>`: dark neutral fill, never cobalt. Without a `value` it shows stripes.
+- `ds-meter` on `<meter>`: `low`, `high` and `optimum` set green, amber or red.
+
+## You provide
+
+- A `<label>` and the value in visible text beside the bar.
+
+```html
+<div class="ds-cluster ds-cluster--between"><label for="up">Upload</label><span>60%</span></div>
+<progress id="up" class="ds-progress" max="100" value="60">60%</progress>
+```
+=== ChartFrame
+A chart frame holds one chart you draw as inline SVG, with its caption, legend and data table.
+
+- `ds-figure` holds `ds-figure-caption` (a `<strong>` title, then one line), the `<svg>`, a `ds-legend` and a table in `<details>`.
+- Marks: `ds-series-1` to `ds-series-6` with `fill="currentColor"` or `stroke="currentColor"`. The same class goes on the legend item.
+- SVG parts: `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis`.
+
+## Use
+
+- Pick the form first. One number: a StatTile. Magnitude: bars from zero. Change over time: a line. If a table says it faster, use a table.
+- One axis, never two. Two scales are two charts.
+- Keep a series' colour when others are filtered out. Fold a 7th series into "Other".
+- Text stays in text colours, never the series colour.
+
+## You provide
+
+- The SVG, with `role="img"` and an `aria-label` that states the headline.
+- Value labels or the data table, always: two light-mode series colours are below 3:1.
+
+```html
+<figure class="ds-figure" aria-labelledby="cap">
+  <figcaption class="ds-figure-caption" id="cap"><strong>Sessions per quarter</strong>Interviews grew every quarter.</figcaption>
+  <svg viewBox="0 0 360 210" role="img" aria-label="Bars. Q1 40, Q2 55. Full values in the table.">…</svg>
+  <ul class="ds-legend"><li class="ds-series-1">Interviews</li></ul>
+  <details><summary>View as table</summary>…</details>
+</figure>
+```
+=== Header
+The header holds the brand, the main navigation and a few actions, and folds the navigation behind a Menu button below 46rem of its own width.
+
+- `ds-header` holds `ds-header-brand`, `ds-header-menu`, `ds-nav` and `ds-header-actions`.
+- The current page has a dark line and a grey fill, from `aria-current="page"`.
+
+## Use
+
+- Five or fewer top-level items. Keep header actions to search and the account.
+- **Do** mark the current page with `aria-current`.
+- **Don't** mark it with cobalt: it then looks like something to press.
+
+## You provide
+
+- `aria-label` on the `<nav>`; `aria-expanded` and `aria-controls` on the Menu button.
+- The script at the end of `templates/starter.html`: it flips `aria-expanded`, and Esc closes the menu.
+
+```html
+<header class="ds-header">
+  <a class="ds-header-brand" href="/">Calma <span>Research</span></a>
+  <button class="ds-btn ds-btn--ghost ds-header-menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+  <nav class="ds-nav" id="main-nav" aria-label="Main"><ul>
+    <li><a class="ds-nav-link" href="/studies/" aria-current="page">Studies</a></li>
+    <li><a class="ds-nav-link" href="/reports/">Reports</a></li>
+  </ul></nav>
+  <div class="ds-header-actions">…</div>
+</header>
+```
+=== Navigation
+Side navigation lists the sections inside one area, under a short heading that names the area.
+
+- `ds-sidenav` on the `<nav>`, `ds-sidenav-heading` for the heading, `ds-nav-link` for each link.
+- `ds-nav` with the same links is the horizontal version, used inside Header.
+- The current page is marked by `aria-current="page"`: a dark line and a grey fill.
+
+## You provide
+
+- A different `aria-label` or `aria-labelledby` on each `<nav>` of the page.
+
+```html
+<nav class="ds-sidenav" aria-labelledby="side">
+  <p class="ds-sidenav-heading" id="side">Checkout usability test</p>
+  <ul>
+    <li><a class="ds-nav-link" href="…">Overview</a></li>
+    <li><a class="ds-nav-link" href="…" aria-current="page">Answers</a></li>
+  </ul>
+</nav>
+```
+=== Tabs
+Tabs switch between views of the same thing, and the current tab carries the same mark as the current page in navigation.
+
+- `ds-tablist` holds `ds-tab` buttons; `ds-tabpanel` sits directly under it.
+
+## Use
+
+- Two to six tabs, with labels of one or two words. A count goes in a Badge.
+- A row that is too long scrolls sideways and fades at the edge.
+- **Do** use tabs for alternative views of one study.
+- **Don't** use tabs for steps of a process: people jump ahead and cannot tell what is done.
+
+## You provide
+
+- `role="tablist"` with an `aria-label`, `role="tab"`, `role="tabpanel"`.
+- On each tab `id`, `aria-selected` and `aria-controls`; `tabindex="-1"` on every tab but the selected one.
+- On each panel `aria-labelledby`, `hidden` when not selected, and `tabindex="0"` only if it holds nothing focusable.
+- The script at the end of `templates/starter.html` for clicks, arrow keys, Home and End.
+
+```html
+<div class="ds-tablist" role="tablist" aria-label="Study views">
+  <button class="ds-tab" role="tab" type="button" id="t1" aria-selected="true" aria-controls="p1">Answers <span class="ds-badge">42</span></button>
+  <button class="ds-tab" role="tab" type="button" id="t2" aria-selected="false" aria-controls="p2" tabindex="-1">Highlights</button>
+</div>
+<div class="ds-tabpanel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">…</div>
+<div class="ds-tabpanel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>…</div>
+```
+=== SkipLink
+The skip link takes keyboard users straight to the content; it stays hidden until it gets focus.
+
+- `ds-skip-link` on an `<a>` that is the first element in `<body>`.
+- It points at `<main id="main">`.
+
+```html
+<a class="ds-skip-link" href="#main">Skip to content</a>
+```
+=== PageShell
+The page shell centres the page, caps its width and spaces its blocks, so a page needs no layout CSS of its own.
+
+- `ds-shell` on `<main id="main">`: 72rem wide at most, with `ds-space-8` between blocks.
+- `ds-shell--narrow` (48rem) for forms and reading. `ds-shell--wide` (no cap) for dashboards.
+- One per page.
+- Printing is handled: a light page without header, tabs or buttons, with cards and table rows kept whole.
+
+```html
+<main class="ds-shell" id="main">…</main>
+```
+=== PageHead
+The page head is the title row: title and one line of context on the left, actions on the right.
+
+- `ds-page-head` holds a first child with `ds-page-head-title` (the `h1`) and `ds-page-head-lede`, and the actions as a second child.
+- One `h1` per page. The row wraps when it is tight.
+
+```html
+<div class="ds-page-head">
+  <div>
+    <h1 class="ds-page-head-title">Studies</h1>
+    <p class="ds-page-head-lede">Everything your team is running this quarter.</p>
+  </div>
+  <button class="ds-btn ds-btn--primary" type="button">New study</button>
+</div>
+```
+=== StackCluster
+A stack sets the vertical gap between blocks and a cluster lays small things in a wrapping row.
+
+- `ds-stack` uses `ds-space-4`, `ds-stack--tight` `ds-space-2`, `ds-stack--loose` `ds-space-8`.
+- `ds-cluster` is for buttons and tags. `ds-cluster--between` and `ds-cluster--end` set the alignment.
+- **Do** keep the gap between groups clearly larger than the gap inside them.
+
+```html
+<div class="ds-stack">
+  <p>…</p>
+  <div class="ds-cluster ds-cluster--end">…</div>
+</div>
+```
+=== Grid
+A grid fits as many equal columns as the space allows.
+
+- `ds-grid` columns are at least 16rem wide, `ds-grid--sm` 12rem (stat tiles), `ds-grid--lg` 24rem.
+- `ds-grid--cols-2` and `ds-grid--cols-3` fix the count and fold to one column below 46rem.
+- Keep the source order equal to the reading order.
+
+```html
+<div class="ds-grid"><article class="ds-card">…</article><article class="ds-card">…</article></div>
+```
+=== HiddenText
+Hidden text is read by screen readers only, for words the eye gets from a glyph or a position.
+
+- `ds-visually-hidden` on a `<span>`: "up" beside ▲ in a stat tile, or the caption of a chart's table.
+- **Don't** hide text that everyone needs.
+
+```html
+<p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p>
+```

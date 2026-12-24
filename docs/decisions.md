@@ -77,6 +77,11 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Tweak 2 (Marc, 2026-12-20):** "can you also add on hover underlining the link text in the state used by Skip?" →
   the ghost button keeps A's grey hover fill and also underlines its label (from C). Two cues instead of one: the
   fill says "this is a target", the underline says "this is text you can act on", which helps where the grey fill is faint.
+- **Tweak 3 (Marc, 2026-12-22):** "should the default white button have also same type of border?" Offered: A – flat (as it
+  was), B – soft edge, C – the primary's own edge. **Pick:** "B".
+  - **Change:** `.ds-btn--secondary` has a bottom edge 1px thicker, in the border colour (`--ds-shadow-edge-soft`, `tokens/shape.mjs`).
+  - **Why it holds up:** both buttons now look pressable and of one family, while fill, colour and the 2px edge still put the
+    primary first. C's edge is a transparent black, so it almost disappeared on the dark theme; the border colour shows in both.
 
 ## Round 4b – input, select, checkbox, radio
 
