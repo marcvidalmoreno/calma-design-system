@@ -16,6 +16,8 @@ const css = R(repo + 'public/design-system.css', 'utf8').replaceAll('\r\n', '\n'
 const bundle = css.replaceAll("url('fonts/", "url('../fonts/").replace('(fonts/ must sit next to this file)', '(fonts/ must sit one level above this file)');
 put('components/bundle.css', bundle);
 put('templates/calma-charts.js', R(repo + 'public/calma-charts.js', 'utf8').replaceAll('\r\n', '\n'));
+const overlays = R(repo + 'public/calma-overlays.js', 'utf8').replaceAll('\r\n', '\n');
+put('templates/calma-overlays.js', overlays);
 // 2. tokens, parsed from the CSS
 const root = postcss.parse(css);
 const light = {}, dark = {}, measures = {}, fonts = [];
@@ -86,6 +88,16 @@ const icons = {
   success: co('<circle cx="10" cy="10" r="8"/><path d="m6.5 10.2 2.3 2.3 4.7-4.8" stroke-linecap="round" stroke-linejoin="round"/>'),
   warning: co('<path d="M10 2.8 18 17H2z" stroke-linejoin="round"/><path d="M10 8v4M10 14.4v.1" stroke-linecap="round"/>'),
   danger: co('<circle cx="10" cy="10" r="8"/><path d="m7.2 7.2 5.6 5.6m0-5.6-5.6 5.6" stroke-linecap="round"/>'),
+  // Overlays: the same drawings as the component docs.
+  dots: ic(16, 0, '<circle cx="3" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="13" cy="8" r="1.4"/>').replace('fill="none"', 'fill="currentColor"'),
+  alert: ic(16, 1.6, '<path d="M8 2 14.5 13.5h-13zM8 6.5v3M8 11.6v.1" stroke-linecap="round" stroke-linejoin="round"/>'),
+  message: ic(16, 1.4, '<path d="M2.5 3.5h11v8h-6l-3 2.5v-2.5h-2z" stroke-linejoin="round"/>'),
+  calendar: ic(16, 1.4, '<path d="M2.5 4h11v9.5h-11zM2.5 7h11M5.5 2v3M10.5 2v3" stroke-linejoin="round" stroke-linecap="round"/>'),
+  bin: ic(16, 1.4, '<path d="M2.5 4h11M6 4V2.5h4V4M4 4l.7 9.5h6.6L12 4" stroke-linejoin="round" stroke-linecap="round"/>'),
+  copy: ic(16, 1.4, '<path d="M6.5 9.5l3-3M7 4.5l1-1a2.8 2.8 0 0 1 4 4l-1 1M9 11.5l-1 1a2.8 2.8 0 0 1-4-4l1-1" stroke-linecap="round" stroke-linejoin="round"/>'),
+  download: ic(16, 1.4, '<path d="M8 2.5v7M5 6.8l3 3 3-3M3 12.5h10" stroke-linecap="round" stroke-linejoin="round"/>'),
+  print: ic(16, 1.4, '<path d="M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7z" stroke-linecap="round" stroke-linejoin="round"/>'),
+  toast: '<svg class="ds-toast-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m6.8 10.3 2.2 2.2 4.3-4.6"/></svg>',
 };
 const Q = ['Q1', 'Q2', 'Q3', 'Q4'], A = [40, 55, 62, 78], B = [30, 38, 52, 60];
 icons.chart = `<figure class="ds-figure" aria-labelledby="ccap"><figcaption class="ds-figure-caption" id="ccap"><strong>Sessions per quarter, thousands</strong>Interviews grew every quarter; surveys followed.</figcaption>
@@ -101,12 +113,14 @@ const expand = s => s
   .replace(/@(\w+)@/g, (m, k) => icons[k] ?? m).replace(/>1204</g, '>1,204<').replace(/ +>/g, '>');
 const starter = R(repo + 'templates/starter.html', 'utf8').replaceAll('\r\n', '\n');
 const behaviour = starter.slice(starter.lastIndexOf('<script>') + 8, starter.lastIndexOf('</script>'));
+const overlayDemo = R(here + 'src/overlays-demo.js', 'utf8').replaceAll('\r\n', '\n');
 const heights = JSON.parse(R(here + 'src/heights.json', 'utf8'));
 for (const [[n, group, sub, width], body0] of blocks('previews.txt')) {
   const body = expand(body0);
   const classes = new Set([...body.matchAll(/class="([^"]+)"/g)].flatMap(m => m[1].split(/\s+/)).filter(c => c.startsWith('ds-')));
   let rules = body.includes('data-force') ? forced.filter(([s]) => [...s.matchAll(/\.(ds-[\w-]+)/g)].some(m => classes.has(m[1])) && [...s.matchAll(/data-force~="(\w+)"/g)].some(m => body.includes(`data-force="${m[1]}"`))) : [];
   const js = /ds-header-menu|role="tablist"|aria-busy/.test(body) ? behaviour : '';
+  const floating = /data-ds-dialog|data-ds-tip|popovertarget|data-pv-toast/.test(body) ? overlays + overlayDemo : '';
   const extra = (body.includes('data-mixed') ? "document.querySelectorAll('[data-mixed]').forEach(function (i) { i.indeterminate = true; });\n" : '')
     + (body.includes('aria-pressed') ? "document.addEventListener('click', function (e) { var c = e.target.closest('.ds-tag[aria-pressed]'); if (c) c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); });\n" : '')
     + (body.includes('href="#"') ? "document.addEventListener('click', function (e) { if (e.target.closest('a[href=\"#\"]')) e.preventDefault(); });\n" : '');
@@ -131,13 +145,13 @@ body.ds { min-block-size: 0; }
 .pv-cap { font-size: var(--ds-text-xs); line-height: var(--ds-leading-xs); color: var(--ds-color-text-muted); }
 .pv-out { outline: 1px dashed var(--ds-color-border); outline-offset: 4px; }
 .pv-box { padding: var(--ds-space-3); text-align: center; border-radius: var(--ds-radius-sm); background: var(--ds-color-surface-sunken); font-size: var(--ds-text-sm); }
-${rules.length ? `/* Frozen hover, pressed and focus states: the stylesheet's own rules, on [data-force]. */\n@layer ds.components {\n${rules.map(([s, d]) => `${s} { ${d}; }`).join('\n')}\n}\n` : ''}</style>
+${body.includes('pv-still') ? '/* A still copy of a floating part, shown in the page so it can be seen without opening it. */\n.pv-still { position: static; inset: auto; margin: 0; max-block-size: none; opacity: 1; transform: none; }\n' : ''}${rules.length ? `/* Frozen hover, pressed and focus states: the stylesheet's own rules, on [data-force]. */\n@layer ds.components {\n${rules.map(([s, d]) => `${s} { ${d}; }`).join('\n')}\n}\n` : ''}</style>
 </head>
 <body class="ds">
 <div class="pv">
 ${body}
 </div>
-${js || extra ? `<script>\n${js.replace(/^\t\t/gm, '').trim()}\n${extra}</script>\n` : ''}</body>
+${js || extra ? `<script>\n${js.replace(/^\t\t/gm, '').trim()}\n${extra}</script>\n` : ''}${floating ? `<script>\n${floating}</script>\n` : ''}</body>
 </html>
 `);
 }

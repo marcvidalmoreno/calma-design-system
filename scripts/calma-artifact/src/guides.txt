@@ -460,3 +460,132 @@ Hidden text is read by screen readers only, for words the eye gets from a glyph 
 ```html
 <p class="ds-stat-delta ds-stat-delta--up">+12% <span class="ds-visually-hidden">up </span>vs last month</p>
 ```
+=== ConfirmDialog
+A confirm dialog stops the page for one question, and only for something nobody can undo.
+
+- `<dialog class="ds-dialog">` holds `<form method="dialog">` with `ds-dialog-icon` (optional), `ds-dialog-title` (an `h2`), `ds-dialog-body` and `ds-dialog-actions`.
+- `ds-dialog-item` names what goes: a `<strong>` name and a `<span>` with what goes with it.
+- The `ds-btn--danger` button is solid red here, and only here.
+- On a narrow screen it becomes a sheet at the bottom, with 44px buttons.
+
+## Use
+
+- If it can be undone, do it at once and show a Toast with Undo.
+- Name the item and what goes with it: "12 participants · 1,204 answers", not "this item".
+- One dialog at a time. A dialog never opens another dialog.
+- **Do** repeat the action on the buttons: "Keep study", "Delete study".
+- **Don't** write "Cancel" and "OK".
+
+## You provide
+
+- `templates/calma-overlays.js`, and `data-ds-dialog="<id>"` on the button that opens it.
+- `aria-labelledby` (the title) and `aria-describedby` (the body) on the dialog.
+- The safe button first, with `ds-btn--secondary`, `value="cancel"` and `autofocus`; then `ds-btn--danger` with `value="confirm"`.
+- A listener for `ds-confirm` on the dialog; `event.detail.opener` is the button that opened it. If that button is gone after the action, move focus yourself.
+
+```html
+<button class="ds-btn ds-btn--danger" type="button" data-ds-dialog="confirm">Delete study</button>
+
+<dialog class="ds-dialog" id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+  <form method="dialog">
+    <span class="ds-dialog-icon"><svg aria-hidden="true">…</svg></span>
+    <h2 class="ds-dialog-title" id="confirm-title">Delete this study?</h2>
+    <div class="ds-dialog-body" id="confirm-text">
+      <p class="ds-dialog-item"><strong>Checkout usability test</strong><span>12 participants · 1,204 answers</span></p>
+      <p>All of it is deleted for everyone in your team. You can't undo this.</p>
+    </div>
+    <div class="ds-dialog-actions">
+      <button class="ds-btn ds-btn--secondary" value="cancel" autofocus>Keep study</button>
+      <button class="ds-btn ds-btn--danger" value="confirm">Delete study</button>
+    </div>
+  </form>
+</dialog>
+```
+=== Toast
+A toast says in the corner that something is done, with an optional Undo, and stays until closed.
+
+- There is no markup to write: `calmaToast()` from `templates/calma-overlays.js` builds the region (`ds-toasts`) and each `ds-toast`.
+- Messages stack, the newest at the bottom.
+- While a dialog is open a toast waits, and shows after.
+
+## Use
+
+- Say what happened, in the past tense: "Study archived". The second line is for what comes next.
+- Offer Undo when you can: it costs nothing when the click was right.
+- **Don't** add a timer. People read at different speeds.
+- **Don't** report a problem in a toast. Use a Callout or a field error.
+
+## You provide
+
+- The script, loaded before your own.
+- The text, and optionally `detail` and an `undo` function. Both texts are shown as plain text.
+
+```html
+<script src="calma-overlays.js"></script>
+<script>
+  calmaToast('Study archived', {
+    detail: 'It stays in Archive for 30 days.',
+    undo: function () { /* put it back */ }
+  });
+</script>
+```
+=== RowMenu
+A row menu keeps a table calm: the actions of each row sit behind one small button, and one menu serves all rows.
+
+- `ds-menu` (with `popover`) holds `ds-menu-title`, then a `role="menu"` with `ds-menu-item` buttons and a `ds-menu-sep`.
+- `ds-menu-item--danger` is the risky one, in red.
+- The menu starts with the row's name, and that row stays tinted while it is open.
+
+## Use
+
+- Three to seven actions. With one or two, show buttons in the row.
+- Most used first, risky last, after the line.
+- An icon on every item or on none.
+- A risky action that can be undone happens at once, with a Toast and Undo. One that cannot opens a ConfirmDialog: put `data-ds-dialog` on the item.
+- **Do** start each item with a verb: "Reschedule a session".
+- **Don't** use bare nouns such as "Session".
+
+## You provide
+
+- `templates/calma-overlays.js`.
+- One menu per page, outside the table.
+- On each row button `popovertarget="<menu id>"`, `aria-haspopup="menu"`, `aria-expanded="false"`, an `aria-label` and `data-ds-row="<row name>"`.
+- On each item `role="menuitem"`, `type="button"` and `tabindex="-1"`.
+- A listener for `ds-pick` on the menu; `event.detail` is `{ item, opener }`. An item with `data-ds-dialog` fires no `ds-pick`: act on the dialog's `ds-confirm`.
+
+```html
+<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" popovertarget="row-menu" aria-haspopup="menu"
+  aria-expanded="false" aria-label="Actions for Marta Puig" data-ds-row="Marta Puig"><svg aria-hidden="true">…</svg></button>
+
+<div class="ds-menu" id="row-menu" popover>
+  <p class="ds-menu-title" id="row-menu-title">Participant</p>
+  <div role="menu" aria-labelledby="row-menu-title">
+    <button class="ds-menu-item" role="menuitem" type="button" tabindex="-1"><svg aria-hidden="true">…</svg>Send a message</button>
+    <div class="ds-menu-sep" role="separator"></div>
+    <button class="ds-menu-item ds-menu-item--danger" role="menuitem" type="button" tabindex="-1"><svg aria-hidden="true">…</svg>Remove from study</button>
+  </div>
+</div>
+```
+=== Tooltip
+A tooltip gives an icon-only button its name, plus one short line when the name does not say enough.
+
+- There is no markup for the box: `templates/calma-overlays.js` makes one `ds-tooltip` for the whole page.
+- It shows after a short wait on hover and at once on keyboard focus. Esc hides it.
+
+## Use
+
+- Only on icon-only buttons. A visible label beats any tooltip.
+- Nothing vital goes in it: touch users never see it.
+- Never on a disabled button. Say next to the button what is missing.
+
+## You provide
+
+- `data-ds-tip` and `aria-label` on the button: the label is the name shown.
+- Optional second line: `aria-describedby` naming a `hidden` element.
+
+```html
+<button class="ds-btn ds-btn--ghost ds-btn--icon" type="button" data-ds-tip aria-label="Copy link" aria-describedby="tip-copy">
+  <svg aria-hidden="true">…</svg>
+</button>
+<span id="tip-copy" hidden>Anyone in your team can open it.</span>
+```

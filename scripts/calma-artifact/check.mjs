@@ -32,6 +32,13 @@ for (const theme of ['light','dark']) {
     if (theme==='light'&&c!=='Cover') heights[c]=Math.max(40,m.h);
     await pg.setViewportSize({width:w,height:m.h}); await pg.screenshot({path:here+`shots/${c}-${theme}.png`});
     if (c!=='Cover') { const r = await new AxeBuilder({page:pg}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze(); for (const x of r.violations) { problems++; console.log('axe',c,theme,x.id,x.nodes.length,x.nodes[0].html.slice(0,120), x.nodes[0].failureSummary?.slice(0,160)); } }
+    // Floating parts: open each from its button, then look again.
+    if (await pg.locator('[data-pv-open]').count()) {
+      const el = pg.locator('[data-pv-open]'); await el.hover(); if (c !== 'Tooltip') await el.click(); await pg.waitForTimeout(700);
+      if (!await pg.locator('dialog:modal, .ds-menu:popover-open, .ds-tooltip:popover-open, .ds-toasts .ds-toast').count()) { problems++; console.log(c,theme,'did not open'); }
+      await pg.screenshot({path:here+`shots/${c}-${theme}-open.png`});
+      const r = await new AxeBuilder({page:pg}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze(); for (const x of r.violations) { problems++; console.log('axe open',c,theme,x.id,x.nodes.length,x.nodes[0].html.slice(0,120), x.nodes[0].failureSummary?.slice(0,160)); }
+    }
     await pg.close();
   } }));
 }

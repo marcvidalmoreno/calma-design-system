@@ -1,11 +1,12 @@
-Calma is a design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that means something. It is plain HTML classes and one stylesheet. The only script is a small one for charts, `templates/calma-charts.js`, and there are no React components: write the markup shown in each component's guidelines.
+Calma is a design system for calm, low-effort interfaces: quiet surfaces, one clear action per view, and colour that means something. It is plain HTML classes and one stylesheet. Two small scripts go with it: `templates/calma-charts.js` for charts, and `templates/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip. There are no React components: write the markup shown in each component's guidelines.
 
 ## Start a page
 
 1. Load `components/bundle.css`. It holds every token, the base styles and all components. Keep the four files of `fonts/` one level above it (`../fonts/`), or change the four `url()` paths.
 2. Put `class="ds"` on `<body>`. Base styles apply only inside `.ds`.
 3. Start from `templates/starter.html`: a complete working page. Copy the script at its end when the page has a Menu button, tabs or a loading button.
-4. Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
+4. If the page has a confirm dialog, toast, row menu or tooltip, add `templates/calma-overlays.js` in a `<script>` before your own script.
+5. Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
 
 Tokens are CSS variables with the same names as in `tokens.json`: `ds-color-text` is `var(--ds-color-text)`. A text style such as `ds-text-lg` is the pair `var(--ds-text-lg)` and `var(--ds-leading-lg)`.
 
@@ -40,6 +41,7 @@ The stylesheet uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`), so
 Screens are almost colourless on purpose. Stone greys carry the structure and cobalt is the one saturated colour, so the eye finds the action before it reads a word. Green, amber and red appear only when something needs attention.
 
 - Page on `ds-color-bg`; cards, header and inputs on `ds-color-surface`; wells, hover fills and "current" fills on `ds-color-surface-sunken`.
+- Anything that floats over the page (dialog, toast, row menu) sits on `ds-color-surface-overlay` with a `ds-color-border-overlay` edge; `ds-color-scrim` dims the page behind a dialog.
 - Text in `ds-color-text`; meta, hints and captions in `ds-color-text-muted`.
 - `ds-color-border-subtle` is for decorative dividers and card edges. `ds-color-border` is for control edges that must be seen.
 - Text on a cobalt fill is `ds-color-on-accent`, never white: in dark mode the fill is light and its text is dark.
@@ -78,6 +80,13 @@ Calma is crisp and compact, so dense screens stay easy to scan.
 - **Loading** keeps the label and adds a spinner, or shows skeleton bars in the shape of the content, so nothing jumps.
 - **Error** is a red bar on the leading edge, a red border and a message above the field.
 - **Empty** says what is missing and offers the next step.
+
+## Overlays
+
+- Ask first, with a ConfirmDialog, only for what nobody can undo. Otherwise do it and show a Toast with Undo.
+- A Toast says what is done, never a problem.
+- A RowMenu holds the actions of one table row. A Tooltip names an icon-only button.
+- On screen the order is menu, dialog, toast, tooltip. A dialog never opens a dialog, and a toast waits until the dialog closes.
 
 ## Motion
 
@@ -120,4 +129,4 @@ The few icons in its own examples (search, add, close, info, success, warning, e
 - The source is Calma's code. Change a value there first, then publish this copy again.
 - `components/bundle.css` also holds the token values. Values edited on this page win in the previews here, but they do not reach the code.
 - Editing the fonts or a text style on this page does not restyle the components: they read `--ds-font-*` and `--ds-text-*` from the stylesheet. The same is true for the four `ds-measure-*` sizes.
-- Calma has only the components listed here. There is no dialog, menu, tooltip, toast, switch, pagination or date picker. Build the page without them, or say that the piece is outside the system.
+- Calma has only the components listed here. There is no switch, pagination or date picker, and the only menu is the row menu. Build the page without them, or say that the piece is outside the system.
