@@ -32,6 +32,6 @@ Brief: the side-session brief "Marc's design system" (9 parts). Checklist state:
   `src/scripts/calma-overlays.js`; docs pages `/components/{dialog,toast,menu,tooltip}/`; showcase prototypes replaced;
   `scripts/overlay-states.mjs` opens each part in `npm run a11y`. The round page still shows the options as offered: its frames load
   `round-frames.css` (Calma without the four parts) and `src/components/overlays/overlays.js`.
-  After the merge: republish the Calma artifact (`scripts/calma-artifact/HANDOVER.md`; its guides and previews have no overlay parts yet).
+  Calma artifact republished on 2026-12-25 from master@cbd02d5, with the four overlay parts (`scripts/calma-artifact/HANDOVER.md`). Not yet seen on the live page.
 
 Marc's preferences: variants stacked one per line, not side by side; scoped class names (`ds-` prefix).
