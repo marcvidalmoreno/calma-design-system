@@ -1924,6 +1924,8 @@ button.ds-tag:disabled { cursor: not-allowed; color: var(--ds-color-text-muted);
 	margin-block: -1px; margin-inline-end: calc(-1 * var(--ds-space-1)); padding: 0; /* -1px: overlaps the tag's edge, so the tag stays 24px */ border: 0; border-radius: var(--ds-radius-sm);
 	background: transparent; color: inherit; cursor: pointer;
 }
+/* A small icon before the word (status tags). */
+.ds-tag > svg { inline-size: 0.875rem; block-size: 0.875rem; flex: none; }
 .ds-tag-remove svg { inline-size: 0.75rem; block-size: 0.75rem; }
 @media (hover: hover) { .ds-tag-remove:is(:hover, [data-force~="hover"]) { background: var(--ds-color-border-subtle); } }
 .ds-tag-remove:is(:focus-visible, [data-force~="focus"]) { outline: 2px solid var(--ds-color-focus); outline-offset: 1px; }

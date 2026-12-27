@@ -315,3 +315,12 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Known limit:** on the phone sheet, Tab goes from the safe button up to the red one, because the markup order fits the desktop.
 - **Active in:** `tokens/colour.mjs`, `src/styles/components/{dialog,toast,menu,tooltip}.css`, `src/scripts/calma-overlays.js`.
 - **Undo:** revert the "Overlays round built" commit, then run `npm run tokens`.
+
+## Status group (2026-12-27)
+
+- **Pick:** tinted header band (icon, heading, count) over rows; waiting has a warning border, running a dashed one, done a
+  success tint, plain is neutral. Marc approved the look on the job board sample (`~/Claude/pages/2026-12-24-jobs-sample.html`)
+  and asked for it in Calma.
+- **Why:** plain headings did not separate the sets; a box per status groups the rows (common region).
+- **Active in:** `src/styles/components/status-group.css`, `ds-tag > svg` in `tag.css`, `/components/status-group/`.
+- **Undo:** revert the "Status group" commit, then run `npm run tokens`.

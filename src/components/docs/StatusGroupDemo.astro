@@ -1,0 +1,47 @@
+---
+// Live demo for the Status group docs page: the four tones with invented work, plain Calma markup.
+const icons = {
+	waiting: '<circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v4M8 11.2v.1"/>',
+	failed: '<path d="M8 1.8 14.8 13.8H1.2z"/><path d="M8 6.4v3.2M8 11.6v.1"/>',
+	running: '<circle cx="8" cy="8" r="6.5" stroke-dasharray="2.6 2.4"/><path d="M8 5v3l2 1.4"/>',
+	done: '<circle cx="8" cy="8" r="6.5"/><path d="m5 8.2 2 2 4-4.2"/>',
+	todo: '<circle cx="8" cy="8" r="6.5"/>',
+};
+const svg = (name: keyof typeof icons, cls = '') =>
+	`<svg${cls ? ` class="${cls}"` : ''} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
+const tones = { waiting: 'warning', failed: 'danger', running: 'accent', done: 'success', todo: '' };
+type Row = { pill: keyof typeof icons; label: string; name: string; meta: string; action?: string };
+const groups: { tone: string; icon?: keyof typeof icons; title: string; rows: Row[] }[] = [
+	{ tone: 'waiting', icon: 'waiting', title: 'Waiting for you', rows: [
+		{ pill: 'waiting', label: 'Plan ready', name: 'Checkout form accessibility', meta: '9 steps · 1 question', action: 'Read plan' },
+		{ pill: 'failed', label: 'Failed', name: 'Nightly export with a very long name that has to wrap on a narrow screen', meta: 'The server did not start', action: 'Try again' },
+	] },
+	{ tone: 'running', icon: 'running', title: 'Running', rows: [{ pill: 'running', label: 'Running', name: 'Interview summaries', meta: 'Started 09:02' }] },
+	{ tone: 'done', icon: 'done', title: 'Done', rows: [{ pill: 'done', label: 'Done', name: 'Survey export review', meta: 'Today 08:40', action: 'Open' }] },
+	{ tone: '', title: 'Later', rows: [{ pill: 'todo', label: 'To do', name: 'Recruit for the diary study', meta: 'Next sprint' }] },
+];
+---
+<div class="ds ds-stack ds-stack--loose not-content docs-status-demo">
+	{groups.map((g, i) => (
+		<section class:list={['ds-status-group', g.tone && `ds-status-group--${g.tone}`]} aria-labelledby={`sg-${i}`}>
+			<div class="ds-status-group-head">
+				{g.icon && <Fragment set:html={svg(g.icon, 'ds-status-group-icon')} />}
+				<h2 class="ds-status-group-title" id={`sg-${i}`}>{g.title}</h2>
+				<span class="ds-badge">{g.rows.length}</span>
+			</div>
+			<ul class="ds-status-list">
+				{g.rows.map((r) => (
+					<li>
+						<span class="ds-status-state"><span class:list={['ds-tag', tones[r.pill] && `ds-tag--${tones[r.pill]}`]}><Fragment set:html={svg(r.pill)} />{r.label}</span></span>
+						<span class="ds-status-main"><strong>{r.name}</strong><br /><span class="ds-status-meta">{r.meta}</span></span>
+						{r.action && <button class="ds-btn ds-btn--secondary" type="button">{r.action}<span class="ds-visually-hidden">: {r.name}</span></button>}
+					</li>
+				))}
+			</ul>
+		</section>
+	))}
+</div>
+
+<style is:global>
+	.docs-status-demo { margin-block: 1.5rem 2rem; padding: var(--ds-space-4); border-radius: var(--ds-radius-lg); }
+</style>

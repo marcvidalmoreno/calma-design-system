@@ -1,0 +1,37 @@
+/* Status group: a section with a tinted header band (icon, heading, count) over a list of rows. Tokens only.
+   Tones: (plain) --waiting --running --done. The heading word and the icon carry the status; tint and border
+   only help the eye find the group (never colour alone). Cobalt stays for what you can act on inside the rows.
+   Picked from Marc's job board sample, 2026-12-27. */
+.ds-status-group {
+	--_tone: var(--ds-color-text-muted); --_tint: var(--ds-color-surface-sunken);
+	background: var(--ds-color-surface); color: var(--ds-color-text);
+	border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg);
+}
+.ds-status-group--waiting { --_tone: var(--ds-color-warning); --_tint: var(--ds-color-warning-soft); border-color: var(--ds-color-warning); }
+.ds-status-group--done { --_tone: var(--ds-color-success); --_tint: var(--ds-color-success-soft); }
+/* Dashed: not settled yet. It survives greyscale and high contrast, where a tint does not. */
+.ds-status-group--running { border-style: dashed; border-color: var(--ds-color-border); }
+
+/* The band rounds its own corners, so the group needs no overflow clipping and focus rings stay whole. */
+.ds-status-group-head {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2);
+	padding: var(--ds-space-3) var(--ds-space-4); background: var(--_tint);
+	border-radius: calc(var(--ds-radius-lg) - 1px);
+}
+.ds-status-group-head:not(:last-child) { border-end-start-radius: 0; border-end-end-radius: 0; }
+.ds-status-group-icon { inline-size: 1.25rem; block-size: 1.25rem; flex: none; color: var(--_tone); }
+.ds-status-group-title { min-inline-size: 0; margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
+
+.ds-status-list { margin: 0; padding: 0; list-style: none; }
+.ds-status-list > li {
+	display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-3);
+	margin: 0; padding: var(--ds-space-2) var(--ds-space-4); border-block-end: 1px solid var(--ds-color-border-subtle);
+}
+.ds-status-list > li:last-child { border-block-end: 0; }
+/* Row parts. A fixed state column lines the pills and the names up, so the eye scans one edge. */
+.ds-status-state { flex: 0 0 10.5rem; }
+.ds-status-main { flex: 1 1 14rem; min-inline-size: 0; overflow-wrap: anywhere; }
+.ds-status-meta { color: var(--ds-color-text-muted); }
+.ds-status-empty { margin: 0; padding: var(--ds-space-3) var(--ds-space-4); color: var(--ds-color-text-muted); }
+/* Windows high contrast drops the band's tint: a line keeps head and rows apart. */
+@media (forced-colors: active) { .ds-status-group-head:not(:last-child) { border-block-end: 1px solid CanvasText; } }

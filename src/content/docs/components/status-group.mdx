@@ -1,0 +1,66 @@
+---
+title: Status group
+description: A tinted header band with icon, heading and count over a list of rows, for work sorted by where it stands.
+sidebar:
+  order: 6
+---
+import StatusGroupDemo from '../../../components/docs/StatusGroupDemo.astro';
+
+A page of jobs, tickets or runs answers one question first: **what needs me?** A plain heading does not separate
+the answers enough. A status group puts each set in its own box with a tinted band: the box groups the rows
+(Gestalt common region), and the icon, word and count are read before any row.
+
+<StatusGroupDemo />
+
+## Usage
+
+- **Order by what needs action:** waiting, running, done, then anything else. One box with a coloured border is enough to draw the eye.
+- **Tone follows the meaning, not the look.** Waiting = someone must act. Running = not settled. Done = finished. Plain = a list with no status of its own.
+- **The heading says the status in words**, the icon repeats it; the tint and border only help.
+- **Rows carry a tag with a small icon** when one group mixes states ("Plan ready", "Failed").
+- **Actions in a row are secondary or ghost buttons.** Cobalt means "you can act", so nothing in the band uses it.
+- For a handful of items with one state, use a plain list and a heading.
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-status-group` | The `<section>`. Plain (neutral) on its own. |
+| `ds-status-group--waiting` / `--running` / `--done` | Warning tint and border / dashed border / success tint. |
+| `ds-status-group-head` | The band: `ds-status-group-icon` (SVG, not on plain groups), `ds-status-group-title` (a heading), `ds-badge` (the count). |
+| `ds-status-list` | A `<ul>` of rows, one `<li>` each. |
+| `ds-status-state` | Optional first part of a row: a fixed column for the tag. |
+| `ds-status-main` | The name; it takes the space left and wraps. |
+| `ds-status-meta` | Muted detail (time, step, reason). |
+| `ds-status-empty` | A `<p>` in place of the list when a group has nothing. |
+
+## Markup
+
+```html
+<section class="ds-status-group ds-status-group--waiting" aria-labelledby="waiting-title">
+  <div class="ds-status-group-head">
+    <svg class="ds-status-group-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v4M8 11.2v.1"/></svg>
+    <h2 class="ds-status-group-title" id="waiting-title">Waiting for you</h2>
+    <span class="ds-badge">1</span>
+  </div>
+  <ul class="ds-status-list">
+    <li>
+      <span class="ds-status-state"><span class="ds-tag ds-tag--warning"><svg viewBox="0 0 16 16" …></svg>Plan ready</span></span>
+      <span class="ds-status-main"><strong>Checkout form accessibility</strong><br><span class="ds-status-meta">9 steps · 1 question</span></span>
+      <button class="ds-btn ds-btn--secondary" type="button">Read plan</button>
+    </li>
+  </ul>
+</section>
+```
+
+Icons (16×16, stroked): waiting `<circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v4M8 11.2v.1"/>` · failed
+`<path d="M8 1.8 14.8 13.8H1.2z"/><path d="M8 6.4v3.2M8 11.6v.1"/>` · running
+`<circle cx="8" cy="8" r="6.5" stroke-dasharray="2.6 2.4"/><path d="M8 5v3l2 1.4"/>` · done
+`<circle cx="8" cy="8" r="6.5"/><path d="m5 8.2 2 2 4-4.2"/>` · to do `<circle cx="8" cy="8" r="6.5"/>`.
+
+## Accessibility
+
+- Every status has a word and an icon; colour and border style are extra. The icons are `aria-hidden`.
+- Name each section with its heading (`aria-labelledby`), and pick the heading level that fits the page.
+- A repeated button label ("Open") needs the row name in `ds-visually-hidden`.
+- In Windows high contrast the tint goes; a line keeps the band apart and the dashed border stays.

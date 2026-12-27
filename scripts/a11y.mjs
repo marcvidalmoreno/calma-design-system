@@ -22,7 +22,7 @@ const schemes = quick ? ['light'] : ['light', 'dark'];
 const pages = [
 	'/', '/inventory/',
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
-	...['button', 'field', 'card', 'table', 'tag', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip'].map((p) => `/components/${p}/`),
+	...['button', 'field', 'card', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip'].map((p) => `/components/${p}/`),
 	'/rounds/charts/',
 	'/rounds/overlays/',
 	'/templates/starter.html',
