@@ -2,9 +2,21 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
+// `astro dev` does not open index.html for a folder in public/, so /showcase/ is a 404 there. The built site opens it. Dev only.
+const showcaseIndex = {
+	name: 'calma-showcase-index',
+	configureServer(server) {
+		server.middlewares.use((req, res, next) => {
+			if (!/^\/showcase\/?(\?|$)/.test(req.url ?? '')) return next();
+			res.writeHead(302, { Location: '/showcase/index.html' }).end();
+		});
+	},
+};
+
 export default defineConfig({
 	// Calma's own port: 4321 is the Astro default and clashes with other local servers.
 	server: { port: 4325 },
+	vite: { plugins: [showcaseIndex] },
 	integrations: [
 		starlight({
 			title: 'Calma',
