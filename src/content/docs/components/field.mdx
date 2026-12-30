@@ -22,7 +22,12 @@ row is the target (Fitts's law), which also helps on touch.
 - **Mark the exception.** If most fields are required, mark the optional ones "(optional)", not every required one.
 - **Group related fields** in a `fieldset` with a `legend`; radios always in a group.
 - **An error about the whole group** ("pick at least one") goes once, under the legend, not on each box.
-- **Use the `lg` size** (`.ds-input--lg`) on touch-first screens.
+- **Never disable the submit button.** Let people press it, then show the errors and move the focus to the first one. A grey button does not say what is missing.
+- **Few options: radios.** With 5 or fewer, everyone sees the choices without a click; with more, use a select.
+- **Hide what most people do not need** behind a checkbox, and show it right below when they tick it.
+- **Check a field when people leave it**, not while they type, and clear the error as soon as the value is right.
+- **One column.** The eye goes straight down, and nobody misses a field on the right.
+- **Touch needs nothing extra:** fields, and the labels of checkboxes and radios, grow to 44px by themselves. Use the `lg` size (`.ds-input--lg`) only for a field that must be 44px with a mouse too.
 
 <DoDont yes="Say what went wrong and how to fix it, next to the field." no="Show a generic message far from the field: the reader has to find the problem and then guess the fix.">
 	<Fragment slot="do">

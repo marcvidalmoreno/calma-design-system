@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Breaks every rule of check-page.mjs once, beside the right way, which must stay silent. Used by `npm run lint`. -->
+<html lang="en">
+<head><title>Bad page</title><style>.x { color: #ff0000; }</style></head>
+<body>
+	<p class="ds-nope">Text</p>
+	<a href="#a">Click here</a> <a href="#b"><span>Learn more</span> →</a> <a href="#c">Learn more about touch sizes</a> <a href="#d"><img src="x.png" alt="March report"></a>
+	<form>
+		<label for="ok">Name</label><input id="ok">
+		<label><input type="checkbox"> Send me updates</label>
+		<input aria-label="Search studies"><input type="hidden" name="token"><input id="lonely" placeholder="Name">
+		<select name="team"><option>Design</option></select>
+		<button class="ds-btn ds-btn--primary">Save</button>
+		<button class="ds-btn ds-btn--primary" type="button" title="a > b">Send</button>
+		<button disabled>Create</button> <button type="button" disabled>Undo</button>
+	</form>
+	<dialog><button class="ds-btn ds-btn--primary" type="button">Close</button></dialog>
+	<div data-ds-sample><button class="ds-btn ds-btn--primary" type="button">Option A</button></div>
+	<div data-ds-sample><button class="ds-btn ds-btn--primary" type="button">Option B</button></div>
+	<script>const later = '<a href="#e">Read more</a>';</script>
+</body>
+</html>

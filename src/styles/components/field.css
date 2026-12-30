@@ -91,6 +91,8 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-input[aria-invalid="true"]:focus-visible, .ds-select select[aria-invalid="true"]:focus-visible {
 	border-color: var(--ds-color-danger); box-shadow: 0 0 0 1px var(--ds-color-danger), 0 0 0 4px var(--ds-color-accent-soft);
 }
+/* Touch: a checkbox or radio is pressed on its label, so the label takes the control height (a tile already has it). */
+@media (pointer: coarse) { .ds-check { padding-block: var(--ds-space-3); } }
 /* Windows high contrast drops box-shadows: give focus a real outline. */
 @media (forced-colors: active) {
 	.ds-input:focus-visible, .ds-select select:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }

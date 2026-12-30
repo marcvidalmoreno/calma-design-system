@@ -47,6 +47,16 @@ button.ds-tag { border-radius: var(--ds-radius-md); background: var(--ds-color-s
 @media (hover: hover) { button.ds-tag:hover { background: var(--ds-color-surface-sunken); } }
 button.ds-tag[aria-pressed="true"] { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
 @media (hover: hover) { button.ds-tag[aria-pressed="true"]:hover { background: var(--ds-color-accent-hover); } }
+/* Pressed: the chip has an edge, so it is pushed in like a button. */
+button.ds-tag:not(:disabled):active { background: var(--ds-color-surface-sunken); box-shadow: var(--ds-shadow-pressed-soft); }
+button.ds-tag[aria-pressed="true"]:not(:disabled):active { background: var(--ds-color-accent-hover); box-shadow: var(--ds-shadow-pressed); }
+.ds-tag-remove:active { background: var(--ds-color-border); }
+/* Touch: chips and removable tags take the control height. */
+@media (pointer: coarse) {
+	button.ds-tag { min-block-size: var(--ds-control-height); min-inline-size: var(--ds-control-height); justify-content: center; padding-inline: var(--ds-space-3); font-size: var(--ds-text-sm); }
+	.ds-tag:has(.ds-tag-remove) { min-block-size: var(--ds-control-height); font-size: var(--ds-text-sm); }
+	.ds-tag-remove { inline-size: var(--ds-control-height); block-size: var(--ds-control-height); }
+}
 /* Counts are neutral and strong: they inform, they are not actions. Inside a primary button they invert. */
 .ds-badge { background: var(--ds-color-text); color: var(--ds-color-bg); }
 .ds-btn--primary .ds-badge { background: var(--ds-color-on-accent); color: var(--ds-color-accent); }

@@ -357,3 +357,22 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   print shows every row's details.
 - **Active in:** `src/styles/components/disclosure.css`, `/components/disclosure/`.
 - **Undo:** revert the "Disclosure" commit, then run `npm run tokens`.
+
+## Quick wins from "Practical UI" (2026-12-30)
+
+- **Pick (Marc, 2026-12-29):** the seven quick wins, U1–U7 in `docs/showcase-findings.md`. They have no new look to judge, so there was no round.
+- **Touch:** `--ds-control-height` becomes 44px under `(pointer: coarse)`. It follows the main pointer, not the width: a narrow window with a mouse stays
+  compact, and a tablet grows. Tabs, filter chips, removable tags, checkbox labels, sort buttons and "show the numbers" folds follow it.
+- **Pressed:** a part with an edge is pushed in, like a button (filter chips); a flat part gets one step darker (nav links, tabs, menu items, sort buttons,
+  disclosure heads). Darker than the fill of the current page or tab, so a press there answers too.
+- **Button order:** main button first in forms and pages, last in dialogs. The button page said "primary last" and the starter did the opposite. First lines up with the
+  fields, where the eye already is; in a dialog the safe button comes first on purpose.
+- **Why it holds up:** a finger covers about 1cm, so small targets cost misses and slow people down (Fitts's law). A tap has no hover, so the pressed look is
+  the only sign that it landed. Trade-off: on touch, table rows with buttons and rows of chips are taller, so fewer rows fit on the screen.
+- **Choices made while building, not confirmed by Marc yet:** (a) filter chips and removable tags really grow to 44px and to 14px text, instead of keeping a small chip
+  with a larger invisible target; (b) "few options" means 5 or fewer; (c) `data-ds-sample` marks an option on a page that compares options, so the
+  checker counts primary buttons per option.
+- **Known limit:** the checker reads the HTML as written, so it does not see what a script draws later.
+- **Active in:** `scripts/build-css.mjs` (the touch token), `src/styles/components/{nav,tabs,tag,table,menu,disclosure,field,card,data,hub,layout}.css`, `CLAUDE-USAGE.md`
+  sections 2 and 6, `scripts/{check-page,touch-sizes,lint}.mjs`.
+- **Undo:** revert the "Quick wins" commit, then run `npm run tokens`.

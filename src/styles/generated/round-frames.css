@@ -303,6 +303,10 @@
     --ds-chart-div-7: #5fa7ff;
   }
 }
+/* Touch: when a finger is the main pointer, every control takes the 44px size. A mouse keeps the compact one. */
+@media (pointer: coarse) {
+  :root { --ds-control-height: var(--ds-control-height-lg); }
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
     --ds-duration-fast: 0ms;
@@ -476,6 +480,7 @@
 .ds-callout-title { font-weight: var(--ds-weight-semibold); }
 .ds-callout-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3) !important; }
 .ds-callout-close { margin-block: calc(-1 * var(--ds-space-1)) 0; margin-inline: 0 calc(-1 * var(--ds-space-2)); }
+@media (pointer: coarse) { .ds-callout-close { max-inline-size: none; } }
 
 /* Picked: A – Outlined & tinted, with a coloured bar on the callout's leading side (round 4c, 2026-12-20).
    Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */
@@ -579,6 +584,7 @@
 .ds-figure-caption strong { display: block; color: var(--ds-color-text); font-size: var(--ds-text-base); font-weight: var(--ds-weight-semibold); }
 .ds-figure details { font-size: var(--ds-text-sm); }
 .ds-figure summary { cursor: pointer; }
+@media (pointer: coarse) { .ds-figure summary { padding-block: var(--ds-space-3); } }
 /* SVG parts: text in text tokens (never the series colour), recessive grid and axis. */
 .ds-chart-text { fill: var(--ds-color-text-muted); font: var(--ds-text-xs) / 1 var(--ds-font-sans); }
 .ds-chart-grid { stroke: var(--ds-color-border-subtle); stroke-width: 1; fill: none; }
@@ -674,6 +680,7 @@ legend.ds-decision-title { margin-block-end: var(--ds-space-2); }
 }
 .ds-disclosure-head::-webkit-details-marker { display: none; }
 @media (hover: hover) { .ds-disclosure-head:hover { background: var(--ds-color-surface-sunken); } }
+.ds-disclosure-head:active { background: var(--ds-color-border-subtle); }
 .ds-disclosure[open] > .ds-disclosure-head { border-end-start-radius: 0; border-end-end-radius: 0; }
 .ds-disclosure-no { grid-column: 1; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
 .ds-disclosure-title { grid-column: 2; margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
@@ -813,6 +820,8 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-input[aria-invalid="true"]:focus-visible, .ds-select select[aria-invalid="true"]:focus-visible {
 	border-color: var(--ds-color-danger); box-shadow: 0 0 0 1px var(--ds-color-danger), 0 0 0 4px var(--ds-color-accent-soft);
 }
+/* Touch: a checkbox or radio is pressed on its label, so the label takes the control height (a tile already has it). */
+@media (pointer: coarse) { .ds-check { padding-block: var(--ds-space-3); } }
 /* Windows high contrast drops box-shadows: give focus a real outline. */
 @media (forced-colors: active) {
 	.ds-input:focus-visible, .ds-select select:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
@@ -851,6 +860,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-hub-work p { max-inline-size: 72ch; overflow-wrap: anywhere; }
 .ds-hub-number { color: var(--ds-color-text-muted); font-weight: var(--ds-weight-semibold); line-height: var(--ds-leading-lg); }
 .ds-hub summary { inline-size: fit-content; cursor: pointer; font-size: var(--ds-text-sm); }
+@media (pointer: coarse) { .ds-hub summary { padding-block: var(--ds-space-3); } }
 .ds-hub details > :not(summary) { margin-block-start: var(--ds-space-2); }
 .ds-hub textarea { max-inline-size: 72ch; }
 .ds-hub-send { padding-block-start: var(--ds-space-6); border-block-start: 1px solid var(--ds-color-border); }
@@ -948,6 +958,7 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-layout-sidebar > .ds-sidenav { position: sticky; inset-block-start: var(--ds-space-4); max-block-size: calc(100vh - var(--ds-space-8)); overflow-y: auto; }
 /* Section names can be long: here they wrap. */
 .ds-layout-sidebar > .ds-sidenav .ds-nav-link { min-block-size: 0; padding-block: var(--ds-space-1); line-height: var(--ds-leading-base); white-space: normal; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .ds-layout-sidebar > .ds-sidenav .ds-nav-link { min-block-size: var(--ds-control-height); } }
 @media (max-width: 56rem) {
 	.ds-layout-sidebar { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6); }
 	.ds-layout-sidebar > .ds-sidenav { position: static; max-block-size: none; }
@@ -1027,6 +1038,8 @@ body.ds { margin: 0; min-block-size: 100vh; }
 	.ds-header > .ds-nav ul { flex-direction: column; }
 	.ds-header > .ds-nav .ds-nav-link { display: flex; }
 }
+/* Touch: the taller actions keep clear of the header's edges, also when they wrap to a row of their own. */
+@media (pointer: coarse) { .ds-header-actions { padding-block: var(--ds-space-1); } }
 /* Side navigation: a vertical list for sections inside one area. */
 .ds-sidenav { display: flex; flex-direction: column; gap: var(--ds-space-2); inline-size: min(100%, 15rem); }
 .ds-sidenav-heading {
@@ -1053,6 +1066,8 @@ body.ds { margin: 0; min-block-size: 100vh; }
 .ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset var(--_line) 0 0 var(--ds-color-border-subtle); }
 @media (hover: hover) { .ds-sidenav .ds-nav-link:hover { box-shadow: inset var(--_line) 0 0 var(--ds-color-border); } }
 .ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset var(--_line) 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+/* Pressed: one step darker than the fill of the current page, so the tap gets an answer there too. */
+.ds-nav-link:active, .ds-header .ds-nav-link[aria-current="page"]:active, .ds-sidenav .ds-nav-link[aria-current="page"]:active { color: var(--ds-color-text); background: var(--ds-color-border-subtle); }
 /* Windows high contrast drops box-shadows and fills: mark the current page with an underline instead. */
 @media (forced-colors: active) {
 	.ds-nav-link[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
@@ -1142,6 +1157,7 @@ body.ds { margin: 0; min-block-size: 100vh; }
 [aria-sort="ascending"] > .ds-table-sort::after { content: "↑" / ""; color: inherit; }
 [aria-sort="descending"] > .ds-table-sort::after { content: "↓" / ""; color: inherit; }
 @media (hover: hover) { .ds-table-sort:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.ds-table-sort:active { background: var(--ds-color-border-subtle); box-shadow: 0 0 0 var(--ds-space-1) var(--ds-color-border-subtle); }
 .ds-table-sort:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 /* Empty: one cell across the table that says why and what to do. */
 .ds-table td.ds-table-empty { padding-block: var(--ds-space-8); text-align: center; color: var(--ds-color-text-muted); }
@@ -1154,6 +1170,16 @@ body.ds { margin: 0; min-block-size: 100vh; }
 .ds-table tbody :is(th, td) { border-block-end: 1px solid var(--ds-color-border-subtle); }
 @media (hover: hover) { .ds-table tbody tr:hover { background: var(--ds-color-surface-sunken); } }
 .ds-table tbody tr:has(.ds-table-select input:checked) { background: var(--ds-color-accent-soft); }
+/* Touch: the label around a row's checkbox and the sort button fill their cell, so the row grows no more than it must. */
+@media (pointer: coarse) {
+	.ds-table :is(th, td):is(.ds-table-select, :has(> .ds-table-sort)) { padding-block: 0; }
+	.ds-table .ds-table-select .ds-check { justify-content: center; align-items: center; min-inline-size: var(--ds-control-height); min-block-size: var(--ds-control-height); padding-block: 0; }
+	/* In a row the box stays on the first line of the text. */
+	.ds-table tbody .ds-table-select .ds-check { align-items: flex-start; box-sizing: border-box; padding-block: var(--ds-space-2); }
+	.ds-table thead tr:has(.ds-table-sort) th { vertical-align: middle; }
+	.ds-table-sort { min-block-size: var(--ds-control-height); min-inline-size: var(--ds-control-height); }
+	.ds-num > .ds-table-sort { justify-content: flex-end; }
+}
 /* Windows high contrast drops the tint: outline the selected row in system Highlight instead. */
 @media (forced-colors: active) {
 	.ds-table tbody tr:has(.ds-table-select input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }
@@ -1166,7 +1192,7 @@ body.ds { margin: 0; min-block-size: 100vh; }
 .ds-tablist { display: flex; gap: var(--ds-space-1); overflow-x: auto; scrollbar-width: thin; }
 .ds-tab {
 	display: inline-flex; align-items: center; gap: var(--ds-space-2); flex: none;
-	min-block-size: 2.5rem; padding: 0 var(--ds-space-3); margin: 0;
+	min-block-size: max(2.5rem, var(--ds-control-height)); padding: 0 var(--ds-space-3); margin: 0;
 	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); white-space: nowrap;
 	color: var(--ds-color-text-muted); background: none; border: 0; cursor: pointer;
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
@@ -1186,6 +1212,8 @@ body.ds { margin: 0; min-block-size: 100vh; }
 .ds-tab { border-start-start-radius: var(--ds-radius-sm); border-start-end-radius: var(--ds-radius-sm); box-shadow: inset 0 -2px 0 transparent; }
 @media (hover: hover) { .ds-tab:hover { box-shadow: inset 0 -2px 0 var(--ds-color-border); } }
 .ds-tab[aria-selected="true"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); }
+/* Pressed: one step darker than the fill of the current tab, as in the navigation. */
+.ds-tab:not(:disabled):active { color: var(--ds-color-text); background: var(--ds-color-border-subtle); }
 .ds-tab:disabled { box-shadow: none; background: none; }
 /* Windows high contrast drops box-shadows and fills: mark the selected tab with an underline instead. */
 @media (forced-colors: active) {
@@ -1257,6 +1285,16 @@ button.ds-tag { border-radius: var(--ds-radius-md); background: var(--ds-color-s
 @media (hover: hover) { button.ds-tag:hover { background: var(--ds-color-surface-sunken); } }
 button.ds-tag[aria-pressed="true"] { background: var(--ds-color-accent); border-color: var(--ds-color-accent); color: var(--ds-color-on-accent); }
 @media (hover: hover) { button.ds-tag[aria-pressed="true"]:hover { background: var(--ds-color-accent-hover); } }
+/* Pressed: the chip has an edge, so it is pushed in like a button. */
+button.ds-tag:not(:disabled):active { background: var(--ds-color-surface-sunken); box-shadow: var(--ds-shadow-pressed-soft); }
+button.ds-tag[aria-pressed="true"]:not(:disabled):active { background: var(--ds-color-accent-hover); box-shadow: var(--ds-shadow-pressed); }
+.ds-tag-remove:active { background: var(--ds-color-border); }
+/* Touch: chips and removable tags take the control height. */
+@media (pointer: coarse) {
+	button.ds-tag { min-block-size: var(--ds-control-height); min-inline-size: var(--ds-control-height); justify-content: center; padding-inline: var(--ds-space-3); font-size: var(--ds-text-sm); }
+	.ds-tag:has(.ds-tag-remove) { min-block-size: var(--ds-control-height); font-size: var(--ds-text-sm); }
+	.ds-tag-remove { inline-size: var(--ds-control-height); block-size: var(--ds-control-height); }
+}
 /* Counts are neutral and strong: they inform, they are not actions. Inside a primary button they invert. */
 .ds-badge { background: var(--ds-color-text); color: var(--ds-color-bg); }
 .ds-btn--primary .ds-badge { background: var(--ds-color-on-accent); color: var(--ds-color-accent); }

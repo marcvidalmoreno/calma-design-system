@@ -50,6 +50,7 @@
 .ds-layout-sidebar > .ds-sidenav { position: sticky; inset-block-start: var(--ds-space-4); max-block-size: calc(100vh - var(--ds-space-8)); overflow-y: auto; }
 /* Section names can be long: here they wrap. */
 .ds-layout-sidebar > .ds-sidenav .ds-nav-link { min-block-size: 0; padding-block: var(--ds-space-1); line-height: var(--ds-leading-base); white-space: normal; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .ds-layout-sidebar > .ds-sidenav .ds-nav-link { min-block-size: var(--ds-control-height); } }
 @media (max-width: 56rem) {
 	.ds-layout-sidebar { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6); }
 	.ds-layout-sidebar > .ds-sidenav { position: static; max-block-size: none; }

@@ -49,6 +49,7 @@
 .ds-callout-title { font-weight: var(--ds-weight-semibold); }
 .ds-callout-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); margin-top: var(--ds-space-3) !important; }
 .ds-callout-close { margin-block: calc(-1 * var(--ds-space-1)) 0; margin-inline: 0 calc(-1 * var(--ds-space-2)); }
+@media (pointer: coarse) { .ds-callout-close { max-inline-size: none; } }
 
 /* Picked: A – Outlined & tinted, with a coloured bar on the callout's leading side (round 4c, 2026-12-20).
    Cards held by a thin edge; callouts a soft tint of their colour plus the bar a field in error carries (4b). */

@@ -2,6 +2,7 @@
 //  1. No hex / rgb() / hsl() in component and base CSS (tokens only).
 //  2. templates/starter.html, templates/plan-hub.html (also its content, check-hub.mjs) and the showcase pages (templates/showcase/*.html) pass the page check
 //     (Calma linked, no raw colours, known ds- classes). Also no raw colours in templates/showcase/showcase.css.
+//     The page check itself is tried on scripts/fixtures/bad-page.html, which breaks each rule once.
 //  3. Every ds- class that CLAUDE-USAGE.md names, or calma-hub.js writes, exists in the built CSS.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -37,6 +38,9 @@ const showcase = join(root, 'templates/showcase');
 const pages = [join(root, 'templates/starter.html'), join(root, 'templates/plan-hub.html'), ...(existsSync(showcase) ? readdirSync(showcase).filter((n) => n.endsWith('.html')).map((n) => join(showcase, n)) : [])];
 const r = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), ...pages], { encoding: 'utf8' });
 if (r.status !== 0) problems.push('page check: ' + r.stdout.trim());
+const bad = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), join(root, 'scripts/fixtures/bad-page.html')], { encoding: 'utf8' }).stdout;
+for (const line of ['Calma is not linked', '<body> needs', 'Raw colours found (#ff0000)', 'Unknown ds- classes: ds-nope', 'where they go: "Click here", "Learn more →".', '2 primary buttons in one view: "Save", "Send".', 'Disabled submit button: "Create".', 'without a label: <input id="lonely">, <select name="team">.'])
+	if (!bad.includes(line)) problems.push(`page check: bad-page.html should report ${line}`);
 const h = spawnSync(process.execPath, [join(root, 'scripts/check-hub.mjs'), join(root, 'templates/plan-hub.html')], { encoding: 'utf8' });
 if (h.status !== 0) problems.push('hub check: ' + h.stdout.trim());
 if (existsSync(join(showcase, 'showcase.css'))) {

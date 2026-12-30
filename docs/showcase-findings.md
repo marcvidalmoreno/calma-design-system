@@ -41,7 +41,36 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | 4 | Data display | P3 sticky table header (with B8), P9 avatar, B11 compact checkbox list, B12 row alignment, P15 date label |
 | 5 | Layout | B9 project CSS and layers, B15 header at 375, B16 inline select |
 | 6 | Sortable list | P14 |
-| 7 | Writing and icons | B22 icon rules, B23 writing rules |
+| 7 | Writing and icons | B22 icon rules (B23 writing rules moved up to the quick wins below) |
+
+## From the book "Practical UI" (2026-12-29)
+
+Calma was compared with "Practical UI" by Adham Dannaway. Marc picked 20 of 22 improvements on
+`~/Claude/pages/2026-12-29-calma-practical-ui-plan.html` (outside the repo; it holds the evidence and the book page for each).
+They come before the rounds above, in this order. Not now: a second contrast report (APCA) and warm shadows.
+
+| # | Improvement | Step | State |
+| --- | --- | --- | --- |
+| U1 | Controls grow to 44px on touch screens | 1 Quick wins | Built 2026-12-30 |
+| U2 | A pressed look for nav links, tabs, filter chips, menu items, sort buttons and disclosure heads | 1 Quick wins | Built 2026-12-30 |
+| U3 | Writing rules in CLAUDE-USAGE (this is B23) | 1 Quick wins | Built 2026-12-30 |
+| U4 | Form rules in CLAUDE-USAGE | 1 Quick wins | Built 2026-12-30 |
+| U5 | Group with space first, cards second; a blur test in "Check your page" | 1 Quick wins | Built 2026-12-30 |
+| U6 | One rule for button order: first in forms and pages, last in dialogs | 1 Quick wins | Built 2026-12-30 |
+| U7 | The page checker finds generic links, two primary buttons, disabled submit buttons and fields without a label | 1 Quick wins | Built 2026-12-30 |
+| U8 | Running text stops at 64ch | 2 Sample page first | To do |
+| U9 | More space above a heading than below it (today 16px and 12px) | 2 Sample page first | To do |
+| U10 | Short, medium and full field widths | 2 Sample page first | To do |
+| U11 | Ghost button looks clickable at rest | 2 Sample page first | Open: always underlined, only on touch, or as today |
+| U12 | The two largest text sizes step down on phones | 2 Sample page first | To do |
+| U13 | Form buttons stack at full width on phones | 2 Sample page first | To do |
+| U14 | 24px between cards (today 16px) | 2 Sample page first | To do |
+| U15 | Long text style for reports and articles | 3 Round | To do |
+| U16 | Choice cards, options side by side | 3 Round | Check first what `ds-decision` does not cover |
+| U17 | Show more | 3 Round | Probably covered by `ds-disclosure`; Marc to confirm |
+| U18 | Form kit: error list with links, switch, number stepper, short fields side by side, B11 compact checkbox list, B16 inline select | 3 Round | To do |
+| U19 | Form in steps, with `ds-steps` | 3 Round | To do |
+| U20 | Search-as-you-type field | 3 Round, last | To do |
 
 ## Breaks in existing parts
 
@@ -65,6 +94,7 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | B16 | all pages | `.ds-select` is block-level and fills its box; a select in the header or a toolbar needs a project width class (`sc-theme`). | Low | An inline modifier, for example `ds-select--inline` (width from content). | Layout |
 | B17 | decision page | The `hidden` attribute does not hide `.ds-fieldset`, `.ds-check` or `.ds-field`: Calma sets `display` on them, which beats the browser's `[hidden]` rule. A question meant to stay hidden showed at once. | Medium | One rule in base: `.ds [hidden] { display: none; }`, with the print exception for tab panels kept. | Fixed 2026-12-22 |
 | B18 | decision page | `.ds-fieldset` draws the red error bar when a `ds-field-error` exists, also when that error has `hidden`. The bar stays after the error is solved. Pages must add and remove the element. | Medium | Match `.ds-field-error:not([hidden])`. | Fixed 2026-12-22 |
+| B24 | study, participants | The close button of a callout is 24 × 32px with a mouse, not 32 × 32: its negative margin narrows the grid column and `max-inline-size: 100%` follows. Found 2026-12-30 while measuring touch sizes; on touch it is 44 × 44. | Low | `max-inline-size: none` on `.ds-callout-close` for every pointer. Moves the ✕ by a few pixels. | Not planned |
 | B19 | participants (side nav), folded header | The current-page line in `ds-sidenav` and the folded nav is a physical `inset 2px 0 0` shadow, so in `dir="rtl"` it stays on the left. Same cause as B3. | Low | Same `:dir(rtl)` flip as the callout. | Fixed 2026-12-22 |
 
 ## Prototypes – parts Calma does not have yet
@@ -99,7 +129,7 @@ Marc added them all on 2026-12-24, in the places below. His order of rounds abov
 | B20 | The info callout uses cobalt for its bar, icon and tint (`card.css`), but rule 3 in CLAUDE-USAGE says cobalt is only for things the user can act on. | Medium | Neutral grey tint and bar, keep the icon. If cobalt was on purpose, write it down as an exception to rule 3. | Decided 2026-12-24: keep cobalt, the one exception |
 | B21 | The dialog and row menu prototypes use `--ds-color-surface`, the same as cards, and shadows are black at 8–12%. In dark mode little separates them from a card below. Checked on screen 2026-12-24: a menu over a card has the same colour (`#282622`), its edge is 1.34:1, and the dialog backdrop makes a dark page lighter. | Medium | A `--ds-color-surface-overlay` role: same as `surface` in light, half a step lighter in dark (`#32302c`; a full step puts control edges at 2.88:1), plus `border-overlay` and `scrim`. All pairs pass. | Done 2026-12-24: in Calma, with the Overlays round |
 | B22 | No icon rules. The starter and showcase draw icons on 12, 16 and 20 unit grids. | Low | One grid, one stroke width, `currentColor`, and when an icon needs a name. | Writing and icons (new, 7) |
-| B23 | Little writing guidance: labels only (CLAUDE-USAGE rule 8). | Medium | Rules for errors (reason, then fix), link text, empty states, confirmations and dates. | Writing and icons (new, 7) |
+| B23 | Little writing guidance: labels only (CLAUDE-USAGE rule 8). | Medium | Rules for errors (reason, then fix), link text, empty states, confirmations and dates. | Built 2026-12-30: "Writing" in CLAUDE-USAGE section 2 |
 | P15 | Date label: a due or overdue date with an icon and a real `<time datetime>`. No prototype yet. | Low | Try a `ds-tag` with an icon first; add a part only if that is not enough. | Data display |
 
 Rules to settle inside the planned rounds:

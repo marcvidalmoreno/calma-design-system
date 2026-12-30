@@ -20,6 +20,7 @@
 }
 .ds-disclosure-head::-webkit-details-marker { display: none; }
 @media (hover: hover) { .ds-disclosure-head:hover { background: var(--ds-color-surface-sunken); } }
+.ds-disclosure-head:active { background: var(--ds-color-border-subtle); }
 .ds-disclosure[open] > .ds-disclosure-head { border-end-start-radius: 0; border-end-end-radius: 0; }
 .ds-disclosure-no { grid-column: 1; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
 .ds-disclosure-title { grid-column: 2; margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }

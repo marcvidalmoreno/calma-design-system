@@ -25,6 +25,7 @@
 .ds-hub-work p { max-inline-size: 72ch; overflow-wrap: anywhere; }
 .ds-hub-number { color: var(--ds-color-text-muted); font-weight: var(--ds-weight-semibold); line-height: var(--ds-leading-lg); }
 .ds-hub summary { inline-size: fit-content; cursor: pointer; font-size: var(--ds-text-sm); }
+@media (pointer: coarse) { .ds-hub summary { padding-block: var(--ds-space-3); } }
 .ds-hub details > :not(summary) { margin-block-start: var(--ds-space-2); }
 .ds-hub textarea { max-inline-size: 72ch; }
 .ds-hub-send { padding-block-start: var(--ds-space-6); border-block-start: 1px solid var(--ds-color-border); }

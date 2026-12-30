@@ -23,6 +23,7 @@
 .ds-menu-item:not(.ds-menu-item--danger) svg { color: var(--ds-color-text-muted); }
 .ds-menu-item:disabled { color: var(--ds-color-text-muted); cursor: not-allowed; }
 @media (hover: hover) { .ds-menu-item:not(:disabled):hover { background: var(--ds-color-surface-sunken); } }
+.ds-menu-item:not(:disabled):active, .ds-menu-item:focus-visible:active { background: var(--ds-color-border-subtle); }
 .ds-menu-item:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: -2px; background: var(--ds-color-surface-sunken); }
 .ds-menu-item--danger { color: var(--ds-color-danger); }
 .ds-menu-sep { block-size: 1px; margin: var(--ds-space-1) 0; background: var(--ds-color-border-overlay); }

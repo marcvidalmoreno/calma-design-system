@@ -30,8 +30,32 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 6. Mark "you are here" with `aria-current="page"` (nav) or `aria-selected="true"` (tabs). Do not mark it with cobalt.
 7. Give every status colour a word or an icon. Colour alone never carries meaning.
 8. Write labels in sentence case. Start button labels with a verb ("Save changes").
-9. If a screen is touch-first, use the `lg` sizes (44px): `.ds-btn--lg`, `.ds-input--lg`, `.ds-select--lg`.
+9. Do nothing for touch: controls grow from 32px to 44px by themselves when a finger is the main pointer (`pointer: coarse`). Do not set a fixed height on a control. Use the `lg` sizes only for a control that must be 44px with a mouse too: `.ds-btn--lg`, `.ds-input--lg`, `.ds-select--lg`.
 10. Use the class names below. Do not invent new `ds-` classes in a project. Put project classes in your own namespace.
+11. Group with space first, cards second. Make the gap between groups clearly larger than the gap inside a group (`space-8` and `space-4`). Use a card only for a thing that stands alone, such as one study or one result. Do not put a card inside a card.
+12. Put the main button first in forms and pages, then secondary, then ghost. Put it last in dialogs: the safe button comes first there.
+
+### Writing
+
+1. Start headings, labels, links and list items with the word people look for: "Password rules", not "Some information about passwords".
+2. Name the destination in the link: "See the March report". Do not write "click here", "here", "read more" or "learn more".
+3. Use one word for one thing on the whole page. If the button says "Archive", the toast says "archived", not "stored".
+4. Write numbers as numerals: "3 studies", not "three studies".
+5. End full sentences with a full stop. Leave it out after headings, labels, buttons, tags and one-line hints or errors.
+6. Do not write "my" in the interface: "Studies" or "Your studies", not "My studies".
+7. Say in an error what to do: "Add the part after @, for example marta.puig@studio.cat". Do not write "Invalid input", and do not blame the reader.
+8. Word a checkbox as what happens when it is ticked: "Send me updates", not "Do not send me updates".
+9. In an empty state, say what is missing, then give the next step.
+10. In a confirmation, say what is done: "Study archived". Write dates with the month as a word: "18 March 2027".
+
+### Forms
+
+1. Never disable the submit button. Let people press it, then show an error at each field that needs a fix and move the focus to the first one.
+2. If there are 5 options or fewer, use radios. If there are more, use a select.
+3. If a field applies to only some people, hide it behind a checkbox and show it right below when they tick it.
+4. Check a field when people leave it, not while they type. Clear the error as soon as the value is right.
+5. Use one column. Put one field on each row, in the order people think about them.
+6. Give every field a visible label. A placeholder is an example, never the label.
 
 ## 3. Tokens
 
@@ -43,7 +67,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Status | `--ds-color-success`, `-warning`, `-danger`, each with `-soft`; `-danger-hover`, `-on-danger` |
 | Type | `--ds-font-sans`, `-heading`, `-mono`; `--ds-text-{xs,sm,base,lg,xl,2xl,3xl}` with `--ds-leading-*`; `--ds-weight-{regular,medium,semibold,bold}` |
 | Space | `--ds-space-{1,2,3,4,5,6,8,10,12,16}` (4px steps: `space-4` = 16px) |
-| Shape | `--ds-radius-{sm,md,lg,full}`, `--ds-shadow-{1,2,3}`, `--ds-control-height` (32px), `--ds-control-height-lg` (44px), `--ds-card-pad` |
+| Shape | `--ds-radius-{sm,md,lg,full}`, `--ds-shadow-{1,2,3}`, `--ds-control-height` (32px; 44px on touch), `--ds-control-height-lg` (44px), `--ds-card-pad` |
 | Chart | `--ds-chart-{1..6}` (series, in order), `--ds-chart-other`, `--ds-chart-seq-{1..5}` (magnitude), `--ds-chart-div-{1..7}` (diverging, 4 = midpoint). Data only, never actions. |
 | Motion | `--ds-duration-{fast,base,slow}`, `--ds-ease-{standard,enter,exit}`. Reduced motion sets durations to 0. |
 
@@ -65,7 +89,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Row menu | `<div class="ds-menu" id="…" popover>` > `ds-menu-title`, `<div role="menu" aria-labelledby="<title id>">` > `ds-menu-item` (`--danger`), `ds-menu-sep` | One menu for all rows, outside the table. Row button: `popovertarget="<id>" aria-haspopup="menu" aria-expanded="false" data-ds-row="<row name>"` and an `aria-label`. Items: `<button role="menuitem" type="button" tabindex="-1">`, an icon on all or none; the risky one last, after `<div class="ds-menu-sep" role="separator">`. Act on it with `menu.addEventListener('ds-pick', …)` (`event.detail.item`, `.opener`). An item with `data-ds-dialog` opens that dialog, with the row name in its `ds-dialog-item`, and is not a pick: act on the dialog's `'ds-confirm'` event. |
 | Tooltip | `data-ds-tip` on an icon-only button; the script writes `ds-tooltip` | Shows the `aria-label`. Optional second line: `aria-describedby` to a `hidden` element. Nothing vital in it: touch users never see it. Not on a disabled button. |
 | Table | `ds-table-wrap` > `table.ds-table`; `ds-num`, `ds-table-select`, `ds-table-sort`, `ds-table-empty` | `<caption>`. First cell of a row: `<th scope="row">`. If the wrap can scroll: `tabindex="0" role="region" aria-labelledby="<caption id>"`. Sort: `aria-sort` on the `th`, a `<button class="ds-table-sort">` inside. |
-| Tag | `ds-tag` + `--accent` (neutral highlight with an edge) / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Read-only tags are 20px high and fit inside running text; filter chips and removable tags are 24px. Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"` (24px target). |
+| Tag | `ds-tag` + `--accent` (neutral highlight with an edge) / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Read-only tags are 20px high and fit inside running text; filter chips and removable tags are 24px (44px on touch). Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"` (24px target, 44px on touch). |
 | Status group | `<section class="ds-status-group">` (plain) + `--waiting` / `--running` / `--done` > `ds-status-group-head` (`ds-status-group-icon`, `ds-status-group-title`, `ds-badge`), `ul.ds-status-list` > `li` (`ds-status-state`, `ds-status-main`, `ds-status-meta`), or `ds-status-empty` | Name the section with its heading (`aria-labelledby`). Every status has a word and an icon (`aria-hidden`); plain groups have no head icon. Row tags: `ds-tag` + a 16×16 SVG + the word: waiting `--warning`, failed `--danger`, running `--accent`, done `--success`, to do neutral. Buttons in rows are secondary or ghost. Icon paths: `/components/status-group/`. |
 | Steps | `<ol class="ds-steps">` > `li`, `ds-steps-done` on the ones before the current | `aria-label` on the list, `aria-current="step"` on the current one, `<span class="ds-visually-hidden"> (done)</span>` in the done ones. The marks come from the CSS. |
 | Decision | `ds-decision` > `ds-decision-title`, a `<p>` with the reason, `ds-check` labels with `ds-decision-option` (`<span>` name, `<span>` what it brings) | Open: `<fieldset>` with a `<legend>`, radios, `aria-describedby` to the reason; write "(suggested)" after your pick and never tick it. Decided: a `<div>` with a heading, a `ds-tag ds-tag--success` "Decided" and the answer as text. |
@@ -127,3 +151,6 @@ add 1 to `round` each time answers or notes have been worked in. For a plan with
 2. Switch the system to dark mode. All text must stay readable.
 3. Press Tab through the page. Every control must show the cobalt focus ring.
 4. Run axe (WCAG 2.2 AA). Fix every serious and critical result.
+5. Blur the page (squint, or set `filter: blur(6px)` on `<body>`). The main thing and the main button must still stand out, and the groups must still be separate.
+6. Run `node check-page.mjs <page>`. It reports a missing Calma link, raw colours, unknown `ds-` classes, links such as "click here", two primary buttons in one view, a disabled submit button and fields without a label.
+   If a page shows options to compare, put `data-ds-sample` on the box around each option: the checker counts primary buttons per box.

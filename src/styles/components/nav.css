@@ -36,6 +36,8 @@
 	.ds-header > .ds-nav ul { flex-direction: column; }
 	.ds-header > .ds-nav .ds-nav-link { display: flex; }
 }
+/* Touch: the taller actions keep clear of the header's edges, also when they wrap to a row of their own. */
+@media (pointer: coarse) { .ds-header-actions { padding-block: var(--ds-space-1); } }
 /* Side navigation: a vertical list for sections inside one area. */
 .ds-sidenav { display: flex; flex-direction: column; gap: var(--ds-space-2); inline-size: min(100%, 15rem); }
 .ds-sidenav-heading {
@@ -62,6 +64,8 @@
 .ds-sidenav .ds-nav-link { border-radius: 0; box-shadow: inset var(--_line) 0 0 var(--ds-color-border-subtle); }
 @media (hover: hover) { .ds-sidenav .ds-nav-link:hover { box-shadow: inset var(--_line) 0 0 var(--ds-color-border); } }
 .ds-sidenav .ds-nav-link[aria-current="page"] { box-shadow: inset var(--_line) 0 0 var(--ds-color-text); background: var(--ds-color-surface-sunken); }
+/* Pressed: one step darker than the fill of the current page, so the tap gets an answer there too. */
+.ds-nav-link:active, .ds-header .ds-nav-link[aria-current="page"]:active, .ds-sidenav .ds-nav-link[aria-current="page"]:active { color: var(--ds-color-text); background: var(--ds-color-border-subtle); }
 /* Windows high contrast drops box-shadows and fills: mark the current page with an underline instead. */
 @media (forced-colors: active) {
 	.ds-nav-link[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }

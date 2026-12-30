@@ -80,6 +80,7 @@
 .ds-figure-caption strong { display: block; color: var(--ds-color-text); font-size: var(--ds-text-base); font-weight: var(--ds-weight-semibold); }
 .ds-figure details { font-size: var(--ds-text-sm); }
 .ds-figure summary { cursor: pointer; }
+@media (pointer: coarse) { .ds-figure summary { padding-block: var(--ds-space-3); } }
 /* SVG parts: text in text tokens (never the series colour), recessive grid and axis. */
 .ds-chart-text { fill: var(--ds-color-text-muted); font: var(--ds-text-xs) / 1 var(--ds-font-sans); }
 .ds-chart-grid { stroke: var(--ds-color-border-subtle); stroke-width: 1; fill: none; }

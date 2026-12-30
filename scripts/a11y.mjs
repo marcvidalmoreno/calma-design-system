@@ -1,6 +1,6 @@
 // `npm run a11y`: automated accessibility and reflow check of the built docs site, the starter page, the plan hub and the 4 showcase pages.
 // Runs axe-core (WCAG 2.0–2.2 A and AA rules) at four widths, in light and dark, and fails when a page
-// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs), and uses the plan hub (hub-states.mjs). Needs `npm run build` first (it reads dist/).
+// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs), and uses the plan hub (hub-states.mjs). On an emulated phone and tablet it measures every control (touch-sizes.mjs). Needs `npm run build` first (it reads dist/).
 // Browser: Playwright's own Chromium if installed (CI), else the Chrome on this computer.
 // Usage: node scripts/a11y.mjs [--quick]   (--quick: one width, light only)
 //        node scripts/a11y.mjs --widths 1920,1280 --schemes dark --pages /components/,/templates/   (a part of the run: pages whose address holds one of these)
@@ -13,6 +13,7 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { checkOverlays } from './overlay-states.mjs';
 import { checkHub } from './hub-states.mjs';
+import { checkTouch } from './touch-sizes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -81,6 +82,10 @@ const jobs = schemes.flatMap((scheme) => widths.map((width) => async () => {
 	}
 	await context.close();
 }));
+let touched = 0;
+if (!part('--pages') && widths.includes(375)) jobs.push(async () => {
+	for (const width of [375, 768]) touched += await checkTouch(browser, origin, add, { width });
+});
 const queue = [...jobs];
 await Promise.all(Array.from({ length: 3 }, async () => { while (queue.length) await queue.shift()(); }));
 await browser.close();
@@ -94,4 +99,4 @@ if (found.size) {
 	}
 	process.exit(1);
 }
-console.log(`a11y: ok – ${runs} page runs (${pages.length} pages × ${widths.length} widths × ${schemes.length} themes), 0 violations, no sideways scroll; floating parts and the plan hub work as they should`);
+console.log(`a11y: ok – ${runs} page runs (${pages.length} pages × ${widths.length} widths × ${schemes.length} themes), 0 violations, no sideways scroll; floating parts and the plan hub work as they should${touched ? `; ${touched} controls measured on touch, all 44px or more` : ''}`);

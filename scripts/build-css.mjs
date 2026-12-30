@@ -85,6 +85,10 @@ ${semanticDecls('dark', '    ')}
 ${chartDecls('dark', '    ')}
   }
 }
+/* Touch: when a finger is the main pointer, every control takes the 44px size. A mouse keeps the compact one. */
+@media (pointer: coarse) {
+  :root { --ds-control-height: var(--ds-control-height-lg); }
+}
 @media (prefers-reduced-motion: reduce) {
   :root {
     --ds-duration-fast: 0ms;

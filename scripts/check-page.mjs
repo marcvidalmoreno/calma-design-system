@@ -1,7 +1,9 @@
 // Checks HTML pages against Calma. Used by the Claude hook (pages under ~/Claude/pages/) and by `npm run lint`.
 // Usage: node check-page.mjs <file.html> [more.html]
 // Reports: Calma not linked, body without class "ds", hex / rgb() / hsl() colours in <style> or style="",
-// and `ds-` classes that are not in design-system.css. Exit code 1 if anything is found.
+// `ds-` classes that are not in design-system.css, links that do not name their destination ("click here"), two primary
+// buttons in one view, disabled submit buttons and fields without a label. Exit code 1 if anything is found.
+// It reads the HTML as written: parts that a script draws later are not checked.
 // Looks for design-system.css next to this script (stable copy) or in ../public (repo).
 import { readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -11,6 +13,58 @@ const here = dirname(fileURLToPath(import.meta.url));
 const cssPath = [join(here, 'design-system.css'), join(here, '../public/design-system.css')].find(existsSync);
 if (!cssPath) { console.error('check-page: design-system.css not found next to the script'); process.exit(2); }
 const known = new Set([...readFileSync(cssPath, 'utf8').matchAll(/\.(ds-[a-z0-9_-]+)/g)].map((m) => m[1]));
+
+const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
+const GENERIC = new Set(['click here', 'here', 'click', 'learn more', 'read more', 'see more', 'find out more', 'more', 'more info', 'more information', 'this', 'this link', 'this page', 'link']);
+const NO_LABEL_NEEDED = new Set(['hidden', 'submit', 'button', 'reset', 'image']);
+
+// Walks the tags once, keeping the open parents, and returns the problems people meet when they use the page.
+function checkUse(html) {
+	const source = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, '');
+	const open = []; // { tag, attrs }
+	const links = [], fields = [], disabled = [], labelled = new Set(), primary = new Map();
+	const text = (s) => s.replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+	// A dialog, a menu, a tab panel, a hidden part or a sample is a view of its own; all the rest is the page.
+	const isView = ({ tag, attrs }) => tag === 'dialog' || tag === 'template' || 'popover' in attrs || attrs.role === 'tabpanel' || 'hidden' in attrs || 'data-ds-sample' in attrs;
+	let last = 0;
+	const addText = (s) => { for (const el of open) if (el.collect) el.collect.text += s; };
+	for (const m of source.matchAll(/<(\/?)([a-z][a-z0-9-]*)((?:"[^"]*"|'[^']*'|[^'">])*)>/gi)) {
+		addText(source.slice(last, m.index));
+		last = m.index + m[0].length;
+		const tag = m[2].toLowerCase();
+		if (m[1]) {
+			const i = open.findLastIndex((el) => el.tag === tag);
+			if (i > -1) open.length = i;
+			continue;
+		}
+		const attrs = {};
+		for (const a of m[3].matchAll(/([^\s"'=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+)))?/g)) attrs[a[1].toLowerCase()] = a[2] ?? a[3] ?? a[4] ?? '';
+		const el = { tag, attrs };
+		if (tag === 'img' && attrs.alt) addText(attrs.alt);
+		if (tag === 'a' && 'href' in attrs) links.push(el.collect = { text: '' });
+		if (tag === 'label' && attrs.for) labelled.add(attrs.for);
+		const submits = tag === 'button' ? (attrs.type ?? 'submit').toLowerCase() === 'submit' && ('form' in attrs || open.some((p) => p.tag === 'form')) : tag === 'input' && /^submit$/i.test(attrs.type ?? '');
+		if (submits && 'disabled' in attrs) disabled.push(el.collect = { text: attrs.value ?? '' });
+		if (['input', 'select', 'textarea'].includes(tag) && !(tag === 'input' && NO_LABEL_NEEDED.has((attrs.type ?? '').toLowerCase())))
+			fields.push({ tag, attrs, named: Boolean(attrs['aria-label'] || attrs['aria-labelledby'] || attrs.title) || open.some((p) => p.tag === 'label') });
+		if (/(^|\s)ds-btn--primary(\s|$)/.test(attrs.class ?? '')) {
+			const view = open.findLast(isView) ?? 'page';
+			const button = el.collect ??= { text: '' };
+			primary.set(view, [...(primary.get(view) ?? []), button]);
+		}
+		if (!VOID.has(tag) && !m[3].endsWith('/')) open.push(el);
+	}
+	const list = (names) => names.slice(0, 3).join(', ') + (names.length > 3 ? ` and ${names.length - 3} more` : '');
+	const quoted = (items) => list(items.map((x) => `"${text(x.text)}"`));
+	const problems = [];
+	const generic = links.filter((l) => GENERIC.has(text(l.text).toLowerCase().replace(/[\s.:!…›»→>]+$/, '')));
+	if (generic.length) problems.push(`Links that do not say where they go: ${quoted(generic)}. Name the destination ("See the March report").`);
+	for (const buttons of primary.values()) if (buttons.length > 1) problems.push(`${buttons.length} primary buttons in one view: ${quoted(buttons)}. Keep one; make the others secondary or ghost. Options to compare: put data-ds-sample on the box around each one.`);
+	if (disabled.length) problems.push(`Disabled submit button: ${quoted(disabled)}. Let people press it, then show what is missing.`);
+	const unnamed = fields.filter((f) => !f.named && !labelled.has(f.attrs.id));
+	if (unnamed.length) problems.push(`Fields without a label: ${list(unnamed.map((f) => `<${f.tag}${f.attrs.id ? ` id="${f.attrs.id}"` : f.attrs.name ? ` name="${f.attrs.name}"` : ''}>`))}. Add a <label for="…">, or an aria-label if the label cannot be visible.`);
+	return problems;
+}
 
 function checkHtml(html) {
 	const problems = [];
@@ -24,7 +78,7 @@ function checkHtml(html) {
 	const unknown = new Set();
 	for (const m of html.matchAll(/\sclass=["']([^"']*)["']/gi)) for (const c of m[1].split(/\s+/)) if (c.startsWith('ds-') && !known.has(c)) unknown.add(c);
 	if (unknown.size) problems.push(`Unknown ds- classes: ${[...unknown].join(', ')}. Use the classes in CLAUDE-USAGE.md; put project classes in your own namespace.`);
-	return problems;
+	return problems.concat(checkUse(html));
 }
 
 let bad = 0;

@@ -29,6 +29,7 @@
 [aria-sort="ascending"] > .ds-table-sort::after { content: "↑" / ""; color: inherit; }
 [aria-sort="descending"] > .ds-table-sort::after { content: "↓" / ""; color: inherit; }
 @media (hover: hover) { .ds-table-sort:hover { text-decoration: underline; text-underline-offset: 0.2em; } }
+.ds-table-sort:active { background: var(--ds-color-border-subtle); box-shadow: 0 0 0 var(--ds-space-1) var(--ds-color-border-subtle); }
 .ds-table-sort:focus-visible { outline: 2px solid var(--ds-color-focus); outline-offset: 2px; }
 /* Empty: one cell across the table that says why and what to do. */
 .ds-table td.ds-table-empty { padding-block: var(--ds-space-8); text-align: center; color: var(--ds-color-text-muted); }
@@ -41,6 +42,16 @@
 .ds-table tbody :is(th, td) { border-block-end: 1px solid var(--ds-color-border-subtle); }
 @media (hover: hover) { .ds-table tbody tr:hover { background: var(--ds-color-surface-sunken); } }
 .ds-table tbody tr:has(.ds-table-select input:checked) { background: var(--ds-color-accent-soft); }
+/* Touch: the label around a row's checkbox and the sort button fill their cell, so the row grows no more than it must. */
+@media (pointer: coarse) {
+	.ds-table :is(th, td):is(.ds-table-select, :has(> .ds-table-sort)) { padding-block: 0; }
+	.ds-table .ds-table-select .ds-check { justify-content: center; align-items: center; min-inline-size: var(--ds-control-height); min-block-size: var(--ds-control-height); padding-block: 0; }
+	/* In a row the box stays on the first line of the text. */
+	.ds-table tbody .ds-table-select .ds-check { align-items: flex-start; box-sizing: border-box; padding-block: var(--ds-space-2); }
+	.ds-table thead tr:has(.ds-table-sort) th { vertical-align: middle; }
+	.ds-table-sort { min-block-size: var(--ds-control-height); min-inline-size: var(--ds-control-height); }
+	.ds-num > .ds-table-sort { justify-content: flex-end; }
+}
 /* Windows high contrast drops the tint: outline the selected row in system Highlight instead. */
 @media (forced-colors: active) {
 	.ds-table tbody tr:has(.ds-table-select input:checked) { outline: 2px solid Highlight; outline-offset: -2px; }

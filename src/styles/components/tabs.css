@@ -4,7 +4,7 @@
 .ds-tablist { display: flex; gap: var(--ds-space-1); overflow-x: auto; scrollbar-width: thin; }
 .ds-tab {
 	display: inline-flex; align-items: center; gap: var(--ds-space-2); flex: none;
-	min-block-size: 2.5rem; padding: 0 var(--ds-space-3); margin: 0;
+	min-block-size: max(2.5rem, var(--ds-control-height)); padding: 0 var(--ds-space-3); margin: 0;
 	font: inherit; font-size: var(--ds-text-sm); font-weight: var(--ds-weight-semibold); white-space: nowrap;
 	color: var(--ds-color-text-muted); background: none; border: 0; cursor: pointer;
 	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard), color var(--ds-duration-fast) var(--ds-ease-standard),
@@ -24,6 +24,8 @@
 .ds-tab { border-start-start-radius: var(--ds-radius-sm); border-start-end-radius: var(--ds-radius-sm); box-shadow: inset 0 -2px 0 transparent; }
 @media (hover: hover) { .ds-tab:hover { box-shadow: inset 0 -2px 0 var(--ds-color-border); } }
 .ds-tab[aria-selected="true"] { background: var(--ds-color-surface-sunken); box-shadow: inset 0 -2px 0 var(--ds-color-text); }
+/* Pressed: one step darker than the fill of the current tab, as in the navigation. */
+.ds-tab:not(:disabled):active { color: var(--ds-color-text); background: var(--ds-color-border-subtle); }
 .ds-tab:disabled { box-shadow: none; background: none; }
 /* Windows high contrast drops box-shadows and fills: mark the selected tab with an underline instead. */
 @media (forced-colors: active) {

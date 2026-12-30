@@ -18,7 +18,8 @@ underlined**, so they never depend on colour alone. Hover, pressed and focus are
 ## Usage
 
 - **One primary per view.** Two filled buttons split attention and slow the decision (Hick's law works on visual weight too).
-- **Order:** primary last in a row of actions (reading order ends on the commitment); danger kept apart from it.
+- **Order:** main button first in forms and pages, then secondary, then ghost: it lines up with the fields, where the eye already is.
+  In dialogs it comes last, after the safe button. Keep danger apart from it.
 - **Label with a verb and the object:** "Save changes", "Delete survey". The label should still make sense out of context.
 - **Loading keeps the label** and adds a spinner (`aria-busy="true"`), so the width does not jump. The style blocks repeat
   mouse clicks only: also ignore the action in your script while it runs, and announce the result in a `role="status"` region.
@@ -26,7 +27,7 @@ underlined**, so they never depend on colour alone. Hover, pressed and focus are
 
 <DoDont yes="Give the view one filled primary and let the rest step back." no="Fill every action: nothing stands out, and the eye has to read all labels to find the main one.">
 	<Fragment slot="do">
-		<div class="dd-row"><button type="button" class="ds-btn ds-btn--ghost">Skip</button><button type="button" class="ds-btn ds-btn--secondary">Save draft</button><button type="button" class="ds-btn ds-btn--primary">Publish survey</button></div>
+		<div class="dd-row"><button type="button" class="ds-btn ds-btn--primary">Publish survey</button><button type="button" class="ds-btn ds-btn--secondary">Save draft</button><button type="button" class="ds-btn ds-btn--ghost">Skip</button></div>
 	</Fragment>
 	<Fragment slot="dont">
 		<div class="dd-row"><button type="button" class="ds-btn ds-btn--primary">Skip</button><button type="button" class="ds-btn ds-btn--primary">Save draft</button><button type="button" class="ds-btn ds-btn--primary">Publish survey</button></div>
@@ -40,7 +41,7 @@ underlined**, so they never depend on colour alone. Hover, pressed and focus are
 <button type="button" class="ds-btn ds-btn--secondary">Cancel</button>
 <button type="button" class="ds-btn ds-btn--ghost">Skip</button>
 <button type="button" class="ds-btn ds-btn--danger">Delete</button>
-<button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Save</button>          <!-- 44px, touch -->
+<button type="button" class="ds-btn ds-btn--primary ds-btn--lg">Save</button>          <!-- 44px with a mouse too -->
 <button type="button" class="ds-btn ds-btn--secondary ds-btn--icon" aria-label="Add item"><svg aria-hidden="true">…</svg></button>
 <button type="button" class="ds-btn ds-btn--primary" aria-busy="true">Saving…</button>
 <a href="/decisions/" class="ds-link ds-link--standalone">View all decisions</a>
@@ -48,8 +49,9 @@ underlined**, so they never depend on colour alone. Hover, pressed and focus are
 
 ## Accessibility
 
+- On touch (`pointer: coarse`) every button is 44px high by itself; with a mouse it stays 32px.
 - Icon-only buttons need `aria-label`; the SVG gets `aria-hidden="true"`.
-- Use `disabled` only when the reason is visible nearby; otherwise keep the button and explain on click.
+- Never disable a submit button: let people press it and show what is missing. For another button, use `disabled` only when the reason is visible nearby.
 - Loading (`aria-busy="true"`): CSS stops the mouse, the starter script also stops Enter and Space, so a form is never sent twice.
 - Hover styles apply only on devices that can hover, so a tapped button does not stay grey on a phone.
 - In Windows high contrast, disabled buttons turn the system grey (`GrayText`).
