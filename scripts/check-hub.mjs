@@ -2,16 +2,17 @@
 // Usage: node check-hub.mjs <hub.html> [more.html]
 // Reports: content that does not parse, unknown or misspelled fields, ids missing or used twice, a suggested or decided option that
 // does not exist, claims without a mark, a step that is not on the list, no session to go back to. Exit code 1 if anything is found.
-import { readFileSync } from 'node:fs';
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import vm from 'node:vm';
 
-const FIELDS = ['id', 'round', 'title', 'about', 'link', 'steps', 'step', 'waiting', 'overview', 'evidence', 'decisions', 'record', 'links', 'forClaude'];
+const FIELDS = ['id', 'round', 'title', 'about', 'link', 'steps', 'step', 'waiting', 'overview', 'evidence', 'decisions', 'live', 'lookBack', 'extra', 'record', 'links', 'forClaude'];
 const BLOCKS = ['title', 'text', 'facts', 'claims', 'list', 'steps', 'table', 'note'];
-const LISTS = ['overview', 'evidence', 'decisions', 'record', 'links', 'steps'];
+const LISTS = ['overview', 'evidence', 'decisions', 'extra', 'record', 'links', 'steps'];
 const twice = (ids) => [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
 const SAMPLE = 'local_00000000-0000-0000-0000-000000000000'; // the template's
 
-function checkHub(html, { template = false } = {}) {
+function checkHub(html, { template = false, folder = '' } = {}) {
 	const out = [];
 	const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('CALMA_HUB'));
 	if (!code) return ['No window.CALMA_HUB in the page. Start from plan-hub.html.'];
@@ -32,7 +33,8 @@ function checkHub(html, { template = false } = {}) {
 	if (!html.includes('calma-hub.js')) out.push('calma-hub.js is not loaded.');
 
 	const work = [];
-	for (const tab of ['overview', 'evidence']) for (const s of P[tab] ?? []) {
+	const { live, lookBack } = P;
+	for (const [tab, all] of [['overview', P.overview], ['evidence', P.evidence], ['live', live?.sections]]) for (const s of all ?? []) {
 		const name = `${tab}, "${s.title ?? 'no title'}"`;
 		if (!s.title) out.push(`${tab}: a section has no title.`);
 		extra(name, s, BLOCKS);
@@ -47,6 +49,22 @@ function checkHub(html, { template = false } = {}) {
 	}
 	if (work.some((id) => !id)) out.push('Every step in Overview or Evidence needs an id: comments are saved by it.');
 	for (const id of twice(work.filter(Boolean))) out.push(`Step id used twice: ${id}.`);
+
+	if (work.length && live?.sections?.some((s) => s.steps)) out.push('live: steps belong in overview.');
+	const ID = /^[\w-]+$/, asks = (what, all, known, text) => {
+		if (!Array.isArray(all)) { out.push(`${what}: questions is not a list.`); return; }
+		for (const q of all) { extra(`${what}, a question`, q, known); if (!ID.test(q.id ?? '') || !q[text]) out.push(`${what}: each question needs an id (letters, digits, - and _) and ${text}.`); }
+		for (const id of twice(all.map((q) => q.id).filter(Boolean))) out.push(`${what}: question id used twice: ${id}.`);
+	};
+	if (live) { extra('live', live, ['label', 'questions', 'sections', 'notes']); asks('live', live.questions ?? [], ['id', 'group', 'text'], 'text'); }
+	if (lookBack) { extra('lookBack', lookBack, ['label', 'title', 'text', 'questions']); asks('lookBack', lookBack.questions ?? [], ['id', 'title', 'hint'], 'title'); if (!lookBack.questions?.length) out.push('lookBack has no questions, so its tab does not show.'); }
+	for (const x of P.extra ?? []) {
+		extra('extra', x, ['id', 'label', 'src', 'open']);
+		if (!ID.test(x.id ?? '') || !x.label || !x.src) out.push(`extra "${x.label ?? x.id}": id, label and src are needed.`);
+		else if (/^(javascript|data|claude|mailto):/i.test(x.src)) out.push(`extra "${x.label}": src must be a web address or a file.`);
+		else if (!/^[a-z][\w+.-]*:/i.test(x.src) && folder && !existsSync(join(folder, x.src.split(/[?#]/)[0]))) out.push(`extra "${x.label}": ${x.src} is not there.`);
+	}
+	for (const id of twice((P.extra ?? []).map((x) => x.id).filter(Boolean))) out.push(`extra: id used twice: ${id}.`);
 
 	const ids = (P.decisions ?? []).map((d) => d.id);
 	for (const id of twice(ids.filter(Boolean))) out.push(`Decision id used twice: ${id}.`);
@@ -70,7 +88,7 @@ let bad = 0;
 const files = process.argv.slice(2);
 if (!files.length) { console.error('check-hub: give at least one hub page'); process.exit(2); }
 for (const f of files) {
-	const problems = checkHub(readFileSync(f, 'utf8'), { template: /(^|[\\/])templates[\\/]plan-hub\.html$/.test(f) });
+	const problems = checkHub(readFileSync(f, 'utf8'), { template: /(^|[\\/])templates[\\/]plan-hub\.html$/.test(f), folder: dirname(f) });
 	if (problems.length) { bad++; console.log(`${f}\n${problems.map((p) => '  - ' + p).join('\n')}`); } else console.log(`${f}: ok`);
 }
 process.exit(bad ? 1 : 0);

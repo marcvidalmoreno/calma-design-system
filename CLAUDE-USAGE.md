@@ -118,7 +118,7 @@ Header, tabs and table: copy them from `templates/starter.html`. Confirm dialog,
 Plan hub (a plan with open decisions): copy `templates/plan-hub.html` and link the hosted files. The page holds only `window.CALMA_HUB`, plain data with
 `overview`, `evidence`, `decisions` and `record`; [calma-hub.js](https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js) draws the tabs, saves the
 answers and copies them for Claude. Do not write `ds-hub` classes or markup yourself. Give every decision, option and step an id that never changes, and
-add 1 to `round` each time answers have been worked in. Then run `node check-hub.mjs <page>` next to `check-page.mjs`. All fields: `/components/plan-hub/`.
+add 1 to `round` each time answers or notes have been worked in. For a plan with an event in it, add `live`, `lookBack` and `extra`. Then run `node check-hub.mjs <page>` next to `check-page.mjs`. All fields: `/components/plan-hub/`.
 
 ## 6. Check your page
 

@@ -327,20 +327,22 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 
 ## Plan hub – steps, decision, label-value list, timeline, sidebar layout (2026-12-30)
 
-- **What:** one page for a plan with open decisions: Overview, Evidence, Decisions, Record. Marc reads it, decides, copies his
+- **What:** one page for a plan with open decisions: Overview, Evidence, Decisions, Record, and for a plan with an event in it Live, Look back and Extra. Marc reads it, decides, copies his
   answers into the session, and the same page follows the work. Design: `~/Claude/pages/2026-12-28-plan-hub-design.html` (outside the repo).
 - **Decided by Marc on that design:** the page holds only the content and `calma-hub.js` draws it (not full pages, not a generator);
   no round of variants, the parts keep the look of the two model pages (the Desk plan and the offer hubs); each claim is marked
   verified, inferred or guessed; decided questions stay on the page. On 2026-12-30 he added a link and a button back to the session on every page.
-- **Taken as the suggested default:** four tabs. Live, Look back and Extra come later: a new tab is one more line in `TABS`, and pages
-  without content for it do not change.
+- **Tabs:** all seven now, Marc's answer on 2026-12-30 (the suggestion was four). A tab without content stays hidden, so a normal plan still
+  shows four. Live, Look back and Extra follow the offer hubs without their countdown, salary and CV parts; each hub sets their labels.
+  They were tested with made-up content only, not in a real event. A later tab is one more line in `TABS`; other pages do not change.
 - **Why it holds up:** facts and choices in separate tabs lower the load of each; "Your turn" says what waits without searching; one
   script means one look and one fix for every hub. Trade-off: a hub needs internet, and a bad change to the script reaches all of them
   at once, so `scripts/hub-states.mjs` uses the template like a reader on every push.
 - **Choices made while building, not confirmed by Marc yet:** (a) `round` in the content clears the comments that were sent, so they are
   not sent twice; (b) the side list shows from three sections on, and not below 56rem; (c) the timeline has rows with a date column, as on both
   model pages, not the dots of the showcase prototype; the showcase now uses the new parts; (d) if a plan has no decisions, the
-  send part moves to the first tab with comment fields.
+  send part moves to the first tab with comment fields; (e) live notes and look-back answers are copied as a message of their own, and a new
+  round never clears them, because they are a record and not an answer.
 - **Active in:** `src/styles/components/{steps,decision,dl,timeline,hub}.css`, `ds-layout-sidebar` in `layout.css`, `src/scripts/calma-hub.js`,
   `templates/plan-hub.html`, `scripts/{check-hub,hub-states}.mjs`, `/components/plan-hub/`.
-- **Undo:** revert the "Plan hub" commit, then run `npm run tokens`. Hubs made in the meantime then show only the "needs internet" line.
+- **Undo:** revert the two "Plan hub" commits, then run `npm run tokens`. Hubs made in the meantime then show only the "needs internet" line.

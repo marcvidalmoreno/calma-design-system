@@ -798,10 +798,28 @@ textarea.ds-input { block-size: auto; min-block-size: calc(var(--ds-control-heig
 .ds-hub textarea { max-inline-size: 72ch; }
 .ds-hub-send { padding-block-start: var(--ds-space-6); border-block-start: 1px solid var(--ds-color-border); }
 .ds-hub-message { margin: 0; padding: var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-color-surface-sunken); font-size: var(--ds-text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Live: what you need at a glance, and the notes beside it, always in view. On a narrow screen everything is one column, in source order. */
+.ds-hub-live { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--ds-space-6); align-items: start; }
+.ds-hub-live-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); gap: var(--ds-space-4); align-items: start; }
+.ds-hub-live-notes { position: sticky; inset-block-start: var(--ds-space-4); }
+.ds-hub-live-notes textarea { min-block-size: 60vh; }
+.ds-hub-live h3 { font-size: var(--ds-text-base); line-height: var(--ds-leading-base); }
+.ds-hub-live + .ds-hub-body { margin-block-start: var(--ds-space-10); }
+.ds-hub-ticks { display: grid; gap: var(--ds-space-3); margin: 0; padding: 0; list-style: none; }
+.ds-hub-ticks .ds-check { font-size: var(--ds-text-base); line-height: var(--ds-leading-base); }
+.ds-hub-ticks .ds-check:has(input:checked) { color: var(--ds-color-text-muted); }
+/* Extra: another page, shown inside this one. */
+.ds-hub-frame { box-sizing: border-box; inline-size: 100%; block-size: 80vh; border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md); }
+@media (max-width: 52rem) {
+	.ds-hub-live { grid-template-columns: minmax(0, 1fr); }
+	.ds-hub-live-notes { position: static; }
+	.ds-hub-live-notes textarea { min-block-size: 40vh; }
+}
 /* On a small screen the tabs are enough: the side list would push the text a screen down. */
 @media (max-width: 56rem) { .ds-hub .ds-layout-sidebar > .ds-sidenav { display: none; } }
 @media print {
-	.ds-hub-send, .ds-hub-header .ds-header-actions, .ds-hub-work details { display: none; }
+	.ds-hub-send, .ds-hub-header .ds-header-actions, .ds-hub-work details, .ds-hub-frame { display: none; }
+	.ds-hub-live-notes { position: static; }
 	/* Calma hides headers on paper; here it holds the name of the plan. */
 	.ds-header.ds-hub-header { display: flex !important; padding-inline: 0; }
 }

@@ -1,6 +1,7 @@
 // The plan hub (templates/plan-hub.html, drawn by calma-hub.js), used the way a reader does: tabs by keyboard, picks that stay
 // after a reload, the copied message, the button that opens the session, and hubs with less content. a11y.mjs passes `scan` to run axe.
 // Nothing leaves the page: the clipboard is replaced, and clicks on claude:// links are noted and stopped.
+export const withEventTabs = (html) => html.replace(/\/\* Three more tabs[^\n]*\n([\s\S]*?)\n\t*\*\//, '$1');
 export async function checkHub(page, origin, add, scan = async () => {}) {
 	const url = `${origin}/templates/plan-hub.html`;
 	const pause = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -30,6 +31,9 @@ export async function checkHub(page, origin, add, scan = async () => {}) {
 		await load();
 		await page.unroute('**/templates/plan-hub.html');
 	};
+
+	// The template holds the three event tabs as a comment: `seven` takes it out of the comment.
+	const seven = withEventTabs;
 
 	await load();
 	await page.evaluate(() => localStorage.clear());
@@ -99,12 +103,63 @@ export async function checkHub(page, origin, add, scan = async () => {}) {
 	await expect('without decisions, comments have no way out', () => !document.querySelector('#tab-decisions') && document.querySelector('#panel-overview #hub-copy') && document.querySelector('#hub-turn').textContent === '');
 	await click('#hub-copy');
 	await expect('an empty message is copied', () => window.copied.length === 0 && /Nothing to send/.test(document.querySelector('#hub-said').textContent));
-	await variant('(P) => { P.live = [{ title: "Later", text: "A tab this version does not know" }]; P.overview[0].text = "<img src=x onerror=alert(1)> [bad](javascript:alert(1)) [good](https://example.com/) **strong**"; }', (h) => h.replace(/<meta name="claude-session"[^>]*>/, ''));
+	await variant('(P) => { P.later = [{ title: "Later", text: "A tab this version does not know" }]; P.overview[0].text = "<img src=x onerror=alert(1)> [bad](javascript:alert(1)) [good](https://example.com/) **strong**"; }', (h) => h.replace(/<meta name="claude-session"[^>]*>/, ''));
 	await expect('content for an unknown tab breaks the page', () => document.querySelectorAll('[role="tab"]').length === 4);
 	await expect('text can add its own HTML or script links', () => { const p = document.querySelector('#panel-overview p'); return !p.querySelector('img') && p.querySelectorAll('a').length === 1 && p.querySelector('strong'); });
 	await expect('without a session, a link or button to it is left', () => !document.querySelector('#hub-open') && !document.querySelector('a[href^="claude:"]') && document.querySelector('#hub-copy'));
 	await variant('() => { window.CALMA_HUB = undefined; }');
 	await expect('missing content gives an empty page', () => document.querySelector('#main [role="alert"] h1'));
+
+	// The three event tabs: Live, Look back and Extra, with their own labels.
+	await page.evaluate(() => localStorage.clear());
+	await variant('() => {}', seven);
+	await expect('the three event tabs are missing, or do not take their labels', () => [...document.querySelectorAll('[role="tab"]')].map((t) => t.textContent).join() === 'Overview,Evidence,Decisions,At the shop,After the shop,Record,Room plan');
+	await expect('another page loads before its tab opens', () => { const f = document.querySelector('#panel-extra-starter iframe'); return f && !f.hasAttribute('src'); });
+	await page.evaluate(() => document.querySelector('#tab-decisions').focus());
+	await key('ArrowRight');
+	await expect('ArrowRight does not open Live', () => document.activeElement.id === 'tab-live' && !document.querySelector('#panel-live').hidden && location.hash === '#live');
+	await expect('unsent notes are asked for before there are any', () => !/notes/.test(document.querySelector('#hub-turn').textContent));
+	await click('#tab-lookback');
+	await click('#hub-notes-copy');
+	await expect('empty notes are copied', () => window.copied.length === 0 && /Nothing to send/.test(document.querySelector('#hub-notes-said').textContent));
+	await click('#tab-live');
+	await page.evaluate(() => document.querySelector('[data-tick="return"]').focus());
+	await key('Space');
+	await type('#hub-live-notes', 'Delivery is slow');
+	await expect('the notes in Look back are not the notes from Live', () => document.querySelector('#hub-back-notes').value === 'Delivery is slow');
+	await scan('Live');
+	await click('#tab-lookback');
+	await type('#hub-back-learned', 'They sell the bench too');
+	await expect('"Your turn" does not ask for the notes', () => /send your notes/.test(document.querySelector('#hub-turn').textContent));
+	await scan('Look back');
+	await click('#hub-notes-copy');
+	await expect('the copied notes are not complete, or hold the decisions', () => {
+		const t = window.copied[0] ?? '';
+		return ['My notes for the plan “Reading nook”', '/templates/plan-hub.html', 'At the shop', '- [x] Can it go back', '- [ ] How long does delivery', 'Delivery is slow', 'After the shop', '- What did you learn? They sell the bench too', '- What happens next? (no answer)', 'plan-hub skill'].every((x) => t.includes(x)) && !/Which chair/.test(t);
+	});
+	await expect('the page does not say the notes were copied', () => /notes copied on/.test(document.querySelector('#hub-turn').textContent) && window.opened.length === 0);
+	await click('#hub-copy');
+	await expect('live notes end up between the answers', () => window.copied.length === 2 && !/Delivery is slow|They sell/.test(window.copied[1]));
+	await type('#hub-live-notes', 'Delivery is slow, two weeks');
+	await expect('changed notes are not noticed', () => /copy your notes again/.test(document.querySelector('#hub-turn').textContent));
+	await click('#hub-notes-open');
+	await expect('"Copy and open session" does not send the notes', () => /two weeks/.test(window.copied[2] ?? '') && window.opened.length === 1);
+	await click('#tab-extra-starter');
+	await expect('Extra does not show the other page', () => document.querySelector('#panel-extra-starter iframe').contentDocument?.querySelector('main') && document.querySelector('#panel-extra-starter a[target="_blank"]').getAttribute('href') === 'starter.html');
+	await scan('Extra');
+	await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('blocked'); }; });
+	await type('#hub-live-notes', 'Not kept');
+	await expect('a blocked storage is not reported beside the notes', () => /Not saved/.test(document.querySelector('#panel-live [data-saved]').textContent));
+
+	// A new round, with a question reworded: the notes stay, and are not asked for again.
+	await variant('(P) => { P.round = 3; P.live.questions[0].text = "How slow is delivery?"; }', seven);
+	await expect('a new round clears the notes or ticks', () => document.querySelector('#hub-live-notes').value === 'Delivery is slow, two weeks' && document.querySelector('[data-tick="return"]').checked && document.querySelector('#hub-back-learned').value !== '');
+	await expect('a new round asks for the same notes again', () => !/notes/.test(document.querySelector('#hub-turn').textContent));
+	await variant('(P) => { delete P.lookBack; delete P.live.label; P.extra = [{ id: "bad", label: "Bad", src: "javascript:alert(1)" }, { id: "one", label: "One", src: "starter.html" }, { id: "two", label: "Two", src: "starter.html" }]; }', seven);
+	await expect('without Look back, the notes have no way out', () => document.querySelector('#panel-live #hub-notes-copy') && document.querySelector('#tab-live').textContent === 'Live');
+	await expect('Extra takes a script link, or not two pages', () => [...document.querySelectorAll('[role="tab"]')].slice(-2).map((t) => t.textContent).join() === 'One,Two' && !document.querySelector('#tab-extra-bad'));
+	await variant('(P) => { P.live = { questions: [] }; P.lookBack = { questions: [] }; P.extra = []; }', seven);
+	await expect('an event tab without content is shown', () => document.querySelectorAll('[role="tab"]').length === 4 && !document.querySelector('#hub-notes-copy'));
 
 	// Without the script the page says so.
 	await page.route('**/calma-hub.js', (route) => route.abort());

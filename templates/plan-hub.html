@@ -24,7 +24,7 @@
 	// Text can hold **bold**, `code` and [a link](https://example.com).
 	window.CALMA_HUB = {
 		id: 'reading-nook-2026-03-10', // the answers are saved under this name: never change it
-		round: 2, // add 1 each time answers from the page have been worked in
+		round: 2, // add 1 each time answers or notes from the page have been worked in
 		title: 'Reading nook',
 		about: 'Plan for the spare room',
 		link: ['Open the project', 'https://example.com/'], // optional
@@ -85,6 +85,25 @@
 			{ when: '10 March', text: 'The plan started.' },
 		],
 		links: [['A guide to painting a wall', 'https://example.com/painting']],
+
+		/* Three more tabs, for a plan with an event in it (a visit, a talk, a call). Most plans do not need them: delete this part.
+		live: { label: 'At the shop', // open while it happens: questions to tick, facts at hand, notes
+			questions: [
+				{ id: 'delivery', group: 'The chair', text: 'How long does delivery take?' },
+				{ id: 'return', group: 'The chair', text: 'Can it go back if it is too wide?' },
+				{ id: 'cable', group: 'The lamp', text: 'How long is the cable?' },
+			],
+			sections: [{ title: 'Key numbers', facts: [['Corner', '95 cm wide'], ['Budget', '180 euros']] }],
+			notes: true },
+		lookBack: { label: 'After the shop', // a few questions right after, while it is fresh
+			questions: [
+				{ id: 'learned', title: 'What did you learn?', hint: 'Only what is new.' },
+				{ id: 'next', title: 'What happens next?', hint: 'Who does what, and by when.' },
+			] },
+		extra: [ // other pages inside the hub, one tab each
+			{ id: 'starter', label: 'Room plan', src: 'starter.html' },
+		],
+		*/
 
 		// For the Claude session that carries on. Not shown on the page.
 		forClaude: [],

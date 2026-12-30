@@ -23,8 +23,17 @@ then reaches every hub. The price: it needs internet, and without it the page sh
 | Decisions | One question at a time with its options, then the button that copies the answers |
 | Record | What happened, newest first, and links |
 
+A plan with an event in it, such as a visit, a talk or a call, can have three more. Give them the label that fits: "At the shop" says more than "Live".
+
+| Tab | Holds |
+| --- | --- |
+| Live | Open while it happens: questions to tick, facts at hand, and one large notes field beside them |
+| Look back | A few questions right after, while it is fresh. It repeats the live notes, to start from |
+| Extra | Another page inside the hub, with a link to open it in its own tab. One tab for each page |
+
 - **Nothing empty shows.** A tab, section or block without content is left out.
 - **Answers are saved in the browser,** by the id of the option. Moving or rewording options never moves an answer.
+- **Notes are a message of their own.** What you tick and write in Live and Look back is copied apart from the answers, and never cleared.
 - **Decided questions stay,** marked "Decided", as text. They are not asked or sent again.
 - **After a copy** the page says when you copied, and tells you if you changed something since. It can't see whether you pasted it.
 - **Back to Claude:** `<meta name="claude-session">` gives the link in the head and the button "Copy and open session", which opens the session only when the copy worked.
@@ -78,6 +87,18 @@ window.CALMA_HUB = {
 <script src="https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js"></script>
 ```
 
+The three event tabs, all optional:
+
+```js
+live: { label: 'At the shop', notes: true, // sections take the same blocks as in Overview, except steps
+  questions: [{ id: 'delivery', group: 'The chair', text: 'How long does delivery take?' }],
+  sections: [{ title: 'Key numbers', facts: [['Corner', '95 cm wide']] }] },
+lookBack: { label: 'After the shop', questions: [{ id: 'learned', title: 'What did you learn?', hint: 'Only what is new.' }] },
+extra: [{ id: 'room', label: 'Room plan', src: 'room-plan.html' }], // loads when its tab opens
+```
+
+Some sites refuse to be shown inside another page. The frame then stays empty, and the link above it still works.
+
 A section can hold `text`, `facts`, `claims`, `list`, `steps`, `table` and `note`, in that order on the page. The template shows each one.
 Then run `node scripts/check-hub.mjs <page>`: it finds what the page can't show, such as a suggested option that does not exist.
 
@@ -87,4 +108,4 @@ Then run `node scripts/check-hub.mjs <page>`: it finds what the page can't show,
 - Tabs follow the ARIA pattern: arrow keys, Home and End. The address keeps the open tab, so a reload comes back to it.
 - The marks in the steps ("✓", "●") are silent. The words "(done)" and `aria-current` say the same.
 - If the browser blocks the copy, the text appears, selected, ready for Ctrl+C.
-- On paper all tabs print, without the buttons.
+- On paper all tabs print, without the buttons and without the pages in Extra.
