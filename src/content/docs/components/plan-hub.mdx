@@ -1,0 +1,90 @@
+---
+title: Plan hub
+description: One page for a plan with open decisions. Read it, decide, send the answers to Claude, and follow the work on the same page. Holds the steps, decision, label-value list, timeline and sidebar layout.
+sidebar:
+  order: 14
+---
+import HubDemo from '../../../components/docs/HubDemo.astro';
+
+A plan in a chat scrolls away, and its questions get lost between the facts. A plan hub keeps them apart: facts in one
+tab, choices in another. **"Your turn"** at the top says what waits for you, so you never have to search for it.
+
+<a href="/plan-hub.html" target="_blank">Open the plan hub with a made-up plan</a> (new tab). Its source is `templates/plan-hub.html`.
+
+## How a hub works
+
+The page holds only the plan's content, as plain data. `calma-hub.js`, hosted next to the CSS, draws the rest. One fix
+then reaches every hub. The price: it needs internet, and without it the page shows a line that says so.
+
+| Tab | Holds |
+| --- | --- |
+| Overview | The goal, the steps with room for a comment, what stays out, what can go wrong |
+| Evidence | The facts, each marked verified, inferred or guessed, and tables |
+| Decisions | One question at a time with its options, then the button that copies the answers |
+| Record | What happened, newest first, and links |
+
+- **Nothing empty shows.** A tab, section or block without content is left out.
+- **Answers are saved in the browser,** by the id of the option. Moving or rewording options never moves an answer.
+- **Decided questions stay,** marked "Decided", as text. They are not asked or sent again.
+- **After a copy** the page says when you copied, and tells you if you changed something since. It can't see whether you pasted it.
+- **Back to Claude:** `<meta name="claude-session">` gives the link in the head and the button "Copy and open session", which opens the session only when the copy worked.
+
+## The parts
+
+They also work on their own, on any Calma page.
+
+<HubDemo />
+
+## Usage
+
+- **Steps:** three to six words on a path everyone knows. For a list of work with details, use a normal list.
+- **Decision:** say why it matters before the options, and what each option brings or costs. Mark your suggestion in words, and never tick it for the reader.
+- **Label-value list:** facts about one thing. To compare several things, use a [table](/components/table/).
+- **Timeline:** what happened, one row each. For work sorted by state, use a [status group](/components/status-group/).
+- **Sidebar layout:** side navigation or filters beside the content. From three sections on; with fewer, everything is in view anyway.
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-steps` | `<ol>`. Steps before the current one: `ds-steps-done`. The current one: `aria-current="step"`. |
+| `ds-decision` | `<fieldset>` while open, `<div>` when decided. `ds-decision-title` on the `<legend>` or heading. |
+| `ds-decision-option` | In a `ds-check` label: the option's name, then a second `<span>` with what it brings. |
+| `ds-dl` | `<dl>` in a `ds-dl-wrap`. One column when the wrap is narrower than 24rem. |
+| `ds-timeline` | `<ol>` in a `ds-timeline-wrap`. Date: `ds-timeline-when`. What comes next: `ds-timeline-next` on the `<li>`. |
+| `ds-layout-sidebar` | Two children: the narrow column, then the content. A `ds-sidenav` as first child stays in view. One column below 56rem. |
+
+`ds-hub…` classes belong to `calma-hub.js`. Do not write them in a page.
+
+## Make a hub
+
+Copy the template and change the content. Three fields matter most:
+
+```html
+<meta name="claude-session" content="local_…">
+…
+<script>
+window.CALMA_HUB = {
+  id: 'reading-nook-2026-03-10', // answers are saved under this name: never change it
+  round: 1,                      // add 1 each time answers have been worked in: it clears the comments that were sent
+  title: 'Reading nook', step: 'Decisions',
+  overview:  [{ title: 'The goal', facts: [['Goal', 'A quiet corner to read in.']] }],
+  evidence:  [{ title: 'What we know', claims: [{ sure: 'verified', text: 'The wall is 2.4 m wide.', source: 'Measured twice.' }] }],
+  decisions: [{ id: 'chair', title: 'Which chair?', why: 'Only one fits.', suggested: 'armchair', options: [
+    { id: 'armchair', label: 'Armchair', text: 'Comfortable.' }, { id: 'bench', label: 'Window bench', text: 'Adds storage.' } ] }],
+  record:    [{ when: '10 March', text: 'The plan started.' }],
+};
+</script>
+<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js"></script>
+```
+
+A section can hold `text`, `facts`, `claims`, `list`, `steps`, `table` and `note`, in that order on the page. The template shows each one.
+Then run `node scripts/check-hub.mjs <page>`: it finds what the page can't show, such as a suggested option that does not exist.
+
+## Accessibility
+
+- An open decision is a real `<fieldset>` with radios: arrow keys move inside it, and the reason is read with the question.
+- Tabs follow the ARIA pattern: arrow keys, Home and End. The address keeps the open tab, so a reload comes back to it.
+- The marks in the steps ("✓", "●") are silent. The words "(done)" and `aria-current` say the same.
+- If the browser blocks the copy, the text appears, selected, ready for Ctrl+C.
+- On paper all tabs print, without the buttons.

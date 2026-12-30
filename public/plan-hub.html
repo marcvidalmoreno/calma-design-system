@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- The session that made this page. It gives the link and the button back to Claude. -->
+	<meta name="claude-session" content="local_00000000-0000-0000-0000-000000000000">
+	<title>Reading nook – plan hub</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="design-system.css">
+</head>
+<body class="ds">
+	<main class="ds-shell" id="main">
+		<div id="offline" hidden>
+			<h1>This page needs internet</h1>
+			<p>Calma draws it from the web. Connect, then reload the page. Your saved answers are safe.</p>
+		</div>
+		<noscript><h1>This page needs JavaScript</h1><p>Turn it on, then reload the page.</p></noscript>
+	</main>
+
+	<script>
+	// Everything the page shows, as plain data. Calma's script draws it. Leave out what the plan does not have:
+	// a tab, section or block without content does not appear.
+	// Text can hold **bold**, `code` and [a link](https://example.com).
+	window.CALMA_HUB = {
+		id: 'reading-nook-2026-03-10', // the answers are saved under this name: never change it
+		round: 2, // add 1 each time answers from the page have been worked in
+		title: 'Reading nook',
+		about: 'Plan for the spare room',
+		link: ['Open the project', 'https://example.com/'], // optional
+		steps: ['Idea', 'Checked', 'Decisions', 'Build', 'Done'],
+		step: 'Decisions', // one of the steps above
+		waiting: '', // something else to do outside this page; open decisions are counted by themselves
+
+		overview: [
+			{ title: 'The goal', facts: [
+				['Goal', 'A quiet corner to read in, ready before spring.'],
+				['Costs', 'About 180 euros, most of it for the chair.'],
+			] },
+			{ title: 'The steps', text: 'Add a comment to any step. It goes with your decisions.', steps: [
+				{ id: 'clear', title: 'Clear the corner', text: 'The boxes move to the attic.', done: true },
+				{ id: 'paint', title: 'Paint one wall', text: 'Two coats, with a night between them.' },
+				{ id: 'shelf', title: 'Put up the shelf and the lamp', text: 'The shelf goes above the socket, so no cable crosses the floor.' },
+			] },
+			{ title: 'What stays out', list: ['New flooring.', 'The window: it stays as it is.'] },
+			{ title: 'What can go wrong', facts: [
+				['Shelf', 'It may be too deep for the door to open. Measure before drilling.'],
+			] },
+		],
+
+		// Every claim is marked: 'verified' (checked), 'inferred' (follows from something checked) or 'guessed'.
+		evidence: [
+			{ title: 'What we know', claims: [
+				{ sure: 'verified', text: 'The wall is 2.4 m wide.', source: 'Measured twice, 12 March.' },
+				{ sure: 'inferred', text: 'Morning light is best.', source: 'The window faces east.' },
+				{ sure: 'guessed', text: 'Painting takes one afternoon.' },
+			] },
+			{ title: 'Chairs compared', table: { caption: 'The two chairs that fit the corner', cols: ['Chair', 'Width', 'Price'], rows: [
+				['Armchair', '78 cm', '120 euros'],
+				['Window bench', '110 cm', '95 euros'],
+			] } },
+		],
+
+		// `suggested` and `decided` hold the id of an option. A decided question stays on the page and is not sent again.
+		decisions: [
+			{ id: 'chair', group: 'Furniture', title: 'Which chair?', why: 'The corner fits only one large piece.', suggested: 'armchair', options: [
+				{ id: 'armchair', label: 'Armchair', text: 'Comfortable for long evenings. Takes most of the corner.' },
+				{ id: 'bench', label: 'Window bench', text: 'Adds storage, but has no back support.' },
+			] },
+			{ id: 'lamp', group: 'Furniture', title: 'Which lamp?', why: 'There is one socket, next to the door.', suggested: 'floor', options: [
+				{ id: 'floor', label: 'Floor lamp', text: 'Nothing to drill.' },
+				{ id: 'wall', label: 'Wall lamp', text: 'Frees the floor. Needs a new cable.' },
+			] },
+			{ id: 'colour', group: 'Walls', title: 'Which wall colour?', suggested: 'white', decided: 'white', note: 'Decided on 14 March.', options: [
+				{ id: 'white', label: 'Warm white', text: 'Keeps the corner light in the evening.' },
+				{ id: 'green', label: 'Soft green', text: 'Calmer, but darker.' },
+			] },
+		],
+
+		// Newest first. `next: true` marks what comes next.
+		record: [
+			{ next: true, text: 'You choose the chair and the lamp. Then the painting starts.' },
+			{ when: '14 March', text: 'You chose the wall colour.' },
+			{ when: '12 March', text: 'The corner was measured.' },
+			{ when: '10 March', text: 'The plan started.' },
+		],
+		links: [['A guide to painting a wall', 'https://example.com/painting']],
+
+		// For the Claude session that carries on. Not shown on the page.
+		forClaude: [],
+	};
+	</script>
+	<script src="calma-hub.js" onerror="document.getElementById('offline').hidden = false"></script>
+</body>
+</html>

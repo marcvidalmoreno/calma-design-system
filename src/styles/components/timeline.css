@@ -1,0 +1,15 @@
+/* Timeline: what happened and when, one row per event with a line between rows. The dates share a column, so the eye can
+   run down them. In a narrow box the date sits above its text. */
+.ds-timeline-wrap { container-type: inline-size; }
+.ds-timeline { margin: 0; padding: 0; list-style: none; }
+.ds-timeline > li {
+	display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: var(--ds-space-1) var(--ds-space-4);
+	margin: 0; padding-block: var(--ds-space-3); border-block-start: 1px solid var(--ds-color-border-subtle);
+}
+.ds-timeline > li:first-child { border-block-start: 0; padding-block-start: 0; }
+.ds-timeline p { margin: 0; max-inline-size: 72ch; overflow-wrap: anywhere; }
+.ds-timeline p + p { margin-block-start: var(--ds-space-1); }
+.ds-timeline-when { color: var(--ds-color-text-muted); }
+/* What comes next: heavier, and its date column says so in words ("Next"). */
+.ds-timeline-next { font-weight: var(--ds-weight-semibold); }
+@container (max-width: 24rem) { .ds-timeline > li { grid-template-columns: minmax(0, 1fr); } }

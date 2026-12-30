@@ -1,0 +1,38 @@
+/* Plan hub: the glue between the parts on a page drawn by calma-hub.js. Pages do not write these classes themselves. */
+.ds-shell.ds-hub { gap: 0; padding-block-start: var(--ds-space-5); }
+/* A long plan name wraps instead of pushing the page sideways. */
+.ds-header.ds-hub-header { min-block-size: 2.5rem; padding-block: var(--ds-space-2); row-gap: var(--ds-space-1); }
+.ds-hub-header .ds-header-brand { flex-wrap: wrap; column-gap: var(--ds-space-2); row-gap: 0; margin: 0; line-height: var(--ds-leading-lg); white-space: normal; overflow-wrap: anywhere; min-inline-size: 0; }
+.ds-hub-header .ds-header-actions { flex-wrap: wrap; column-gap: var(--ds-space-4); }
+.ds-hub-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space-1) var(--ds-space-6); margin-block-end: var(--ds-space-3); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
+.ds-hub-strip p { margin: 0; }
+.ds-hub .ds-tabpanel { padding-block-start: var(--ds-space-6); }
+.ds-hub-body { display: grid; gap: var(--ds-space-10); min-inline-size: 0; max-inline-size: 60rem; }
+.ds-hub-section { display: grid; gap: var(--ds-space-3); min-inline-size: 0; }
+.ds-hub-section :is(h2, h3, p, ul, ol) { margin-block: 0; }
+.ds-hub-section > :is(p, ul, ol:not([class])) { max-inline-size: 72ch; overflow-wrap: anywhere; }
+.ds-hub-section :is(ul, ol):not([class]) > li + li { margin-block-start: var(--ds-space-1); }
+/* A link in the side list moves focus to the heading; the heading is no control, so it shows no ring. */
+.ds-hub-section > h2 { scroll-margin-block-start: var(--ds-space-4); }
+.ds-hub-section > h2:focus { outline: none; }
+.ds-hub-note { color: var(--ds-color-text-muted); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
+/* The work, step by step: number, what it is, room for a comment. */
+.ds-hub-work { margin: 0; padding: 0; list-style: none; }
+.ds-hub-work > li { display: grid; grid-template-columns: var(--ds-space-8) minmax(0, 1fr); padding-block: var(--ds-space-4); border-block-start: 1px solid var(--ds-color-border-subtle); }
+.ds-hub-work > li:first-child { border-block-start: 0; padding-block-start: 0; }
+.ds-hub-work > li > div { display: grid; gap: var(--ds-space-1); min-inline-size: 0; }
+.ds-hub-work h3 { font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
+.ds-hub-work p { max-inline-size: 72ch; overflow-wrap: anywhere; }
+.ds-hub-number { color: var(--ds-color-text-muted); font-weight: var(--ds-weight-semibold); line-height: var(--ds-leading-lg); }
+.ds-hub summary { inline-size: fit-content; cursor: pointer; font-size: var(--ds-text-sm); }
+.ds-hub details > :not(summary) { margin-block-start: var(--ds-space-2); }
+.ds-hub textarea { max-inline-size: 72ch; }
+.ds-hub-send { padding-block-start: var(--ds-space-6); border-block-start: 1px solid var(--ds-color-border); }
+.ds-hub-message { margin: 0; padding: var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-color-surface-sunken); font-size: var(--ds-text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* On a small screen the tabs are enough: the side list would push the text a screen down. */
+@media (max-width: 56rem) { .ds-hub .ds-layout-sidebar > .ds-sidenav { display: none; } }
+@media print {
+	.ds-hub-send, .ds-hub-header .ds-header-actions, .ds-hub-work details { display: none; }
+	/* Calma hides headers on paper; here it holds the name of the plan. */
+	.ds-header.ds-hub-header { display: flex !important; padding-inline: 0; }
+}

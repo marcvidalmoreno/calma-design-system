@@ -1,8 +1,8 @@
 // `npm run lint`: Calma's own rules.
 //  1. No hex / rgb() / hsl() in component and base CSS (tokens only).
-//  2. templates/starter.html and the showcase pages (templates/showcase/*.html) pass the page check
+//  2. templates/starter.html, templates/plan-hub.html (also its content, check-hub.mjs) and the showcase pages (templates/showcase/*.html) pass the page check
 //     (Calma linked, no raw colours, known ds- classes). Also no raw colours in templates/showcase/showcase.css.
-//  3. Every ds- class that CLAUDE-USAGE.md names exists in the built CSS.
+//  3. Every ds- class that CLAUDE-USAGE.md names, or calma-hub.js writes, exists in the built CSS.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -29,12 +29,16 @@ else {
 	const named = new Set([...doc.matchAll(/`(ds-[a-z0-9-]+)`/g)].map((m) => m[1]));
 	// Short forms such as `--primary` or `-surface` are not class names; only full ds- names are checked.
 	for (const c of named) if (!known.has(c)) problems.push(`CLAUDE-USAGE.md names .${c}, which is not in design-system.css`);
+	const drawn = new Set([...readFileSync(join(root, 'src/scripts/calma-hub.js'), 'utf8').matchAll(/\bds-[a-z0-9-]*[a-z0-9]/g)].map((m) => m[0]));
+	for (const c of drawn) if (!known.has(c)) problems.push(`calma-hub.js writes .${c}, which is not in design-system.css`);
 }
 
 const showcase = join(root, 'templates/showcase');
-const pages = [join(root, 'templates/starter.html'), ...(existsSync(showcase) ? readdirSync(showcase).filter((n) => n.endsWith('.html')).map((n) => join(showcase, n)) : [])];
+const pages = [join(root, 'templates/starter.html'), join(root, 'templates/plan-hub.html'), ...(existsSync(showcase) ? readdirSync(showcase).filter((n) => n.endsWith('.html')).map((n) => join(showcase, n)) : [])];
 const r = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), ...pages], { encoding: 'utf8' });
 if (r.status !== 0) problems.push('page check: ' + r.stdout.trim());
+const h = spawnSync(process.execPath, [join(root, 'scripts/check-hub.mjs'), join(root, 'templates/plan-hub.html')], { encoding: 'utf8' });
+if (h.status !== 0) problems.push('hub check: ' + h.stdout.trim());
 if (existsSync(join(showcase, 'showcase.css'))) {
 	const css = readFileSync(join(showcase, 'showcase.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 	css.split('\n').forEach((line, i) => {

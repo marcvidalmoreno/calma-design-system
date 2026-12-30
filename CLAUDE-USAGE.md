@@ -1,7 +1,7 @@
 # Using Calma in another project
 
 Calma is one CSS file: `public/design-system.css`. It holds the tokens, the base styles and every component.
-Two small scripts go with it: `public/calma-charts.js` for charts, and `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip.
+Three small scripts go with it: `public/calma-charts.js` for charts, `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip, and `public/calma-hub.js`, which draws a whole plan hub.
 This guide tells another project, or Claude working in it, how to use the file. Live docs: the `/foundations/` and
 `/components/` pages of this site. Working example: [`templates/starter.html`](templates/starter.html).
 
@@ -15,6 +15,7 @@ This guide tells another project, or Claude working in it, how to use the file. 
 4. If the page has charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` before your chart code.
 5. If the page has a confirm dialog, toast, row menu or tooltip, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-overlays.js"></script>` before your own script. It also works for rows and buttons you add later.
 6. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
+7. If the page is a plan with open decisions, start from `templates/plan-hub.html` instead: see section 5.
 
 The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.
 Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
@@ -65,6 +66,10 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Table | `ds-table-wrap` > `table.ds-table`; `ds-num`, `ds-table-select`, `ds-table-sort`, `ds-table-empty` | `<caption>`. First cell of a row: `<th scope="row">`. If the wrap can scroll: `tabindex="0" role="region" aria-labelledby="<caption id>"`. Sort: `aria-sort` on the `th`, a `<button class="ds-table-sort">` inside. |
 | Tag | `ds-tag` + `--accent` (neutral highlight with an edge) / `--success` / `--warning` / `--danger`; `ds-tag-list`, `ds-tag-remove` | Read-only tags are 20px high and fit inside running text; filter chips and removable tags are 24px. Filter chip: `<button class="ds-tag" aria-pressed="false">`. Remove button: `aria-label="Remove <name>"` (24px target). |
 | Status group | `<section class="ds-status-group">` (plain) + `--waiting` / `--running` / `--done` > `ds-status-group-head` (`ds-status-group-icon`, `ds-status-group-title`, `ds-badge`), `ul.ds-status-list` > `li` (`ds-status-state`, `ds-status-main`, `ds-status-meta`), or `ds-status-empty` | Name the section with its heading (`aria-labelledby`). Every status has a word and an icon (`aria-hidden`); plain groups have no head icon. Row tags: `ds-tag` + a 16×16 SVG + the word: waiting `--warning`, failed `--danger`, running `--accent`, done `--success`, to do neutral. Buttons in rows are secondary or ghost. Icon paths: `/components/status-group/`. |
+| Steps | `<ol class="ds-steps">` > `li`, `ds-steps-done` on the ones before the current | `aria-label` on the list, `aria-current="step"` on the current one, `<span class="ds-visually-hidden"> (done)</span>` in the done ones. The marks come from the CSS. |
+| Decision | `ds-decision` > `ds-decision-title`, a `<p>` with the reason, `ds-check` labels with `ds-decision-option` (`<span>` name, `<span>` what it brings) | Open: `<fieldset>` with a `<legend>`, radios, `aria-describedby` to the reason; write "(suggested)" after your pick and never tick it. Decided: a `<div>` with a heading, a `ds-tag ds-tag--success` "Decided" and the answer as text. |
+| Label-value list | `ds-dl-wrap` > `<dl class="ds-dl">` | Facts about one thing. One column in a narrow box. Comparing things: use a table. |
+| Timeline | `ds-timeline-wrap` > `<ol class="ds-timeline">` > `li` (`ds-timeline-when`, then `<p>` or `<div>`); `ds-timeline-next` | Newest first. Real dates in `<time datetime>`. |
 | Badge | `ds-badge`, `ds-badge--dot` (neutral: counts are not actions) | A dot needs `role="img"` and `aria-label`. |
 | Header | `ds-header` > `ds-header-brand`, `ds-header-menu`, `ds-nav`, `ds-header-actions` | Menu: `<button aria-expanded="false" aria-controls="<nav id>">`; Esc closes it (script). The nav folds below 46rem of header width. |
 | Navigation | `ds-nav` > `ul` > `li` > `a.ds-nav-link`; `ds-sidenav` + `ds-sidenav-heading` | Current page: `aria-current="page"`. Each `nav` gets its own `aria-label`. |
@@ -73,6 +78,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Skip link | `ds-skip-link` | First element in `<body>`: `<a class="ds-skip-link" href="#main">Skip to content</a>`. Hidden until keyboard focus. |
 | Page head | `ds-page-head` > `ds-page-head-title` (the h1), `ds-page-head-lede`; actions as a second child | One h1 per page. |
 | Stack, cluster | `ds-stack` (`--tight`, `--loose`); `ds-cluster` (`--between`, `--end`) | Stack: vertical gaps. Cluster: wrapping row of buttons or tags. |
+| Sidebar layout | `ds-layout-sidebar` > the narrow column, the content | A `ds-sidenav` as first child stays in view while the content scrolls. One column below 56rem. |
 | Grid | `ds-grid` (`--sm`, `--lg`, `--cols-2`, `--cols-3`) | Auto-fill columns. Keep source order equal to reading order. |
 | Stat tile | `ds-stat` > `ds-stat-label`, `ds-stat-value`, `ds-stat-delta` (`--up` / `--down` / `--flat`) | Put tiles in `ds-grid ds-grid--sm`. The value steps down in a narrow tile; shorten numbers past 7 digits ("1.2 bn"). The delta always has a sign or a word ("+12%", "No change"); add `ds-visually-hidden` "up" / "down" for screen readers. |
 | Progress, meter | `ds-progress` on `<progress>`; `ds-meter` on `<meter>` | A `<label>` and the value in visible text beside the bar. Meter: set `low`, `high`, `optimum`. Neutral fill: not cobalt. |
@@ -108,6 +114,11 @@ Link card:
 
 Header, tabs and table: copy them from `templates/starter.html`. Confirm dialog, toast, row menu and tooltip: copy them from
 `templates/showcase/` (`index.html`, `participants.html`, `study.html`).
+
+Plan hub (a plan with open decisions): copy `templates/plan-hub.html` and link the hosted files. The page holds only `window.CALMA_HUB`, plain data with
+`overview`, `evidence`, `decisions` and `record`; [calma-hub.js](https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js) draws the tabs, saves the
+answers and copies them for Claude. Do not write `ds-hub` classes or markup yourself. Give every decision, option and step an id that never changes, and
+add 1 to `round` each time answers have been worked in. Then run `node check-hub.mjs <page>` next to `check-page.mjs`. All fields: `/components/plan-hub/`.
 
 ## 6. Check your page
 

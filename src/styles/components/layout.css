@@ -43,6 +43,18 @@
 	.ds-grid--cols-2, .ds-grid--cols-3 { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Sidebar layout: a narrow column (side navigation, filters) beside the content. The side navigation stays in view while
+   the content scrolls. One column below 56rem, in source order. */
+.ds-layout-sidebar { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: var(--ds-space-8); align-items: start; }
+.ds-layout-sidebar > * { min-inline-size: 0; }
+.ds-layout-sidebar > .ds-sidenav { position: sticky; inset-block-start: var(--ds-space-4); max-block-size: calc(100vh - var(--ds-space-8)); overflow-y: auto; }
+/* Section names can be long: here they wrap. */
+.ds-layout-sidebar > .ds-sidenav .ds-nav-link { min-block-size: 0; padding-block: var(--ds-space-1); line-height: var(--ds-leading-base); white-space: normal; overflow-wrap: anywhere; }
+@media (max-width: 56rem) {
+	.ds-layout-sidebar { grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-6); }
+	.ds-layout-sidebar > .ds-sidenav { position: static; max-block-size: none; }
+}
+
 /* Form: a stack capped at a comfortable line length. */
 .ds-form { display: flex; flex-direction: column; gap: var(--ds-space-5); max-inline-size: var(--ds-measure-form); }
 

@@ -1,0 +1,9 @@
+/* Label-value list: facts about one thing. Two columns, one column when its box is narrow (container query on the wrap). */
+.ds-dl-wrap { container-type: inline-size; }
+.ds-dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: var(--ds-space-2) var(--ds-space-4); margin: 0; }
+.ds-dl > dt { color: var(--ds-color-text-muted); overflow-wrap: anywhere; }
+.ds-dl > dd { margin: 0; max-inline-size: 72ch; overflow-wrap: anywhere; }
+@container (max-width: 24rem) {
+	.ds-dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+	.ds-dl > dd + dt { margin-block-start: var(--ds-space-2); }
+}

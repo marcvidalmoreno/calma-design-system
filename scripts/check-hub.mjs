@@ -1,0 +1,76 @@
+// Checks the content of a plan hub: what the page itself can't show. Run check-page.mjs too, for the look.
+// Usage: node check-hub.mjs <hub.html> [more.html]
+// Reports: content that does not parse, unknown or misspelled fields, ids missing or used twice, a suggested or decided option that
+// does not exist, claims without a mark, a step that is not on the list, no session to go back to. Exit code 1 if anything is found.
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const FIELDS = ['id', 'round', 'title', 'about', 'link', 'steps', 'step', 'waiting', 'overview', 'evidence', 'decisions', 'record', 'links', 'forClaude'];
+const BLOCKS = ['title', 'text', 'facts', 'claims', 'list', 'steps', 'table', 'note'];
+const LISTS = ['overview', 'evidence', 'decisions', 'record', 'links', 'steps'];
+const twice = (ids) => [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+const SAMPLE = 'local_00000000-0000-0000-0000-000000000000'; // the template's
+
+function checkHub(html, { template = false } = {}) {
+	const out = [];
+	const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('CALMA_HUB'));
+	if (!code) return ['No window.CALMA_HUB in the page. Start from plan-hub.html.'];
+	const box = { window: {} };
+	try { vm.runInNewContext(code, box, { timeout: 1000 }); } catch (e) { return [`The content does not parse: ${e.message}`]; }
+	const P = box.window.CALMA_HUB;
+	if (!P || typeof P !== 'object') return ['window.CALMA_HUB is empty.'];
+	const wrong = LISTS.filter((k) => P[k] !== undefined && !Array.isArray(P[k]));
+	if (wrong.length) return [`Not a list: ${wrong.join(', ')}.`];
+	const extra = (what, o, known) => { const k = Object.keys(o).filter((x) => !known.includes(x)); if (k.length) out.push(`${what}: unknown field ${k.join(', ')}. It will not show.`); };
+
+	extra('The hub', P, FIELDS);
+	for (const k of ['id', 'title', 'step']) if (!P[k]) out.push(`${k} is missing.`);
+	const steps = P.steps?.length ? P.steps : ['Idea', 'Checked', 'Decisions', 'Build', 'Done'];
+	if (P.step && !steps.includes(P.step)) out.push(`step "${P.step}" is not one of: ${steps.join(', ')}.`);
+	const session = html.match(/<meta name="claude-session" content="([^"]*)"/)?.[1] ?? '';
+	if (!/^local_[\w-]+$/.test(session) || (session === SAMPLE && !template)) out.push('No session to go back to: put CLAUDE_CODE_HOST_SESSION_ID in <meta name="claude-session">.');
+	if (!html.includes('calma-hub.js')) out.push('calma-hub.js is not loaded.');
+
+	const work = [];
+	for (const tab of ['overview', 'evidence']) for (const s of P[tab] ?? []) {
+		const name = `${tab}, "${s.title ?? 'no title'}"`;
+		if (!s.title) out.push(`${tab}: a section has no title.`);
+		extra(name, s, BLOCKS);
+		for (const c of s.claims ?? []) {
+			extra(`${name}, a claim`, c, ['sure', 'text', 'source']);
+			if (!['verified', 'inferred', 'guessed'].includes(c.sure)) out.push(`${name}: mark "${c.text}" as verified, inferred or guessed.`);
+			if (c.sure === 'verified' && !c.source) out.push(`${name}: "${c.text}" is verified, so say how in source.`);
+		}
+		for (const w of s.steps ?? []) { extra(`${name}, a step`, w, ['id', 'title', 'text', 'done']); work.push(w.id); }
+		for (const f of s.facts ?? []) if (!Array.isArray(f) || f.length !== 2) out.push(`${name}: each fact is ['Label', 'Value'].`);
+		for (const r of s.table?.rows ?? []) if (r.length !== s.table.cols?.length) out.push(`${name}: a table row has ${r.length} cells for ${s.table.cols?.length} columns.`);
+	}
+	if (work.some((id) => !id)) out.push('Every step in Overview or Evidence needs an id: comments are saved by it.');
+	for (const id of twice(work.filter(Boolean))) out.push(`Step id used twice: ${id}.`);
+
+	const ids = (P.decisions ?? []).map((d) => d.id);
+	for (const id of twice(ids.filter(Boolean))) out.push(`Decision id used twice: ${id}.`);
+	for (const d of P.decisions ?? []) {
+		const name = `Decision "${d.title ?? d.id}"`, options = (d.options ?? []).map((o) => o.id);
+		extra(name, d, ['id', 'group', 'title', 'why', 'suggested', 'decided', 'note', 'options']);
+		for (const o of d.options ?? []) extra(`${name}, an option`, o, ['id', 'label', 'text']);
+		if (!/^[\w-]+$/.test(d.id ?? '')) out.push(`${name}: id is missing, or has other signs than letters, digits, - and _.`);
+		if (!d.title) out.push(`${name}: title is missing.`);
+		if (options.some((id) => !id) || twice(options).length) out.push(`${name}: every option needs its own id.`);
+		if (d.suggested && !options.includes(d.suggested)) out.push(`${name}: suggested "${d.suggested}" is not an option.`);
+		if (d.decided && options.length && !options.includes(d.decided)) out.push(`${name}: decided "${d.decided}" is not an option. If the answer was another one, add it as an option.`);
+		if (!d.decided && options.length < 2) out.push(`${name}: an open decision needs at least two options.`);
+		if (!d.decided && !d.suggested) out.push(`${name}: no suggested option.`);
+	}
+	for (const r of P.record ?? []) { extra('Record', r, ['when', 'text', 'next']); if (!r.when && !r.next) out.push(`Record: "${r.text}" has no date.`); }
+	return out;
+}
+
+let bad = 0;
+const files = process.argv.slice(2);
+if (!files.length) { console.error('check-hub: give at least one hub page'); process.exit(2); }
+for (const f of files) {
+	const problems = checkHub(readFileSync(f, 'utf8'), { template: /(^|[\\/])templates[\\/]plan-hub\.html$/.test(f) });
+	if (problems.length) { bad++; console.log(`${f}\n${problems.map((p) => '  - ' + p).join('\n')}`); } else console.log(`${f}: ok`);
+}
+process.exit(bad ? 1 : 0);

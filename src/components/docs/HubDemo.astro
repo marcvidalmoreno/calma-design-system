@@ -1,0 +1,71 @@
+---
+// Live demo for the Plan hub docs page: the five parts with made-up content, plain Calma markup.
+---
+<div class="ds ds-stack ds-stack--loose not-content docs-hub-demo">
+	<section class="ds-stack" aria-labelledby="hd-steps">
+		<h3 id="hd-steps">Steps</h3>
+		<ol class="ds-steps" aria-label="Where the plan stands">
+			<li class="ds-steps-done">Idea<span class="ds-visually-hidden"> (done)</span></li>
+			<li class="ds-steps-done">Checked<span class="ds-visually-hidden"> (done)</span></li>
+			<li aria-current="step">Decisions</li>
+			<li>Build</li>
+			<li>Done</li>
+		</ol>
+	</section>
+	<section class="ds-stack" aria-labelledby="hd-decision">
+		<h3 id="hd-decision">Decision</h3>
+		<div>
+			<fieldset class="ds-decision" aria-describedby="hd-why">
+				<legend class="ds-decision-title">Which chair?</legend>
+				<p id="hd-why">The corner fits only one large piece.</p>
+				<label class="ds-check"><input type="radio" name="hd-chair"><span class="ds-decision-option"><span>Armchair (suggested)</span><span>Comfortable for long evenings. Takes most of the corner.</span></span></label>
+				<label class="ds-check"><input type="radio" name="hd-chair"><span class="ds-decision-option"><span>Window bench</span><span>Adds storage, but has no back support.</span></span></label>
+			</fieldset>
+			<div class="ds-decision">
+				<h4 class="ds-decision-title">Which wall colour? <span class="ds-tag ds-tag--success">Decided</span></h4>
+				<p><strong>Warm white</strong>. Keeps the corner light in the evening.</p>
+			</div>
+		</div>
+	</section>
+	<section class="ds-stack" aria-labelledby="hd-dl">
+		<h3 id="hd-dl">Label-value list</h3>
+		<div class="ds-dl-wrap">
+			<dl class="ds-dl">
+				<dt>Goal</dt><dd>A quiet corner to read in, ready before spring.</dd>
+				<dt>Stays out</dt><dd>New flooring.</dd>
+				<dt><span class="ds-tag">Inferred</span></dt><dd>Morning light is best. The window faces east.</dd>
+			</dl>
+		</div>
+	</section>
+	<section class="ds-stack" aria-labelledby="hd-time">
+		<h3 id="hd-time">Timeline</h3>
+		<div class="ds-timeline-wrap">
+			<ol class="ds-timeline">
+				<li class="ds-timeline-next"><span class="ds-timeline-when">Next</span><p>You choose the chair.</p></li>
+				<li><time class="ds-timeline-when" datetime="2026-03-14">14 March</time><p>You chose the wall colour.</p></li>
+				<li><time class="ds-timeline-when" datetime="2026-03-12">12 March</time><p>The corner was measured.</p></li>
+			</ol>
+		</div>
+	</section>
+	<section class="ds-stack" aria-labelledby="hd-side">
+		<h3 id="hd-side">Sidebar layout</h3>
+		<div class="ds-layout-sidebar">
+			<nav class="ds-sidenav" aria-label="Sidebar layout example">
+				<ul>
+					<li><a class="ds-nav-link" href="#hd-goal">The goal</a></li>
+					<li><a class="ds-nav-link" href="#hd-wrong">What can go wrong, and what to do then</a></li>
+				</ul>
+			</nav>
+			<div class="ds-stack">
+				<h4 id="hd-goal">The goal</h4>
+				<p>The side list stays in view while this column scrolls. Below 56rem it sits on top.</p>
+				<h4 id="hd-wrong">What can go wrong, and what to do then</h4>
+				<p>The shelf may be too deep for the door to open. Measure before drilling.</p>
+			</div>
+		</div>
+	</section>
+</div>
+
+<style is:global>
+	.docs-hub-demo { margin-block: 1.5rem 2rem; padding: var(--ds-space-4); border-radius: var(--ds-radius-lg); }
+</style>

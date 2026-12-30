@@ -28,25 +28,6 @@
 .sc-breadcrumb li + li::before { content: "/" / ""; color: var(--ds-color-border); }
 .sc-breadcrumb [aria-current="page"] { color: var(--ds-color-text); font-weight: var(--ds-weight-medium); }
 
-/* Description list: label → value pairs (study facts, a profile). Two columns, one when narrow. */
-.sc-dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: var(--ds-space-2) var(--ds-space-4); margin: 0; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
-.sc-dl dt { color: var(--ds-color-text-muted); }
-.sc-dl dd { margin: 0; overflow-wrap: anywhere; }
-@container (max-width: 24rem) { .sc-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .sc-dl dd + dt { margin-block-start: var(--ds-space-2); } }
-.sc-dl-wrap { container-type: inline-size; }
-
-/* Timeline: what happened, newest first. A thin rule joins the events; time sits above the text. */
-.sc-timeline { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
-.sc-timeline > li { position: relative; padding-block-end: var(--ds-space-4); padding-inline-start: var(--ds-space-6); border-inline-start: 1px solid var(--ds-color-border-subtle); margin-inline-start: var(--ds-space-1); }
-.sc-timeline > li:last-child { border-inline-start-color: transparent; padding-block-end: 0; }
-.sc-timeline > li::before {
-	content: ""; position: absolute; inset-inline-start: calc(-1 * var(--ds-space-1) - 1px); inset-block-start: var(--ds-space-1);
-	inline-size: var(--ds-space-2); block-size: var(--ds-space-2); border-radius: 50%; background: var(--ds-color-text-muted);
-}
-.sc-timeline time { display: block; color: var(--ds-color-text-muted); font-size: var(--ds-text-xs); }
-.sc-timeline p { margin: 0; overflow-wrap: anywhere; }
-@media (forced-colors: active) { .sc-timeline > li::before { background: CanvasText; } }
-
 /* Avatar: initials in a circle, next to the name (so it is decoration: aria-hidden="true"). */
 .sc-avatar {
 	display: inline-grid; place-items: center; flex: none; inline-size: var(--ds-control-height); block-size: var(--ds-control-height);
@@ -68,11 +49,6 @@
    because .ds-table-wrap scrolls sideways and so already traps position: sticky. */
 .sc-table-scroll { max-block-size: 36rem; overflow: auto; scroll-padding-block-start: var(--ds-space-12); }
 .sc-table-scroll thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--ds-color-bg); }
-
-/* Sidebar layout: a filters column beside the main content; one column below 56rem. */
-.sc-layout-sidebar { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: var(--ds-space-8); align-items: start; }
-.sc-layout-sidebar > * { min-inline-size: 0; }
-@media (max-width: 56rem) { .sc-layout-sidebar { grid-template-columns: minmax(0, 1fr); } }
 
 /* Print: a chart's data table hides in a closed <details>; the script opens them before printing. */
 @media print {

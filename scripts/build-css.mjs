@@ -7,6 +7,8 @@
 //   src/styles/generated/round-frames.css  the same without the four overlay parts, for the frames of /rounds/overlays/
 //   public/calma-charts.js               src/scripts/calma-charts.js, the script that redraws charts at their real width
 //   public/calma-overlays.js             src/scripts/calma-overlays.js, the script behind dialog, toast, row menu and tooltip
+//   public/calma-hub.js                  src/scripts/calma-hub.js, the script that draws a plan hub from its content
+//   public/plan-hub.html                 templates/plan-hub.html, the plan hub with made-up content
 //   public/starter.html                    templates/starter.html rendered on the docs site at /starter.html
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -190,7 +192,7 @@ out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 // The Overlays round shows options that were not picked: its frames start without the picked parts.
 out('src/styles/generated/round-frames.css', makeBundle('/fonts/', componentFiles.filter((n) => !overlayParts.includes(n))));
 out('public/design-system.css', bundle);
-const hostedScripts = ['calma-charts.js', 'calma-overlays.js'];
+const hostedScripts = ['calma-charts.js', 'calma-overlays.js', 'calma-hub.js'];
 for (const name of hostedScripts) out(`public/${name}`, readFileSync(join(root, 'src/scripts', name), 'utf8'));
 // The starter, served as a live showcase. The template links ../public/design-system.css (so it opens from the
 // repo); on the site that file sits next to it.
@@ -198,6 +200,12 @@ const starter = readFileSync(join(root, 'templates/starter.html'), 'utf8');
 if (!starter.includes('href="../public/design-system.css"')) throw new Error('starter.html: CSS link changed, update build-css.mjs');
 const starterServed = starter.replace('href="../public/design-system.css"', 'href="design-system.css"');
 out('public/starter.html', starterServed);
+// The plan hub template, served the same way. It also loads calma-hub.js from ../public/.
+const hub = readFileSync(join(root, 'templates/plan-hub.html'), 'utf8');
+const hubLinks = ['href="../public/design-system.css"', 'src="../public/calma-hub.js"'];
+if (!hubLinks.every((l) => hub.includes(l))) throw new Error('plan-hub.html: CSS or script link changed, update build-css.mjs');
+const hubFrom = (base) => hubLinks.reduce((html, l) => html.replace(l, l.replace('../public/', base)), hub);
+out('public/plan-hub.html', hubFrom(''));
 // The showcase app (templates/showcase/), served at /showcase/. Its pages link ../../public/design-system.css and the calma-*.js scripts;
 // on the site those files sit one folder up. showcase.css and showcase.js are copied as they are.
 const showcaseDir = join(root, 'templates/showcase');
@@ -221,8 +229,9 @@ mkdirSync(join(stable, 'fonts'), { recursive: true });
 copyFileSync(join(root, 'public/design-system.css'), join(stable, 'design-system.css'));
 for (const name of hostedScripts) copyFileSync(join(root, 'public', name), join(stable, name));
 for (const { name } of fontFiles(Object.keys(faces))) copyFileSync(join(root, 'public/fonts', name), join(stable, 'fonts', name));
-copyFileSync(join(root, 'scripts/check-page.mjs'), join(stable, 'check-page.mjs'));
+for (const name of ['check-page.mjs', 'check-hub.mjs']) copyFileSync(join(root, 'scripts', name), join(stable, name));
 copyFileSync(join(root, 'CLAUDE-USAGE.md'), join(stable, 'CLAUDE-USAGE.md'));
-const hosted = 'https://marcvidalmoreno.github.io/calma-design-system/design-system.css';
-writeFileSync(join(stable, 'starter.html'), starter.replace('href="../public/design-system.css"', `href="${hosted}"`));
+const hosted = 'https://marcvidalmoreno.github.io/calma-design-system/';
+writeFileSync(join(stable, 'starter.html'), starter.replace('href="../public/design-system.css"', `href="${hosted}design-system.css"`));
+writeFileSync(join(stable, 'plan-hub.html'), hubFrom(hosted));
 console.log(`stable copy → ${stable}`);

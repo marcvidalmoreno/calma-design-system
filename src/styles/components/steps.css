@@ -1,0 +1,11 @@
+/* Steps: where something stands on a short path (idea, decisions, build, done). Read-only, so no cobalt:
+   the current step is darker and heavier, the steps before it carry a tick. Same look as the plan and offer pages. */
+.ds-steps {
+	display: flex; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; padding: 0; list-style: none;
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted);
+}
+.ds-steps > li { margin: 0; }
+.ds-steps > [aria-current="step"] { color: var(--ds-color-text); font-weight: var(--ds-weight-semibold); }
+/* The marks are silent (the "/" part): the words "(done)" and aria-current say it to a screen reader. */
+.ds-steps > .ds-steps-done::before { content: "✓ " / ""; }
+.ds-steps > [aria-current="step"]::before { content: "● " / ""; }

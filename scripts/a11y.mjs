@@ -1,8 +1,9 @@
-// `npm run a11y`: automated accessibility and reflow check of the built docs site, the starter page and the 4 showcase pages.
+// `npm run a11y`: automated accessibility and reflow check of the built docs site, the starter page, the plan hub and the 4 showcase pages.
 // Runs axe-core (WCAG 2.0–2.2 A and AA rules) at four widths, in light and dark, and fails when a page
-// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs). Needs `npm run build` first (it reads dist/).
+// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs), and uses the plan hub (hub-states.mjs). Needs `npm run build` first (it reads dist/).
 // Browser: Playwright's own Chromium if installed (CI), else the Chrome on this computer.
 // Usage: node scripts/a11y.mjs [--quick]   (--quick: one width, light only)
+//        node scripts/a11y.mjs --widths 1920,1280 --schemes dark --pages /components/,/templates/   (a part of the run: pages whose address holds one of these)
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
@@ -11,23 +12,25 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { checkOverlays } from './overlay-states.mjs';
+import { checkHub } from './hub-states.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 if (!existsSync(dist)) { console.error('a11y: dist/ missing – run npm run build first'); process.exit(2); }
 
 const quick = process.argv.includes('--quick');
-const widths = quick ? [1280] : [1920, 1280, 768, 375];
-const schemes = quick ? ['light'] : ['light', 'dark'];
+const part = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1].split(',') : null; };
+const widths = part('--widths')?.map(Number) ?? (quick ? [1280] : [1920, 1280, 768, 375]);
+const schemes = part('--schemes') ?? (quick ? ['light'] : ['light', 'dark']);
 const pages = [
 	'/', '/inventory/',
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
-	...['button', 'field', 'card', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip'].map((p) => `/components/${p}/`),
+	...['button', 'field', 'card', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip', 'plan-hub'].map((p) => `/components/${p}/`),
 	'/rounds/charts/',
 	'/rounds/overlays/',
-	'/templates/starter.html',
+	'/templates/starter.html', '/templates/plan-hub.html',
 	...['index', 'study', 'participants', 'reports'].map((p) => `/templates/showcase/${p}.html`),
-];
+].filter((p) => !part('--pages') || part('--pages').some((x) => p.includes(x)));
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 // Tiny static server: /templates and /public from the repo (the starter links ../public/design-system.css), the rest from dist/.
@@ -74,6 +77,7 @@ const jobs = schemes.flatMap((scheme) => widths.map((width) => async () => {
 	if (width === 1280 || width === 375) {
 		const where = (what) => `${what} @${width} ${scheme}`;
 		await checkOverlays(page, origin, (text) => add(text, where('floating parts')), (what) => scan(where(what)));
+		await checkHub(page, origin, (text) => add(text, where('plan hub')), (what) => scan(where(what)));
 	}
 	await context.close();
 }));
@@ -90,4 +94,4 @@ if (found.size) {
 	}
 	process.exit(1);
 }
-console.log(`a11y: ok – ${runs} page runs (${pages.length} pages × ${widths.length} widths × ${schemes.length} themes), 0 violations, no sideways scroll; floating parts open and close as they should`);
+console.log(`a11y: ok – ${runs} page runs (${pages.length} pages × ${widths.length} widths × ${schemes.length} themes), 0 violations, no sideways scroll; floating parts and the plan hub work as they should`);

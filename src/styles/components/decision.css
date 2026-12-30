@@ -1,0 +1,17 @@
+/* Decision: one question, why it matters, and the options with what each one brings. A <fieldset> of radios while it is open.
+   Once decided it is plain text with a "Decided" tag: it stays readable, but nothing in it can be changed. */
+.ds-decision { display: grid; gap: var(--ds-space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.ds-decision + .ds-decision { margin-block-start: var(--ds-space-8); }
+.ds-decision > * { margin-block: 0; }
+.ds-decision p { max-inline-size: 72ch; overflow-wrap: anywhere; }
+.ds-decision-title {
+	margin: 0; padding: 0; font-family: var(--ds-font-sans); font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg);
+	font-weight: var(--ds-weight-semibold); overflow-wrap: anywhere;
+}
+/* A <legend> takes no part in the grid gap. */
+legend.ds-decision-title { margin-block-end: var(--ds-space-2); }
+/* The option's name, and under it what you get or give up with it. */
+.ds-decision-option { display: grid; min-inline-size: 0; max-inline-size: 72ch; overflow-wrap: anywhere; }
+.ds-decision-option > :nth-child(2) { color: var(--ds-color-text-muted); }
+.ds-decision .ds-check { inline-size: fit-content; max-inline-size: 100%; }
+@media print { .ds-decision { break-inside: avoid; } }

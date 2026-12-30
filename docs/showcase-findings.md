@@ -11,8 +11,7 @@ then the rounds in the order below.
 How the showcase handles a problem:
 
 - **Prototype** (`sc-` class in `templates/showcase/showcase.css`): a part Calma does not have. It carries a visible
-  "Not in Calma yet · <name>" label on its page. 7 prototypes left, 8 labels (the description list is labelled on both
-  pages that use it). Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 2 + 3 + 0 + 3 = 8.
+  "Not in Calma yet · <name>" label on its page. 4 prototypes left, 4 labels. Check: `grep -c "Not in Calma yet" templates/showcase/*.html` gives 2 + 1 + 0 + 1 = 4.
 - **Break** (B entries): an existing Calma part that fails under stress. Logged here. The workarounds the showcase
   carried for B2, B4 and B5 were removed when Calma was fixed.
 
@@ -39,8 +38,8 @@ the 4 pages at 1920/1280/768/375, light and dark).
 | Done | Charts (2026-12-23) | B1 chart text, P12 "Other" colour, P13 step classes and scale legend, B10, B14 |
 | Done | Overlays (2026-12-24, all four in one round) | B21 overlay surface first, then P1 confirm dialog, P2 toast, P10 row menu, P6 tooltip |
 | 3 | Wayfinding | B6 nav section state, P5 breadcrumbs, P4 pagination |
-| 4 | Data display | P3 sticky table header (with B8), P7 description list, P8 timeline, P9 avatar, B11 compact checkbox list, B12 row alignment, P15 date label |
-| 5 | Layout | P11 sidebar layout, B9 project CSS and layers, B15 header at 375, B16 inline select |
+| 4 | Data display | P3 sticky table header (with B8), P9 avatar, B11 compact checkbox list, B12 row alignment, P15 date label |
+| 5 | Layout | B9 project CSS and layers, B15 header at 375, B16 inline select |
 | 6 | Sortable list | P14 |
 | 7 | Writing and icons | B22 icon rules, B23 writing rules |
 
@@ -70,7 +69,7 @@ the 4 pages at 1920/1280/768/375, light and dark).
 
 ## Prototypes – parts Calma does not have yet
 
-P3–P5, P7–P9 and P11 are in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on their page. P1, P2, P6, P10, P12 and P13 are in Calma now. P14 came later, from the decision page.
+P3–P5 and P9 are in `templates/showcase/showcase.css` (tokens only) and labelled "Not in Calma yet" on their page. P1, P2, P6–P8 and P10–P13 are in Calma now. P14 came later, from the decision page.
 
 | # | Prototype (`sc-` class) | Page | What was missing | Severity | Proposed fix | Round |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -80,11 +79,11 @@ P3–P5, P7–P9 and P11 are in `templates/showcase/showcase.css` (tokens only) 
 | P4 | Pagination (`sc-pagination`) | index | 132 studies in pages of 46. Links as ghost buttons; current page marked like the nav (dark line, grey fill), never cobalt. | Medium | Promote as `ds-pagination`. | Wayfinding |
 | P5 | Breadcrumbs (`sc-breadcrumb`) | study | A detail page needs its path. Ordered list, "/" separators hidden from screen readers, last item `aria-current="page"`. | Medium | Promote as `ds-breadcrumb`, together with B6. | Wayfinding |
 | P6 | Tooltip (`data-sc-tip`) | study | Icon-only buttons ("Copy link", "Export answers") have a name for screen readers but nothing for sighted mouse users. Shows on hover and keyboard focus, hoverable, Esc hides it (WCAG 1.4.13). | Medium | Promote as `ds-tooltip`, for icon-only buttons only. | Done 2026-12-24: `ds-tooltip` (4C) |
-| P7 | Description list (`sc-dl`) | study, participants | Study facts and a profile are label → value pairs. Two columns, one column in a narrow card (container query). | Medium | Promote as `ds-dl`. | Data display |
-| P8 | Timeline (`sc-timeline`) | study | Study activity, newest first, with times. | Low | Promote as `ds-timeline`, or keep as a pattern on the docs site. | Data display |
+| P7 | Description list (`sc-dl`) | study, participants | Study facts and a profile are label → value pairs. Two columns, one column in a narrow card (container query). | Medium | Promote as `ds-dl`. | Done 2026-12-30: `ds-dl`, with the plan hub |
+| P8 | Timeline (`sc-timeline`) | study | Study activity, newest first, with times. | Low | Promote as `ds-timeline`, or keep as a pattern on the docs site. | Done 2026-12-30: `ds-timeline`, rows instead of dots, with the plan hub |
 | P9 | Avatar (`sc-avatar`, `sc-person`) | participants | 40 people in a table and a profile. Initials in a neutral circle, `aria-hidden` (the name is next to it). | Low | Promote as `ds-avatar` (2 sizes). | Data display |
 | P10 | Row menu (`sc-menu`, popover) | participants | Row actions (message, reschedule, remove). One popover serves all 40 rows; it sits in the top layer, so the scrolling table does not clip it. Focus moves in, arrows move, Esc returns focus to the row's button, scrolling closes it. | Medium | Promote as `ds-menu` on the popover API. | Done 2026-12-24: `ds-menu` (3B + 3C), follows its row |
-| P11 | Sidebar layout (`sc-layout-sidebar`) | participants | Calma has `ds-sidenav` but no layout to put it beside the content. 15rem column, one column below 56rem. | Medium | Promote as `ds-layout-sidebar`; decide whether filters fold into a disclosure on phones (B11). | Layout |
+| P11 | Sidebar layout (`sc-layout-sidebar`) | participants | Calma has `ds-sidenav` but no layout to put it beside the content. 15rem column, one column below 56rem. | Medium | Promote as `ds-layout-sidebar`; decide whether filters fold into a disclosure on phones (B11). | Done 2026-12-30: `ds-layout-sidebar`, 13rem, with the plan hub; the filters question stays with B11 |
 | P12 | "Other" series colour (`sc-series-other`) | reports | CLAUDE-USAGE says "fold a 7th series into Other" but gives no colour for it. Muted ink here. | Low | Add `ds-series-other` (and a matching `--ds-chart-other` token). | Done 2026-12-23: mid grey (3B) |
 | P13 | Step classes and scale legend (`sc-seq-1…5`, `sc-div-1…7`, `sc-scale`) | study, reports | Sequential and diverging steps exist as tokens only; series have classes. A heatmap also needs a Fewer–More scale, which `ds-legend` (categorical) cannot show. | Medium | Add `ds-seq-N`, `ds-div-N` (mark colour and legend swatch) and `ds-scale`. | Done 2026-12-23: with values (2B) |
 | P14 | Sortable list (`dec-rank`, not in the showcase) | decision page (`~/Claude/pages/2026-12-22-calma-round-decisions.html`) | Ranking had no control. Numbered rows, drag anywhere on the row (by the grip on touch), up and down buttons for the same result without dragging (WCAG 2.5.7), Esc cancels, new position announced. | Medium | Promote as `ds-sortable`: Calma owns look, markup and buttons; dragging is a small optional script, no library. | Sortable list |
