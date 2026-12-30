@@ -3,6 +3,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
+	// Calma's own port: 4321 is the Astro default and clashes with other local servers.
+	server: { port: 4325 },
 	integrations: [
 		starlight({
 			title: 'Calma',

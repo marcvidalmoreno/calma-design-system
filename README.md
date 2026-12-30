@@ -64,7 +64,7 @@ npm run preview
 ```
 
 `npm run build` regenerates `public/design-system.css` from `tokens/`, checks contrast, runs the lint, then builds the site.
-The preview serves the built site at http://localhost:4321 (add `-- --port 4322` to run it next to `npm run dev`).
+The preview serves the built site at http://localhost:4325 (add `-- --port 4322` to run it next to `npm run dev`).
 Run `npm run build` again after each change, or the preview shows stale CSS. The docs site isn't hosted yet; only the CSS, fonts, scripts and [starter](https://marcvidalmoreno.github.io/calma-design-system/starter.html) are.
 
 ## Checks
