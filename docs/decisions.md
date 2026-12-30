@@ -346,3 +346,14 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Active in:** `src/styles/components/{steps,decision,dl,timeline,hub}.css`, `ds-layout-sidebar` in `layout.css`, `src/scripts/calma-hub.js`,
   `templates/plan-hub.html`, `scripts/{check-hub,hub-states}.mjs`, `/components/plan-hub/`.
 - **Undo:** revert the two "Plan hub" commits, then run `npm run tokens`. Hubs made in the meantime then show only the "needs internet" line.
+
+## Disclosure – expandable card (2026-12-30)
+
+- **Pick (Marc):** B, the thin border of the card, with a tint of the whole row on hover. Compared on
+  `~/Claude/pages/2026-12-30-expandable-card-variants.html` with a shadow (A) and one shared frame (C), and with an underline or only the arrow as the hover cue.
+- **Why:** one card edge in the whole system, and it stays visible in dark mode, where a shadow does not. An underline would promise a link; the tint shows
+  that the whole row is the target.
+- **Choices made while building, not confirmed by Marc yet:** the name `ds-disclosure`; the facts move under the title below 36rem of row width;
+  print shows every row's details.
+- **Active in:** `src/styles/components/disclosure.css`, `/components/disclosure/`.
+- **Undo:** revert the "Disclosure" commit, then run `npm run tokens`.

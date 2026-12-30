@@ -1,0 +1,61 @@
+---
+title: Disclosure
+description: An expandable card. A row shows its title and a few facts, and opens in place for the details.
+sidebar:
+  order: 6
+---
+import DisclosureDemo from '../../../components/docs/DisclosureDemo.astro';
+
+For a list you scan first and then act on. Closed rows keep the load low: a title, a tag, a time. The details open
+**in place**, so the reader keeps their position in the list.
+
+<DisclosureDemo />
+
+## Usage
+
+- **The title must be enough to choose by.** If people open every row to understand it, show the details from the start.
+- **One open at a time** in a list of alternatives: give all rows the same `name`. Leave `name` out when people compare rows.
+- **Put actions inside**, never in the header row: a button inside a `<summary>` is two targets in one.
+- **Do not underline the title.** An underline means a link that goes somewhere. The tint of the whole row shows that all of it can be clicked.
+- **Keep facts short:** one tag and one value. In a narrow box they move under the title.
+- Not for errors or warnings (use a callout), nor for a page with its own address (use a link card).
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-disclosure-list` | A `<ul>` around the rows, one `<li>` each. Leave it out for a single row. |
+| `ds-disclosure` | The `<details>`. Add `open` for the row that starts open. |
+| `ds-disclosure-head` | The `<summary>`. The arrow comes from the CSS. |
+| `ds-disclosure-title` | A heading, at the level that fits the page. |
+| `ds-disclosure-no` | Optional: the row's number, before the title. |
+| `ds-disclosure-meta` | Optional: a tag and a short fact, after the title. |
+| `ds-disclosure-body` | The details. They line up with the title. |
+
+## Markup
+
+```html
+<ul class="ds-disclosure-list" aria-label="Suggested next steps">
+  <li>
+    <details class="ds-disclosure" name="steps" open>
+      <summary class="ds-disclosure-head">
+        <span class="ds-disclosure-no">1</span>
+        <h3 class="ds-disclosure-title">Recruit five night-shift nurses</h3>
+        <span class="ds-disclosure-meta"><span class="ds-tag">Quick win</span><span>20 min</span></span>
+      </summary>
+      <div class="ds-disclosure-body">
+        <p>The diary study starts on Monday and has two people so far.</p>
+        <div class="ds-cluster"><button class="ds-btn ds-btn--secondary" type="button">Start</button></div>
+      </div>
+    </details>
+  </li>
+</ul>
+```
+
+## Accessibility
+
+- Native `<details>` and `<summary>`: Enter and Space open a row, and screen readers say "expanded" or "collapsed". No script and no ARIA needed.
+- Some screen readers read the title as part of the button and not as a heading. Do not rely on these headings for navigation.
+- The arrow shows the state without colour, and stays in Windows high contrast.
+- Browsers without `name` support let several rows stay open. Nothing breaks.
+- Print shows the details of every row.

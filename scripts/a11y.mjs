@@ -25,7 +25,7 @@ const schemes = part('--schemes') ?? (quick ? ['light'] : ['light', 'dark']);
 const pages = [
 	'/', '/inventory/',
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
-	...['button', 'field', 'card', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip', 'plan-hub'].map((p) => `/components/${p}/`),
+	...['button', 'field', 'card', 'disclosure', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip', 'plan-hub'].map((p) => `/components/${p}/`),
 	'/rounds/charts/',
 	'/rounds/overlays/',
 	'/templates/starter.html', '/templates/plan-hub.html',

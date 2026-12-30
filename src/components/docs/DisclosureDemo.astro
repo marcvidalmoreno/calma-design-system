@@ -1,0 +1,39 @@
+---
+// Live demo for the Disclosure docs page: a list where one row is open at a time, and one row on its own.
+const rows = [
+	{ title: 'Recruit five night-shift nurses', tag: 'Quick win', time: '20 min', why: 'The diary study starts on Monday and has two people so far.', next: 'Send the invitation to the ward list and offer two time slots.' },
+	{ title: 'Rewrite the consent form in plain language', tag: 'Quick win', time: '30 min', why: 'Three people asked what "secondary use" means.', next: 'Test the new wording with one participant before the next session.' },
+	{ title: 'Compare the checkout findings with last year’s study, including the interviews that were never coded', tag: 'New idea', time: '2 hours', why: 'The same promo-code problem may have shown up before.', next: 'Read the old report first, then decide if the raw notes are worth coding.' },
+];
+---
+<div class="ds ds-stack ds-stack--loose not-content docs-disclosure-demo">
+	<ul class="ds-disclosure-list" aria-label="Suggested next steps">
+		{rows.map((r, i) => (
+			<li>
+				<details class="ds-disclosure" name="demo-steps" open={i === 1}>
+					<summary class="ds-disclosure-head">
+						<span class="ds-disclosure-no">{i + 1}</span>
+						<h2 class="ds-disclosure-title">{r.title}</h2>
+						<span class="ds-disclosure-meta"><span class="ds-tag">{r.tag}</span><span>{r.time}</span></span>
+					</summary>
+					<div class="ds-disclosure-body">
+						<p>{r.why}</p>
+						<p><strong>What you could do:</strong> {r.next}</p>
+						<div class="ds-cluster">
+							<button class="ds-btn ds-btn--secondary" type="button">Start</button>
+							<button class="ds-btn ds-btn--ghost" type="button">Later</button>
+						</div>
+					</div>
+				</details>
+			</li>
+		))}
+	</ul>
+	<details class="ds-disclosure">
+		<summary class="ds-disclosure-head"><h2 class="ds-disclosure-title">How we chose these steps</h2></summary>
+		<div class="ds-disclosure-body"><p>From open tasks and the notes of the last two sessions. This row has only a title: number and facts are optional.</p></div>
+	</details>
+</div>
+
+<style is:global>
+	.docs-disclosure-demo { margin-block: 1.5rem 2rem; padding: var(--ds-space-4); border-radius: var(--ds-radius-lg); }
+</style>

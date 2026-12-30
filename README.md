@@ -39,7 +39,7 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 
 - **Foundations:** colour (stone neutrals, cobalt accent, status colours), type (Atkinson Hyperlegible, ×1.25 scale),
   shape (4px grid, 32px controls with a 44px touch size, radii, shadows) and motion tokens.
-- **Components:** button, link, field (input, select, checkbox, radio), card, callout, table, tag and badge, status group,
+- **Components:** button, link, field (input, select, checkbox, radio), card, disclosure, callout, table, tag and badge, status group,
   header and navigation, tabs, confirm dialog, toast, row menu, tooltip, steps, decision, label-value list, timeline. Each one has hover, focus, disabled, error, empty and loading states where they apply.
 
 ## Principles

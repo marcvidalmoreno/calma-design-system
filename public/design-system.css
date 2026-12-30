@@ -703,6 +703,63 @@ legend.ds-decision-title { margin-block-end: var(--ds-space-2); }
 	.ds-dialog-actions .ds-btn { min-block-size: var(--ds-control-height-lg); }
 }
 
+/* ── components/disclosure.css ── */
+/* Disclosure (expandable card): a row that opens in place to show its details. Native <details>, no script.
+   Give the rows of one list the same name="…" and only one is open at a time.
+   Picked: B – thin border, the card's own edge, with a tint of the whole row on hover (2026-12-30). Never underline
+   the title: an underline is a link that goes somewhere, and this opens in place. */
+.ds-disclosure-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-3); margin: 0; padding: 0; list-style: none; }
+.ds-disclosure-list > li { margin: 0; }
+.ds-disclosure {
+	--_no: 0px; container-type: inline-size; min-inline-size: 0; margin: 0;
+	background: var(--ds-color-surface); color: var(--ds-color-text);
+	border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-lg);
+}
+.ds-disclosure:has(> .ds-disclosure-head > .ds-disclosure-no) { --_no: var(--ds-space-8); }
+
+/* Fixed columns (number, title, facts, arrow); the space sits on the optional parts, so a missing one leaves no hole. */
+.ds-disclosure-head {
+	display: grid; grid-template-columns: var(--_no) minmax(0, 1fr) auto auto; align-items: baseline; row-gap: var(--ds-space-1);
+	padding: var(--ds-space-4) var(--ds-space-5); border-radius: calc(var(--ds-radius-lg) - 1px);
+	list-style: none; cursor: pointer;
+	transition: background-color var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-disclosure-head::-webkit-details-marker { display: none; }
+@media (hover: hover) { .ds-disclosure-head:hover { background: var(--ds-color-surface-sunken); } }
+.ds-disclosure[open] > .ds-disclosure-head { border-end-start-radius: 0; border-end-end-radius: 0; }
+.ds-disclosure-no { grid-column: 1; color: var(--ds-color-text-muted); font-variant-numeric: tabular-nums; }
+.ds-disclosure-title { grid-column: 2; margin: 0; font-size: var(--ds-text-lg); line-height: var(--ds-leading-lg); overflow-wrap: anywhere; }
+.ds-disclosure-meta {
+	grid-column: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2); margin-inline-start: var(--ds-space-4);
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted);
+}
+/* The arrow: down when closed, up when open. Drawn with borders, so high contrast keeps it. */
+.ds-disclosure-head::after {
+	content: ""; grid-column: 4; grid-row: 1; align-self: center; inline-size: var(--ds-space-2); block-size: var(--ds-space-2);
+	margin-inline: var(--ds-space-4) var(--ds-space-1); border: solid currentColor; border-width: 0 2px 2px 0;
+	transform: translateY(-25%) rotate(45deg); transition: transform var(--ds-duration-fast) var(--ds-ease-standard);
+}
+.ds-disclosure[open] > .ds-disclosure-head::after { transform: translateY(25%) rotate(225deg); }
+
+/* The details line up with the title. */
+.ds-disclosure-body {
+	display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space-4); overflow-wrap: anywhere;
+	padding: var(--ds-space-2) var(--ds-space-5) var(--ds-space-5) calc(var(--ds-space-5) + var(--_no));
+}
+.ds-disclosure-body > * { margin: 0; }
+.ds-disclosure-body > p { max-inline-size: 65ch; }
+
+/* Narrow box: the facts go under the title, so a long title keeps its width. */
+@container (max-width: 36rem) {
+	.ds-disclosure-meta { grid-column: 2; grid-row: 2; margin-inline-start: 0; }
+}
+/* Paper cannot be opened: print every row's details. */
+@media print {
+	.ds-disclosure { break-inside: avoid; }
+	.ds-disclosure::details-content { content-visibility: visible; block-size: auto; }
+	.ds-disclosure-head::after { display: none; }
+}
+
 /* ── components/dl.css ── */
 /* Label-value list: facts about one thing. Two columns, one column when its box is narrow (container query on the wrap). */
 .ds-dl-wrap { container-type: inline-size; }
