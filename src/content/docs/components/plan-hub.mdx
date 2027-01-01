@@ -46,7 +46,10 @@ They also work on their own, on any Calma page.
 
 ## Usage
 
-- **Steps:** three to six words on a path everyone knows. For a list of work with details, use a normal list.
+- **Steps:** three to six steps of 1 or 2 short words, on a path everyone knows. For a list of work with details, use a normal list.
+  One bordered row: done steps have a green tick and line, the current one is a dark block (green on the last step), the next one is in text colour, later ones are muted.
+  In a box narrower than 28rem only the current and the next step show their name; screen readers still get all of them.
+  A note such as whose turn it is goes beside the list, outside the border. No cobalt: the steps cannot be clicked.
 - **Decision:** say why it matters before the options, and what each option brings or costs. Mark your suggestion in words, and never tick it for the reader.
 - **Label-value list:** facts about one thing. To compare several things, use a [table](/components/table/).
 - **Timeline:** what happened, one row each. For work sorted by state, use a [status group](/components/status-group/).
@@ -57,6 +60,7 @@ They also work on their own, on any Calma page.
 | Class | Use |
 | --- | --- |
 | `ds-steps` | `<ol>`. Steps before the current one: `ds-steps-done`. The current one: `aria-current="step"`. |
+| `ds-steps-name` | `<span>` around the name in each `<li>`. Without it the current step gets a dot and weight instead of the block, and no name hides. |
 | `ds-decision` | `<fieldset>` while open, `<div>` when decided. `ds-decision-title` on the `<legend>` or heading. |
 | `ds-decision-option` | In a `ds-check` label: the option's name, then a second `<span>` with what it brings. |
 | `ds-dl` | `<dl>` in a `ds-dl-wrap`. One column when the wrap is narrower than 24rem. |

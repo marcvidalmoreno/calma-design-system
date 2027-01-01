@@ -376,3 +376,21 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Active in:** `scripts/build-css.mjs` (the touch token), `src/styles/components/{nav,tabs,tag,table,menu,disclosure,field,card,data,hub,layout}.css`, `CLAUDE-USAGE.md`
   sections 2 and 6, `scripts/{check-page,touch-sizes,lint}.mjs`.
 - **Undo:** revert the "Quick wins" commit, then run `npm run tokens`.
+
+## Stepper – green path, dark now, border around the steps
+
+- **Date:** 2027-01-01
+- **Variants** (pages on Marc's laptop: `~/Claude/pages/2027-01-01-calma-stepper-options.html` with sources, then
+  `…-calma-stepper-in-screens.html`), three rounds of samples. Last round: five colour sets (1 green path, dark now;
+  2 all green; 3 green path, cobalt now; 4 all cobalt; 5 green path, amber when it is your turn) and three borders
+  (none, around the steps, around the steps and the note).
+- **Pick (Marc):** "1 – Green path, dark now, border around the steps". The old row of names with small marks made it
+  hard to see where you are, where you come from and what is next.
+- **Why it holds up:** the dark block is the strongest contrast in the row, so "now" pops out first. A solid green line
+  behind it and a plain line ahead show past and future by continuity (Gestalt), with ticks so colour is not the only
+  sign. No cobalt: blue means "you can click this", and the steps are read-only. The border makes the steps one object
+  and keeps the note beside it apart (common region). Known trade-offs: in a form it can look like an input, in a card
+  it is a box in a box.
+- **Active in:** `src/styles/components/steps.css` (classes `ds-steps`, `ds-steps-done`, `ds-steps-name`),
+  `src/styles/components/hub.css`, `src/scripts/calma-hub.js`.
+- **Undo:** revert the commit that added this entry.
