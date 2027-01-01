@@ -86,6 +86,7 @@ Run `npm run build` again after each change, or the preview shows stale CSS. The
 | `src/content/docs/` | Docs pages: `/foundations/`, `/components/` |
 | `templates/starter.html` | A starter page using the system |
 | `templates/plan-hub.html` | A plan hub with made-up content: copy it, change the content |
+| `templates/page-icon.svg` | The tab icon of the pages Claude makes: the build puts it in the copies in `~/Claude/pages/calma/`, not in the public starter |
 | `docs/` | [`progress.md`](docs/progress.md) (checklist) and [`decisions.md`](docs/decisions.md) (why each choice) |
 
 ## Status

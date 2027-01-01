@@ -236,6 +236,16 @@ for (const { name } of fontFiles(Object.keys(faces))) copyFileSync(join(root, 'p
 for (const name of ['check-page.mjs', 'check-hub.mjs']) copyFileSync(join(root, 'scripts', name), join(stable, name));
 copyFileSync(join(root, 'CLAUDE-USAGE.md'), join(stable, 'CLAUDE-USAGE.md'));
 const hosted = 'https://marcvidalmoreno.github.io/calma-design-system/';
-writeFileSync(join(stable, 'starter.html'), starter.replace('href="../public/design-system.css"', `href="${hosted}design-system.css"`));
-writeFileSync(join(stable, 'plan-hub.html'), hubFrom(hosted));
+// Pages Claude makes carry their own tab icon, a sibling of the Desk's. Only these copies get it: an app that starts from the
+// repo's starter has an icon of its own. It sits in the page itself, so it also works offline and when the page moves.
+const pageIcon = readFileSync(join(root, 'templates/page-icon.svg'), 'utf8').trim();
+writeFileSync(join(stable, 'page-icon.svg'), pageIcon);
+const withIcon = (html) => {
+	const link = `<!-- Keep: the tab icon of every page Claude makes. -->\n\t<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(pageIcon)}">`;
+	const page = html.replace(/\s*<link rel="icon"[^>]*>/, '').replace('</title>', () => `</title>\n\t${link}`);
+	if (!page.includes(link)) throw new Error('page icon: no <title> to put it after, update build-css.mjs');
+	return page;
+};
+writeFileSync(join(stable, 'starter.html'), withIcon(starter.replace('href="../public/design-system.css"', `href="${hosted}design-system.css"`)));
+writeFileSync(join(stable, 'plan-hub.html'), withIcon(hubFrom(hosted)));
 console.log(`stable copy → ${stable}`);
