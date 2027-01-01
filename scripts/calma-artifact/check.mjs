@@ -27,7 +27,7 @@ for (const theme of ['light','dark']) {
     const pg = await ctx.newPage(); pg.on('console',m=>{ if(m.type()==='error'&&!/404/.test(m.text())){problems++;console.log(c,theme,m.text());} }); pg.on('pageerror',e=>{problems++;console.log(c,theme,e.message)});
     const w = +(/width=(\d+)/.exec(R(P+`components/${c}/preview.html`,'utf8').split('\n')[0])?.[1] ?? (c==='Cover'?960:900));
     await pg.setViewportSize({width:w,height:120}); await pg.goto(base+`components/${c}/preview.html?t=${theme}`); await pg.evaluate(()=>document.fonts.ready);
-    const m = await pg.evaluate(()=>({h:Math.ceil((document.querySelector('.pv')??document.querySelector('.cover')).getBoundingClientRect().height),over:document.documentElement.scrollWidth>innerWidth,fonts:[...document.fonts].filter(f=>f.status==='loaded').length,bg:getComputedStyle(document.body).backgroundColor}));
+    const m = await pg.evaluate(()=>({h:Math.ceil((document.querySelector('.pv')??document.querySelector('.cover')).getBoundingClientRect().bottom+scrollY),over:document.documentElement.scrollWidth>innerWidth,fonts:[...document.fonts].filter(f=>f.status==='loaded').length,bg:getComputedStyle(document.body).backgroundColor}));
     if (m.over||!m.fonts) { problems++; console.log(c,theme,m); }
     if (theme==='light'&&c!=='Cover') heights[c]=Math.max(40,m.h);
     await pg.setViewportSize({width:w,height:m.h}); await pg.screenshot({path:here+`shots/${c}-${theme}.png`});
