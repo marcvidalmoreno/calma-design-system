@@ -376,3 +376,22 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Active in:** `scripts/build-css.mjs` (the touch token), `src/styles/components/{nav,tabs,tag,table,menu,disclosure,field,card,data,hub,layout}.css`, `CLAUDE-USAGE.md`
   sections 2 and 6, `scripts/{check-page,touch-sizes,lint}.mjs`.
 - **Undo:** revert the "Quick wins" commit, then run `npm run tokens`.
+
+## Dark chart colours – wider steps, and names on the chart (2027-01-01)
+
+- **Offered:** `~/Claude/pages/2027-01-01-calma-dark-chart-colours.html` (outside the repo), three options: 1 colours of today, 2 wider steps (the
+  recommendation), 3 wider steps and names on the chart.
+- **Pick (Marc, 2027-01-01):** "3 – Wider steps, and names on the chart" (no tweak and no reason given).
+- **Why:** in dark mode series 1 and 3 looked like one blue (1.22:1, ΔE 4.9), and so did oranges 2 and 4. In December only neighbours were compared
+  (1 with 2, 2 with 3), always a blue and an orange, so 1 and 3 were never tested. All six values also sat in a narrow band of lightness.
+- **Colours:** same two hues. 1 and 2 a little darker, 3 and 4 lighter, 5 and 6 much lighter. The closest of all 15 pairs goes from ΔE 4.9 to 15.1, and
+  from 4.9 to 14.4 with red-green colour blindness. Light mode, not changed, is at 14.3. Lowest contrast 3.10:1, on a card.
+- **Names:** up to 4 series in a line chart or in upright stacked bars also have their name on the chart. The legend stays, and does it alone when the
+  chart is narrow.
+- **Why it holds up:** lightness is what colour-blind readers and grey prints keep, so the steps carry the difference. A name beside its line saves the
+  trip to the legend and back (proximity, less to hold in memory). Trade-off: 5 and 6 are bright, so large areas of them glow on a dark page; in a
+  dialog 1 and 2 reach only 2.71:1 (orange 2 had 2.96:1 before); each chart needs a few more lines of code, and older charts do not get names by themselves.
+- **Left out:** smaller steps with calmer light colours (ΔE 11.0, and 10.8 colour-blind): under light mode.
+- **Came with it:** `npm run check:contrast` compares every pair of series in both themes and fails under ΔE 14. The old dark values fail it.
+- **Active in:** `tokens/chart.mjs`, `tokens/oklch.mjs`, `scripts/check-contrast.mjs`, `CLAUDE-USAGE.md` (Chart frame), `/components/data/`.
+- **Undo:** revert the "Dark chart colours" commit, then run `npm run tokens`.

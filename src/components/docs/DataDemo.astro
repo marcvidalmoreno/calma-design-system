@@ -4,6 +4,13 @@
 const quarters = ['Q1', 'Q2', 'Q3', 'Q4'];
 const a = [40, 55, 62, 78];
 const b = [30, 38, 52, 60];
+const weeks = [1, 2, 3, 4, 5, 6];
+const sources = [
+	{ name: 'Panel', values: [52, 50, 47, 45, 44, 46] },
+	{ name: 'In the app', values: [30, 34, 33, 36, 35, 32] },
+	{ name: 'Newsletter', values: [38, 41, 46, 50, 55, 58] },
+	{ name: 'Support', values: [12, 14, 19, 18, 22, 20] },
+];
 ---
 <div class="ds ds-stack ds-stack--loose not-content docs-data-demo">
 	<div class="ds-grid ds-grid--sm">
@@ -54,6 +61,22 @@ const b = [30, 38, 52, 60];
 		</details>
 	</figure>
 
+	<figure class="ds-figure" aria-labelledby="dd-line-cap">
+		<figcaption class="ds-figure-caption" id="dd-line-cap"><strong>Answers per day, by source</strong>The newsletter passes the panel in week 4. Up to 4 series also have their name on the chart.</figcaption>
+		<div class="ds-chart" id="dd-line"></div>
+		<ul class="ds-legend" aria-label="Legend">{sources.map((s, i) => <li class={`ds-series-${i + 1}`}>{s.name}</li>)}</ul>
+		<details>
+			<summary>View as table</summary>
+			<div class="ds-table-wrap">
+				<table class="ds-table">
+					<caption class="ds-visually-hidden">Answers per day, by source</caption>
+					<thead><tr><th scope="col">Week</th>{sources.map((s) => <th scope="col" class="ds-num">{s.name}</th>)}</tr></thead>
+					<tbody>{weeks.map((n, i) => <tr><th scope="row">{n}</th>{sources.map((s) => <td class="ds-num">{s.values[i]}</td>)}</tr>)}</tbody>
+				</table>
+			</div>
+		</details>
+	</figure>
+
 	<figure class="ds-figure" aria-labelledby="dd-scale-cap">
 		<figcaption class="ds-figure-caption" id="dd-scale-cap"><strong>Scale legend</strong>For steps instead of series. The stronger the colour, the more.</figcaption>
 		<div class="ds-scale"><span>Fewer</span><ol class="ds-scale-steps" aria-hidden="true">{[0, 15, 25, 35, 50].map((v, i) => <li class={`ds-seq-${i + 1}`}><span class="ds-scale-value">{v}</span></li>)}</ol><span>More</span></div>
@@ -62,7 +85,7 @@ const b = [30, 38, 52, 60];
 </div>
 
 <script is:inline src="/calma-charts.js"></script>
-<script is:inline define:vars={{ quarters, a, b }}>
+<script is:inline define:vars={{ quarters, a, b, weeks, sources }}>
 	calmaChart('#dd-chart', (w, t) => {
 		const x0 = 2 * t, base = 13 * t, k = 0.13 * t, group = (w - x0) / 4, bar = Math.min(2 * t, group / 3);
 		const text = (x, y, s) => `<text class="ds-chart-text" x="${x}" y="${y}" text-anchor="middle">${s}</text>`;
@@ -71,6 +94,21 @@ const b = [30, 38, 52, 60];
 			`<path class="ds-chart-grid" d="M${x0} ${base - 80 * k}H${w}"/>` +
 			quarters.map((q, i) => { const mid = x0 + (i + 0.5) * group; return mark(1, mid - bar - 1, a[i]) + mark(2, mid + 1, b[i]) + text(mid, base + 1.4 * t, q); }).join('') +
 			`<path class="ds-chart-axis" d="M${x0} ${base}H${w}"/></svg>`;
+	});
+	// Names stand at the end of each line when there is room; on a narrow chart the legend does it alone.
+	calmaChart('#dd-line', (w, t) => {
+		const side = w > 20 * t ? (0.6 * Math.max(...sources.map((s) => s.name.length)) + 1) * t : 0;
+		const x0 = 2 * t, x1 = w - (side || 0.5 * t), base = 15 * t, step = (x1 - x0) / (weeks.length - 1);
+		const y = (v) => base - v * 0.235 * t;
+		const text = (x, y, s, anchor) => `<text class="ds-chart-text" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;
+		return `<svg viewBox="0 0 ${w} ${base + 1.8 * t}" role="img" aria-label="Lines over 6 weeks. The newsletter grows from 38 to 58 and passes the panel, which falls from 52 to 46. Full values in the table below.">` +
+			[0, 20, 40, 60].map((v) => `<path class="ds-chart-${v ? 'grid' : 'axis'}" d="M${x0} ${y(v)}H${x1}"/>` + text(x0 - 0.5 * t, y(v) + 0.35 * t, v, 'end')).join('') +
+			weeks.map((n, i) => text(x0 + i * step, base + 1.5 * t, n, 'middle')).join('') +
+			sources.map((s, n) => {
+				const end = y(s.values.at(-1));
+				return `<polyline class="ds-series-${n + 1}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${s.values.map((v, i) => `${x0 + i * step},${y(v)}`).join(' ')}"/>` +
+					(side ? `<circle class="ds-series-${n + 1}" fill="currentColor" cx="${x1}" cy="${end}" r="4"/>` + text(x1 + 0.8 * t, end + 0.35 * t, s.name, 'start') : '');
+			}).join('') + '</svg>';
 	});
 </script>
 

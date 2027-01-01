@@ -44,8 +44,9 @@ real width.
 | `--ds-chart-seq-1` … `-5` | One-hue magnitude, least to most (heatmaps, maps). |
 | `--ds-chart-div-1` … `-7` | Diverging: 1 is the strongest negative (red), 4 the grey midpoint, 7 the strongest positive (blue). |
 
-Dark mode has its own steps from the same hues. They are validated, not inverted: adjacent series differ by at least
-10 ΔE for common colour-blindness types and 20 ΔE for normal vision, and every dark step reaches 3:1 on the dark surfaces.
+Dark mode has its own steps from the same hues. They are checked, not inverted: in both themes every pair of series, not only
+neighbours, differs by at least 14 ΔE, also with red-green colour blindness (`npm run check:contrast`). Every dark step reaches
+3:1 on the page, card and sunken surfaces. On a dialog or menu, dark series 1 and 2 are at 2.7:1, so name them on the chart there.
 In light mode, the light blue and light orange sit under 3:1 on white. That is why a chart **always** has visible value
 labels or a table, and the legend names every series: colour never carries identity alone.
 
@@ -100,6 +101,16 @@ Chart colours name data, never actions. None of them is cobalt, and a chart mark
 </script>
 ```
 
+Names on the chart, as in the line chart above. `side` is the room for the names, and 0 when the chart is too narrow for them:
+
+```js
+var longest = Math.max.apply(null, names.map(function (n) { return n.length; }));
+var side = w > 20 * t ? (0.6 * longest + 1) * t : 0; // draw the plot in w - side
+// per series, at the end of its line (x, y):
+if (side) out += '<circle class="ds-series-1" fill="currentColor" cx="' + x + '" cy="' + y + '" r="4"/>' +
+  '<text class="ds-chart-text" x="' + (x + 0.8 * t) + '" y="' + (y + 0.35 * t) + '">' + name + '</text>';
+```
+
 The function runs again at every new width, so it can also choose: fewer axis labels or shorter names on a phone. SVG text
 does not wrap: give a long name its own line above the bar. The string goes in as HTML, so escape names that users typed.
 Before printing, every chart is drawn at full size, also in hidden tabs. Without the script the box stays empty; the
@@ -111,6 +122,7 @@ Before printing, every chart is drawn at full size, also in hidden tabs. Without
 - **One axis.** Never two y-scales. Two measures of different scale are two charts.
 - **Say “the stronger the colour, the more”.** Never “darker is more”: in dark mode the strongest step is the lightest one.
 - **Steps get a scale legend, series get a legend.** An agreement scale has named answers, so it keeps `ds-legend` with `ds-div-N`.
+- **Name up to 4 series on the chart.** In a line chart, write the name at the end of the line; in upright stacked bars, beside each part of the last bar. The eye then stays on the data. Keep the legend: it takes over when the chart is narrow or 2 names would touch.
 - **Keep the order.** A series keeps its colour when others are filtered out.
 - **Text wears text tokens.** Values and legend names are in muted or full text ink, never the series colour.
 - **Delta needs a word or sign.** Up is not always good: colour follows good or bad only when you write "up" or "down" too.
