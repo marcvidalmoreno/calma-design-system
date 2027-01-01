@@ -6,8 +6,9 @@
 	/* Wrong: a token that does not exist, a ramp step, spacing off the 4px grid. */
 	.y { color: var(--ds-color-txt); background: var(--ds-neutral-700); margin-top: 10px; }
 	/* Right, must stay silent: roles, the page's own token, grid values, hairlines, and px that is not spacing. */
-	.z { --ds-own-gap: 8px; color: var(--ds-color-text); gap: var(--ds-own-gap); padding: 8px 1px 0 -16px; margin: calc(100% - 12px) auto; border-top: 3px solid; inline-size: 30px; top: 2px; }
-</style></head>
+	.z { --ds-own-gap: 8px; --ds-color-bg: var(--ds-neutral-950); color: var(--ds-color-text); gap: var(--ds-own-gap); padding: 8px 1px 0 -16px; margin: calc(100% - 10px) auto; padding-inline: max(16px, calc(50% - 450px)); border-top: 3px solid; inline-size: 30px; left: -9999px; width: var(--ds-from-script); }
+</style>
+<!-- <p style="margin: 10px">A comment is not live CSS.</p> --></head>
 <body>
 	<p class="ds-nope">Text</p>
 	<a href="#a">Click here</a> <a href="#b"><span>Learn more</span> →</a> <a href="#c">Learn more about touch sizes</a> <a href="#d"><img src="x.png" alt="March report"></a>
@@ -23,6 +24,8 @@
 	<dialog><button class="ds-btn ds-btn--primary" type="button">Close</button></dialog>
 	<div data-ds-sample><button class="ds-btn ds-btn--primary" type="button">Option A</button></div>
 	<div data-ds-sample><button class="ds-btn ds-btn--primary" type="button">Option B</button></div>
-	<script>const later = '<a href="#e">Read more</a>';</script>
+	<p style="font-family: 'x'; padding: 6px">Wrong: off the grid, after a quote inside the attribute.</p>
+	<pre><code>&lt;p style="margin: 14px; color: #00ff00"&gt; Code on show is not live CSS.</code></pre>
+	<script>const later = '<a href="#e">Read more</a><p style="gap: 18px">'; document.body.style.setProperty('--ds-from-script', '4%');</script>
 </body>
 </html>

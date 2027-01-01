@@ -76,13 +76,15 @@ if (!args.length || args.includes('--help')) {
 	process.exit(args.length ? 0 : 1);
 }
 
-const words = args.map((a) => a.toLowerCase());
+// A name may come as it stands in CSS: .ds-btn, var(--ds-color-text) or --ds-color-text:
+const words = args.map((a) => a.toLowerCase().replace(/^var\(\s*|\s*\)$|:$/g, '').replace(/^\.(?=ds-)/, '')).filter(Boolean);
 const holds = (name) => words.every((w) => name.includes(w));
 // A value query: 12px, 0.75rem, #2f60c0, 140ms. Px and rem are the same length at 16px per rem.
 const asValue = words.length === 1 && /^(#[0-9a-f]{3,8}|-?\d*\.?\d+(px|rem|ms|em)?)$/.test(words[0]) ? words[0] : null;
 const same = (v) => {
+	const hex = (s) => (/^#[0-9a-f]{3,4}$/.test(s) ? '#' + [...s.slice(1)].map((c) => c + c).join('') : s);
 	v = v.toLowerCase();
-	if (v === asValue) return true;
+	if (hex(v) === hex(asValue)) return true;
 	const n = (s) => (/^-?\d*\.?\d+px$/.test(s) ? parseFloat(s) : /^-?\d*\.?\d+rem$/.test(s) ? parseFloat(s) * 16 : null);
 	return n(v) !== null && n(v) === n(asValue);
 };
@@ -124,7 +126,8 @@ function distance(a, b) {
 	}
 	return row[b.length];
 }
-if (asValue) console.log(`No token has the value ${asValue}. Spacing steps: ${tokens.filter((t) => /^--ds-space-\d+$/.test(t.name)).map((t) => `${t.name.slice(5)} = ${parseFloat(t.lightValue) * 16}px`).join(', ')}.`);
+if (asValue && asValue.startsWith('#')) console.log(`No token has the value ${asValue}. Run: calma-find color (the roles, with their light and dark values).`);
+else if (asValue) console.log(`No token has the value ${asValue}. Spacing steps: ${tokens.filter((t) => /^--ds-space-\d+$/.test(t.name)).map((t) => `${t.name.slice(5)} = ${parseFloat(t.lightValue) * 16}px`).join(', ')}.`);
 else {
 	// Each part of the query ("text-subtle": text, subtle) is compared with each part of a name; a name scores by its
 	// best part, and names that share a whole part with the query come first.
@@ -144,7 +147,7 @@ else {
 		collapse: ['disclosure'], snackbar: ['toast'], notification: ['toast', 'callout'], checkbox: ['check'], radio: ['check'], textarea: ['input'], textfield: ['input'], row: ['cluster'], column: ['stack'], flex: ['cluster', 'stack'],
 		sidebar: ['sidenav'], navbar: ['header', 'nav'], title: ['title', 'heading'], kpi: ['stat'], metric: ['stat'], bold: ['weight'], 'line-height': ['leading'], lineheight: ['leading'], transition: ['duration', 'ease'], animation: ['duration', 'ease'],
 	};
-	const aliasOf = (w) => ALIAS[w] ?? Object.entries(ALIAS).find(([k]) => k.length > 4 && distance(w, k) <= 1)?.[1] ?? [];
+	const aliasOf = (w) => (Object.hasOwn(ALIAS, w) ? ALIAS[w] : null) ?? Object.entries(ALIAS).find(([k]) => k.length > 4 && distance(w, k) <= 1)?.[1] ?? [];
 	const renamed = [...new Set(asked.flatMap((w) => aliasOf(w).filter((a) => a !== w).map((a) => `${w}\t${a}`)))].map((s) => s.split('\t'))
 		.map(([w, a]) => ({ w, a, names: names.filter((n) => parts(n).includes(a)).sort((x, y) => role(x) - role(y) || x.length - y.length) })).filter((r) => r.names.length);
 	console.log(`Nothing in Calma is named "${args.join(' ')}".`);

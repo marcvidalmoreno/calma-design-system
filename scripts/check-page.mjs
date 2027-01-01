@@ -100,25 +100,32 @@ function checkHtml(html) {
 	if (!/<link[^>]+href=["'][^"']*design-system\.css["']/i.test(html)) problems.push('Calma is not linked (add <link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">).');
 	if (!/<body[^>]*class=["'][^"']*\bds\b/i.test(html)) problems.push('<body> needs class="ds".');
 	// Colours only matter in <style> blocks and style="" attributes (SVG fill="#…" icons are not checked).
-	const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).concat([...html.matchAll(/\sstyle=["']([^"']*)["']/gi)].map((m) => m[1])).map((s) => s.replace(/\/\*[\s\S]*?\*\//g, ''));
+	// Only live CSS counts: not HTML comments, not markup that a script holds as text, not code shown in <pre> or <code>.
+	const live = html.replace(/<!--[\s\S]*?-->/g, '').replace(/<(script|pre|code)\b[\s\S]*?<\/\1\s*>/gi, '');
+	const styles = [...live.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).concat([...live.matchAll(/\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)].map((m) => m[1] ?? m[2])).map((s) => s.replace(/\/\*[\s\S]*?\*\//g, ''));
 	const colours = new Set();
 	for (const s of styles) for (const m of s.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch)\(/g)) colours.add(m[0]);
 	if (colours.size) problems.push(`Raw colours found (${[...colours].join(', ')}). Use --ds-color-* roles.`);
 	// Tokens: a page may define its own (--ds-x: …) and then use it; every other --ds- name must be in the CSS.
 	const own = new Set(), wrongTokens = new Set(), steps = new Set(), offGrid = new Set();
-	for (const s of styles) for (const m of s.matchAll(/(--ds-[a-z0-9-]+)\s*:/g)) own.add(m[1]);
+	// A name a script sets (style.setProperty('--ds-pct', …)) is the page's own too.
+	for (const s of styles) for (const m of s.matchAll(/(--ds-[\w-]+)\s*:/g)) own.add(m[1]);
+	for (const m of html.matchAll(/["'`](--ds-[\w-]+)["'`]/g)) own.add(m[1]);
 	for (const s of styles) {
-		for (const m of s.matchAll(/var\(\s*(--ds-[a-z0-9-]+)/g)) {
-			if (isRampStep(m[1])) steps.add(m[1]);
-			else if (!tokens.has(m[1]) && !own.has(m[1])) wrongTokens.add(m[1]);
+		for (const m of s.matchAll(/var\(\s*(--ds-[\w-]+)/g)) if (!tokens.has(m[1]) && !own.has(m[1])) wrongTokens.add(m[1]);
+		// A ramp step counts only where a property uses it. A token set from a step (--ds-color-bg: var(--ds-neutral-950),
+		// as in Calma's own token layer or a page theme) is a definition, not a use.
+		for (const m of s.replace(/--[\w-]+\s*:[^;}]*/g, '').matchAll(/var\(\s*(--ds-[\w-]+)/g)) if (isRampStep(m[1])) steps.add(m[1]);
+		// Spacing only: margin, padding and gap. 0, 1px and 2px pass (hairlines, optical nudges). Positions (top, left, inset)
+		// and sums (calc, min, max, clamp) are not spacing steps and are not checked.
+		for (const m of s.matchAll(/(?:^|[;{\s])((?:margin|padding)(?:-[a-z-]+)?|(?:row-|column-)?gap)\s*:\s*([^;{}]+)/g)) {
+			if (/\b(?:calc|min|max|clamp)\(/.test(m[2])) continue;
+			for (const px of m[2].matchAll(/(?<![\w.#])(-?)(\d*\.?\d+)px/g)) if (+px[2] > 2 && +px[2] % 4) offGrid.add(`${m[1]}: ${px[0]}`);
 		}
-		// Spacing only (margin, padding, gap, inset). 0, 1px and 2px pass: hairlines and optical nudges.
-		for (const m of s.matchAll(/(?:^|[;{\s])((?:margin|padding|inset)(?:-[a-z-]+)?|(?:row-|column-)?gap|top|right|bottom|left)\s*:\s*([^;{}]+)/g))
-			for (const px of m[2].matchAll(/(?<![\w.#])(\d*\.?\d+)px/g)) if (+px[1] > 2 && +px[1] % 4) offGrid.add(`${m[1]}: ${px[0]}`);
 	}
 	const some = (set) => [...set].slice(0, 4).join(', ') + (set.size > 4 ? ` and ${set.size - 4} more` : '');
 	if (wrongTokens.size) problems.push(`Unknown --ds- tokens: ${withClosest(wrongTokens, tokens)}. Use the tokens in CLAUDE-USAGE.md, section 3.`);
-	if (steps.size) problems.push(`Ramp steps used: ${some(steps)}. Use the roles (--ds-color-text, --ds-color-surface, --ds-color-accent…): they follow dark mode, the steps do not.`);
+	if (steps.size) problems.push(`Ramp steps used: ${some(steps)}. Use the roles (--ds-color-text, --ds-color-surface, --ds-color-accent…): they follow dark mode, the steps do not. A sample that must stay light or dark on purpose is the one exception.`);
 	if (offGrid.size) problems.push(`Spacing off the 4px grid: ${some(offGrid)}. Use --ds-space-* (space-2 = 8px, space-3 = 12px, space-4 = 16px).`);
 	const unknown = new Set();
 	for (const m of html.matchAll(/\sclass=["']([^"']*)["']/gi)) for (const c of m[1].split(/\s+/)) if (c.startsWith('ds-') && !known.has(c)) unknown.add(c);
