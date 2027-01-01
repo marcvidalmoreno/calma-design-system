@@ -413,3 +413,16 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Active in:** `src/styles/components/steps.css` (classes `ds-steps`, `ds-steps-done`, `ds-steps-name`),
   `src/styles/components/hub.css`, `src/scripts/calma-hub.js`.
 - **Undo:** revert the commit that added this entry.
+
+## Stepper – a light green dot in the current step
+
+- **Date:** 2027-01-01
+- **Variants** (page on Marc's laptop: `~/Claude/pages/2027-01-01-calma-stepper-dot.html`): no dot, a white dot or a
+  light green dot, each still, with a flash or with a wink.
+- **Pick (Marc):** "Dot in the current step: Light green, soft flash". Reason not given.
+- **Trade-offs he saw:** green also means done in the same row, and motion draws the eye.
+- **How it behaves:** 8px dot before the name; a ring spreads three times after 0.3s and stops (4.8s, under the 5s of
+  WCAG 2.2.2); still with `prefers-reduced-motion`; not on the last step (it has a tick), not below 17rem, not in print
+  or forced colours; silent for screen readers. New token `--ds-color-success-inverse`, 10.1:1 light and 7.2:1 dark.
+- **Active in:** `src/styles/components/steps.css`, `keyframes.css`, `tokens/colour.mjs`.
+- **Undo:** revert the "Steps: green dot" commit, then run `npm run tokens`.

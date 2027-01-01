@@ -70,6 +70,7 @@ export const semantic = {
 		'accent-soft-text': ['accent', 800],
 		focus: ['accent', 600],
 		success: ['green', 700],
+		'success-inverse': ['green', 300], // on a block filled with the text colour, which is dark here
 		'success-soft': ['green', 100],
 		warning: ['amber', 700],
 		'warning-soft': ['amber', 100],
@@ -97,6 +98,7 @@ export const semantic = {
 		'accent-soft-text': ['accent', 200],
 		focus: ['accent', 300],
 		success: ['green', 300],
+		'success-inverse': ['green', 700], // the block is light here
 		'success-soft': ['green', 900],
 		warning: ['amber', 300],
 		'warning-soft': ['amber', 900],
@@ -138,6 +140,7 @@ export const pairs = [
 		['border', bg, 'ui'],
 		['focus', bg, 'ui'],
 	]),
+	['success-inverse', 'text', 'ui'], // the dot in the current step
 	['on-accent', 'accent', 'text'],
 	['on-accent', 'accent-hover', 'text'],
 	['on-danger', 'danger', 'text'], // destructive buttons

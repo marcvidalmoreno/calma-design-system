@@ -30,6 +30,11 @@
 .ds-steps > [aria-current="step"] > .ds-steps-name { padding: 0.125rem var(--ds-space-2); border-radius: var(--ds-radius-sm); background: var(--ds-color-text); color: var(--ds-color-bg); }
 .ds-steps > [aria-current="step"]:last-child > .ds-steps-name { background: var(--ds-color-success); }
 .ds-steps > [aria-current="step"]:last-child > .ds-steps-name::before { content: "✓ " / ""; }
+/* Every other current step has a green dot. It flashes three times and stops, under 5s in total (WCAG 2.2.2). */
+.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { content: "" / ""; display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-end: 0.375rem; border-radius: var(--ds-radius-full); background: var(--ds-color-success-inverse); color: var(--ds-color-success-inverse); vertical-align: 0.05em; }
+@media (prefers-reduced-motion: no-preference) {
+	.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { animation: ds-steps-flash 1.5s linear 0.3s 3; }
+}
 
 /* In a narrow box only the current step and the next one show their name. The other names stay for screen readers. */
 @container ds-steps (max-width: 28rem) {
@@ -41,8 +46,15 @@
 	.ds-steps > :is([aria-current="step"], [aria-current="step"] + li) > .ds-steps-name { overflow-wrap: anywhere; }
 }
 
+/* On the smallest phones the dot would push the name onto a second line. */
+@container ds-steps (max-width: 17rem) {
+	.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { display: none; }
+}
+
 /* The block is a background: paper drops it and forced colours repaint it, so there it is an outline. */
 @media print, (forced-colors: active) {
 	.ds-steps > [aria-current="step"] > .ds-steps-name,
 	.ds-steps > [aria-current="step"]:last-child > .ds-steps-name { background: none; color: var(--ds-color-text); outline: 2px solid currentColor; }
+	/* Without the block the outline says which step it is. */
+	.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { display: none; }
 }

@@ -18,6 +18,7 @@
   --ds-color-accent-soft-text: #00454d;
   --ds-color-focus: #007681;
   --ds-color-success: #1b5f30;
+  --ds-color-success-inverse: #a2ceaa;
   --ds-color-success-soft: #e2f2e4;
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
@@ -45,6 +46,7 @@
   --ds-color-accent-soft-text: #bde3e7;
   --ds-color-focus: #91cdd4;
   --ds-color-success: #a2ceaa;
+  --ds-color-success-inverse: #1b5f30;
   --ds-color-success-soft: #0b2e16;
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
@@ -72,6 +74,7 @@
   --ds-color-accent-soft-text: #143678;
   --ds-color-focus: #2f60c0;
   --ds-color-success: #1b5f30;
+  --ds-color-success-inverse: #a2ceaa;
   --ds-color-success-soft: #e2f2e4;
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
@@ -99,6 +102,7 @@
   --ds-color-accent-soft-text: #c4dcff;
   --ds-color-focus: #9ec1ff;
   --ds-color-success: #a2ceaa;
+  --ds-color-success-inverse: #1b5f30;
   --ds-color-success-soft: #0b2e16;
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
@@ -126,6 +130,7 @@
   --ds-color-accent-soft-text: #582549;
   --ds-color-focus: #92477b;
   --ds-color-success: #1b5f30;
+  --ds-color-success-inverse: #a2ceaa;
   --ds-color-success-soft: #e2f2e4;
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
@@ -153,6 +158,7 @@
   --ds-color-accent-soft-text: #f2cfe5;
   --ds-color-focus: #e3afd0;
   --ds-color-success: #a2ceaa;
+  --ds-color-success-inverse: #1b5f30;
   --ds-color-success-soft: #0b2e16;
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
@@ -180,6 +186,7 @@
   --ds-color-accent-soft-text: #143678;
   --ds-color-focus: #2f60c0;
   --ds-color-success: #1b5f30;
+  --ds-color-success-inverse: #a2ceaa;
   --ds-color-success-soft: #e2f2e4;
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
@@ -207,6 +214,7 @@
   --ds-color-accent-soft-text: #c4dcff;
   --ds-color-focus: #9ec1ff;
   --ds-color-success: #a2ceaa;
+  --ds-color-success-inverse: #1b5f30;
   --ds-color-success-soft: #0b2e16;
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;
@@ -234,6 +242,7 @@
   --ds-color-accent-soft-text: #143678;
   --ds-color-focus: #2f60c0;
   --ds-color-success: #1b5f30;
+  --ds-color-success-inverse: #a2ceaa;
   --ds-color-success-soft: #e2f2e4;
   --ds-color-warning: #724400;
   --ds-color-warning-soft: #f8eadc;
@@ -261,6 +270,7 @@
   --ds-color-accent-soft-text: #c4dcff;
   --ds-color-focus: #9ec1ff;
   --ds-color-success: #a2ceaa;
+  --ds-color-success-inverse: #1b5f30;
   --ds-color-success-soft: #0b2e16;
   --ds-color-warning: #deba91;
   --ds-color-warning-soft: #392000;

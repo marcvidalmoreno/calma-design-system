@@ -681,7 +681,7 @@ Icons (16×16, stroked): waiting `<circle cx="8" cy="8" r="6.5"/><path d="M8 4.8
 Steps show where something stands on a short path, such as idea, decisions, build and done.
 
 - `<ol class="ds-steps">` with one `<li>` per step, its name in `<span class="ds-steps-name">`. `ds-steps-done` on the steps before the current one.
-- One bordered row. Done steps carry a green tick and line, the current one is a dark block (green on the last step). Read-only, so no cobalt. The marks come from the CSS.
+- One bordered row. Done steps carry a green tick and line, the current one is a dark block with a green dot that flashes three times (a green block with a tick on the last step). Read-only, so no cobalt. The marks come from the CSS.
 - In a narrow box only the current and the next step show their name.
 
 ## Use
