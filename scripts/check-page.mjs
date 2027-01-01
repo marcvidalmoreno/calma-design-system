@@ -1,7 +1,8 @@
 // Checks HTML pages against Calma. Used by the Claude hook (pages under ~/Claude/pages/) and by `npm run lint`.
 // Usage: node check-page.mjs <file.html> [more.html]
 // Reports: Calma not linked, body without class "ds", hex / rgb() / hsl() colours in <style> or style="",
-// `ds-` classes that are not in design-system.css, links that do not name their destination ("click here"), two primary
+// `ds-` classes and `--ds-` tokens that are not in design-system.css (with the closest real name), ramp steps such as
+// --ds-neutral-700, spacing in px that is off the 4px grid, links that do not name their destination ("click here"), two primary
 // buttons in one view, disabled submit buttons and fields without a label. Exit code 1 if anything is found.
 // It reads the HTML as written: parts that a script draws later are not checked.
 // Looks for design-system.css next to this script (stable copy) or in ../public (repo).
@@ -12,7 +13,35 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const cssPath = [join(here, 'design-system.css'), join(here, '../public/design-system.css')].find(existsSync);
 if (!cssPath) { console.error('check-page: design-system.css not found next to the script'); process.exit(2); }
-const known = new Set([...readFileSync(cssPath, 'utf8').matchAll(/\.(ds-[a-z0-9_-]+)/g)].map((m) => m[1]));
+const css = readFileSync(cssPath, 'utf8');
+const known = new Set([...css.matchAll(/\.(ds-[a-z0-9_-]+)/g)].map((m) => m[1]));
+const tokens = new Set([...css.matchAll(/(--ds-[a-z0-9-]+)\s*:/g)].map((m) => m[1]));
+// A ramp is a family with steps 50 to 950 (--ds-neutral-50 … --ds-neutral-950). Pages use the roles, not the steps.
+const ramps = [...tokens].filter((t) => t.endsWith('-50') && tokens.has(t.slice(0, -2) + '950')).map((t) => t.slice(0, -2));
+const isRampStep = (t) => ramps.some((r) => t.startsWith(r) && /^\d+$/.test(t.slice(r.length)));
+
+// The closest real name to a wrong one: a near spelling first, else up to 3 names of the same family.
+function distance(a, b) {
+	let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+	for (let i = 1; i <= a.length; i++) {
+		const next = [i];
+		for (let j = 1; j <= b.length; j++) next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+		row = next;
+	}
+	return row[b.length];
+}
+function closest(name, names) {
+	let best = '', bestD = Math.min(3, Math.floor(name.length / 5)) + 1;
+	for (const n of names) { const d = distance(name, n); if (d < bestD) { best = n; bestD = d; } }
+	if (best) return best;
+	for (let stem = name; stem.lastIndexOf('-') > 4;) {
+		stem = stem.slice(0, stem.lastIndexOf('-'));
+		const family = [...names].filter((n) => n === stem || n.startsWith(stem + '-'));
+		if (family.length) return family.length > 3 ? '' : family.join(', ');
+	}
+	return '';
+}
+const withClosest = (wrong, names) => [...wrong].map((w) => { const c = closest(w, names); return c ? `${w} (closest: ${c})` : w; }).join(', ');
 
 const VOID = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr']);
 const GENERIC = new Set(['click here', 'here', 'click', 'learn more', 'read more', 'see more', 'find out more', 'more', 'more info', 'more information', 'this', 'this link', 'this page', 'link']);
@@ -71,13 +100,29 @@ function checkHtml(html) {
 	if (!/<link[^>]+href=["'][^"']*design-system\.css["']/i.test(html)) problems.push('Calma is not linked (add <link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">).');
 	if (!/<body[^>]*class=["'][^"']*\bds\b/i.test(html)) problems.push('<body> needs class="ds".');
 	// Colours only matter in <style> blocks and style="" attributes (SVG fill="#…" icons are not checked).
-	const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).concat([...html.matchAll(/\sstyle=["']([^"']*)["']/gi)].map((m) => m[1]));
+	const styles = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).concat([...html.matchAll(/\sstyle=["']([^"']*)["']/gi)].map((m) => m[1])).map((s) => s.replace(/\/\*[\s\S]*?\*\//g, ''));
 	const colours = new Set();
-	for (const s of styles) for (const m of s.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch)\(/g)) colours.add(m[0]);
+	for (const s of styles) for (const m of s.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?|oklch|lab|lch)\(/g)) colours.add(m[0]);
 	if (colours.size) problems.push(`Raw colours found (${[...colours].join(', ')}). Use --ds-color-* roles.`);
+	// Tokens: a page may define its own (--ds-x: …) and then use it; every other --ds- name must be in the CSS.
+	const own = new Set(), wrongTokens = new Set(), steps = new Set(), offGrid = new Set();
+	for (const s of styles) for (const m of s.matchAll(/(--ds-[a-z0-9-]+)\s*:/g)) own.add(m[1]);
+	for (const s of styles) {
+		for (const m of s.matchAll(/var\(\s*(--ds-[a-z0-9-]+)/g)) {
+			if (isRampStep(m[1])) steps.add(m[1]);
+			else if (!tokens.has(m[1]) && !own.has(m[1])) wrongTokens.add(m[1]);
+		}
+		// Spacing only (margin, padding, gap, inset). 0, 1px and 2px pass: hairlines and optical nudges.
+		for (const m of s.matchAll(/(?:^|[;{\s])((?:margin|padding|inset)(?:-[a-z-]+)?|(?:row-|column-)?gap|top|right|bottom|left)\s*:\s*([^;{}]+)/g))
+			for (const px of m[2].matchAll(/(?<![\w.#])(\d*\.?\d+)px/g)) if (+px[1] > 2 && +px[1] % 4) offGrid.add(`${m[1]}: ${px[0]}`);
+	}
+	const some = (set) => [...set].slice(0, 4).join(', ') + (set.size > 4 ? ` and ${set.size - 4} more` : '');
+	if (wrongTokens.size) problems.push(`Unknown --ds- tokens: ${withClosest(wrongTokens, tokens)}. Use the tokens in CLAUDE-USAGE.md, section 3.`);
+	if (steps.size) problems.push(`Ramp steps used: ${some(steps)}. Use the roles (--ds-color-text, --ds-color-surface, --ds-color-accent…): they follow dark mode, the steps do not.`);
+	if (offGrid.size) problems.push(`Spacing off the 4px grid: ${some(offGrid)}. Use --ds-space-* (space-2 = 8px, space-3 = 12px, space-4 = 16px).`);
 	const unknown = new Set();
 	for (const m of html.matchAll(/\sclass=["']([^"']*)["']/gi)) for (const c of m[1].split(/\s+/)) if (c.startsWith('ds-') && !known.has(c)) unknown.add(c);
-	if (unknown.size) problems.push(`Unknown ds- classes: ${[...unknown].join(', ')}. Use the classes in CLAUDE-USAGE.md; put project classes in your own namespace.`);
+	if (unknown.size) problems.push(`Unknown ds- classes: ${withClosest(unknown, known)}. Use the classes in CLAUDE-USAGE.md; put project classes in your own namespace.`);
 	return problems.concat(checkUse(html));
 }
 

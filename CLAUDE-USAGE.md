@@ -152,5 +152,5 @@ add 1 to `round` each time answers or notes have been worked in. For a plan with
 3. Press Tab through the page. Every control must show the cobalt focus ring.
 4. Run axe (WCAG 2.2 AA). Fix every serious and critical result.
 5. Blur the page (squint, or set `filter: blur(6px)` on `<body>`). The main thing and the main button must still stand out, and the groups must still be separate.
-6. Run `node check-page.mjs <page>`. It reports a missing Calma link, raw colours, unknown `ds-` classes, links such as "click here", two primary buttons in one view, a disabled submit button and fields without a label.
+6. Run `node check-page.mjs <page>`. It reports a missing Calma link, raw colours, unknown `ds-` classes and `--ds-` tokens (with the closest real name), ramp steps, spacing off the 4px grid, links such as "click here", two primary buttons in one view, a disabled submit button and fields without a label.
    If a page shows options to compare, put `data-ds-sample` on the box around each option: the checker counts primary buttons per box.
