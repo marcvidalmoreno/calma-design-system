@@ -196,7 +196,7 @@
 	var steps = list(P.steps).length ? P.steps : ['Idea', 'Checked', 'Decisions', 'Build', 'Done'], at = steps.indexOf(P.step);
 	main.className = 'ds-shell ds-shell--wide ds-hub';
 	main.innerHTML = '<div class="ds-hub-strip"><ol class="ds-steps" aria-label="Where the plan stands">' + steps.map(function (s, i) {
-		return '<li' + (i === at ? ' aria-current="step"' : i < at ? ' class="ds-steps-done"' : '') + '>' + esc(s) + (i < at ? '<span class="ds-visually-hidden"> (done)</span>' : '') + '</li>';
+		return '<li' + (i === at ? ' aria-current="step"' : i < at ? ' class="ds-steps-done"' : '') + '><span class="ds-steps-name">' + esc(s) + '</span>' + (i < at ? '<span class="ds-visually-hidden"> (done)</span>' : '') + '</li>';
 	}).join('') + '</ol><p id="hub-turn"></p></div>'
 		+ (TABS.length ? '<div class="ds-tablist" role="tablist" aria-label="Parts of the plan">' + TABS.map(function (t) { return '<button class="ds-tab" role="tab" type="button" id="tab-' + t.key + '" aria-controls="panel-' + t.key + '">' + esc(t.label) + '</button>'; }).join('') + '</div>'
 			: '<p>This plan has no content yet.</p>')

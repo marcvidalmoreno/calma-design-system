@@ -1,11 +1,60 @@
-/* Steps: where something stands on a short path (idea, decisions, build, done). Read-only, so no cobalt:
-   the current step is darker and heavier, the steps before it carry a tick. Same look as the plan and offer pages. */
+/* Steps: where something stands on a short path (idea, decisions, build, done). One bordered row: done steps carry a
+   green tick and a green line, the current one is a dark block (green on the last step), the next one is in text colour,
+   later ones are muted. Read-only, so no cobalt. The name of a step sits in .ds-steps-name; a list written without it
+   keeps the ticks and the line, and marks the current step with a dot and weight. */
 .ds-steps {
-	display: flex; flex-wrap: wrap; gap: var(--ds-space-1) var(--ds-space-4); margin: 0; padding: 0; list-style: none;
-	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted);
+	container: ds-steps / inline-size;
+	/* A size container has no width of its own: in a box that shrinks to fit its content, it takes this one. */
+	contain-intrinsic-inline-size: min(34rem, 100vw - var(--ds-space-16));
+	box-sizing: border-box; display: flex; align-items: center; inline-size: 100%; max-inline-size: 34rem; margin: 0;
+	padding: var(--ds-space-2) var(--ds-space-3); border: 1px solid var(--ds-color-border-subtle); border-radius: var(--ds-radius-md);
+	list-style: none; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted);
 }
-.ds-steps > li { margin: 0; }
-.ds-steps > [aria-current="step"] { color: var(--ds-color-text); font-weight: var(--ds-weight-semibold); }
+.ds-steps > li { position: relative; display: flex; align-items: center; gap: var(--ds-space-1); margin: 0; }
+.ds-steps > li:not(:last-child) { flex: 1 1 auto; }
+/* A long name wraps at its spaces, and a very long word is hyphenated. */
+.ds-steps-name { overflow-wrap: break-word; hyphens: auto; }
+/* Without that span the names cannot hide, so the list wraps onto more lines instead of pushing the page sideways. */
+.ds-steps:not(:has(.ds-steps-name)) { flex-wrap: wrap; row-gap: var(--ds-space-1); }
+.ds-steps > li:not(:last-child)::after { content: "" / ""; flex: 1 1 var(--ds-space-3); min-inline-size: var(--ds-space-2); margin-inline: var(--ds-space-1) var(--ds-space-2); border-block-start: 2px solid var(--ds-color-border-subtle); }
+.ds-steps > .ds-steps-done:not(:last-child)::after { border-block-start-color: var(--ds-color-success); }
+
 /* The marks are silent (the "/" part): the words "(done)" and aria-current say it to a screen reader. */
-.ds-steps > .ds-steps-done::before { content: "✓ " / ""; }
-.ds-steps > [aria-current="step"]::before { content: "● " / ""; }
+.ds-steps > .ds-steps-done::before { content: "✓" / ""; flex: none; color: var(--ds-color-success); font-weight: var(--ds-weight-bold); }
+.ds-steps > li:not(.ds-steps-done, [aria-current="step"])::before { content: "" / ""; flex: none; box-sizing: border-box; inline-size: 0.625rem; block-size: 0.625rem; border: 2px solid var(--ds-color-border); border-radius: var(--ds-radius-full); }
+.ds-steps > [aria-current="step"] + li { color: var(--ds-color-text); }
+.ds-steps > [aria-current="step"] + li::before { border-color: var(--ds-color-text); }
+
+.ds-steps > [aria-current="step"] { color: var(--ds-color-text); font-weight: var(--ds-weight-bold); }
+.ds-steps > [aria-current="step"]:not(:has(> .ds-steps-name))::before { content: "●" / ""; }
+.ds-steps > [aria-current="step"] > .ds-steps-name { padding: 0.125rem var(--ds-space-2); border-radius: var(--ds-radius-sm); background: var(--ds-color-text); color: var(--ds-color-bg); }
+.ds-steps > [aria-current="step"]:last-child > .ds-steps-name { background: var(--ds-color-success); }
+.ds-steps > [aria-current="step"]:last-child > .ds-steps-name::before { content: "✓ " / ""; }
+/* Every other current step has a green dot. It flashes three times and stops, under 5s in total (WCAG 2.2.2). */
+.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { content: "" / ""; display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-end: 0.375rem; border-radius: var(--ds-radius-full); background: var(--ds-color-success-inverse); color: var(--ds-color-success-inverse); vertical-align: 0.05em; }
+@media (prefers-reduced-motion: no-preference) {
+	.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { animation: ds-steps-flash 1.5s linear 0.3s 3; }
+}
+
+/* In a narrow box only the current step and the next one show their name. The other names stay for screen readers. */
+@container ds-steps (max-width: 28rem) {
+	.ds-steps:has(> [aria-current="step"]) > li:not([aria-current="step"], [aria-current="step"] + li) > .ds-steps-name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	/* Tighter lines, and only the two named steps give way: a word breaks there only when nothing else fits. */
+	.ds-steps > li:not(:last-child)::after { margin-inline: 0 var(--ds-space-1); }
+	.ds-steps:has(> [aria-current="step"]) > li:not([aria-current="step"], [aria-current="step"] + li) { flex-shrink: 0; }
+	.ds-steps > :is([aria-current="step"], [aria-current="step"] + li) { min-inline-size: 0; }
+	.ds-steps > :is([aria-current="step"], [aria-current="step"] + li) > .ds-steps-name { overflow-wrap: anywhere; }
+}
+
+/* On the smallest phones the dot would push the name onto a second line. */
+@container ds-steps (max-width: 17rem) {
+	.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { display: none; }
+}
+
+/* The block is a background: paper drops it and forced colours repaint it, so there it is an outline. */
+@media print, (forced-colors: active) {
+	.ds-steps > [aria-current="step"] > .ds-steps-name,
+	.ds-steps > [aria-current="step"]:last-child > .ds-steps-name { background: none; color: var(--ds-color-text); outline: 2px solid currentColor; }
+	/* Without the block the outline says which step it is. */
+	.ds-steps > [aria-current="step"]:not(:last-child) > .ds-steps-name::before { display: none; }
+}

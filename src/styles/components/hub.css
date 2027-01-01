@@ -4,8 +4,10 @@
 .ds-header.ds-hub-header { min-block-size: 2.5rem; padding-block: var(--ds-space-2); row-gap: var(--ds-space-1); }
 .ds-hub-header .ds-header-brand { flex-wrap: wrap; column-gap: var(--ds-space-2); row-gap: 0; margin: 0; line-height: var(--ds-leading-lg); white-space: normal; overflow-wrap: anywhere; min-inline-size: 0; }
 .ds-hub-header .ds-header-actions { flex-wrap: wrap; column-gap: var(--ds-space-4); }
-.ds-hub-strip { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ds-space-1) var(--ds-space-6); margin-block-end: var(--ds-space-3); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
+.ds-hub-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ds-space-2) var(--ds-space-6); margin-block-end: var(--ds-space-5); font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); }
 .ds-hub-strip p { margin: 0; }
+/* The steps are a size container, which has no width of its own in a flex row. */
+.ds-hub-strip > .ds-steps { flex: 0 1 34rem; }
 .ds-hub .ds-tabpanel { padding-block-start: var(--ds-space-6); }
 .ds-hub-body { display: grid; gap: var(--ds-space-10); min-inline-size: 0; max-inline-size: 60rem; }
 .ds-hub-section { display: grid; gap: var(--ds-space-3); min-inline-size: 0; }

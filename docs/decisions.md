@@ -376,3 +376,53 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Active in:** `scripts/build-css.mjs` (the touch token), `src/styles/components/{nav,tabs,tag,table,menu,disclosure,field,card,data,hub,layout}.css`, `CLAUDE-USAGE.md`
   sections 2 and 6, `scripts/{check-page,touch-sizes,lint}.mjs`.
 - **Undo:** revert the "Quick wins" commit, then run `npm run tokens`.
+
+## Dark chart colours – wider steps, and names on the chart (2027-01-01)
+
+- **Offered:** `~/Claude/pages/2027-01-01-calma-dark-chart-colours.html` (outside the repo), three options: 1 colours of today, 2 wider steps (the
+  recommendation), 3 wider steps and names on the chart.
+- **Pick (Marc, 2027-01-01):** "3 – Wider steps, and names on the chart" (no tweak and no reason given).
+- **Why:** in dark mode series 1 and 3 looked like one blue (1.22:1, ΔE 4.9), and so did oranges 2 and 4. In December only neighbours were compared
+  (1 with 2, 2 with 3), always a blue and an orange, so 1 and 3 were never tested. All six values also sat in a narrow band of lightness.
+- **Colours:** same two hues. 1 and 2 a little darker, 3 and 4 lighter, 5 and 6 much lighter. The closest of all 15 pairs goes from ΔE 4.9 to 15.1, and
+  from 4.9 to 14.4 with red-green colour blindness. Light mode, not changed, is at 14.3. Lowest contrast 3.10:1, on a card.
+- **Names:** up to 4 series in a line chart or in upright stacked bars also have their name on the chart. The legend stays, and does it alone when the
+  chart is narrow.
+- **Why it holds up:** lightness is what colour-blind readers and grey prints keep, so the steps carry the difference. A name beside its line saves the
+  trip to the legend and back (proximity, less to hold in memory). Trade-off: 5 and 6 are bright, so large areas of them glow on a dark page; in a
+  dialog 1 and 2 reach only 2.71:1 (orange 2 had 2.96:1 before); each chart needs a few more lines of code, and older charts do not get names by themselves.
+- **Left out:** smaller steps with calmer light colours (ΔE 11.0, and 10.8 colour-blind): under light mode.
+- **Came with it:** `npm run check:contrast` compares every pair of series in both themes and fails under ΔE 14. The old dark values fail it.
+- **Active in:** `tokens/chart.mjs`, `tokens/oklch.mjs`, `scripts/check-contrast.mjs`, `CLAUDE-USAGE.md` (Chart frame), `/components/data/`.
+- **Undo:** revert the "Dark chart colours" commit, then run `npm run tokens`.
+
+## Stepper – green path, dark now, border around the steps
+
+- **Date:** 2027-01-01
+- **Variants** (pages on Marc's laptop: `~/Claude/pages/2027-01-01-calma-stepper-options.html` with sources, then
+  `…-calma-stepper-in-screens.html`), three rounds of samples. Last round: five colour sets (1 green path, dark now;
+  2 all green; 3 green path, cobalt now; 4 all cobalt; 5 green path, amber when it is your turn) and three borders
+  (none, around the steps, around the steps and the note).
+- **Pick (Marc):** "1 – Green path, dark now, border around the steps". The old row of names with small marks made it
+  hard to see where you are, where you come from and what is next.
+- **Why it holds up:** the dark block is the strongest contrast in the row, so "now" pops out first. A solid green line
+  behind it and a plain line ahead show past and future by continuity (Gestalt), with ticks so colour is not the only
+  sign. No cobalt: blue means "you can click this", and the steps are read-only. The border makes the steps one object
+  and keeps the note beside it apart (common region). Known trade-offs: in a form it can look like an input, in a card
+  it is a box in a box.
+- **Active in:** `src/styles/components/steps.css` (classes `ds-steps`, `ds-steps-done`, `ds-steps-name`),
+  `src/styles/components/hub.css`, `src/scripts/calma-hub.js`.
+- **Undo:** revert the commit that added this entry.
+
+## Stepper – a light green dot in the current step
+
+- **Date:** 2027-01-01
+- **Variants** (page on Marc's laptop: `~/Claude/pages/2027-01-01-calma-stepper-dot.html`): no dot, a white dot or a
+  light green dot, each still, with a flash or with a wink.
+- **Pick (Marc):** "Dot in the current step: Light green, soft flash". Reason not given.
+- **Trade-offs he saw:** green also means done in the same row, and motion draws the eye.
+- **How it behaves:** 8px dot before the name; a ring spreads three times after 0.3s and stops (4.8s, under the 5s of
+  WCAG 2.2.2); still with `prefers-reduced-motion`; not on the last step (it has a tick), not below 17rem, not in print
+  or forced colours; silent for screen readers. New token `--ds-color-success-inverse`, 10.1:1 light and 7.2:1 dark.
+- **Active in:** `src/styles/components/steps.css`, `keyframes.css`, `tokens/colour.mjs`.
+- **Undo:** revert the "Steps: green dot" commit, then run `npm run tokens`.

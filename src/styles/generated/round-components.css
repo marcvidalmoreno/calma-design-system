@@ -18,6 +18,7 @@
   --ds-color-accent-soft-text: var(--ds-accent-800);
   --ds-color-focus: var(--ds-accent-600);
   --ds-color-success: var(--ds-green-700);
+  --ds-color-success-inverse: var(--ds-green-300);
   --ds-color-success-soft: var(--ds-green-100);
   --ds-color-warning: var(--ds-amber-700);
   --ds-color-warning-soft: var(--ds-amber-100);
@@ -64,6 +65,7 @@
   --ds-color-accent-soft-text: var(--ds-accent-200);
   --ds-color-focus: var(--ds-accent-300);
   --ds-color-success: var(--ds-green-300);
+  --ds-color-success-inverse: var(--ds-green-700);
   --ds-color-success-soft: var(--ds-green-900);
   --ds-color-warning: var(--ds-amber-300);
   --ds-color-warning-soft: var(--ds-amber-900);
@@ -71,12 +73,12 @@
   --ds-color-danger-hover: var(--ds-red-200);
   --ds-color-on-danger: var(--ds-neutral-950);
   --ds-color-danger-soft: var(--ds-red-900);
-  --ds-chart-1: #217fd0;
-  --ds-chart-2: #c15920;
-  --ds-chart-3: #358ee1;
-  --ds-chart-4: #d26832;
-  --ds-chart-5: #48a0f4;
-  --ds-chart-6: #e57945;
+  --ds-chart-1: #0f74c5;
+  --ds-chart-2: #bc5027;
+  --ds-chart-3: #4ca4f8;
+  --ds-chart-4: #e88538;
+  --ds-chart-5: #95d9ff;
+  --ds-chart-6: #ffbf91;
   --ds-chart-other: var(--ds-color-border);
   --ds-chart-seq-1: #1757ac;
   --ds-chart-seq-2: #2370cd;

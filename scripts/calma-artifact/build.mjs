@@ -6,7 +6,9 @@ import { execSync } from 'node:child_process';
 const here = fileURLToPath(new URL('./', import.meta.url)).replaceAll('\\', '/');
 const repo = fileURLToPath(new URL('../../', import.meta.url)).replaceAll('\\', '/');
 const git = c => execSync('git ' + c, { cwd: repo }).toString().trim();
-const ref = `${git('rev-parse --abbrev-ref HEAD')}@${git('rev-parse --short HEAD')}`;
+// A worktree branch that holds nothing new counts as master.
+const branch = git('branch -r --contains HEAD').includes('origin/master') ? 'master' : git('rev-parse --abbrev-ref HEAD');
+const ref = `${branch}@${git('rev-parse --short HEAD')}`;
 const postcss = createRequire(repo + 'package.json')('postcss');
 const out = here + 'out/project/';
 rmSync(here + 'out', { recursive: true, force: true });
@@ -18,13 +20,20 @@ put('components/bundle.css', bundle);
 put('templates/calma-charts.js', R(repo + 'public/calma-charts.js', 'utf8').replaceAll('\r\n', '\n'));
 const overlays = R(repo + 'public/calma-overlays.js', 'utf8').replaceAll('\r\n', '\n');
 put('templates/calma-overlays.js', overlays);
+const hub = R(repo + 'public/calma-hub.js', 'utf8').replaceAll('\r\n', '\n');
+put('templates/calma-hub.js', hub);
+const hubPage = R(repo + 'templates/plan-hub.html', 'utf8').replaceAll('\r\n', '\n');
+put('templates/plan-hub.html', hubPage.replace('../public/design-system.css', '../components/bundle.css').replace('../public/calma-hub.js', 'calma-hub.js'));
+// The preview of the plan hub shows the template's made-up plan.
+const hubData = /<script>\s*(\/\/ Everything the page shows[\s\S]*?)<\/script>/.exec(hubPage)[1];
 // 2. tokens, parsed from the CSS
 const root = postcss.parse(css);
 const light = {}, dark = {}, measures = {}, fonts = [];
 root.walkAtRules('font-face', r => { const d = {}; r.walkDecls(x => d[x.prop] = x.value); fonts.push(d); });
 root.walkRules(r => {
-  const reduced = r.parent.params?.includes('reduced-motion');
-  if (r.selector === ':root' && !reduced) r.walkDecls(/^--ds-/, d => light[d.prop.slice(2)] = d.value);
+  // Reduced-motion and touch overrides are not the token's value: the usage note says what they change.
+  const override = /reduced-motion|pointer: coarse/.test(r.parent.params ?? '');
+  if (r.selector === ':root' && !override) r.walkDecls(/^--ds-/, d => light[d.prop.slice(2)] = d.value);
   if (r.selector === ":root[data-theme='dark']") r.walkDecls(/^--ds-/, d => dark[d.prop.slice(2)] = d.value);
   if (r.selector === '.ds') r.walkDecls(/^--ds-measure/, d => measures[d.prop.slice(2)] = d.value);
 });
@@ -124,6 +133,7 @@ for (const [[n, group, sub, width], body0] of blocks('previews.txt')) {
   const extra = (body.includes('data-mixed') ? "document.querySelectorAll('[data-mixed]').forEach(function (i) { i.indeterminate = true; });\n" : '')
     + (body.includes('aria-pressed') ? "document.addEventListener('click', function (e) { var c = e.target.closest('.ds-tag[aria-pressed]'); if (c) c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); });\n" : '')
     + (body.includes('href="#"') ? "document.addEventListener('click', function (e) { if (e.target.closest('a[href=\"#\"]')) e.preventDefault(); });\n" : '');
+  const draws = body.includes('data-pv-hub') ? hubData + '</script>\n<script>\n' + hub : '';
   if (n === 'SkipLink') rules = [[skip[0], skip[1] + '; inline-size: auto; block-size: auto; overflow: visible; clip-path: none']];
   put(`components/${n}/preview.html`, `<!-- @dsCard group="${group}" height=${heights[n] ?? 200}${width ? ` width=${width}` : ''} subtitle="${sub.replaceAll('"', "'")}" -->
 <!doctype html>
@@ -134,7 +144,7 @@ for (const [[n, group, sub, width], body0] of blocks('previews.txt')) {
 <style>
 /* Frame of this preview only; the component styles come from bundle.css. */
 body.ds { min-block-size: 0; }
-.pv { ${n === 'PageShell' ? '' : 'display: grid; gap: var(--ds-space-5); padding: var(--ds-space-5); '}}
+.pv { ${n === 'PageShell' || n === 'PlanHub' ? '' : 'display: grid; gap: var(--ds-space-5); padding: var(--ds-space-5); '}}
 .pv > * { min-inline-size: 0; }
 .pv-0 { margin: 0; }
 .pv-row { display: flex; flex-wrap: wrap; gap: var(--ds-space-4); align-items: flex-start; }
@@ -151,7 +161,7 @@ ${body.includes('pv-still') ? '/* A still copy of a floating part, shown in the 
 <div class="pv">
 ${body}
 </div>
-${js || extra ? `<script>\n${js.replace(/^\t\t/gm, '').trim()}\n${extra}</script>\n` : ''}${floating ? `<script>\n${floating}</script>\n` : ''}</body>
+${js || extra ? `<script>\n${js.replace(/^\t\t/gm, '').trim()}\n${extra}</script>\n` : ''}${floating ? `<script>\n${floating}</script>\n` : ''}${draws ? `<script>\n${draws}</script>\n` : ''}</body>
 </html>
 `);
 }

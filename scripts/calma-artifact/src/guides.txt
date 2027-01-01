@@ -5,13 +5,13 @@ A button does something on this page; its weight says how important the action i
 - `ds-btn ds-btn--secondary`: outlined, with a softer, thinner bottom edge. For the other actions.
 - `ds-btn ds-btn--ghost`: text only, for low-stakes moves such as Skip or Cancel.
 - `ds-btn ds-btn--danger`: a red outline. Recognised before the click, never the most inviting thing on screen.
-- Add `ds-btn--lg` (44px) on touch-first screens, `ds-btn--icon` for an icon alone.
+- `ds-btn--icon` for an icon alone. Buttons are 44px on touch by themselves; add `ds-btn--lg` only for a button that must be 44px with a mouse too.
 
 ## Use
 
 - Label with a verb and its object: "Save changes", "Delete survey".
-- Put the primary last in a row of actions. Keep danger apart from it.
-- Use `disabled` only when the reason is visible nearby.
+- Main button first in forms and pages, then secondary, then ghost: it lines up with the fields. In dialogs it comes last, after the safe button. Keep danger apart from it.
+- Never disable a submit button: let people press it and show what is missing. For another button, use `disabled` only when the reason is visible nearby.
 - **Do** give the view one filled primary and let the rest step back.
 - **Don't** fill every action: nothing stands out and people must read every label.
 
@@ -45,7 +45,7 @@ A link goes somewhere, and it is always underlined so it never depends on colour
 A field is a label, an input and, above the input, the hint and any error, so they are read before typing.
 
 - `ds-field` wraps `ds-label` (with an optional `ds-label-note`), `ds-input`, `ds-hint` and `ds-field-error`.
-- `ds-input` works on `<input>` and `<textarea>`. Add `ds-input--lg` (44px) on touch-first screens.
+- `ds-input` works on `<input>` and `<textarea>`. Fields are 44px on touch by themselves; add `ds-input--lg` only for a field that must be 44px with a mouse too.
 - States: hover, focus, filled, disabled, `readonly`, and error through `aria-invalid="true"`.
 
 ## Use
@@ -53,6 +53,7 @@ A field is a label, an input and, above the input, the hint and any error, so th
 - Always show the label. A placeholder is an example ("e.g. Marta Puig"), never the label.
 - Put the rule in the hint. Make the error say how to fix it, with an example.
 - Mark the exception: "(optional)" on the few optional fields.
+- Check a field when people leave it, not while they type, and clear the error as soon as the value is right.
 - **Do** say what went wrong and how to fix it, next to the field.
 - **Don't** show "Invalid input." far from the field.
 
@@ -92,6 +93,8 @@ Checkboxes pick any number of options and radios pick one; inside a group each b
 ## Use
 
 - Always put radios in a fieldset.
+- With 5 options or fewer, use radios; with more, a Select.
+- On touch the labels grow to 44px by themselves.
 - An error about the whole group goes once, under the legend, not on each box.
 
 ## You provide
@@ -112,6 +115,9 @@ A form stacks fields with an even gap and stops at a comfortable width of 32rem.
 
 - `ds-form` on the `<form>`. Put the buttons in a `ds-cluster`.
 - **Do** group related fields in a `ds-fieldset` with a legend.
+- One column, one field on each row, in the order people think about them.
+- Main button first. Never disable the submit button: let people press it, show the errors and move the focus to the first one.
+- Hide a field that only some people need behind a checkbox, and show it right below when they tick it.
 
 ```html
 <form class="ds-form">
@@ -131,6 +137,7 @@ A card groups one item's content inside a thin grey edge, without adding visual 
 ## Use
 
 - Use cards for items of the same kind (studies, reports). For one-off content, plain sections read calmer.
+- Group with space first, cards second. Do not put a card inside a card.
 - **Do** make the title the one link in a link card. Buttons in the footer stay clickable above it.
 - **Don't** wrap the card in an `<a>`: screen readers read every word as one long link name.
 
@@ -190,7 +197,7 @@ A callout is one message with a soft tint and a coloured bar on its leading edge
 === Tag
 A tag is a short status or category label in a small tinted rectangle; as a button it is a filter chip.
 
-- Read-only tags are 20px high with 4px corners and fit inside a line of text. Filter chips and removable tags are 24px.
+- Read-only tags are 20px high with 4px corners and fit inside a line of text. Filter chips and removable tags are 24px (44px on touch).
 
 - `ds-tag` is neutral. Tones: `ds-tag--success`, `ds-tag--warning`, `ds-tag--danger`. `ds-tag--accent` is a neutral highlight with an edge, not cobalt.
 - Filter chip: `<button class="ds-tag" aria-pressed="false">`. It fills cobalt when on.
@@ -303,6 +310,7 @@ A chart frame holds one chart you draw as SVG at its real width, with its captio
 - Pick the form first. One number: a StatTile. Magnitude: bars from zero. Change over time: a line. If a table says it faster, use a table.
 - One axis, never two. Two scales are two charts.
 - Keep a series' colour when others are filtered out. Fold a 7th series into "Other".
+- Up to 4 series in a line chart or in upright stacked bars: also write each name on the chart, in `ds-chart-text`, beside the end of its line or beside its part of the last bar. Keep the legend. Leave the names out when the chart is narrow (`w` under `20 * t`) or when 2 names would touch.
 - Text stays in text colours, never the series colour.
 
 ## You provide
@@ -352,6 +360,7 @@ Side navigation lists the sections inside one area, under a short heading that n
 - `ds-sidenav` on the `<nav>`, `ds-sidenav-heading` for the heading, `ds-nav-link` for each link.
 - `ds-nav` with the same links is the horizontal version, used inside Header.
 - The current page is marked by `aria-current="page"`: a dark line and a grey fill.
+- A pressed link gets one step darker, also on the current page.
 
 ## You provide
 
@@ -588,4 +597,224 @@ A tooltip gives an icon-only button its name, plus one short line when the name 
   <svg aria-hidden="true">…</svg>
 </button>
 <span id="tip-copy" hidden>Anyone in your team can open it.</span>
+```
+
+=== Disclosure
+A disclosure is an expandable card: a row shows its title and a few facts, and opens in place for the details.
+
+- `<details class="ds-disclosure">` holds `<summary class="ds-disclosure-head">` and `ds-disclosure-body`.
+- In the head: `ds-disclosure-no` (optional number), `ds-disclosure-title` (a heading), `ds-disclosure-meta` (optional: a tag and a short fact).
+- Rows go in `<ul class="ds-disclosure-list">`, one `<li>` each.
+- The card has a thin edge, and the whole row takes a tint on hover. The arrow comes from the CSS. No script.
+
+## Use
+
+- For a list you scan first and then act on.
+- The title must be enough to choose by. If people open every row to understand it, show the details from the start.
+- One open at a time in a list of alternatives: give all rows the same `name`. Leave it out when people compare rows.
+- Put actions inside, never in the head: a button inside a `<summary>` is two targets in one.
+- **Don't** underline the title: an underline means a link that goes somewhere.
+- Not for errors or warnings (use a Callout), nor for a page with its own address (use a link card).
+
+## You provide
+
+- A heading for the title, at the level that fits the page. Do not rely on these headings for navigation: some screen readers read them as part of the button.
+- `open` on the row that starts open.
+
+```html
+<ul class="ds-disclosure-list" aria-label="Suggested next steps">
+  <li>
+    <details class="ds-disclosure" name="steps" open>
+      <summary class="ds-disclosure-head">
+        <span class="ds-disclosure-no">1</span>
+        <h3 class="ds-disclosure-title">Recruit five night-shift nurses</h3>
+        <span class="ds-disclosure-meta"><span class="ds-tag">Quick win</span><span>20 min</span></span>
+      </summary>
+      <div class="ds-disclosure-body">
+        <p>The diary study starts on Monday and has two people so far.</p>
+        <div class="ds-cluster"><button class="ds-btn ds-btn--secondary" type="button">Start</button></div>
+      </div>
+    </details>
+  </li>
+</ul>
+```
+=== StatusGroup
+A status group is a tinted header band with icon, heading and count over a list of rows, for work sorted by where it stands.
+
+- `ds-status-group` is plain (neutral). Add `--waiting` (warning tint and border), `--running` (dashed border) or `--done` (success tint).
+- `ds-status-group-head` holds `ds-status-group-icon` (not on plain groups), `ds-status-group-title` and a `ds-badge` with the count.
+- `ds-status-list` rows: `ds-status-state` (optional column for a tag), `ds-status-main`, `ds-status-meta`. `ds-status-empty` replaces the list when a group has nothing.
+
+## Use
+
+- Order by what needs action: waiting, running, done, then anything else.
+- Tone follows the meaning: waiting means someone must act, running is not settled, done is finished.
+- Rows carry a tag with a small 16×16 icon when one group mixes states: waiting `ds-tag--warning`, failed `ds-tag--danger`, running `ds-tag--accent`, done `ds-tag--success`, to do neutral.
+- Buttons in rows are secondary or ghost. Cobalt means "you can act", so nothing in the band uses it.
+- For a handful of items with one state, use a plain list and a heading.
+
+## You provide
+
+- `aria-labelledby` from each `<section>` to its heading.
+- A word and an icon for every status, the icon with `aria-hidden="true"`.
+- The row name in `ds-visually-hidden` inside a repeated button label ("Open").
+
+```html
+<section class="ds-status-group ds-status-group--waiting" aria-labelledby="waiting-title">
+  <div class="ds-status-group-head">
+    <svg class="ds-status-group-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v4M8 11.2v.1"/></svg>
+    <h2 class="ds-status-group-title" id="waiting-title">Waiting for you</h2>
+    <span class="ds-badge">1</span>
+  </div>
+  <ul class="ds-status-list">
+    <li>
+      <span class="ds-status-state"><span class="ds-tag ds-tag--warning"><svg aria-hidden="true">…</svg>Plan ready</span></span>
+      <span class="ds-status-main"><strong>Checkout form accessibility</strong><br><span class="ds-status-meta">9 steps · 1 question</span></span>
+      <button class="ds-btn ds-btn--secondary" type="button">Read plan</button>
+    </li>
+  </ul>
+</section>
+```
+
+Icons (16×16, stroked): waiting `<circle cx="8" cy="8" r="6.5"/><path d="M8 4.8v4M8 11.2v.1"/>` · failed `<path d="M8 1.8 14.8 13.8H1.2z"/><path d="M8 6.4v3.2M8 11.6v.1"/>` · running `<circle cx="8" cy="8" r="6.5" stroke-dasharray="2.6 2.4"/><path d="M8 5v3l2 1.4"/>` · done `<circle cx="8" cy="8" r="6.5"/><path d="m5 8.2 2 2 4-4.2"/>` · to do `<circle cx="8" cy="8" r="6.5"/>`.
+=== Steps
+Steps show where something stands on a short path, such as idea, decisions, build and done.
+
+- `<ol class="ds-steps">` with one `<li>` per step, its name in `<span class="ds-steps-name">`. `ds-steps-done` on the steps before the current one.
+- One bordered row. Done steps carry a green tick and line, the current one is a dark block with a green dot that flashes three times (a green block with a tick on the last step). Read-only, so no cobalt. The marks come from the CSS.
+- In a narrow box only the current and the next step show their name.
+
+## Use
+
+- 3 to 6 words on a path everyone knows. For a list of work with details, use a normal list.
+
+## You provide
+
+- `aria-label` on the list, `aria-current="step"` on the current step, and `<span class="ds-visually-hidden"> (done)</span>` in the done ones.
+
+```html
+<ol class="ds-steps" aria-label="Where the plan stands">
+  <li class="ds-steps-done"><span class="ds-steps-name">Idea</span><span class="ds-visually-hidden"> (done)</span></li>
+  <li aria-current="step"><span class="ds-steps-name">Decisions</span></li>
+  <li><span class="ds-steps-name">Build</span></li>
+</ol>
+```
+=== Decision
+A decision is one question, why it matters, and the options with what each one brings.
+
+- `ds-decision` with `ds-decision-title`, a `<p>` with the reason, and `ds-check` labels holding `ds-decision-option` (a `<span>` with the name, a `<span>` with what it brings).
+- Open: a `<fieldset>` of radios. Decided: a `<div>` with a heading, a `ds-tag ds-tag--success` "Decided" and the answer as text.
+
+## Use
+
+- Say why it matters before the options, and what each option brings or costs.
+- Mark your suggestion in words, "(suggested)", and never tick it for the reader.
+
+## You provide
+
+- A `<legend>`, a shared `name` for the radios, and `aria-describedby` from the fieldset to the reason.
+
+```html
+<fieldset class="ds-decision" aria-describedby="why">
+  <legend class="ds-decision-title">Which chair?</legend>
+  <p id="why">The corner fits only one large piece.</p>
+  <label class="ds-check"><input type="radio" name="chair"><span class="ds-decision-option"><span>Armchair (suggested)</span><span>Comfortable for long evenings.</span></span></label>
+  <label class="ds-check"><input type="radio" name="chair"><span class="ds-decision-option"><span>Window bench</span><span>Adds storage, but has no back support.</span></span></label>
+</fieldset>
+```
+=== LabelValueList
+A label-value list holds facts about one thing, in two columns that fold to one in a narrow box.
+
+- `<dl class="ds-dl">` inside `ds-dl-wrap`.
+- One column when the wrap is narrower than 24rem.
+
+## Use
+
+- Facts about one thing. To compare several things, use a Table.
+
+```html
+<div class="ds-dl-wrap">
+  <dl class="ds-dl">
+    <dt>Goal</dt><dd>A quiet corner to read in, ready before spring.</dd>
+    <dt>Stays out</dt><dd>New flooring.</dd>
+  </dl>
+</div>
+```
+=== Timeline
+A timeline shows what happened and when, one row for each event, with the dates in one column.
+
+- `<ol class="ds-timeline">` inside `ds-timeline-wrap`; each `<li>` holds `ds-timeline-when`, then a `<p>` or `<div>`.
+- `ds-timeline-next` on the `<li>` that comes next: heavier, and its date column says "Next".
+- In a narrow box the date sits above its text.
+
+## Use
+
+- Newest first.
+- For work sorted by state, use a StatusGroup.
+
+## You provide
+
+- Real dates in `<time datetime>`.
+
+```html
+<div class="ds-timeline-wrap">
+  <ol class="ds-timeline">
+    <li class="ds-timeline-next"><span class="ds-timeline-when">Next</span><p>You choose the chair.</p></li>
+    <li><time class="ds-timeline-when" datetime="2026-03-14">14 March</time><p>You chose the wall colour.</p></li>
+  </ol>
+</div>
+```
+=== SidebarLayout
+A sidebar layout puts a narrow column, such as side navigation or filters, beside the content.
+
+- `ds-layout-sidebar` with 2 children: the narrow column (13rem), then the content.
+- A `ds-sidenav` as first child stays in view while the content scrolls.
+- One column below 56rem, in source order.
+
+## Use
+
+- From 3 sections on. With fewer, everything is in view anyway.
+
+```html
+<div class="ds-layout-sidebar">
+  <nav class="ds-sidenav" aria-label="On this page">…</nav>
+  <div class="ds-stack">…</div>
+</div>
+```
+=== PlanHub
+A plan hub is one page for a plan with open decisions: read it, decide, send the answers to Claude, and follow the work on the same page.
+
+- The page holds only the plan's content, as plain data in `window.CALMA_HUB`. `templates/calma-hub.js` draws the rest: tabs, saved answers and the copy buttons.
+- `ds-hub…` classes belong to the script. Do not write them, or the hub's markup, in a page.
+
+| Tab | Holds |
+| --- | --- |
+| Overview | The goal, the steps with room for a comment, what stays out, what can go wrong |
+| Evidence | The facts, each marked verified, inferred or guessed, and tables |
+| Decisions | One question at a time with its options, then the button that copies the answers |
+| Record | What happened, newest first, and links |
+
+A plan with an event in it can have 3 more: `live` (open while it happens), `lookBack` (a few questions right after) and `extra` (another page inside the hub). A tab without content stays hidden.
+
+## Use
+
+- A section can hold `text`, `facts`, `claims`, `list`, `steps`, `table` and `note`, in that order.
+- Facts go in one tab and choices in another, and "Your turn" at the top says what waits for you.
+
+## You provide
+
+- Start from `templates/plan-hub.html` and change the content. It loads the script beside it; a page outside this copy loads `https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js`.
+- An `id` for each decision, option and step that never changes. Add 1 to `round` each time answers or notes have been worked in.
+- `<meta name="claude-session" content="local_…">` for the link and the button back to Claude.
+- It needs JavaScript. Answers are saved in the browser.
+
+```js
+window.CALMA_HUB = {
+  id: 'reading-nook-2026-03-10', round: 1, title: 'Reading nook', step: 'Decisions',
+  overview:  [{ title: 'The goal', facts: [['Goal', 'A quiet corner to read in.']] }],
+  evidence:  [{ title: 'What we know', claims: [{ sure: 'verified', text: 'The wall is 2.4 m wide.' }] }],
+  decisions: [{ id: 'chair', title: 'Which chair?', suggested: 'armchair', options: [
+    { id: 'armchair', label: 'Armchair' }, { id: 'bench', label: 'Window bench' } ] }],
+  record:    [{ when: '10 March', text: 'The plan started.' }],
+};
 ```
