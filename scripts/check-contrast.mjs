@@ -1,7 +1,7 @@
 // npm run check:contrast [-- --variants]
-// WCAG 2.x AA: text pairs ≥ 4.5:1, UI/border pairs ≥ 3:1, in light and dark.
+// WCAG 2.x AA: text pairs ≥ 4.5:1, UI/border pairs ≥ 3:1, in light and dark. Chart series: every pair looks different enough.
 // Default: the active palette. --variants: every round-1 variant too.
-import { contrast } from '../tokens/oklch.mjs';
+import { contrast, difference, VISIONS } from '../tokens/oklch.mjs';
 import { variants, resolve, pairs, exempt } from '../tokens/colour.mjs';
 import { series, sequential } from '../tokens/chart.mjs';
 import { config } from '../tokens/config.mjs';
@@ -46,9 +46,20 @@ for (const theme of ['light', 'dark']) {
 		console.log(`\nchart – ${theme}: ${low.length ? (theme === 'dark' ? 'FAIL ' : 'relief needed (labels or table): ') + low.join(', ') : 'all series ≥ 3:1'}`);
 	}
 }
+// Chart series: every pair must look different, not only neighbours (1 and 3 meet in a stack), also colour-blind.
+const MIN_DIFFERENCE = 14;
+for (const [i, theme] of ['light', 'dark'].entries()) {
+	const hexes = Object.entries(series).map(([n, v]) => [n, v[i + 1]]);
+	const rows = hexes.flatMap(([n, a], k) => hexes.slice(k + 1).flatMap(([m, b]) => VISIONS.map((vision) => ({ vision, pair: `${n}–${m}`, d: difference(a, b, vision) }))));
+	const close = rows.filter((r) => r.d < MIN_DIFFERENCE);
+	failures += close.length;
+	console.log(`\nchart pairs – ${theme}: ` + (close.length
+		? `FAIL (under ${MIN_DIFFERENCE}) ` + close.map((r) => `${r.pair} ${r.d.toFixed(1)} ${r.vision}`).join(', ')
+		: 'closest ' + VISIONS.map((v) => { const r = rows.filter((x) => x.vision === v).reduce((a, b) => (b.d < a.d ? b : a)); return `${r.pair} ${r.d.toFixed(1)} ${v}`; }).join(' · ')));
+}
 for (const [role, why] of exempt) console.log(`\nexempt: ${role} – ${why}`);
 if (failures) {
-	console.error(`\n${failures} pair(s) below WCAG AA.`);
+	console.error(`\n${failures} pair(s) below WCAG AA or too alike.`);
 	process.exit(1);
 }
 console.log('\nAll pairs meet WCAG AA (text ≥ 4.5:1, UI ≥ 3:1) in light and dark.');

@@ -34,5 +34,6 @@ Brief: the side-session brief "Marc's design system" (9 parts). Checklist state:
   `round-frames.css` (Calma without the four parts) and `src/components/overlays/overlays.js`.
   Calma artifact republished on 2026-12-25 from master@cbd02d5, with the four overlay parts (`scripts/calma-artifact/HANDOVER.md`). Not yet seen on the live page.
   Republished on 2027-01-01 from master@ec0d2db, with disclosure, status group, the plan hub and its parts, and the quick wins rules. Not yet seen on the live page.
+  Republished on 2027-01-01 from master@4e5415d, with the new dark chart colours and the names-on-the-chart rule. Not yet seen on the live page.
 
 Marc's preferences: variants stacked one per line, not side by side; scoped class names (`ds-` prefix).

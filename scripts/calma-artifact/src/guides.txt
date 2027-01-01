@@ -310,6 +310,7 @@ A chart frame holds one chart you draw as SVG at its real width, with its captio
 - Pick the form first. One number: a StatTile. Magnitude: bars from zero. Change over time: a line. If a table says it faster, use a table.
 - One axis, never two. Two scales are two charts.
 - Keep a series' colour when others are filtered out. Fold a 7th series into "Other".
+- Up to 4 series in a line chart or in upright stacked bars: also write each name on the chart, in `ds-chart-text`, beside the end of its line or beside its part of the last bar. Keep the legend. Leave the names out when the chart is narrow (`w` under `20 * t`) or when 2 names would touch.
 - Text stays in text colours, never the series colour.
 
 ## You provide

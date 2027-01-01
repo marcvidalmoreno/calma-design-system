@@ -136,6 +136,7 @@ The few icons in its own examples (search, add, close, info, success, warning, e
 - Take series colours in order, `ds-chart-1` to `ds-chart-6`; never skip or cycle. Fold a 7th series into "Other" (`ds-chart-other`).
 - Use `ds-chart-seq-1` to `ds-chart-seq-5` for one-hue magnitude, least to most, and `ds-chart-div-1` to `ds-chart-div-7` for diverging values, where 4 is the midpoint. Give steps a scale legend (`ds-scale`) and write "the stronger the colour, the more", never "darker is more".
 - Always show value labels or a table, and name every series in the legend. In light mode `ds-chart-5` and `ds-chart-6` are below 3:1 on white.
+- Up to 4 series in a line chart or in upright stacked bars: also write each name on the chart, in `ds-chart-text`, beside the end of its line or beside its part of the last bar. Keep the legend. Leave the names out when the chart is narrow (`w` under `20 * t`) or when 2 names would touch.
 - One axis, never two. Chart colours name data, never actions.
 
 ## Check a page
