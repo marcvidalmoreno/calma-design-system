@@ -71,6 +71,9 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 | Chart | `--ds-chart-{1..6}` (series, in order), `--ds-chart-other`, `--ds-chart-seq-{1..5}` (magnitude), `--ds-chart-div-{1..7}` (diverging, 4 = midpoint). Data only, never actions. |
 | Motion | `--ds-duration-{fast,base,slow}`, `--ds-ease-{standard,enter,exit}`. Reduced motion sets durations to 0. |
 
+The tables above and below write names in short form. For a full name, its light and dark value, or the token behind a value, run
+`node calma-find.mjs <word>` next to `check-page.mjs`: `calma-find accent`, `calma-find btn primary`, `calma-find 12px`. Add `--json` for the whole list.
+
 ## 4. Components
 
 | Component | Classes | Required markup and ARIA |

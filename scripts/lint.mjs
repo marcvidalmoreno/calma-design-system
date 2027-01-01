@@ -43,6 +43,17 @@ for (const line of ['Calma is not linked', '<body> needs', 'Raw colours found (#
 	if (!bad.includes(line)) problems.push(`page check: bad-page.html should report ${line}`);
 const h = spawnSync(process.execPath, [join(root, 'scripts/check-hub.mjs'), join(root, 'templates/plan-hub.html')], { encoding: 'utf8' });
 if (h.status !== 0) problems.push('hub check: ' + h.stdout.trim());
+// The name finder (calma-find.mjs) must list every token and class of the built CSS, and find a name from a word.
+if (existsSync(cssFile)) {
+	const find = (...args) => spawnSync(process.execPath, [join(root, 'scripts/calma-find.mjs'), ...args], { encoding: 'utf8' });
+	const css = readFileSync(cssFile, 'utf8');
+	let listed = { tokens: [], classes: [] };
+	try { listed = JSON.parse(find('--json').stdout); } catch { problems.push('calma-find --json does not print JSON'); }
+	const have = new Set([...listed.tokens.map((t) => t.name), ...listed.classes.flatMap((c) => [c.name, ...c.modifiers.map((m) => c.name + m)])]);
+	for (const m of css.matchAll(/(--ds-[a-z0-9-]+)\s*:|\.(ds-[a-z0-9_-]+)/g)) if (!have.has(m[1] ?? m[2])) { problems.push(`calma-find does not list ${m[1] ?? '.' + m[2]}`); have.add(m[1] ?? m[2]); }
+	for (const [args, line] of [[['btn', 'primary'], 'ds-btn  --primary'], [['12px'], '--ds-space-3: 0.75rem = 12px'], [['modal'], 'Calma says "dialog" where others say "modal": ds-dialog']])
+		if (!find(...args).stdout.includes(line)) problems.push(`calma-find ${args.join(' ')} should print ${line}`);
+}
 if (existsSync(join(showcase, 'showcase.css'))) {
 	const css = readFileSync(join(showcase, 'showcase.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 	css.split('\n').forEach((line, i) => {

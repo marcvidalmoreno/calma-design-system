@@ -225,7 +225,7 @@ if (existsSync(showcaseDir)) {
 }
 console.log(`design-system.css built – palette ${config.colourVariant}, type ${config.typePairing}, shape ${config.shapeVariant}, ${componentFiles.length} component file(s), ${(bundle.length / 1024).toFixed(1)} kB`);
 
-// Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, scripts, fonts, page checker, starter, usage guide).
+// Stable copy for pages Claude makes: ~/Claude/pages/calma/ (CSS, scripts, fonts, page checker, name finder, starter, usage guide).
 // New pages link the hosted file (GitHub Pages, published from master), so this copy is for the page checker, older pages and offline use.
 const stable = join(homedir(), 'Claude', 'pages', 'calma');
 rmSync(join(stable, 'fonts'), { recursive: true, force: true });
@@ -233,7 +233,7 @@ mkdirSync(join(stable, 'fonts'), { recursive: true });
 copyFileSync(join(root, 'public/design-system.css'), join(stable, 'design-system.css'));
 for (const name of hostedScripts) copyFileSync(join(root, 'public', name), join(stable, name));
 for (const { name } of fontFiles(Object.keys(faces))) copyFileSync(join(root, 'public/fonts', name), join(stable, 'fonts', name));
-for (const name of ['check-page.mjs', 'check-hub.mjs']) copyFileSync(join(root, 'scripts', name), join(stable, name));
+for (const name of ['check-page.mjs', 'check-hub.mjs', 'calma-find.mjs']) copyFileSync(join(root, 'scripts', name), join(stable, name));
 copyFileSync(join(root, 'CLAUDE-USAGE.md'), join(stable, 'CLAUDE-USAGE.md'));
 const hosted = 'https://marcvidalmoreno.github.io/calma-design-system/';
 writeFileSync(join(stable, 'starter.html'), starter.replace('href="../public/design-system.css"', `href="${hosted}design-system.css"`));
