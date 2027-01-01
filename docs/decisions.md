@@ -500,3 +500,20 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   or forced colours; silent for screen readers. New token `--ds-color-success-inverse`, 10.1:1 light and 7.2:1 dark.
 - **Active in:** `src/styles/components/steps.css`, `keyframes.css`, `tokens/colour.mjs`.
 - **Undo:** revert the "Steps: green dot" commit, then run `npm run tokens`.
+
+## Diff and code block – two parts on one base
+
+- **Date:** 2027-01-02
+- **Options** (page on Marc's laptop: `~/Claude/pages/2027-01-02-diff-and-code-block.html`): both, only the diff, neither for now.
+- **Pick (Marc):** both. It started with the diff on his git routine page ("love this"). Claude first suggested only the diff, then both: at least 6
+  pages had a hand-made style for code, prompts or messages, and 3 had a diff.
+- **Why it holds up:** they answer two questions, "do you agree with this change?" and "take this text". Colour shows where to look, the signs carry the
+  meaning without it. One base for type and wrapping, so they read as one family.
+- **What changed from the page he liked:** wrapped text stays under its own line, so the signs form one column; signs are not copied; screen readers hear
+  "Added" and "Removed"; no scroll inside the card unless the text is very long. Trade-off: an open diff is taller.
+- **Choices made while building, not confirmed by Marc yet:** (a) the page holds plain text and a fourth hosted script, `calma-code.js`, draws the lines, so a
+  page is short to write and still readable without it; (b) the script adds the Copy button, so there is never a dead one; (c) a limit of 22 lines is opt-in
+  (`ds-code--limit`), for more than about 60 lines; (d) the page checker reports a diff or code block without its script.
+- **Left out on purpose:** line numbers, syntax colours, before and after side by side.
+- **Active in:** `src/styles/components/code.css`, `src/scripts/calma-code.js`, `scripts/{code-states,check-page}.mjs`, `/components/{diff,code-block}/`.
+- **Undo:** revert the "Diff and code block" commit, then run `npm run tokens`.

@@ -1,0 +1,48 @@
+/* Diff and code block: two jobs on one base. A diff asks "do you agree with this change?"; a code block says "take this text".
+   Write plain text in <pre class="ds-code">; calma-code.js draws the lines, the signs and the Copy button. Without the script the
+   text is all there, with its + and - as written.
+   Picked: both, on one base (2027-01-02). */
+.ds-code {
+	--_start: 0ch; box-sizing: border-box; min-inline-size: 0; margin: 0; tab-size: 2; white-space: pre-wrap; overflow-wrap: anywhere;
+	font-family: var(--ds-font-mono); font-size: var(--ds-text-sm); line-height: var(--ds-leading-base); color: var(--ds-color-text);
+}
+/* One line of the text. --_in is how far it is indented (set by the script): text that wraps goes two characters further in, so it
+   never looks like a new line and never lands under the signs. */
+.ds-code-line {
+	display: block; position: relative; min-block-size: 1lh;
+	padding-inline-start: calc(var(--_start) + (var(--_in, 0) + 2) * 1ch); text-indent: calc((var(--_in, 0) + 2) * -1ch);
+}
+/* Words for screen readers ("Added", "Removed") stay out of what people copy. */
+.ds-code .ds-visually-hidden { user-select: none; }
+/* Only for very long text: the block scrolls by itself. It ends in the middle of a line, a sign that there is more. */
+.ds-code--limit { max-block-size: 22.5lh; overflow: auto; }
+
+/* Diff. The sign sits in a column of its own and is drawn here, so it is never copied. */
+.ds-diff { --_start: 3ch; }
+.ds-diff-in, .ds-diff-out, .ds-diff-same { display: block; }
+.ds-diff-in { background: var(--ds-color-success-soft); }
+.ds-diff-out { background: var(--ds-color-danger-soft); }
+.ds-diff :is(.ds-diff-in, .ds-diff-out) .ds-code-line::before, .ds-diff-skip::before { position: absolute; inset-inline-start: 1ch; text-indent: 0; }
+.ds-diff-in .ds-code-line::before { content: "+"; content: "+" / ""; }
+.ds-diff-out .ds-code-line::before { content: "−"; content: "−" / ""; }
+.ds-diff-skip::before { content: "…"; content: "…" / ""; color: var(--ds-color-text-muted); }
+
+/* Code block: a quiet grey box with its name and a Copy button on top. */
+.ds-code-block {
+	display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--ds-space-4); min-inline-size: 0; margin: 0;
+	padding: var(--ds-space-2) var(--ds-space-2) var(--ds-space-4) var(--ds-space-4);
+	border: 1px solid transparent; border-radius: var(--ds-radius-md); background: var(--ds-color-surface-sunken);
+}
+/* As tall as the button, so the box does not jump when the script adds it. */
+.ds-code-block-name {
+	display: flex; align-items: center; min-block-size: var(--ds-control-height); overflow-wrap: anywhere;
+	font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted);
+}
+.ds-code-block > .ds-code { grid-column: 1 / -1; padding-block-start: var(--ds-space-1); padding-inline-end: var(--ds-space-2); }
+
+@media print {
+	.ds-code--limit { max-block-size: none; overflow: visible; }
+	.ds-code-block { border-color: var(--ds-color-border-subtle); }
+	.ds-code-block > .ds-btn { display: none; }
+	.ds-code-line { break-inside: avoid; }
+}

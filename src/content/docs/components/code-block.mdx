@@ -1,0 +1,62 @@
+---
+title: Code block
+description: A text people take with them, such as a command, a prompt or a message, with its name and a Copy button.
+sidebar:
+  order: 6
+---
+import CodeBlockDemo from '../../../components/docs/CodeBlockDemo.astro';
+
+For a text people **take with them**: a command, a prompt, a message. To show what changes in a text, use a
+[diff](/components/diff/).
+
+<CodeBlockDemo />
+
+## Usage
+
+- **Only the final text goes in.** What is in the box is what people paste: no comments for them, no `$` in front of a command.
+- **Name it by what it is:** the file, the shell or the purpose ("Message for Marta"), never "Code".
+- **One thing per block.** Two commands to run one after the other are two blocks.
+- **No colours in the text.** The box is quiet, so the page's main button stays the main thing.
+- **Show all of it.** Add `ds-code--limit` only when it is longer than about 60 lines.
+- A word or a file name inside a sentence is a plain `<code>`.
+
+## Diff or code block?
+
+| | Diff | Code block |
+| --- | --- | --- |
+| Use it for | A change people approve | A text people take |
+| Shows | Before and after, with a little text around it | Only the final text |
+| Colour | Green and red, always with a sign | None |
+| Copy button | No | Yes |
+| Where | In an expandable card | In the page, with its name on top |
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-code-block` | The `<figure>`. |
+| `ds-code-block-name` | The `<figcaption>`: what the text is. |
+| `ds-code` | The `<pre>` with the text. |
+| `ds-code--limit` | Optional: at most 22 lines high, with a scroll of its own. |
+
+## Markup
+
+```html
+<script src="calma-code.js" defer></script>
+
+<figure class="ds-code-block">
+  <figcaption class="ds-code-block-name">PowerShell</figcaption>
+  <pre class="ds-code">npm.cmd run verify</pre>
+</figure>
+```
+
+Write `<` as `&lt;` and `&` as `&amp;`. The script adds the Copy button: do not write it yourself. If your own script adds a block
+later, call `calmaCode()` after it.
+
+## Accessibility
+
+- The button's full name holds the name of the text ("Copy PowerShell"), so several on one page do not sound the same.
+- After a copy the button says "Copied" for 2 seconds, and screen readers hear it.
+- If the browser blocks the copy, the text is selected and the button says which keys to press.
+- With `ds-code--limit`, add `role="region"`, an `aria-label` and `tabindex="0"`, so the keyboard can scroll it.
+- Without the script there is no Copy button, so nothing on the page is dead.

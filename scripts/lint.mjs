@@ -39,7 +39,7 @@ const pages = [join(root, 'templates/starter.html'), join(root, 'templates/plan-
 const r = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), ...pages], { encoding: 'utf8' });
 if (r.status !== 0) problems.push('page check: ' + r.stdout.trim());
 const bad = spawnSync(process.execPath, [join(root, 'scripts/check-page.mjs'), join(root, 'scripts/fixtures/bad-page.html')], { encoding: 'utf8' }).stdout;
-for (const line of ['Calma is not linked', '<body> needs', 'Raw colours found (#ff0000)', 'Unknown --ds- tokens: --ds-color-txt (closest: --ds-color-text).', 'Ramp steps used: --ds-neutral-700.', 'Spacing off the 4px grid: margin-top: 10px, padding: 6px.', 'Unknown ds- classes: ds-nope', 'where they go: "Click here", "Learn more →".', '2 primary buttons in one view: "Save", "Send".', 'Disabled submit button: "Create".', 'without a label: <input id="lonely">, <select name="team">.'])
+for (const line of ['Calma is not linked', '<body> needs', 'Raw colours found (#ff0000)', 'Unknown --ds- tokens: --ds-color-txt (closest: --ds-color-text).', 'Ramp steps used: --ds-neutral-700.', 'Spacing off the 4px grid: margin-top: 10px, padding: 6px.', 'Unknown ds- classes: ds-nope', 'where they go: "Click here", "Learn more →".', '2 primary buttons in one view: "Save", "Send".', 'Disabled submit button: "Create".', 'without a label: <input id="lonely">, <select name="team">.', 'A diff or code block without its script'])
 	if (!bad.includes(line)) problems.push(`page check: bad-page.html should report ${line}`);
 const h = spawnSync(process.execPath, [join(root, 'scripts/check-hub.mjs'), join(root, 'templates/plan-hub.html')], { encoding: 'utf8' });
 if (h.status !== 0) problems.push('hub check: ' + h.stdout.trim());

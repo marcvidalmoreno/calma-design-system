@@ -3,7 +3,7 @@
 // Reports: Calma not linked, body without class "ds", hex / rgb() / hsl() colours in <style> or style="",
 // `ds-` classes and `--ds-` tokens that are not in design-system.css (with the closest real name), ramp steps such as
 // --ds-neutral-700, spacing in px that is off the 4px grid, links that do not name their destination ("click here"), two primary
-// buttons in one view, disabled submit buttons and fields without a label. Exit code 1 if anything is found.
+// buttons in one view, disabled submit buttons, fields without a label, and a diff or code block without calma-code.js. Exit code 1 if anything is found.
 // It reads the HTML as written: parts that a script draws later are not checked.
 // Looks for design-system.css next to this script (stable copy) or in ../public (repo).
 import { readFileSync, existsSync } from 'node:fs';
@@ -130,6 +130,7 @@ function checkHtml(html) {
 	const unknown = new Set();
 	for (const m of html.matchAll(/\sclass=["']([^"']*)["']/gi)) for (const c of m[1].split(/\s+/)) if (c.startsWith('ds-') && !known.has(c)) unknown.add(c);
 	if (unknown.size) problems.push(`Unknown ds- classes: ${withClosest(unknown, known)}. Use the classes in CLAUDE-USAGE.md; put project classes in your own namespace.`);
+	if (/\sclass=["'](?:[^"']*\s)?ds-(?:code|diff|code-block)[\s"']/i.test(html) && !/<script[^>]+src=["'][^"']*calma-code\.js["']/i.test(html)) problems.push('A diff or code block without its script (add <script src="https://marcvidalmoreno.github.io/calma-design-system/calma-code.js"></script>).');
 	return problems.concat(checkUse(html));
 }
 

@@ -7,6 +7,7 @@
 //   src/styles/generated/round-frames.css  the same without the four overlay parts, for the frames of /rounds/overlays/
 //   public/calma-charts.js               src/scripts/calma-charts.js, the script that redraws charts at their real width
 //   public/calma-overlays.js             src/scripts/calma-overlays.js, the script behind dialog, toast, row menu and tooltip
+//   public/calma-code.js                 src/scripts/calma-code.js, the script that draws the diff and the code block from plain text
 //   public/calma-hub.js                  src/scripts/calma-hub.js, the script that draws a plan hub from its content
 //   public/plan-hub.html                 templates/plan-hub.html, the plan hub with made-up content
 //   public/starter.html                    templates/starter.html rendered on the docs site at /starter.html
@@ -196,7 +197,7 @@ out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 // The Overlays round shows options that were not picked: its frames start without the picked parts.
 out('src/styles/generated/round-frames.css', makeBundle('/fonts/', componentFiles.filter((n) => !overlayParts.includes(n))));
 out('public/design-system.css', bundle);
-const hostedScripts = ['calma-charts.js', 'calma-overlays.js', 'calma-hub.js'];
+const hostedScripts = ['calma-charts.js', 'calma-overlays.js', 'calma-code.js', 'calma-hub.js'];
 for (const name of hostedScripts) out(`public/${name}`, readFileSync(join(root, 'src/scripts', name), 'utf8'));
 // The starter, served as a live showcase. The template links ../public/design-system.css (so it opens from the
 // repo); on the site that file sits next to it.

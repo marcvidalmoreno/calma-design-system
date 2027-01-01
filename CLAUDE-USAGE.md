@@ -1,7 +1,7 @@
 # Using Calma in another project
 
 Calma is one CSS file: `public/design-system.css`. It holds the tokens, the base styles and every component.
-Three small scripts go with it: `public/calma-charts.js` for charts, `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip, and `public/calma-hub.js`, which draws a whole plan hub.
+Four small scripts go with it: `public/calma-charts.js` for charts, `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip, `public/calma-code.js` for the diff and the code block, and `public/calma-hub.js`, which draws a whole plan hub.
 This guide tells another project, or Claude working in it, how to use the file. Live docs: the `/foundations/` and
 `/components/` pages of this site. Working example: [`templates/starter.html`](templates/starter.html).
 
@@ -14,8 +14,9 @@ This guide tells another project, or Claude working in it, how to use the file. 
 3. Put `class="ds"` on `<body>`. Base styles apply only inside `.ds`.
 4. If the page has charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` before your chart code.
 5. If the page has a confirm dialog, toast, row menu or tooltip, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-overlays.js"></script>` before your own script. It also works for rows and buttons you add later.
-6. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
-7. If the page is a plan with open decisions, start from `templates/plan-hub.html` instead: see section 5.
+6. If the page has a diff or a code block, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-code.js"></script>`. If your own script adds one later, call `calmaCode()` after it.
+7. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
+8. If the page is a plan with open decisions, start from `templates/plan-hub.html` instead: see section 5.
 
 The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.
 Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
@@ -122,6 +123,8 @@ The tables above and below write names in short form. For a full name, its light
 | Progress, meter | `ds-progress` on `<progress>`; `ds-meter` on `<meter>` | A `<label>` and the value in visible text beside the bar. Meter: set `low`, `high`, `optimum`. Neutral fill: not cobalt. |
 | Chart frame | `ds-figure` > `ds-figure-caption`, an empty `<div class="ds-chart" id="…">`, `ds-legend`, a table in `<details>`; marks use `ds-series-1`…`6`, `ds-series-other`, `ds-seq-1`…`5` or `ds-div-1`…`7` with `currentColor`; SVG parts `ds-chart-text`, `ds-chart-grid`, `ds-chart-axis` | Draw with `calmaChart('#id', function (w, t) { return '<svg viewBox="0 0 ' + w + ' …">…</svg>'; })`, no library: `w` is the real width and `t` the text size, both in px, and it runs again at every new width. Build all sizes from `w` and `t`. SVG text does not wrap: put a long name on its own line above the bar. Escape names users typed. SVG: `role="img"` and `aria-label` with the headline. Name every series in the legend and show values or a table. Up to 4 series in a line chart or in upright stacked bars: also write each name on the chart, in `ds-chart-text`, beside the end of its line or beside its part of the last bar. Keep the legend. Leave the names out when the chart is narrow (`w` under `20 * t`) or when 2 names would touch. One axis, never two. Colours in order: `--ds-chart-1`…`6`; magnitude `--ds-chart-seq-1`…`5`; diverging `--ds-chart-div-1`…`7`. 7th series: fold into "Other" (`ds-series-other`). |
 | Scale legend | `ds-scale` > a word, `<ol class="ds-scale-steps" aria-hidden="true">` with `<li class="ds-seq-N"><span class="ds-scale-value">15</span></li>` per step, a word | For steps of "how much" (heatmap, map) or gained and lost. The value is where the step starts. Write "the stronger the colour, the more", never "darker is more": in dark mode the strongest step is the lightest. |
+| Diff | `<pre class="ds-code ds-diff">`; `ds-code--limit` | For a change someone approves. Plain text inside, as `git diff` writes it: `+`, `-`, a space for a line that stays, `@@ … @@` or `…` for lines left out. Write `<` as `&lt;`. `role="group"` and `aria-label="Change in <file>"`. Put it in a disclosure with "4 lines in, 1 out" in the `ds-disclosure-meta`. The script draws the lines and signs: do not write them. No Copy button. |
+| Code block | `<figure class="ds-code-block">` > `<figcaption class="ds-code-block-name">`, `<pre class="ds-code">`; `ds-code--limit` | For a text people take: a command, a prompt, a message. Only the final text inside. The name says what it is ("PowerShell", "Message for Marta"). The script adds the Copy button: do not write it. `ds-code--limit` (both parts) only past about 60 lines, with `role="region"`, `aria-label` and `tabindex="0"`. |
 | Hidden text | `ds-visually-hidden` | Words only a screen reader hears. |
 | Form | `ds-form` | Caps the form at 32rem; put buttons in a `ds-cluster`. Printing is handled for you (`@media print`): always light, and chart data tables in a closed `<details>` print too (older browsers: open them in a `beforeprint` script). |
 

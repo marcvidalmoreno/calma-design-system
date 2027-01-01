@@ -1,0 +1,63 @@
+---
+title: Diff
+description: Shows what comes in and what goes out of a text, so people can judge a change at a glance.
+sidebar:
+  order: 6
+---
+import DiffDemo from '../../../components/docs/DiffDemo.astro';
+
+For one question: **do you agree with this change?** Colour shows where to look, and the + and − say what happened. To
+give people a text to take away, use a [code block](/components/code-block/).
+
+<DiffDemo />
+
+## Usage
+
+- **Use it for a change someone approves:** a rule, a setting, a piece of text.
+- **Put it in a [disclosure](/components/disclosure/)** and count the lines in the head: "4 lines in, 1 out". People see the size before they open it.
+- **Keep a little of the text around the change**, 2 or 3 lines, so people know where they are.
+- **Show all of it.** Opening the card already means "show me". Add `ds-code--limit` only when it is longer than about 60 lines.
+- **Say the reason outside the diff**, in a sentence above it. A diff shows what changed, never why.
+- No Copy button: people read it and decide. What they select and copy comes without the signs.
+
+## Classes
+
+| Class | Use |
+| --- | --- |
+| `ds-code ds-diff` | The `<pre>` with the text of the change. |
+| `ds-code--limit` | Optional: at most 22 lines high, with a scroll of its own. |
+
+The script writes the rest (`ds-code-line`, `ds-diff-in`, `ds-diff-out`, `ds-diff-same`, `ds-diff-skip`). Do not write those yourself.
+
+## Markup
+
+Write the text as `git diff` gives it: `+` added, `-` removed, a space for a line that stays. `@@ … @@`, or a line with only `…`, marks
+lines left out. One file per diff.
+
+```html
+<script src="calma-code.js" defer></script>
+
+<details class="ds-disclosure">
+  <summary class="ds-disclosure-head">
+    <h3 class="ds-disclosure-title">See the change in settings.json</h3>
+    <span class="ds-disclosure-meta">1 line in, 1 out</span>
+  </summary>
+  <div class="ds-disclosure-body">
+    <pre class="ds-code ds-diff" role="group" aria-label="Change in settings.json">
+ {
+-  "timeout": 5
++  "timeout": 10
+ }</pre>
+  </div>
+</details>
+```
+
+Write `<` as `&lt;` and `&` as `&amp;`. If your own script adds a diff later, call `calmaCode()` after it.
+
+## Accessibility
+
+- Each group of lines starts with "Added", "Removed" or "Unchanged" for screen readers.
+- The signs carry the meaning without colour, and stay in Windows high contrast and in print.
+- Text that wraps stays under its own line, so the signs form one clean column.
+- With `ds-code--limit`, use `role="region"` and add `tabindex="0"`, so the keyboard can scroll it.
+- Without the script, the text is complete, with its + and − as written.

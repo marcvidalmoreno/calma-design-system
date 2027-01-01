@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { checkOverlays } from './overlay-states.mjs';
+import { checkCode } from './code-states.mjs';
 import { checkHub } from './hub-states.mjs';
 import { checkTouch } from './touch-sizes.mjs';
 
@@ -26,7 +27,7 @@ const schemes = part('--schemes') ?? (quick ? ['light'] : ['light', 'dark']);
 const pages = [
 	'/', '/inventory/',
 	...['colour', 'type', 'shape'].map((p) => `/foundations/${p}/`),
-	...['button', 'field', 'card', 'disclosure', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip', 'plan-hub'].map((p) => `/components/${p}/`),
+	...['button', 'field', 'card', 'disclosure', 'diff', 'code-block', 'table', 'tag', 'status-group', 'nav', 'tabs', 'layout', 'data', 'dialog', 'toast', 'menu', 'tooltip', 'plan-hub'].map((p) => `/components/${p}/`),
 	'/rounds/charts/',
 	'/rounds/overlays/',
 	'/templates/starter.html', '/templates/plan-hub.html',
@@ -78,6 +79,7 @@ const jobs = schemes.flatMap((scheme) => widths.map((width) => async () => {
 	if (width === 1280 || width === 375) {
 		const where = (what) => `${what} @${width} ${scheme}`;
 		await checkOverlays(page, origin, (text) => add(text, where('floating parts')), (what) => scan(where(what)));
+		await checkCode(page, origin, (text) => add(text, where('diff and code block')), (what) => scan(where(what)));
 		await checkHub(page, origin, (text) => add(text, where('plan hub')), (what) => scan(where(what)));
 	}
 	await context.close();

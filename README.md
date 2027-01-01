@@ -17,7 +17,8 @@ means something.
 The whole system is one CSS file: [`public/design-system.css`](public/design-system.css). It holds the tokens, the
 base styles and every component. Pages with charts add one small script,
 [`public/calma-charts.js`](public/calma-charts.js); pages with a confirm dialog, toast, row menu or tooltip add
-[`public/calma-overlays.js`](public/calma-overlays.js). A plan with open decisions is a page of plain data that
+[`public/calma-overlays.js`](public/calma-overlays.js); pages with a diff or a code block add
+[`public/calma-code.js`](public/calma-code.js). A plan with open decisions is a page of plain data that
 [`public/calma-hub.js`](public/calma-hub.js) draws. This repo also holds the docs site (Astro + Starlight) that shows and explains it.
 
 ## Use it in a project
@@ -26,7 +27,7 @@ base styles and every component. Pages with charts add one small script,
    `<link rel="stylesheet" href="https://marcvidalmoreno.github.io/calma-design-system/design-system.css">`
 2. Put `class="ds"` on `<body>`.
 3. For the Menu button or tabs, copy the small script at the end of [`templates/starter.html`](templates/starter.html).
-4. For charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` too; for a confirm dialog, toast, row menu or tooltip, the same with `calma-overlays.js`.
+4. For charts, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-charts.js"></script>` too; for a confirm dialog, toast, row menu or tooltip, the same with `calma-overlays.js`; for a diff or a code block, with `calma-code.js`.
 
 The hosted file is the single source of truth: every push to `master` that passes the checks replaces it, and every linked
 page follows. A page that must work offline or must never change can keep its own copy of the CSS with `fonts/` next to it.
@@ -39,7 +40,7 @@ Full rules, tokens, classes and ARIA: [`CLAUDE-USAGE.md`](CLAUDE-USAGE.md). Work
 
 - **Foundations:** colour (stone neutrals, cobalt accent, status colours), type (Atkinson Hyperlegible, ×1.25 scale),
   shape (4px grid, 32px controls with a 44px touch size, radii, shadows) and motion tokens.
-- **Components:** button, link, field (input, select, checkbox, radio), card, disclosure, callout, table, tag and badge, status group,
+- **Components:** button, link, field (input, select, checkbox, radio), card, disclosure, diff, code block, callout, table, tag and badge, status group,
   header and navigation, tabs, confirm dialog, toast, row menu, tooltip, steps, decision, label-value list, timeline. Each one has hover, focus, disabled, error, empty and loading states where they apply.
 
 ## Principles

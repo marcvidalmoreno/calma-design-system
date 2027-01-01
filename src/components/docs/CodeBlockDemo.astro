@@ -1,0 +1,32 @@
+---
+// Live demo for the Code block docs page: a prompt, a command and a long text that scrolls. calma-code.js adds the Copy buttons.
+const prompt = `Read the 6 interview notes in the folder "checkout".
+List the problems that 3 or more people had, the most common first.
+
+For each problem, give:
+  - one sentence that says what went wrong
+  - how many people had it, and one short quote with the participant number`;
+const long = Array.from({ length: 60 }, (_, i) => `P${String(i + 1).padStart(2, '0')}  session ${i + 1}  recorded`).join('\n');
+---
+<div class="ds ds-stack not-content docs-code-demo">
+	<figure class="ds-code-block">
+		<figcaption class="ds-code-block-name">Prompt for the interview summary</figcaption>
+		<pre class="ds-code" id="code-demo" set:text={prompt} />
+	</figure>
+	<figure class="ds-code-block">
+		<figcaption class="ds-code-block-name">PowerShell</figcaption>
+		<pre class="ds-code" set:text={'npm.cmd run verify'} />
+	</figure>
+	<figure class="ds-code-block">
+		<figcaption class="ds-code-block-name">Session list</figcaption>
+		<pre class="ds-code ds-code--limit" role="region" aria-label="Session list" tabindex="0" set:text={long} />
+	</figure>
+</div>
+
+<script>
+	import '../../scripts/calma-code.js';
+</script>
+
+<style is:global>
+	.docs-code-demo { margin-block: 1.5rem 2rem; padding: var(--ds-space-4); border-radius: var(--ds-radius-lg); }
+</style>
