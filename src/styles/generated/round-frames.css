@@ -704,6 +704,8 @@
 }
 /* A <legend> takes no part in the grid gap. */
 legend.ds-decision-title { margin-block-end: var(--ds-space-2); }
+/* "Open" or "Answered" after the question, written by calma-bar.js. */
+.ds-decision-title > .ds-tag { font-weight: var(--ds-weight-medium); }
 /* The option's name, and under it what you get or give up with it. */
 .ds-decision-option { display: grid; min-inline-size: 0; max-inline-size: 72ch; overflow-wrap: anywhere; }
 .ds-decision-option > :nth-child(2) { color: var(--ds-color-text-muted); }
@@ -1129,6 +1131,37 @@ body.ds { margin: 0; min-block-size: 100vh; }
 @media (forced-colors: active) {
 	.ds-nav-link[aria-current="page"] { text-decoration: underline 2px; text-underline-offset: 0.3em; }
 }
+
+/* ── components/session-bar.css ── */
+/* Session bar: the way back to the Claude session that made a page, at the top and at the bottom. Drawn by calma-bar.js:
+   pages do not write these classes themselves. It sits outside <main> and keeps its own width, so it is in the same place on
+   a narrow, a normal and a wide page. */
+.ds-session-bar {
+	box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ds-space-2) var(--ds-space-6);
+	padding-block: var(--ds-space-3); padding-inline: max(var(--ds-space-6), calc((100% - var(--ds-measure-page)) / 2 + var(--ds-space-6)));
+	border-block-end: 1px solid var(--ds-color-border-subtle); background: var(--ds-color-bg);
+}
+.ds-session-bar--bottom { border-block-start: 1px solid var(--ds-color-border-subtle); border-block-end: 0; }
+.ds-session-bar-text > .ds-tag { margin-inline-end: var(--ds-space-1); }
+/* Answered: the whole bar turns green, so the state shows before a word is read. The tag's check and word say the same without colour. */
+.ds-session-bar--answered { background: var(--ds-color-success-soft); border-color: var(--ds-color-success); }
+.ds-session-bar--answered .ds-session-bar-text { color: var(--ds-color-text); }
+.ds-session-bar--answered .ds-tag { border-color: var(--ds-color-success); }
+/* The room for a scrollbar is always there: a short page does not move the bar. */
+html:has(.ds-session-bar) { scrollbar-gutter: stable; }
+/* One line of text beside the buttons: the count, or what the last press did. */
+.ds-session-bar-text { flex: 1 1 12rem; margin: 0; text-align: end; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm); color: var(--ds-color-text-muted); }
+.ds-session-bar-actions { display: flex; flex-wrap: wrap; gap: var(--ds-space-2); }
+
+/* Feedback: a small field under each item, and one for the whole page at the end of <main>. */
+.ds-item-note, .ds-feedback { inline-size: 100%; max-inline-size: 40rem; }
+.ds-item-note textarea, .ds-feedback textarea { field-sizing: content; min-block-size: var(--ds-control-height-lg); max-block-size: 50vh; }
+.ds-decision > .ds-item-note { margin-block-start: var(--ds-space-2); }
+.ds-feedback { display: grid; gap: var(--ds-space-3); margin-block-start: var(--ds-space-8); }
+.ds-feedback summary { inline-size: fit-content; cursor: pointer; font-size: var(--ds-text-sm); }
+.ds-feedback-message { margin: var(--ds-space-2) 0 0; padding: var(--ds-space-3); border-radius: var(--ds-radius-md); background: var(--ds-color-surface-sunken); font-size: var(--ds-text-sm); white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .ds-feedback summary { padding-block: var(--ds-space-3); } }
+@media print { .ds-session-bar, .ds-item-note, .ds-feedback { display: none; } }
 
 /* ── components/status-group.css ── */
 /* Status group: a section with a tinted header band (icon, heading, count) over a list of rows. Tokens only.

@@ -10,6 +10,8 @@
 }
 /* A <legend> takes no part in the grid gap. */
 legend.ds-decision-title { margin-block-end: var(--ds-space-2); }
+/* "Open" or "Answered" after the question, written by calma-bar.js. */
+.ds-decision-title > .ds-tag { font-weight: var(--ds-weight-medium); }
 /* The option's name, and under it what you get or give up with it. */
 .ds-decision-option { display: grid; min-inline-size: 0; max-inline-size: 72ch; overflow-wrap: anywhere; }
 .ds-decision-option > :nth-child(2) { color: var(--ds-color-text-muted); }

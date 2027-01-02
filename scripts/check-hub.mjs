@@ -1,18 +1,20 @@
 // Checks the content of a plan hub: what the page itself can't show. Run check-page.mjs too, for the look.
 // Usage: node check-hub.mjs <hub.html> [more.html]
 // Reports: content that does not parse, unknown or misspelled fields, ids missing or used twice, a suggested or decided option that
-// does not exist, claims without a mark, a step that is not on the list, no session to go back to. Exit code 1 if anything is found.
+// does not exist, claims without a mark, a step that is not on the list, no session to go back to, and no session bar (hubs dated before
+// 2027-01-03 do not need it). Exit code 1 if anything is found.
 import { readFileSync, existsSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import vm from 'node:vm';
 
 const FIELDS = ['id', 'round', 'title', 'about', 'link', 'steps', 'step', 'waiting', 'overview', 'evidence', 'decisions', 'live', 'lookBack', 'extra', 'record', 'links', 'forClaude'];
 const BLOCKS = ['title', 'text', 'facts', 'claims', 'list', 'steps', 'table', 'note'];
 const LISTS = ['overview', 'evidence', 'decisions', 'extra', 'record', 'links', 'steps'];
 const twice = (ids) => [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+const BAR_SINCE = '2027-01-03'; // hubs with an older date in their name stay as they are
 const SAMPLE = 'local_00000000-0000-0000-0000-000000000000'; // the template's
 
-function checkHub(html, { template = false, folder = '' } = {}) {
+function checkHub(html, { template = false, folder = '', date = '' } = {}) {
 	const out = [];
 	const code = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((s) => s.includes('CALMA_HUB'));
 	if (!code) return ['No window.CALMA_HUB in the page. Start from plan-hub.html.'];
@@ -30,7 +32,9 @@ function checkHub(html, { template = false, folder = '' } = {}) {
 	if (P.step && !steps.includes(P.step)) out.push(`step "${P.step}" is not one of: ${steps.join(', ')}.`);
 	const session = html.match(/<meta name="claude-session" content="([^"]*)"/)?.[1] ?? '';
 	if (!/^local_[\w-]+$/.test(session) || (session === SAMPLE && !template)) out.push('No session to go back to: put CLAUDE_CODE_HOST_SESSION_ID in <meta name="claude-session">.');
-	if (!html.includes('calma-hub.js')) out.push('calma-hub.js is not loaded.');
+	const loads = (name) => html.search(new RegExp(`<script[^>]+${name}\\.js`));
+	if (loads('calma-hub') < 0) out.push('calma-hub.js is not loaded.');
+	if (loads('calma-bar') < 0 ? !date || date >= BAR_SINCE : loads('calma-bar') > loads('calma-hub')) out.push('calma-bar.js is not loaded before calma-hub.js: copy both script lines from plan-hub.html.');
 
 	const work = [];
 	const { live, lookBack } = P;
@@ -88,7 +92,7 @@ let bad = 0;
 const files = process.argv.slice(2);
 if (!files.length) { console.error('check-hub: give at least one hub page'); process.exit(2); }
 for (const f of files) {
-	const problems = checkHub(readFileSync(f, 'utf8'), { template: /(^|[\\/])templates[\\/]plan-hub\.html$/.test(f), folder: dirname(f) });
+	const problems = checkHub(readFileSync(f, 'utf8'), { template: /(^|[\\/])templates[\\/]plan-hub\.html$/.test(f), folder: dirname(f), date: /^\d{4}-\d{2}-\d{2}(?=-)/.exec(basename(f))?.[0] });
 	if (problems.length) { bad++; console.log(`${f}\n${problems.map((p) => '  - ' + p).join('\n')}`); } else console.log(`${f}: ok`);
 }
 process.exit(bad ? 1 : 0);
