@@ -7,6 +7,11 @@
 	border-block-end: 1px solid var(--ds-color-border-subtle); background: var(--ds-color-bg);
 }
 .ds-session-bar--bottom { border-block-start: 1px solid var(--ds-color-border-subtle); border-block-end: 0; }
+.ds-session-bar-text > .ds-tag { margin-inline-end: var(--ds-space-1); }
+/* Answered: the whole bar turns green, so the state shows before a word is read. The tag's check and word say the same without colour. */
+.ds-session-bar--answered { background: var(--ds-color-success-soft); border-color: var(--ds-color-success); }
+.ds-session-bar--answered .ds-session-bar-text { color: var(--ds-color-text); }
+.ds-session-bar--answered .ds-tag { border-color: var(--ds-color-success); }
 /* The room for a scrollbar is always there: a short page does not move the bar. */
 html:has(.ds-session-bar) { scrollbar-gutter: stable; }
 /* One line of text beside the buttons: the count, or what the last press did. */

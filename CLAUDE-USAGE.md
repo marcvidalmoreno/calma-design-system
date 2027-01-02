@@ -180,6 +180,9 @@ a place for feedback. [calma-bar.js](https://marcvidalmoreno.github.io/calma-des
 2. Write no link back to the session, no copy button and no notes field of your own.
 3. If a script draws items later, call `calmaBar.scan()` after it.
 4. Leave out the `claude-session` line if there is no session. The bar then has only "Copy".
+5. The bar says if the page is answered: "Waiting for you", "Not sent yet", then a green bar with "Answered". Each decision has its own "Open" or "Answered". Do not write these tags yourself.
+6. When Marc's answers reach you, put `<meta name="claude-answered" content="2027-01-02T14:20">` (date and time of his message) in the `<head>`. When the work is done, add
+   `<meta name="claude-answered-note" content="All 16 files are handled.">`. The page is then green in every browser. Take both lines out if you add a question to the page.
 
 ## 6. Check your page
 

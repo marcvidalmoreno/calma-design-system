@@ -523,3 +523,17 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
 - **Active in:** `src/scripts/calma-bar.js`, `src/styles/components/session-bar.css`, `src/scripts/calma-hub.js`, `templates/plan-hub.html`,
   `scripts/build-css.mjs`, `CLAUDE-USAGE.md` (sections 1, 2, 4 and 5).
 - **Undo:** revert the commit that added this entry, then run `npm run tokens`. Pages that load `calma-bar.js` then lose both bars.
+
+## Answered or not – the session bar says it
+
+- **Date:** 2027-01-02. Marc: "It is not clear whether it was responded or not in the interface. Make it more evident."
+- **The case:** he had sent 16 choices and all were handled, but the page still said "16 files wait here" and looked the same as before.
+- **How it looks:** a tag in both bars. "Waiting for you", "Not sent yet", "Partly answered" and "Changed" are amber. Once answered, the whole bar is green
+  with a check, "Answered" and the time. Each decision says "Open" or "Answered" after its question.
+- **Two sources:** the page only knows that the text was copied, in this browser, so it says "Copied on …". That Claude has it comes from Claude:
+  `claude-answered` in the `<head>`. The copied text asks for that line.
+- **Why it holds up:** the answered bar differs in area and colour, so it shows before reading, at the place where the eye already goes. Only the
+  finished state fills the bar: two filled states would compete.
+- **Limits:** plan hubs keep their own "Your turn" and get no tag in the bar. Pages answered before this show only the count, until Claude marks them.
+- **Active in:** `src/scripts/calma-bar.js`, `src/styles/components/{session-bar,decision}.css`, `scripts/bar-states.mjs`, `CLAUDE-USAGE.md` (section 5).
+- **Undo:** revert the commit that added this entry, then run `npm run tokens`.

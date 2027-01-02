@@ -8,8 +8,8 @@ const DECISION = `<fieldset class="ds-decision"><legend class="ds-decision-title
 	<label class="ds-check"><input type="radio" name="chair" value="arm"><span class="ds-decision-option"><span>Armchair (suggested)</span><span>Soft.</span></span></label>
 	<label class="ds-check"><input type="radio" name="chair" value="bench"><span class="ds-decision-option"><span>Window bench</span><span>Adds storage.</span></span></label></fieldset>`;
 const ITEM = '<figure data-ds-note="Lamp &lt;b&gt;by&lt;/b&gt; the door"><p>A lamp</p></figure>';
-const starterWith = (content, { session = true } = {}) => (html) => html
-	.replace('<title>', `${session ? `<meta name="claude-session" content="${SESSION}">` : ''}<title>`)
+const starterWith = (content, { session = true, head = '' } = {}) => (html) => html
+	.replace('<title>', `${session ? `<meta name="claude-session" content="${SESSION}">` : ''}${head}<title>`)
 	.replace('</main>', `${content}</main>`)
 	.replace('</body>', '<script src="../public/calma-bar.js"></script></body>');
 
@@ -65,8 +65,56 @@ export async function checkBar(page, origin, add, scan = async () => {}) {
 	await page.evaluate(() => { window.blockCopy = true; });
 	await press(`${TOP} [data-bar-copy="open"]`);
 	await expect('page: a blocked copy opens the session, or does not select the text', () => window.opened.length === 1 && getSelection().toString().includes('Window bench') && /Ctrl\+C/.test(document.querySelector('.ds-session-bar--bottom').textContent));
+	await press('input[name="chair"][value="arm"]');
+	await press('input[name="chair"][value="bench"]');
+	await press(`${TOP} [data-bar-copy="open"]`);
+	await expect('page: after a blocked copy the bar is green before Ctrl+C', () => getSelection().toString().includes('Window bench') && !document.querySelector('.ds-session-bar--answered'));
+	await page.evaluate(() => document.dispatchEvent(new ClipboardEvent('copy')));
+	await expect('page: Ctrl+C on the message does not count as a copy', () => document.querySelectorAll('.ds-session-bar--answered').length === 2);
 	await load('starter', starterWith(DECISION + ITEM), false);
 	await expect('page: an answer or a note is gone after a reload', () => document.querySelector('input[value="bench"]').checked && document.querySelector('figure textarea').value === 'Too bright' && document.querySelector('#ds-feedback-page').value === 'Good page');
+	// Answered or not. Each step starts from what the one before left in the browser.
+	const says = (what, tag, text, green, mark) => expect(`state, ${what}: not "${tag}" in both bars, or the wrong colour, words or mark on the decision`, ([t, x, g, m]) => {
+		const bars = [...document.querySelectorAll('.ds-session-bar')], legend = document.querySelector('.ds-decision-title > .ds-tag');
+		return bars.every((b) => b.querySelector('[data-bar-state]').textContent === t && b.querySelector('.ds-session-bar-text').textContent.includes(x) && b.classList.contains('ds-session-bar--answered') === g) && (m === null || (legend.hidden ? '' : legend.textContent) === m);
+	}, [tag, text, green, mark]);
+	const LAMP = DECISION.replaceAll('chair', 'lamp');
+	const given = (at) => ({ head: `<meta name="claude-answered" content="${at}"><meta name="claude-answered-note" content="Both are ordered.">` });
+	await load('starter', starterWith(DECISION));
+	await says('new page', 'Waiting for you', '0 of 1 answered', false, 'Open');
+	await press('input[name="chair"][value="bench"]');
+	await says('picked', 'Not sent yet', '1 of 1 answered', false, 'Answered');
+	await press(`${TOP} [data-bar-copy=""]`);
+	await expect('state, copied: the bar is not green at once, or does not say to paste', () => document.querySelector('.ds-session-bar--top.ds-session-bar--answered') && /Paste/.test(document.querySelector('.ds-session-bar--top').textContent));
+	await load('starter', starterWith(DECISION), false);
+	await says('copied, after a reload', 'Answered', 'Copied on', true, 'Answered');
+	await scan('answered page');
+	await load('starter', starterWith(DECISION + LAMP), false);
+	await says('a question came later', 'Waiting for you', '1 of 2 answered', false, 'Answered');
+	await load('starter', starterWith(DECISION), false);
+	await press('input[name="chair"][value="arm"]');
+	await says('changed after the copy', 'Changed', 'since you copied', false, 'Answered');
+	await load('starter', starterWith(DECISION, given('2099-01-02T14:20')), false);
+	await says('Claude has it', 'Answered', 'Claude got it on 2 January at 14:20. Both are ordered.', true, 'Answered');
+	await load('starter', starterWith(DECISION, given('2026-01-02')));
+	await says('Claude has it, another browser', 'Answered', 'Claude got it on 2 January. Both', true, '');
+	await press('input[name="chair"][value="arm"]');
+	await says('changed after Claude got it', 'Changed', 'since Claude got it', false, 'Answered');
+	await load('starter', starterWith(DECISION + LAMP));
+	await press('input[name="lamp"][value="bench"]');
+	await press(`${TOP} [data-bar-copy=""]`);
+	await load('starter', starterWith(DECISION + LAMP), false);
+	await says('half of it copied', 'Partly answered', '1 of 2 answered, copied on', false, 'Open');
+	await page.evaluate(() => { const k = Object.keys(localStorage).find((x) => x.startsWith('calma-bar:')), s = JSON.parse(localStorage[k]); delete s.sent; delete s.edited; localStorage[k] = JSON.stringify(s); });
+	await load('starter', starterWith(DECISION + LAMP), false);
+	await says('saved by the older bar', '', '1 of 2 answered', false, 'Open');
+	await load('starter', starterWith(ITEM));
+	await says('only notes, none yet', '', 'No notes yet', false, null);
+	await type('figure textarea', 'Too bright');
+	await press(`${TOP} [data-bar-copy=""]`);
+	await load('starter', starterWith(ITEM), false);
+	await says('only notes, copied', 'Feedback given', 'Copied on', true, null);
+
 	await page.evaluate(() => { document.querySelector('main').innerHTML = '<h1>Drawn again</h1>'; window.calmaBar.scan(); });
 	await expect('page: after <main> is drawn again, the feedback field is gone', () => document.querySelector('main .ds-feedback textarea'));
 	await load('starter', starterWith('', { session: false }));
