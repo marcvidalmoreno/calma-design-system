@@ -20,7 +20,7 @@ then reaches every hub. The price: it needs internet, and without it the page sh
 | --- | --- |
 | Overview | The goal, the steps with room for a comment, what stays out, what can go wrong |
 | Evidence | The facts, each marked verified, inferred or guessed, and tables |
-| Decisions | One question at a time with its options, then the button that copies the answers |
+| Decisions | One question at a time with its options and a note |
 | Record | What happened, newest first, and links |
 
 A plan with an event in it, such as a visit, a talk or a call, can have three more. Give them the label that fits: "At the shop" says more than "Live".
@@ -33,10 +33,11 @@ A plan with an event in it, such as a visit, a talk or a call, can have three mo
 
 - **Nothing empty shows.** A tab, section or block without content is left out.
 - **Answers are saved in the browser,** by the id of the option. Moving or rewording options never moves an answer.
-- **Notes are a message of their own.** What you tick and write in Live and Look back is copied apart from the answers, and never cleared.
+- **One copy takes everything:** answers, comments, and what you ticked and wrote in Live and Look back. Notes are never cleared, and not sent again once Claude has worked them in.
 - **Decided questions stay,** marked "Decided", as text. They are not asked or sent again.
 - **After a copy** the page says when you copied, and tells you if you changed something since. It can't see whether you pasted it.
-- **Back to Claude:** `<meta name="claude-session">` gives the link in the head and the button "Copy and open session", which opens the session only when the copy worked.
+- **Back to Claude:** the session bar (`calma-bar.js`) is at the top and the bottom, as on every page Claude makes. `<meta name="claude-session">` gives it the link and the button "Copy and open session", which opens the session only when the copy worked.
+- **Older hubs** do not load `calma-bar.js`. They keep their link in the head and their own send buttons, with the notes as a message of their own.
 
 ## The parts
 
@@ -89,6 +90,7 @@ window.CALMA_HUB = {
   record:    [{ when: '10 March', text: 'The plan started.' }],
 };
 </script>
+<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-bar.js"></script> <!-- before calma-hub.js -->
 <script src="https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js"></script>
 ```
 

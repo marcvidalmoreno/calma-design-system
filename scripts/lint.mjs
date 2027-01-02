@@ -3,7 +3,7 @@
 //  2. templates/starter.html, templates/plan-hub.html (also its content, check-hub.mjs) and the showcase pages (templates/showcase/*.html) pass the page check
 //     (Calma linked, no raw colours, known ds- classes and --ds- tokens, no ramp steps, spacing on the 4px grid). Also no raw colours in templates/showcase/showcase.css.
 //     The page check itself is tried on scripts/fixtures/bad-page.html, which breaks each rule once.
-//  3. Every ds- class that CLAUDE-USAGE.md names, or calma-hub.js writes, exists in the built CSS.
+//  3. Every ds- class that CLAUDE-USAGE.md names, or calma-hub.js or calma-bar.js writes, exists in the built CSS.
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,8 +30,11 @@ else {
 	const named = new Set([...doc.matchAll(/`(ds-[a-z0-9-]+)`/g)].map((m) => m[1]));
 	// Short forms such as `--primary` or `-surface` are not class names; only full ds- names are checked.
 	for (const c of named) if (!known.has(c)) problems.push(`CLAUDE-USAGE.md names .${c}, which is not in design-system.css`);
-	const drawn = new Set([...readFileSync(join(root, 'src/scripts/calma-hub.js'), 'utf8').matchAll(/\bds-[a-z0-9-]*[a-z0-9]/g)].map((m) => m[0]));
-	for (const c of drawn) if (!known.has(c)) problems.push(`calma-hub.js writes .${c}, which is not in design-system.css`);
+	for (const script of ['calma-hub.js', 'calma-bar.js']) {
+		// Not classes: data-ds-… attributes, and the ids a script gives its fields (ds-feedback-page, ds-item-note-1).
+		const source = readFileSync(join(root, 'src/scripts', script), 'utf8').replace(/data-ds-[a-z-]+/g, '').replace(/ds-feedback-page|ds-item-note-'/g, '');
+		for (const c of new Set([...source.matchAll(/\bds-[a-z0-9-]*[a-z0-9]/g)].map((m) => m[0]))) if (!known.has(c)) problems.push(`${script} writes .${c}, which is not in design-system.css`);
+	}
 }
 
 const showcase = join(root, 'templates/showcase');

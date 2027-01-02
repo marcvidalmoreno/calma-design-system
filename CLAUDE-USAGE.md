@@ -1,7 +1,7 @@
 # Using Calma in another project
 
 Calma is one CSS file: `public/design-system.css`. It holds the tokens, the base styles and every component.
-Three small scripts go with it: `public/calma-charts.js` for charts, `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip, and `public/calma-hub.js`, which draws a whole plan hub.
+Four small scripts go with it: `public/calma-charts.js` for charts, `public/calma-overlays.js` for the confirm dialog, toast, row menu and tooltip, `public/calma-hub.js`, which draws a whole plan hub, and `public/calma-bar.js`, the session bar on every page Claude makes.
 This guide tells another project, or Claude working in it, how to use the file. Live docs: the `/foundations/` and
 `/components/` pages of this site. Working example: [`templates/starter.html`](templates/starter.html).
 
@@ -16,6 +16,7 @@ This guide tells another project, or Claude working in it, how to use the file. 
 5. If the page has a confirm dialog, toast, row menu or tooltip, add `<script src="https://marcvidalmoreno.github.io/calma-design-system/calma-overlays.js"></script>` before your own script. It also works for rows and buttons you add later.
 6. If the page has the Menu button or tabs, copy the script at the end of `templates/starter.html`.
 7. If the page is a plan with open decisions, start from `templates/plan-hub.html` instead: see section 5.
+8. If Claude makes the page for Marc, load the session bar: see section 5. An app or a site does not get it.
 
 The file uses cascade layers (`ds.tokens`, `ds.base`, `ds.components`). Any unlayered project CSS wins over Calma.
 Dark mode follows the system. To force a theme, set `data-theme="light"` or `data-theme="dark"` on `<html>`.
@@ -25,7 +26,7 @@ Dark mode follows the system. To force a theme, set `data-theme="light"` or `dat
 1. Use tokens only. Do not write hex, `rgb()` or pixel values that are not on the 4px grid.
 2. Use colour roles (`--ds-color-*`). Do not use ramp steps (`--ds-neutral-700`) in components.
 3. Use cobalt (`accent`) only for things the user can act on: the primary button, links, the focus ring, an active filter chip. One exception: the info callout (`ds-callout` with no modifier) has a cobalt bar, icon and tint. Do not add others.
-4. Show one primary button per view. Make the other actions secondary or ghost.
+4. Show one primary button per view. Make the other actions secondary or ghost. One exception: the session bar has the same primary button at the top and at the bottom. It is one action in two places, so give the page itself no other primary button.
 5. Keep links underlined. Nav links (`.ds-nav-link`) are the only exception.
 6. Mark "you are here" with `aria-current="page"` (nav) or `aria-selected="true"` (tabs). Do not mark it with cobalt.
 7. Give every status colour a word or an icon. Colour alone never carries meaning.
@@ -109,6 +110,7 @@ The tables above and below write names in short form. For a full name, its light
 | Label-value list | `ds-dl-wrap` > `<dl class="ds-dl">` | Facts about one thing. One column in a narrow box. Comparing things: use a table. |
 | Timeline | `ds-timeline-wrap` > `<ol class="ds-timeline">` > `li` (`ds-timeline-when`, then `<p>` or `<div>`); `ds-timeline-next` | Newest first. Real dates in `<time datetime>`. |
 | Badge | `ds-badge`, `ds-badge--dot` (neutral: counts are not actions) | A dot needs `role="img"` and `aria-label`. |
+| Session bar | `calma-bar.js` writes it (`ds-session-bar`, `ds-item-note`, `ds-feedback`) | For pages Claude makes, not for apps. Never write these classes yourself. Mark what can get a note with `data-ds-note`. See section 5. |
 | Header | `ds-header` > `ds-header-brand`, `ds-header-menu`, `ds-nav`, `ds-header-actions` | Menu: `<button aria-expanded="false" aria-controls="<nav id>">`; Esc closes it (script). The nav folds below 46rem of header width. |
 | Navigation | `ds-nav` > `ul` > `li` > `a.ds-nav-link`; `ds-sidenav` + `ds-sidenav-heading` | Current page: `aria-current="page"`. Each `nav` gets its own `aria-label`. |
 | Tabs | `ds-tablist` (`role="tablist"`, `aria-label`), `ds-tab` (`role="tab"`), `ds-tabpanel` (`role="tabpanel"`) | `aria-selected`, `aria-controls` and `id` on each tab. Panels: `aria-labelledby`, `tabindex="0"` only if the panel holds nothing focusable (the script removes it otherwise), `hidden` when not selected. Only the selected tab has no `tabindex="-1"`. |
@@ -156,7 +158,28 @@ Header, tabs and table: copy them from `templates/starter.html`. Confirm dialog,
 Plan hub (a plan with open decisions): copy `templates/plan-hub.html` and link the hosted files. The page holds only `window.CALMA_HUB`, plain data with
 `overview`, `evidence`, `decisions` and `record`; [calma-hub.js](https://marcvidalmoreno.github.io/calma-design-system/calma-hub.js) draws the tabs, saves the
 answers and copies them for Claude. Do not write `ds-hub` classes or markup yourself. Give every decision, option and step an id that never changes, and
-add 1 to `round` each time answers or notes have been worked in. For a plan with an event in it, add `live`, `lookBack` and `extra`. Then run `node check-hub.mjs <page>` next to `check-page.mjs`. All fields: `/components/plan-hub/`.
+add 1 to `round` each time answers or notes have been worked in. Keep both script lines in their order: the bar first, then the hub. For a plan with an event in it, add `live`, `lookBack` and `extra`. Then run `node check-hub.mjs <page>` next to `check-page.mjs`. All fields: `/components/plan-hub/`.
+
+Session bar (every page Claude makes): a bar at the top and at the bottom with the way back to the session, a count, "Copy" and "Copy and open session", and
+a place for feedback. [calma-bar.js](https://marcvidalmoreno.github.io/calma-design-system/calma-bar.js) draws all of it, outside `<main>`, at the same place on every page:
+
+```html
+<head>… <meta name="claude-session" content="local_…"></head>
+<body class="ds">
+  <a class="ds-skip-link" href="#main">Skip to content</a>
+  <main class="ds-shell" id="main">
+    <fieldset class="ds-decision">…</fieldset>            <!-- counts, and gets a note field -->
+    <figure data-ds-note="Armchair by the window">…</figure> <!-- gets a note field; the name goes into the copied text -->
+  </main>
+  <script src="https://marcvidalmoreno.github.io/calma-design-system/calma-bar.js"></script> <!-- last in <body> -->
+</body>
+```
+
+1. Put `data-ds-note` on each thing Marc can have an opinion on: an option, an image, a sample, a finding. Without a value, the name is its heading, caption or `alt`.
+   A field for the whole page always comes at the end.
+2. Write no link back to the session, no copy button and no notes field of your own.
+3. If a script draws items later, call `calmaBar.scan()` after it.
+4. Leave out the `claude-session` line if there is no session. The bar then has only "Copy".
 
 ## 6. Check your page
 
@@ -165,5 +188,5 @@ add 1 to `round` each time answers or notes have been worked in. For a plan with
 3. Press Tab through the page. Every control must show the cobalt focus ring.
 4. Run axe (WCAG 2.2 AA). Fix every serious and critical result.
 5. Blur the page (squint, or set `filter: blur(6px)` on `<body>`). The main thing and the main button must still stand out, and the groups must still be separate.
-6. Run `node check-page.mjs <page>`. It reports a missing Calma link, raw colours, unknown `ds-` classes and `--ds-` tokens (with the closest real name), ramp steps, spacing off the 4px grid, links such as "click here", two primary buttons in one view, a disabled submit button and fields without a label.
+6. Run `node check-page.mjs <page>`. It reports a missing Calma link, raw colours, unknown `ds-` classes and `--ds-` tokens (with the closest real name), ramp steps, spacing off the 4px grid, links such as "click here", two primary buttons in one view, a disabled submit button, fields without a label, and a session bar written by hand.
    If a page shows options to compare, put `data-ds-sample` on the box around each option: the checker counts primary buttons per box.

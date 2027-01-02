@@ -1,4 +1,5 @@
-// The plan hub (templates/plan-hub.html, drawn by calma-hub.js), used the way a reader does: tabs by keyboard, picks that stay
+// The plan hub (templates/plan-hub.html, drawn by calma-hub.js) without the session bar, as older hubs have it and as it looks when
+// calma-bar.js does not load (bar-states.mjs tests it with the bar). Used the way a reader does: tabs by keyboard, picks that stay
 // after a reload, the copied message, the button that opens the session, and hubs with less content. a11y.mjs passes `scan` to run axe.
 // Nothing leaves the page: the clipboard is replaced, and clicks on claude:// links are noted and stopped.
 export const withEventTabs = (html) => html.replace(/\/\* Three more tabs[^\n]*\n([\s\S]*?)\n\t*\*\//, '$1');
@@ -35,9 +36,11 @@ export async function checkHub(page, origin, add, scan = async () => {}) {
 	// The template holds the three event tabs as a comment: `seven` takes it out of the comment.
 	const seven = withEventTabs;
 
+	await page.route('**/calma-bar.js', (route) => route.abort());
 	await load();
 	await page.evaluate(() => localStorage.clear());
 	await load();
+	await expect('without calma-bar.js a bar is left', () => !document.querySelector('.ds-session-bar') && document.querySelector('.ds-hub-send'));
 	await expect('does not draw four tabs with Overview open', () => [...document.querySelectorAll('[role="tab"]')].map((t) => t.textContent).join() === 'Overview,Evidence,Decisions,Record' && !document.querySelector('#panel-overview').hidden && document.querySelectorAll('[role="tabpanel"]:not([hidden])').length === 1);
 	await expect('the head has no link back to the session', () => /^claude:\/\/claude\.ai\/epitaxy\/local_/.test(document.querySelector('.ds-hub-header a').getAttribute('href')));
 	await expect('the strip does not count the open decisions', () => document.querySelector('#hub-turn').textContent === 'Your turn: 2 decisions');
@@ -169,4 +172,5 @@ export async function checkHub(page, origin, add, scan = async () => {}) {
 	await load();
 	await page.evaluate(() => localStorage.clear());
 	await page.goto('about:blank');
+	await page.unroute('**/calma-bar.js');
 }

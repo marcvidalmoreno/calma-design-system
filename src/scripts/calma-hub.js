@@ -12,13 +12,17 @@
             so nothing here clears it.
    Rounds   When Claude has worked in a set of answers, it adds 1 to `round`. Comments that were copied before that are then
             cleared; a comment written after the last copy stays.
-   Session  <meta name="claude-session" content="local_…"> gives the link and the button back to Claude. */
+   Session  <meta name="claude-session" content="local_…"> gives the link and the button back to Claude.
+   Bar      With calma-bar.js loaded before this script, its bars at the top and the bottom hold the link, the count and the buttons, and copy
+            answers and notes as one text. Each open decision then has a note, and one field at the end is for the whole page.
+            Without it (older hubs, or when it does not load) the page has its own link and send parts, as before. */
 (function () {
 	'use strict';
 	var main = document.getElementById('main');
 	var P = window.CALMA_HUB;
 	if (!main || main.hasAttribute('data-hub')) return; // loaded twice: a second set of listeners would save and copy twice
 	main.setAttribute('data-hub', '');
+	var BAR = window.calmaBar && window.calmaBar.use ? window.calmaBar : null;
 
 	// ── Small helpers
 	function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -34,11 +38,13 @@
 	function tag(word, kind) { return '<span class="ds-tag' + (kind ? ' ds-tag--' + kind : '') + '">' + word + '</span>'; }
 	function count(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
 	function $(id) { return document.getElementById(id); }
+	function $$(selector) { return document.querySelector(selector); }
 	function each(selector, fn) { Array.prototype.forEach.call(document.querySelectorAll(selector), fn); }
 
 	if (!P || typeof P !== 'object' || !P.id || !P.title) {
 		main.className = 'ds-shell';
 		main.innerHTML = '<div class="ds-callout ds-callout--danger" role="alert"><div class="ds-callout-body"><h1 class="ds-callout-title">This page can’t show its plan</h1><p>Its content has a mistake. Ask the session that made it to check the page.</p></div></div>';
+		if (BAR) BAR.scan(); // the link back and the feedback field stay
 		return;
 	}
 
@@ -98,7 +104,13 @@
 			+ list(d.options).map(function (o) {
 				return '<label class="ds-check"><input type="radio" name="pick-' + esc(d.id) + '" value="' + esc(o.id) + '" data-pick="' + esc(d.id) + '"><span class="ds-decision-option"><span>'
 					+ rich(o.label) + (o.id === d.suggested ? ' (suggested)' : '') + '</span>' + (o.text ? '<span>' + rich(o.text) + '</span>' : '') + '</span></label>';
-			}).join('') + '</fieldset>';
+			}).join('') + (BAR ? noteOn(d) : '') + '</fieldset>';
+	}
+	function noteOn(d) { // the same field as under an item on any other page
+		var box = BAR.field(plain(d.title)), key = 'decision.' + d.id;
+		box.querySelector('textarea').setAttribute('data-note', key);
+		comments.push({ key: key, label: plain(d.title), decision: d.id });
+		return box.outerHTML;
 	}
 	function decisionSections() {
 		var out = [];
@@ -181,18 +193,21 @@
 	].concat(extras()).map(function (t) { var made = t[2](); return { key: t[0], label: t[1], html: typeof made === 'string' ? made : '', sections: typeof made === 'string' ? [] : made }; });
 	function tab(key) { return TABS.filter(function (t) { return t.key === key && (t.html || t.sections.length); })[0]; }
 	// Comments need a way out too: without decisions, the send part closes the first tab that has comment fields.
-	var sender = tab('decisions') || (comments.length ? TABS.filter(function (t) { return t.sections.some(function (s) { return /data-note="step\./.test(s.html); }); })[0] : null);
+	if (BAR) comments.push({ key: 'general', label: 'Whole page' });
+	var sender = BAR ? null : tab('decisions') || (comments.length ? TABS.filter(function (t) { return t.sections.some(function (s) { return /data-note="step\./.test(s.html); }); })[0] : null);
 	if (sender) sender.sections.push(sendAnswers());
 	// Notes leave from Look back, or from Live when there is no Look back.
-	var noter = tab('lookback') || tab('live');
+	var noter = BAR ? null : tab('lookback') || tab('live');
 	if (noter) noter.sections.push(handOver('hub-notes', 'Send your notes', '', 'Copy my notes', 'Paste the text into the session and press Enter. Your notes stay here too.'));
 	TABS = TABS.filter(function (t) { return t.html || t.sections.length; });
 
 	// ── Frame: header, where the plan stands, tabs, sections with a side list
 	document.title = plain(P.title) + ' – plan hub';
 	var project = list(P.link).length === 2 ? P.link : null;
-	document.body.insertAdjacentHTML('afterbegin', '<a class="ds-skip-link" href="#main">Skip to content</a><header class="ds-header ds-hub-header"><h1 class="ds-header-brand">' + esc(P.title) + (P.about ? ' <span>' + esc(P.about) + '</span>' : '') + '</h1>'
-		+ (SESSION || project ? '<div class="ds-header-actions">' + (SESSION ? '<a class="ds-link ds-link--standalone" href="' + SESSION + '">Back to the session</a>' : '') + (project && safe(project[1]) ? '<a class="ds-btn ds-btn--secondary" href="' + esc(project[1]) + '">' + esc(project[0]) + '</a>' : '') + '</div>' : '') + '</header>');
+	var back = SESSION && !BAR; // the bar has the link
+	document.body.insertAdjacentHTML('afterbegin', '<a class="ds-skip-link" href="#main">Skip to content</a>');
+	main.insertAdjacentHTML('beforebegin', '<header class="ds-header ds-hub-header"><h1 class="ds-header-brand">' + esc(P.title) + (P.about ? ' <span>' + esc(P.about) + '</span>' : '') + '</h1>'
+		+ (back || project ? '<div class="ds-header-actions">' + (back ? '<a class="ds-link ds-link--standalone" href="' + SESSION + '">Back to the session</a>' : '') + (project && safe(project[1]) ? '<a class="ds-btn ds-btn--secondary" href="' + esc(project[1]) + '">' + esc(project[0]) + '</a>' : '') + '</div>' : '') + '</header>');
 	var steps = list(P.steps).length ? P.steps : ['Idea', 'Checked', 'Decisions', 'Build', 'Done'], at = steps.indexOf(P.step);
 	main.className = 'ds-shell ds-shell--wide ds-hub';
 	main.innerHTML = '<div class="ds-hub-strip"><ol class="ds-steps" aria-label="Where the plan stands">' + steps.map(function (s, i) {
@@ -272,15 +287,19 @@
 	function note(key) { return (S.notes[key] || '').trim(); }
 	function written() { return comments.filter(function (c) { return note(c.key); }); }
 	function address() { return location.protocol === 'file:' ? decodeURIComponent(location.pathname).replace(/^\/(?=[A-Za-z]:)/, '') : location.href.split('#')[0]; }
-	function message() {
-		var out = ['My answers for the plan “' + plain(P.title) + '”.', 'Page: ' + address()], notes = written();
+	function answersBody() {
+		var out = [], notes = written().filter(function (c) { return !c.decision; });
 		if (open.length) out.push('', 'Decisions:');
-		open.forEach(function (d) { var o = picked(d); out.push('- ' + plain(d.title) + ' ' + (o ? plain(o.label) : 'Not decided, ask me.')); });
+		open.forEach(function (d) {
+			var o = picked(d), why = note('decision.' + d.id);
+			out.push('- ' + plain(d.title) + ' ' + (o ? plain(o.label) : 'Not decided, ask me.'));
+			if (BAR && why) out.push('  Note: ' + why.replace(/\n/g, '\n  '));
+		});
 		if (notes.length) out.push('', 'Comments:');
 		notes.forEach(function (c) { out.push('- ' + c.label + ': ' + note(c.key)); });
-		out.push('', 'Use the plan-hub skill: update that page with these answers, then go on with the plan.');
 		return out.join('\n');
 	}
+	function message() { return 'My answers for the plan “' + plain(P.title) + '”.\nPage: ' + address() + '\n' + answersBody() + '\n\nUse the plan-hub skill: update that page with these answers, then go on with the plan.'; }
 	// The notes are a text of their own: they come later than the answers, and from another moment.
 	function noted() { return (L && (note('live.notes') || list(L.questions).some(function (q) { return S.ticks[q.id]; }))) || (B && B.questions.some(function (q) { return note('back.' + q.id); })); }
 	function notesBody() {
@@ -303,6 +322,24 @@
 			Object.keys(S.notes).filter(function (k) { return /^(live|back)\./.test(k) && note(k); }).sort().map(function (k) { return [k, note(k)]; })]);
 	}
 	function notesMessage() { return 'My notes for the plan “' + plain(P.title) + '”.\nPage: ' + address() + '\n' + notesBody() + '\n\nUse the plan-hub skill: work these notes into that page, then go on with the plan.'; }
+	// With the bar, one press copies both. Notes that Claude has worked in are left out, unless there is nothing else to copy.
+	function parts() {
+		var answers = open.some(picked) || written().length > 0;
+		return { answers: answers, notes: !!noted() && (!answers || !workedIn()) };
+	}
+	function sameNotes() { return !!S.gave && S.gave.what === what(); }
+	function workedIn() { return sameNotes() && S.gave.round !== round; }
+	function bothMessage() {
+		var p = parts();
+		return !p.notes ? message() : !p.answers ? notesMessage()
+			: 'My answers and notes for the plan “' + plain(P.title) + '”.\nPage: ' + address() + '\n' + answersBody() + '\n\nNotes:' + notesBody() + '\n\nUse the plan-hub skill: update that page with these answers, work the notes in, then go on with the plan.';
+	}
+	function barCount() {
+		if (open.length) return open.filter(picked).length + ' of ' + open.length + ' answered';
+		var n = Object.keys(S.notes).filter(function (k) { return note(k) && $$('[data-note="' + k + '"]'); }).length;
+		var ticks = list(L && L.questions).filter(function (q) { return S.ticks[q.id]; }).length;
+		return n ? count(n, 'note') : ticks ? ticks + ' ticked' : 'No notes yet';
+	}
 	function snapshot() {
 		var s = { at: Date.now(), picks: {}, notes: {} };
 		open.forEach(function (d) { s.picks[d.id] = picked(d) ? S.picks[d.id] : null; });
@@ -321,6 +358,14 @@
 	function copiedAt(at, it) { return 'copied on ' + new Date(at).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '. Paste ' + it + ' in the session if you haven’t yet'; }
 	function refresh() {
 		var left = open.filter(function (d) { return !picked(d); }).length, notes = written().length, turn = [], state = sending();
+		if (BAR) {
+			if (open.length || notes) turn.push(state === 'copied' ? copiedAt(S.sent.at, 'it')
+				: state === 'changed' ? 'copy again, you changed something since the last copy'
+				: left ? go(tab('decisions'), count(left, 'decision')) : open.length ? 'copy your decisions' : 'copy your comments');
+			if (noted() && !workedIn() && !(sameNotes() && state === 'copied' && S.sent.at === S.gave.at)) // one copy, said once
+				turn.push(sameNotes() ? 'notes ' + copiedAt(S.gave.at, 'them') : S.gave ? 'copy your notes again, you changed them since the last copy' : 'copy your notes');
+			BAR.show();
+		}
 		if (sender) {
 			$('hub-count').textContent = open.length ? (open.length - left) + ' of ' + open.length + ' decided' + (left ? '. Claude will ask you about the rest.' : '.') : notes ? count(notes, 'comment') + ' to send.' : 'Nothing to send: there are no open decisions or comments.';
 			$('hub-message').textContent = message();
@@ -329,7 +374,7 @@
 				: go(sender, left ? count(left, 'decision') : open.length ? 'send your decisions' : 'send your comments'));
 		}
 		if (noter) {
-			var same = S.gave && S.gave.what === what();
+			var same = sameNotes();
 			$('hub-notes-count').textContent = noted() ? '' : 'Nothing to send yet.';
 			$('hub-notes-message').textContent = notesMessage();
 			// Copied notes stay on the page, so after the next round there is nothing left to say about them.
@@ -344,6 +389,7 @@
 		refresh();
 		['hub', 'hub-notes'].forEach(function (k) { if ($(k + '-fallback')) $(k + '-fallback').hidden = true; said(k, ok ? '' : lost); });
 		each('[data-saved]', function (e) { e.textContent = ok ? SAVED : lost; });
+		if (BAR && !ok) BAR.show(BAR.LOST);
 	}
 	main.addEventListener('input', function (e) {
 		var d = e.target.dataset;
@@ -387,6 +433,17 @@
 	if (sender) handOverWith('hub', function () { return open.length || written().length; }, 'Nothing to send yet. Write a comment first.', message, function () { S.sent = snapshot(); });
 	if (noter) handOverWith('hub-notes', noted, 'Nothing to send yet. Tick a question or write a note first.', notesMessage, function () { S.gave = { at: Date.now(), what: what(), round: round }; });
 
+	if (BAR) BAR.use({
+		page: 'general', count: function () { return S ? barCount() : ''; }, message: bothMessage,
+		ready: function () { return !!S && (parts().answers || parts().notes); },
+		first: function () { return open.length ? 'Pick an answer or write a note first.' : 'Write a note first.'; },
+		copied: function () {
+			var p = parts(), now = Date.now();
+			if (p.answers) { S.sent = snapshot(); S.sent.at = now; }
+			if (p.notes) S.gave = { at: now, what: what(), round: round };
+			save(); refresh();
+		},
+	});
 	load(); save(); refresh();
 	window.addEventListener('storage', function (e) { if (e.key === KEY) { load(); refresh(); } }); // the same page in another tab
 })();

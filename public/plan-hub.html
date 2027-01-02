@@ -3,7 +3,7 @@
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<!-- The session that made this page. It gives the link and the button back to Claude. -->
+	<!-- The session that made this page. It gives the link and the button back to Claude, in the bars at the top and the bottom. -->
 	<meta name="claude-session" content="local_00000000-0000-0000-0000-000000000000">
 	<title>Reading nook – plan hub</title>
 	<link rel="icon" href="data:,">
@@ -109,6 +109,8 @@
 		forClaude: [],
 	};
 	</script>
+	<!-- The bar comes first: calma-hub.js uses it when it is there. -->
+	<script src="calma-bar.js"></script>
 	<script src="calma-hub.js" onerror="document.getElementById('offline').hidden = false"></script>
 </body>
 </html>

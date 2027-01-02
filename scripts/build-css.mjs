@@ -8,6 +8,7 @@
 //   public/calma-charts.js               src/scripts/calma-charts.js, the script that redraws charts at their real width
 //   public/calma-overlays.js             src/scripts/calma-overlays.js, the script behind dialog, toast, row menu and tooltip
 //   public/calma-hub.js                  src/scripts/calma-hub.js, the script that draws a plan hub from its content
+//   public/calma-bar.js                  src/scripts/calma-bar.js, the session bar and the feedback fields of every page Claude makes
 //   public/plan-hub.html                 templates/plan-hub.html, the plan hub with made-up content
 //   public/starter.html                    templates/starter.html rendered on the docs site at /starter.html
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from 'node:fs';
@@ -196,7 +197,7 @@ out('src/styles/generated/design-system.css', makeBundle('/fonts/'));
 // The Overlays round shows options that were not picked: its frames start without the picked parts.
 out('src/styles/generated/round-frames.css', makeBundle('/fonts/', componentFiles.filter((n) => !overlayParts.includes(n))));
 out('public/design-system.css', bundle);
-const hostedScripts = ['calma-charts.js', 'calma-overlays.js', 'calma-hub.js'];
+const hostedScripts = ['calma-charts.js', 'calma-overlays.js', 'calma-hub.js', 'calma-bar.js'];
 for (const name of hostedScripts) out(`public/${name}`, readFileSync(join(root, 'src/scripts', name), 'utf8'));
 // The starter, served as a live showcase. The template links ../public/design-system.css (so it opens from the
 // repo); on the site that file sits next to it.
@@ -204,9 +205,9 @@ const starter = readFileSync(join(root, 'templates/starter.html'), 'utf8');
 if (!starter.includes('href="../public/design-system.css"')) throw new Error('starter.html: CSS link changed, update build-css.mjs');
 const starterServed = starter.replace('href="../public/design-system.css"', 'href="design-system.css"');
 out('public/starter.html', starterServed);
-// The plan hub template, served the same way. It also loads calma-hub.js from ../public/.
+// The plan hub template, served the same way. It also loads calma-bar.js and calma-hub.js from ../public/.
 const hub = readFileSync(join(root, 'templates/plan-hub.html'), 'utf8');
-const hubLinks = ['href="../public/design-system.css"', 'src="../public/calma-hub.js"'];
+const hubLinks = ['href="../public/design-system.css"', 'src="../public/calma-bar.js"', 'src="../public/calma-hub.js"'];
 if (!hubLinks.every((l) => hub.includes(l))) throw new Error('plan-hub.html: CSS or script link changed, update build-css.mjs');
 const hubFrom = (base) => hubLinks.reduce((html, l) => html.replace(l, l.replace('../public/', base)), hub);
 out('public/plan-hub.html', hubFrom(''));
@@ -246,6 +247,14 @@ const withIcon = (html) => {
 	if (!page.includes(link)) throw new Error('page icon: no <title> to put it after, update build-css.mjs');
 	return page;
 };
-writeFileSync(join(stable, 'starter.html'), withIcon(starter.replace('href="../public/design-system.css"', `href="${hosted}design-system.css"`)));
+// The session bar goes the same way: pages Claude makes have it, an app that starts from the repo's starter does not.
+const withBar = (html) => {
+	const head = `<!-- The session that made this page: put CLAUDE_CODE_HOST_SESSION_ID here. Without an id, delete this line. -->\n\t<meta name="claude-session" content="local_00000000-0000-0000-0000-000000000000">`;
+	const script = `\t<!-- Keep: the bar at the top and the bottom, and the feedback fields. It stays last in <body>. -->\n\t<script src="${hosted}calma-bar.js"></script>\n`;
+	const page = html.replace('<title>', () => `${head}\n\t<title>`).replace('</body>', () => `${script}</body>`);
+	if (!page.includes(head) || !page.includes(script)) throw new Error('session bar: no <title> or </body> to put it at, update build-css.mjs');
+	return page;
+};
+writeFileSync(join(stable, 'starter.html'), withBar(withIcon(starter.replace('href="../public/design-system.css"', `href="${hosted}design-system.css"`))));
 writeFileSync(join(stable, 'plan-hub.html'), withIcon(hubFrom(hosted)));
 console.log(`stable copy → ${stable}`);

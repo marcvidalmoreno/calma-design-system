@@ -1,6 +1,6 @@
 // `npm run a11y`: automated accessibility and reflow check of the built docs site, the starter page, the plan hub and the 4 showcase pages.
 // Runs axe-core (WCAG 2.0–2.2 A and AA rules) at four widths, in light and dark, and fails when a page
-// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs), and uses the plan hub (hub-states.mjs). On an emulated phone and tablet it measures every control (touch-sizes.mjs). Needs `npm run build` first (it reads dist/).
+// scrolls sideways (WCAG 1.4.10 reflow). At 1280 and 375 it also opens the floating parts and checks them (overlay-states.mjs), and uses the plan hub (hub-states.mjs) and the session bar (bar-states.mjs). On an emulated phone and tablet it measures every control (touch-sizes.mjs). Needs `npm run build` first (it reads dist/).
 // Browser: Playwright's own Chromium if installed (CI), else the Chrome on this computer.
 // Usage: node scripts/a11y.mjs [--quick]   (--quick: one width, light only)
 //        node scripts/a11y.mjs --widths 1920,1280 --schemes dark --pages /components/,/templates/   (a part of the run: pages whose address holds one of these)
@@ -13,6 +13,7 @@ import { chromium } from 'playwright';
 import { AxeBuilder } from '@axe-core/playwright';
 import { checkOverlays } from './overlay-states.mjs';
 import { checkHub } from './hub-states.mjs';
+import { checkBar } from './bar-states.mjs';
 import { checkTouch } from './touch-sizes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -79,6 +80,7 @@ const jobs = schemes.flatMap((scheme) => widths.map((width) => async () => {
 		const where = (what) => `${what} @${width} ${scheme}`;
 		await checkOverlays(page, origin, (text) => add(text, where('floating parts')), (what) => scan(where(what)));
 		await checkHub(page, origin, (text) => add(text, where('plan hub')), (what) => scan(where(what)));
+		await checkBar(page, origin, (text) => add(text, where('session bar')), (what) => scan(where(what)));
 	}
 	await context.close();
 }));

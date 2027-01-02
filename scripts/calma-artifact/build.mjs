@@ -22,8 +22,9 @@ const overlays = R(repo + 'public/calma-overlays.js', 'utf8').replaceAll('\r\n',
 put('templates/calma-overlays.js', overlays);
 const hub = R(repo + 'public/calma-hub.js', 'utf8').replaceAll('\r\n', '\n');
 put('templates/calma-hub.js', hub);
+put('templates/calma-bar.js', R(repo + 'public/calma-bar.js', 'utf8').replaceAll('\r\n', '\n'));
 const hubPage = R(repo + 'templates/plan-hub.html', 'utf8').replaceAll('\r\n', '\n');
-put('templates/plan-hub.html', hubPage.replace('../public/design-system.css', '../components/bundle.css').replace('../public/calma-hub.js', 'calma-hub.js'));
+put('templates/plan-hub.html', hubPage.replace('../public/design-system.css', '../components/bundle.css').replace('../public/calma-bar.js', 'calma-bar.js').replace('../public/calma-hub.js', 'calma-hub.js'));
 // The preview of the plan hub shows the template's made-up plan.
 const hubData = /<script>\s*(\/\/ Everything the page shows[\s\S]*?)<\/script>/.exec(hubPage)[1];
 // 2. tokens, parsed from the CSS

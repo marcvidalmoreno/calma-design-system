@@ -6,7 +6,10 @@
    Item      <figure data-ds-note="Armchair by the window"> gets a note field under it. Its note is copied with that name.
    Page      One text area for the whole page comes at the end of <main>.
    Saved     Answers and notes stay in this browser, under the name of the page, the `name` of the inputs and the name of the item.
-   Later     A script that draws items after this one calls calmaBar.scan(). */
+   Later     A script that draws items after this one, or redraws <main>, calls calmaBar.scan().
+   Own text  A script that keeps its own answers calls calmaBar.use({ count, ready, first, message, copied, page }): functions for the
+             words in the bar, whether there is something to copy, what to do first, the text, and what to do after a copy. `page` is the
+             data-note of the field for the whole page. It then calls calmaBar.show() after each change. calma-hub.js does this. */
 (function () {
 	'use strict';
 	if (window.calmaBar) return; // loaded twice: two bars, and every press would count twice
@@ -41,7 +44,7 @@
 	var whole = end.querySelector('textarea'), shown = end.querySelector('pre');
 
 	// ── What can be answered: { key, name, field, inputs }. An item without inputs only has a note.
-	var items = [], made = 0;
+	var items = [], made = 0, own = null; // own: another script keeps the answers, see calmaBar.use
 	function field(name) {
 		var fid = 'ds-item-note-' + (++made);
 		return make('<div class="ds-field ds-item-note"><label class="ds-label" for="' + fid + '">Note<span class="ds-visually-hidden"> on ' + esc(name) + '</span></label><textarea class="ds-input" id="' + fid + '" rows="1"></textarea></div>');
@@ -54,6 +57,8 @@
 		items.push({ base: key, key: used ? key + ' ' + (used + 1) : key, name: name, inputs: inputs, field: box.querySelector('textarea') });
 	}
 	function scan() {
+		if (!end.isConnected) main.append(end); // <main> was drawn again
+		if (own) return show();
 		find('fieldset.ds-decision, [data-ds-note]', main).forEach(function (el) {
 			if (el.hasAttribute('data-ds-noted') || el.closest('[data-ds-sample]')) return;
 			if (el.matches('fieldset.ds-decision')) {
@@ -101,9 +106,10 @@
 	// ── The message and the bar
 	function decisions() { return items.filter(function (i) { return i.inputs.length; }); }
 	function notes() { return items.filter(note).length + (whole.value.trim() ? 1 : 0); }
-	function ready() { return notes() > 0 || decisions().some(function (d) { return picked(d).length; }); }
+	function ready() { return own ? own.ready() : notes() > 0 || decisions().some(function (d) { return picked(d).length; }); }
 	function address() { return location.protocol === 'file:' ? decodeURIComponent(location.pathname).replace(/^\/(?=[A-Za-z]:)/, '') : location.href.split('#')[0]; }
 	function message() {
+		if (own) return own.message();
 		var asked = decisions(), rest = items.filter(function (i) { return !i.inputs.length && note(i); });
 		function text(t) { return t.trim().replace(/\n/g, '\n   '); }
 		var out = ['My ' + (asked.length ? 'answers' : 'feedback') + ' on the page “' + document.title + '”', 'Page: ' + address()];
@@ -118,18 +124,19 @@
 		return out.join('\n');
 	}
 	function count() {
+		if (own) return own.count();
 		var asked = decisions(), n = notes();
 		if (asked.length) return asked.filter(function (d) { return picked(d).length; }).length + ' of ' + asked.length + ' answered';
 		return n ? n + (n === 1 ? ' note' : ' notes') : 'No notes yet';
 	}
-	function show() {
+	function show(text) { // `text`: a problem to say in both bars, in place of the count
 		bars.forEach(function (b) {
-			b.querySelector('[data-bar-count]').textContent = count();
-			b.querySelector('[data-bar-said]').textContent = '';
+			b.querySelector('[data-bar-count]').textContent = text ? '' : count();
+			b.querySelector('[data-bar-said]').textContent = text || '';
 		});
 		shown.textContent = ready() ? message() : 'Nothing yet. ' + first();
 	}
-	function first() { return decisions().length ? 'Pick an answer or write a note first.' : 'Write a note first.'; }
+	function first() { return own ? own.first() : decisions().length ? 'Pick an answer or write a note first.' : 'Write a note first.'; }
 	function say(b, text) {
 		b.querySelector('[data-bar-count]').textContent = '';
 		b.querySelector('[data-bar-said]').textContent = text;
@@ -145,6 +152,7 @@
 		}
 		if (!navigator.clipboard) return blocked();
 		navigator.clipboard.writeText(message()).then(function () {
+			if (own) own.copied();
 			say(b, open ? 'Copied. Paste it in the session and press Enter.' : 'Copied. Paste it into the session.');
 			if (open) b.querySelector('a').click(); // the link itself: the page stays as it is when the app is missing
 		}, blocked);
@@ -154,12 +162,19 @@
 		var button = e.target.closest ? e.target.closest('[data-bar-copy]') : null;
 		if (button) copy(button.closest('.ds-session-bar'), button.getAttribute('data-bar-copy') === 'open');
 	});
+	var LOST = 'Not saved: this browser blocks storage. Copy before you close the page.';
 	main.addEventListener('input', function (e) {
+		if (own) return;
 		if (e.target !== whole && !items.some(function (i) { return i.field === e.target || i.inputs.indexOf(e.target) > -1; })) return;
-		show();
-		if (!save()) bars.forEach(function (b) { say(b, 'Not saved: this browser blocks storage. Copy before you close the page.'); });
+		show(save() ? '' : LOST);
 	});
-	addEventListener('storage', function (e) { if (e.key === KEY) { load(); show(); } }); // the same page in another tab
-	window.calmaBar = { scan: scan, message: message };
+	addEventListener('storage', function (e) { if (!own && e.key === KEY) { load(); show(); } }); // the same page in another tab
+	function use(source) {
+		own = source;
+		whole.setAttribute('data-note', source.page);
+		whole.value = '';
+		scan();
+	}
+	window.calmaBar = { scan: scan, message: message, show: show, use: use, LOST: LOST, field: field };
 	scan();
 })();
