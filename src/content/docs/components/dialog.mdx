@@ -1,6 +1,6 @@
 ---
 title: Confirm dialog
-description: Asks once before something nobody can undo. Shows what goes, and starts on the safe button.
+description: Asks once before something is deleted. Shows what goes, and starts on the safe button.
 sidebar:
   order: 10
 ---
@@ -15,7 +15,8 @@ word is read. On a phone it becomes a sheet at the bottom.
 
 ## Usage
 
-- **Only for what nobody can undo.** If it can be undone, do it at once and show a [toast](/components/toast/) with Undo.
+- **For every delete,** also one that could be restored: an Undo message is easy to miss.
+- **Not for what is easy to reverse,** such as archiving. Do it at once and show a [toast](/components/toast/) with Undo.
   A dialog for everything teaches people to click it away without reading.
 - **Name the item and what goes with it.** "12 participants · 1,204 answers", not "this item".
 - **Buttons say what they do:** "Keep study" and "Delete study", never "Cancel" and "OK".

@@ -662,7 +662,7 @@ legend.ds-decision-title { margin-block-end: var(--ds-space-2); }
 
 /* ── components/dialog.css ── */
 /* Confirm dialog – picked: B + C (Overlays round, 2026-12-24). B's item box and button band; C's warning icon, solid red
-   button and phone sheet. For actions nobody can undo. If it can be undone, do it and show a toast with Undo.
+   button and phone sheet. For every delete. What is easy to reverse, such as archiving: do it and show a toast with Undo.
    Native <dialog> with showModal(): focus trap, Esc, inert page and focus return come from the browser.
    The safe button has autofocus. A dialog never opens another dialog. Script: calma-overlays.js. */
 .ds-dialog {

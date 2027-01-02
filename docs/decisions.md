@@ -377,6 +377,80 @@ Undo a pick: change the value in `tokens/config.mjs` and add a new entry here; n
   sections 2 and 6, `scripts/{check-page,touch-sizes,lint}.mjs`.
 - **Undo:** revert the "Quick wins" commit, then run `npm run tokens`.
 
+## Show progress, or only the next step? (2026-12-30)
+
+- **Options:** A the total so far, B only the next step. Working examples for this and the next six entries: `~/Claude/pages/2026-12-30-calma-seven-picks.html` (outside the repo).
+- **Pick (Marc, 2026-12-28):** B, only the next step. His reason: "i can be handy". Claude picked B too.
+- **Why it holds up:** for a habit, the next step is the only thing to act on, and a total adds a judgement nobody asked for. It does not hold for work with a
+  real end, such as a form or an upload: there the total tells people whether to stay.
+- **Active in:** nothing yet. The rule waits for Marc's yes.
+- **Undo:** take the rule out of `CLAUDE-USAGE.md` if it was added, and write a new entry here.
+
+## What does an error say first? (2026-12-30)
+
+- **Options:** A the reason, then the fix. B the fix, then the reason. C only the fix, with the reason on demand.
+- **Pick (Marc, 2026-12-28):** B, the fix, then the reason. His reason: "I want to move on fast" (chosen from answers Claude suggested). Claude picked B too.
+- **Why it holds up:** people scan the first words and act, and the reason stays visible for when the fix does not work. Writing rule 7 already asks for the fix; this
+  adds the order. If there is no fix, the reason has to come first.
+- **Active in:** nothing yet. The rule waits for Marc's yes.
+- **Undo:** take the rule out of `CLAUDE-USAGE.md` if it was added, and write a new entry here.
+
+## How does a long list end? (2026-12-30)
+
+- **Options:** A pages, B show more, C search first.
+- **Pick (Marc, 2026-12-28):** his own answer, "A + C". Confirmed on 2026-12-30: search on top and pages below. His reason: "more in control". Claude picked C.
+- **Why it holds up:** search serves people who can name what they want, and pages serve those who cannot and give a sense of place. That covers the weak spot of search
+  alone, so his answer is better than Claude's pick for lists people also browse. Trade-off: two controls to understand, and a new search must go back to page 1.
+- **Active in:** nothing yet. The rule waits for Marc's yes. Pages are planned (P4 in `docs/showcase-findings.md`); search above a list is not.
+- **Undo:** take the rule out of `CLAUDE-USAGE.md` if it was added, and write a new entry here.
+
+## Ask before, or offer Undo after? (2026-12-30)
+
+- **Options:** A ask before, B do it and offer Undo, C ask only when it cannot come back.
+- **Pick (Marc, 2026-12-28):** A, ask before. On 2026-12-30 he set the reach: every delete. Archiving and other easy things keep the toast with Undo.
+  His reason: "I may miss the Undo" (chosen from answers Claude suggested). Claude picked C.
+- **Where Claude disagrees:** a question people see often gets confirmed without reading, so it protects least when it matters most. Calma's toast also stays until
+  closed, which makes a missed Undo less likely. For the pick: every "Delete" then behaves the same, and the dialog names the item.
+- **Changes an earlier choice:** adjustment (a) in "Overlays round", which Marc had not confirmed: the dialog only for what nobody can undo.
+- **Active in:** nothing yet. The rule waits for Marc's yes. Until then the confirm dialog row in `CLAUDE-USAGE.md` still says the opposite.
+- **Undo:** put the old sentence back in the confirm dialog row, take the rule out if it was added, and write a new entry here.
+
+## How do you say "saved"? (2026-12-30)
+
+- **Options:** A a Save button, B save by itself and say nothing, C save by itself with a quiet line.
+- **Pick (Marc, 2026-12-28):** C, save by itself with a quiet line. His reason: "i see reasons to use sometimes A and sometimes C". Claude picked C too.
+- **Why it holds up:** one quiet line in a fixed place answers "is my work safe?" without asking for anything. He is right that A has its place: when a change
+  affects others at once, a button is a decision and not a chore. Marc did not say where the border is; that border is Claude's proposal.
+- **Active in:** nothing yet. The rule waits for Marc's yes. Calma has no quiet "Saved" line yet.
+- **Undo:** take the rule out of `CLAUDE-USAGE.md` if it was added, and write a new entry here.
+
+## How does Claude say how sure it is? (2026-12-30)
+
+- **Options:** A a label on each finding, B in the words themselves, C plain, with the basis one click away.
+- **Pick (Marc, 2026-12-28):** A, a label on each finding. His reason: "visually much more easy to see". Claude picked B.
+- **Where Claude disagrees:** a label alone says that someone judged, not why, and "likely" means something different to everyone. For the pick: in a list, a label is
+  the only thing people can scan. Plan hubs join the two: a label (verified, inferred, guessed) with the source beside it.
+- **Active in:** plan hubs already work this way. The general rule waits for Marc's yes.
+- **Undo:** take the rule out of `CLAUDE-USAGE.md` if it was added, and write a new entry here.
+
+## What does a number say? (2026-12-30)
+
+- **Options:** A the number alone, B with a comparison, C as a sentence.
+- **Pick (Marc, 2026-12-28):** B, with a comparison. His reason: "I would use B only when the comparison is meaningful, otherwise only the number". Claude picked B too.
+- **Why it holds up:** "compared with what?" is the first question a number raises. His condition makes it better than the plain pick: a comparison that means nothing
+  still asks for a reaction.
+- **Active in:** nothing yet. The rule waits for Marc's yes. The stat tile already has a line for the comparison (`ds-stat-delta`).
+- **Undo:** take the rule out of `CLAUDE-USAGE.md` if it was added, and write a new entry here.
+
+## The seven picks become rules (2026-12-30)
+
+- **What:** the seven entries above are now rules in `CLAUDE-USAGE.md`, section 2, "Choosing a pattern". This replaces their line "nothing yet".
+- **Approved by Marc on 2026-12-30:** the seven rules as shown to him, with two parts that Claude proposed: the border between saving by itself and a Save button
+  (does it affect others at once?), and the basis beside each label. Also the change to the confirm dialog: for every delete, no longer only for what nobody can undo.
+- **Active in:** `CLAUDE-USAGE.md` (section 2 and the confirm dialog row), `src/content/docs/components/dialog.mdx`, the comment in `src/styles/components/dialog.css`.
+  No component and no token changed.
+- **Undo:** take out "Choosing a pattern", put the old sentence back in those three files, then run `npm run tokens`.
+
 ## Dark chart colours – wider steps, and names on the chart (2027-01-01)
 
 - **Offered:** `~/Claude/pages/2027-01-01-calma-dark-chart-colours.html` (outside the repo), three options: 1 colours of today, 2 wider steps (the
